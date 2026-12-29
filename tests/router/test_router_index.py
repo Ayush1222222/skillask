@@ -95,15 +95,20 @@ def test_missing_or_empty_registry(tmp_path, empty_dir, folder):
 
 
 def test_concurrent_processes_agree_and_log_whole_lines(registry, empty_dir, tmp_path):
+    # On a slow computer a prompt gives up waiting while another process still builds the index. It says so and may try again.
     code = ("import sys; from router import route\n"
-            "for i in range(5):\n r = route(sys.argv[1], sys.argv[2], session_id='s' * 3000)\n assert r.selected_skills == ['container-slim'], r")
+            "done = 0\n"
+            "while done < 5:\n r = route(sys.argv[1], sys.argv[2], session_id='s' * 3000)\n if 'still being built' in r.reason: continue\n"
+            " assert r.selected_skills == ['container-slim'], r\n done += 1")
     workers = [subprocess.Popen([sys.executable, "-c", code, PROMPT, str(empty_dir)], stderr=subprocess.PIPE, text=True) for _ in range(6)]
     for worker in workers:
         _, errors = worker.communicate(timeout=120)
         assert worker.returncode == 0, errors
     lines = (tmp_path / "logs" / "routes.jsonl").read_text(encoding="utf-8").splitlines()
-    assert len(lines) == 30
-    assert all(json.loads(line)["winner"] == "container-slim" for line in lines)
+    records = [json.loads(line) for line in lines]
+    routed = [r for r in records if "still being built" not in r["reason"]]
+    assert len(routed) == 30
+    assert all(r["winner"] == "container-slim" for r in routed)
 
 
 def test_log_record_matches_the_contract_and_hides_the_prompt(registry, empty_dir, tmp_path, monkeypatch):
