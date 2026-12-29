@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "skillgate"
 version = "0.1.0"
-description = "Asks what a request forgot, picks a tested skill, and hands both to your coding agent"
+description = "Asks what a request forgot, picks a skill that fits, and hands both to your coding agent"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -28,6 +28,10 @@ dev = ["pytest>=8.0", "numpy>=1.26"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/router", "src/skillgate"]
+
+# so that it also works without a copy of this repository
+[tool.hatch.build.targets.wheel.force-include]
+"registry/skills" = "skillgate/_skills"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

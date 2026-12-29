@@ -5,6 +5,8 @@ import os
 from collections.abc import Mapping
 from pathlib import Path
 
+from skillgate import paths
+
 from .models import Record
 
 DEFAULT_THRESHOLD = 0.42
@@ -72,7 +74,7 @@ class RouterConfig(Record):
     @classmethod
     def from_env(cls, environ: Mapping[str, str] | None = None) -> "RouterConfig":
         real = dict(os.environ if environ is None else environ)
-        home = Path(real.get("SKILLGATE_HOME") or Path(__file__).resolve().parents[2])
+        home = Path(real.get("SKILLGATE_HOME") or paths.default_home())
         env = {**parse_env_file(home / ".env"), **{k: v for k, v in real.items() if v}}
 
         def folder(name: str, default: Path) -> Path:
@@ -80,7 +82,7 @@ class RouterConfig(Record):
 
         return cls(
             home=home,
-            registry_dir=folder("SKILLGATE_REGISTRY", home / "registry" / "skills"),
+            registry_dir=folder("SKILLGATE_REGISTRY", paths.default_registry(home)),
             log_dir=folder("SKILLGATE_LOG_DIR", home / "logs"),
             cache_dir=folder("SKILLGATE_CACHE_DIR", home / ".skillgate" / "cache"),
             embeddings=_choice(env.get("SKILLGATE_EMBEDDINGS"), EMBEDDING_PROVIDERS),

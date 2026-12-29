@@ -10,9 +10,23 @@ from pathlib import Path
 ROUTER_ONLY = "--router-only"
 
 
+PACKED_SKILLS = Path(__file__).resolve().parent / "_skills"  # only there when installed without the repository
+
+
+def default_home() -> Path:
+    """The copy of the repository, or ``~/.skillgate`` when only the package is installed (for example with uvx)."""
+    copy = Path(__file__).resolve().parents[2]
+    return copy if (copy / "registry" / "skills").is_dir() else Path.home() / ".skillgate"
+
+
+def default_registry(folder: Path) -> Path:
+    own = folder / "registry" / "skills"
+    return own if own.is_dir() or not PACKED_SKILLS.is_dir() else PACKED_SKILLS
+
+
 def home() -> Path:
     value = os.environ.get("SKILLGATE_HOME")
-    return Path(value).expanduser().absolute() if value else Path(__file__).resolve().parents[2]
+    return Path(value).expanduser().absolute() if value else default_home()
 
 
 @lru_cache(maxsize=4)
@@ -51,7 +65,7 @@ def _folder(name: str, default: str) -> Path:
 
 
 def registry_dir() -> Path:
-    return _folder("SKILLGATE_REGISTRY", "registry/skills")
+    return _folder("SKILLGATE_REGISTRY", "") if setting("SKILLGATE_REGISTRY") else default_registry(home())
 
 
 def log_dir() -> Path:

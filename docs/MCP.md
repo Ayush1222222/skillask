@@ -4,19 +4,55 @@ Your coding agent calls SkillGate itself. You answer a few questions, and the wo
 
 ## Setup
 
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then paste this ([mcp.json](mcp.json)) into your tool's MCP file. If the file already lists other servers, add only the `"skillgate"` part.
+
+```json
+{
+  "mcpServers": {
+    "skillgate": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "skillgate[mcp] @ https://github.com/Ayush1222222/skillgate/archive/refs/heads/main.zip",
+        "skillgate",
+        "mcp"
+      ]
+    }
+  }
+}
+```
+
+| Tool | File |
+|---|---|
+| Claude Code | `.mcp.json` in the project folder |
+| Cursor | `~/.cursor/mcp.json`, or `.cursor/mcp.json` for one project |
+| Windsurf | `~/.codeium/windsurf/mcp_config.json` |
+| Claude Desktop | `%APPDATA%\Claude\claude_desktop_config.json`, on a Mac `~/Library/Application Support/Claude/claude_desktop_config.json` |
+| VS Code with Copilot | `.mcp.json` in the workspace, or `~/.copilot/mcp-config.json` |
+
+Or by command, for all your projects:
+
 ```bash
-cd skillgate
+claude mcp add --scope user skillgate -- uvx --from "skillgate[mcp] @ https://github.com/Ayush1222222/skillgate/archive/refs/heads/main.zip" skillgate mcp
+codex mcp add skillgate -- uvx --from "skillgate[mcp] @ https://github.com/Ayush1222222/skillgate/archive/refs/heads/main.zip" skillgate mcp
+agy mcp add skillgate -- uvx --from "skillgate[mcp] @ https://github.com/Ayush1222222/skillgate/archive/refs/heads/main.zip" skillgate mcp
+```
+
+Then start a new session. The first start downloads about 30 small packages, which took 14 seconds in our test. If your tool gives up before that, start it again.
+
+- We tried Claude Code and a plain MCP client. The files and commands for the others come from their documentation. Tell us what breaks.
+- **Update:** `uv cache clean skillgate`, then start a new session. This runs the newest version on `main`. To stay on one version, replace `refs/heads/main` with a commit id.
+- **Remove:** delete the entry, or run `claude mcp remove --scope user skillgate`.
+- **"uvx not found":** close and reopen the tool after installing uv, or write the full path to `uvx` as the command.
+
+**From a clone,** if you want to change SkillGate or use its website and hooks too:
+
+```bash
 .venv/bin/pip install -e ".[mcp]"             # Windows: .venv\Scripts\pip install -e ".[mcp]"
 claude mcp add --scope user skillgate -- /full/path/to/skillgate/.venv/bin/skillgate mcp
 ```
 
-On Windows the last part is `C:\full\path\to\skillgate\.venv\Scripts\skillgate.exe mcp`. Start a new Claude Code session afterwards. To remove it: `claude mcp remove --scope user skillgate`.
-
-Any other MCP client that starts local programs works the same way:
-
-```json
-{"mcpServers": {"skillgate": {"command": "/full/path/to/skillgate/.venv/bin/skillgate", "args": ["mcp"]}}}
-```
+On Windows the last part is `C:\full\path\to\skillgate\.venv\Scripts\skillgate.exe mcp`.
 
 ## What happens
 
@@ -44,8 +80,9 @@ The agent asks you in the chat. It is told never to answer for you, but **code c
 
 SkillGate searches GitHub only after you choose it. The question shows the exact words that will be sent, five at most. You then see up to six skills with their repo, stars and licence, and choose one or none.
 
+To read GitHub with crawl4ai (Apache 2.0, about 0.6 GB), write `skillgate[mcp,github]` in place of `skillgate[mcp]`. In a clone, run `pip install -e ".[github]"`. It is optional.
+
 ```bash
-.venv/bin/pip install -e ".[github]"      # optional: reads GitHub with crawl4ai (Apache 2.0), about 0.6 GB
 skillgate find react performance          # the same search from the terminal
 skillgate find pdf forms --repo anthropics/skills
 ```
@@ -56,7 +93,7 @@ skillgate find pdf forms --repo anthropics/skills
 
 ## Use your own key and model
 
-Without settings, the agent you already use does the thinking. That is free and works best in our test. To use another model for picking the skill and writing the extra questions, put this in `skillgate/.env`:
+Without settings, the agent you already use does the thinking. That needs no extra key and worked best in our test. It uses your normal plan or credit. To use another model for picking the skill and writing the extra questions, put this in `~/.skillgate/.env`, or in the `.env` of your clone:
 
 ```bash
 SKILLGATE_PROVIDER=openrouter     # or openai, anthropic, groq, gemini, mistral, deepseek, ollama, claude-code
@@ -67,8 +104,24 @@ SKILLGATE_API_KEY=your-key        # not needed for ollama and claude-code
 Or give them to the MCP client, which then stores the key in its own settings file:
 
 ```json
-{"mcpServers": {"skillgate": {"command": "/full/path/to/skillgate/.venv/bin/skillgate", "args": ["mcp"],
-  "env": {"SKILLGATE_PROVIDER": "openrouter", "SKILLGATE_MODEL": "the-model-name", "SKILLGATE_API_KEY": "your-key"}}}}
+{
+  "mcpServers": {
+    "skillgate": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "skillgate[mcp] @ https://github.com/Ayush1222222/skillgate/archive/refs/heads/main.zip",
+        "skillgate",
+        "mcp"
+      ],
+      "env": {
+        "SKILLGATE_PROVIDER": "openrouter",
+        "SKILLGATE_MODEL": "the-model-name",
+        "SKILLGATE_API_KEY": "your-key"
+      }
+    }
+  }
+}
 ```
 
 - The key is sent only to the service you named, in a header. The agent never sees it, and it is not in answers, errors or logs. Don't type it into the chat.

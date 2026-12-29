@@ -1,76 +1,175 @@
-# SkillGate
+<p align="center"><img src="site/logo.svg" width="112" alt="SkillGate logo: an orange S on a white coin"></p>
 
-SkillGate asks what your request forgot, picks a tested skill, and hands your request with your answers to a coding agent.
+<h1 align="center">SkillGate</h1>
 
-You write "keep track of the stock in my shop". It asks who uses it, how often, and what must never go wrong. Your answers go into the message for the agent. The model's own guesses don't: they are shown to you, and left out.
+<p align="center"><b>It asks before your agent builds.</b><br>
+You leave out one detail, and the program breaks on a busy day.<br>
+SkillGate asks for that detail first, then finds a skill that fits.</p>
 
-It runs on your own computer with a free, open model. No account or key is needed.
+<p align="center">
+<a href="#install">Install</a> ·
+<a href="#website">Website</a> ·
+<a href="paper/skillgate.pdf">Paper</a> ·
+<a href="docs/MCP.md">Docs</a>
+</p>
 
-## Start in 3 minutes
+<p align="center">
+<a href="https://github.com/Ayush1222222/skillgate/actions/workflows/tests.yml"><img src="https://github.com/Ayush1222222/skillgate/actions/workflows/tests.yml/badge.svg" alt="Status of the tests"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-ff6a13" alt="MIT license"></a>
+<a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.11+-ff6a13" alt="Python 3.11 or newer"></a>
+</p>
 
-You need [Python 3.11 or newer](https://www.python.org/downloads/), [Ollama](https://ollama.com/download) and Git.
+<p align="center"><img src="docs/images/shop.gif" width="880" alt="Two shops make the same 12 sales. Nobody asked: 3 counted, 4 sold but never counted, 5 crashed. SkillGate asked first: all 12 counted."></p>
+
+**Same request, 12 sales at once.** The left side is the worst of four programs built without the question. All four together counted 27 of 48 sales. The four built after asking counted 48 of 48.
+
+This is one job, replayed once per program on one PC. The person answering was simulated, and we had improved the questions on this job. Claude Sonnet asked, before the MCP server existed.
+
+## Install
+
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then paste this into your tool's MCP file:
+
+```json
+{
+  "mcpServers": {
+    "skillgate": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "skillgate[mcp] @ https://github.com/Ayush1222222/skillgate/archive/refs/heads/main.zip",
+        "skillgate",
+        "mcp"
+      ]
+    }
+  }
+}
+```
+
+Other servers in the file already? Add only the `"skillgate"` part.
+
+| Tool | Where to paste it |
+|---|---|
+| **Claude Code** | `.mcp.json` in the project folder |
+| **Cursor** | `~/.cursor/mcp.json`, or `.cursor/mcp.json` for one project |
+| **Windsurf** | `~/.codeium/windsurf/mcp_config.json` |
+| **Claude Desktop** | `claude_desktop_config.json` in `%APPDATA%\Claude\` (Windows) or `~/Library/Application Support/Claude/` (macOS) |
+| **VS Code with Copilot** | `.mcp.json` in the workspace, or `~/.copilot/mcp-config.json` |
+
+**Cursor, in one click:** [Add SkillGate to Cursor](https://cursor.com/en-US/install-mcp?name=skillgate&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyItLWZyb20iLCJza2lsbGdhdGVbbWNwXSBAIGh0dHBzOi8vZ2l0aHViLmNvbS9BeXVzaDEyMjIyMjIvc2tpbGxnYXRlL2FyY2hpdmUvcmVmcy9oZWFkcy9tYWluLnppcCIsInNraWxsZ2F0ZSIsIm1jcCJdfQ%3D%3D)
+
+**Claude Code, for all your projects:**
+
+```bash
+claude mcp add --scope user skillgate -- uvx --from "skillgate[mcp] @ https://github.com/Ayush1222222/skillgate/archive/refs/heads/main.zip" skillgate mcp
+```
+
+For Codex, start that line with `codex mcp add skillgate --`. For the Antigravity CLI, use `agy mcp add skillgate --`.
+
+Then start a new session. The first start downloads about 30 small packages, 14 seconds in our test. If your tool gives up, start it again.
+
+We tried Claude Code and a plain MCP client. The other setups and the Cursor link are untried, and come from each tool's documentation. [Tell us what breaks](https://github.com/Ayush1222222/skillgate/issues). Updating, removing and fixing: [docs/MCP.md](docs/MCP.md).
+
+## What happens then
+
+You type: *"Keep track of the stock in my shop."* Before any code, you get questions with answers to choose from:
+
+| SkillGate asks | You might say |
+|---|---|
+| Who will use this, and will several people use it at the same moment? | Several people at the same moment |
+| How often will it run or be used? | Every day |
+| What should happen when it stops halfway or gets bad input? | Never lose or double anything, whatever happens |
+| Which skill should guide the work? | Search GitHub for one |
+
+Your agent may add up to three questions of its own. Then it starts with your request, your answers and the skill you chose. If it doesn't call SkillGate by itself, ask it to.
+
+## What it does
+
+- **Asks what you forgot.** The main questions are fixed in code, so no model can forget them. One is skipped only if your request already answers it.
+- **Waits for you.** The skill stays locked while a question is open. The agent is told not to answer for you, but code can't check that.
+- **Finds a skill, or none.** From its own library, or from GitHub if you say yes. Most of its own skills are not tested yet, and a GitHub skill is a stranger's text, so read it first.
+- **Needs no extra key.** The agent you already use does the thinking. SkillGate sends nothing you typed anywhere else, unless you choose GitHub or another model.
+
+## Website
+
+<p align="center"><img src="docs/images/website.png" width="880" alt="The SkillGate website: the words It asks before Claude builds, next to a large white coin with an orange S"></p>
+
+Watch the shop break, then try your own request. The site runs on your computer and is not hosted online. You need Git and [Python 3.11 or newer](https://www.python.org/downloads/):
 
 ```bash
 git clone https://github.com/Ayush1222222/skillgate
 cd skillgate
-ollama pull qwen3:1.7b          # 1.4 GB
 python -m venv .venv
 .venv/bin/pip install -e .      # Windows: .venv\Scripts\pip install -e .
 .venv/bin/skillgate serve       # Windows: .venv\Scripts\skillgate serve
 ```
 
-Open http://127.0.0.1:8765 and go to "Try it". Or stay in the terminal:
+Open http://127.0.0.1:8765. "Try it" also needs a model: install [Ollama](https://ollama.com/download) and run `ollama pull qwen3:1.7b` (1.4 GB, free).
 
-```bash
-source .venv/bin/activate      # Windows: .venv\Scripts\activate
-skillgate think "keep track of the stock in my shop"
-skillgate models      # what was found, and what would be used
-skillgate doctor      # what to fix
-```
+## Does it work?
 
-If no model answers, SkillGate says so and gives your request back unchanged. It never makes up questions.
-
-## Use it as an MCP server
-
-Then your agent calls SkillGate itself, and there is nothing to copy. It asks you fixed questions, offers to search GitHub for a skill, and keeps the skill locked until you have answered.
-
-```bash
-.venv/bin/pip install -e ".[mcp]"      # Windows: .venv\Scripts\pip install -e ".[mcp]"
-claude mcp add --scope user skillgate -- /full/path/to/skillgate/.venv/bin/skillgate mcp
-```
-
-The agent you already use does the thinking, so no key is needed. You can also give it your own key and model. How it works, other clients, GitHub search and keys: [docs/MCP.md](docs/MCP.md).
-
-## Use another model
-
-| You have | Set in `.env` | Leaves your computer |
+| We measured | Result | Limits |
 |---|---|---|
-| Ollama, LM Studio, Jan, llama.cpp or vLLM on its usual port | nothing, it is found | no |
-| One of those on another port | `SKILLGATE_PROVIDER=openai`, `SKILLGATE_BASE_URL`, `SKILLGATE_MODEL` | no |
-| A key for OpenAI, OpenRouter, Groq, Gemini, Mistral or DeepSeek | `SKILLGATE_PROVIDER` with its name in small letters, `SKILLGATE_MODEL`, `SKILLGATE_API_KEY` | **yes, and it may cost money** |
-| An Anthropic key | `SKILLGATE_PROVIDER=anthropic`, `SKILLGATE_API_KEY` | **yes, and it costs money** |
-| Claude Code, signed in | `SKILLGATE_PROVIDER=claude-code` | **yes, and it uses your plan** |
+| Programs that held up | **1 of 8 without asking, 7 of 8 with** | Two jobs, four simulated conversations. By our own rule it helped on one of the two. Claude Sonnet asked and Haiku built, no small local model |
+| Right skill chosen, given the MCP server's instructions | **30 of 30 jobs**, and none for 30 of 30 messages that need none | Simulated with Sonnet, one run, messages written by a model. An earlier wording got 29 and 30. The router alone: 25 and 24 |
+| Right skill loaded by the Claude Code hooks | **16 of 16 runs**, against 1 of 16 for Claude Haiku alone | Small early test. On 160 new messages: the right skill for 68 of 80 jobs, a needless one for 13 of 80 others |
+| Looks, with our bold style | **Better in 10 of 11 projects**, 1 tie | The project's author cast all the votes, and picked the style on the first five. The later six: 5 wins, 1 tie |
+| Tests passed on everyday coding | **No gain**: 207 of 208 with a skill, 208 of 208 without | Haiku, 16 runs each way. Two tasks were weak: most or all of their tests pass before any work is done |
 
-Copy `.env.example` to `.env` to start. Without settings, SkillGate only looks on this computer and never picks a cloud model. For one run, use `--provider` and `--model`.
+**Not measured: whether programs get better with the MCP server**, or with questions from a small local model. Those questions were weaker in our [short trial](docs/LOCAL_MODELS.md).
 
-What was tried for real: Ollama with two small models ([docs/LOCAL_MODELS.md](docs/LOCAL_MODELS.md)). The other servers and the cloud services were tested against stand-ins only. Please report what breaks.
+All results, also those against us: [findings](docs/FINDINGS.md). Sources of the paper's numbers: [claims](paper/CLAIMS.md).
 
-## Use it inside Claude Code
+## Options
 
-SkillGate can also pick a skill for each prompt you type in Claude Code, and check the files Claude writes against that skill's rules.
+- **Your own key:** OpenAI, Anthropic, OpenRouter, Groq, Gemini, Mistral or DeepSeek, or your Claude Code sign-in. Your request then goes to that service and may cost money or use your plan. Tested against stand-ins, not with a real paid call. [How to set it](docs/MCP.md#use-your-own-key-and-model)
+- **A local model:** Ollama, LM Studio, Jan, llama.cpp and vLLM are found by themselves in the terminal and on the website. Only Ollama was tried for real. [All settings](.env.example)
+- **Skills from GitHub:** [how the search works, and what is sent](docs/MCP.md#skills-from-github)
+
+Settings go in the `"env"` part of the JSON or in `~/.skillgate/.env`. In a clone, they go in its `.env`.
+
+<details>
+<summary><b>In the terminal</b></summary>
+
+In the clone above, run `source .venv/bin/activate` first, on Windows `.venv\Scripts\activate`.
+
+
+```bash
+skillgate think "keep track of the stock in my shop"   # needs a model
+skillgate route "Speed up this slow query"             # needs none
+skillgate find react performance                       # searches GitHub
+skillgate models                                       # what was found
+skillgate doctor                                       # what to fix
+```
+
+`think`, `route` and `find` also work without a clone:
+
+```bash
+uvx --from "skillgate[mcp] @ https://github.com/Ayush1222222/skillgate/archive/refs/heads/main.zip" skillgate route "Speed up this slow query"
+```
+
+If no model answers, `think` gives your request back unchanged. It never makes up questions.
+
+</details>
+
+<details>
+<summary><b>Claude Code hooks, without questions</b></summary>
+
+The hooks pick a skill for each prompt and check the files Claude writes against its rules. They need the clone. Use them or the MCP server in a project, not both.
 
 ```bash
 skillgate install --project /path/to/project
 skillgate status --project /path/to/project
 skillgate uninstall --project /path/to/project
-skillgate route "Speed up this slow query"
 ```
 
-`SKILLGATE_DISABLED=1` turns the hooks off for one session. If you move this folder, run `install` again. `skillgate daemon` keeps the router loaded, so that prompts route faster. It is optional.
+`SKILLGATE_DISABLED=1` turns them off for one session. If you move the clone, run `install` again. `skillgate daemon` is optional and makes picking faster.
 
-Picking a skill needs no model and no network. Skills are in `registry/skills/`.
+The router matches English software words. The checks look at whole files, not only at the change. Files written by shell commands aren't checked.
 
-## Web API
+</details>
+
+<details>
+<summary><b>Web API</b></summary>
 
 `skillgate serve` answers only to this computer.
 
@@ -87,28 +186,12 @@ curl http://127.0.0.1:8765/api/think -H "Content-Type: application/json" -d '{"r
 
 Send the answers and the `round` you got back to continue. There are at most 2 rounds of 4 questions. Two requests can think at the same time, and a third gets 429.
 
-## Security
+</details>
 
-The server listens on 127.0.0.1 only, refuses other websites, and doesn't write down what you type. A page can't choose the model, its address, a key or a file. Keys come from the environment or `.env` and are never shown. Details and how to report a problem: [SECURITY.md](SECURITY.md).
+## More
 
-## What we measured, and what we didn't
+[MCP server](docs/MCP.md) · [How the parts fit together](docs/ARCHITECTURE.md) · [Security](SECURITY.md) · [Paper source](paper/) · [Open questions](paper/OPEN_QUESTIONS.md) · [Website source](site/)
 
-| Result | Limits |
-|---|---|
-| Programs that held up went from 1 of 8 to 7 of 8 when SkillGate asked first | Two jobs. The person answering was simulated. **Asked by Claude Sonnet, not by a small local model** |
-| The right skill was loaded in 16 of 16 runs. Claude Haiku alone opened it in 1 of 16 | It also loads a skill when none is needed: 13 of 80 new messages |
-| Given the MCP server's instructions, Claude Sonnet chose the right skill for 30 of 30 new jobs and none for 30 of 30 messages that need none. The router alone: 25 and 24 | Simulated, ten messages in one call, one run. An earlier wording got 29 and 30. A model wrote the messages. Not measured: whether the programs get better |
-| 10 of 11 projects looked better with our bold style | The project's author cast all the votes, and picked the style from the first five. On the six later projects it won 5 and tied 1 |
-| On everyday coding, a skill did **not** make more tests pass: 207 of 208 with, 208 of 208 without | |
-
-With a local model, the first questions are now fixed ones and the model only chooses between skills the router found. Small local models ask weaker questions than Sonnet. In our short trial they often named the wrong skill, and one of them sometimes asked nothing about a very vague request. Nobody has measured yet whether their questions lead to better programs.
-
-Other limits: the router matches English software words. Checks look at whole files. Files written by shell commands aren't checked. Read a skill before you add it.
-
-All findings, including the ones that went against us: [docs/FINDINGS.md](docs/FINDINGS.md). The paper: [read the PDF](paper/skillgate.pdf), [source](paper/), and [where each number comes from](paper/CLAIMS.md). The website is in [site/](site/), and how the parts fit together is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-
-## Help out
-
-Critical readers are the most useful help right now. The questions we can't settle alone are in [paper/OPEN_QUESTIONS.md](paper/OPEN_QUESTIONS.md). Open an issue to answer one, or see [CONTRIBUTING.md](CONTRIBUTING.md) to change something.
+Critical readers are the most useful help right now: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 [MIT license](LICENSE). The fonts and scripts in `site/` have their own licenses in `site/licenses/`. Product names and logos belong to their owners.
