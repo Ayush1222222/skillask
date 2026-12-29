@@ -4,7 +4,15 @@ Your coding agent calls SkillGate itself. You answer a few questions, and the wo
 
 ## Setup
 
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then paste this ([mcp.json](mcp.json)) into your tool's MCP file. If the file already lists other servers, add only the `"skillgate"` part.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run this once:
+
+```bash
+uvx --from "skillgate[mcp] @ https://github.com/Ayush1222222/skillgate/archive/refs/heads/main.zip" skillgate --help
+```
+
+It downloads SkillGate and about 30 small packages, 13 to 47 seconds in our tests. Without it, the first start can fail, because Claude Code waits only 30 seconds. Later starts took 2 seconds.
+
+Then paste this ([mcp.json](mcp.json)) into your tool's MCP file. If the file already lists other servers, add only the `"skillgate"` part.
 
 ```json
 {
@@ -38,10 +46,10 @@ codex mcp add skillgate -- uvx --from "skillgate[mcp] @ https://github.com/Ayush
 agy mcp add skillgate -- uvx --from "skillgate[mcp] @ https://github.com/Ayush1222222/skillgate/archive/refs/heads/main.zip" skillgate mcp
 ```
 
-Then start a new session. The first start downloads about 30 small packages, which took 14 seconds in our test. If your tool gives up before that, start it again.
+Then start a new session.
 
 - We tried Claude Code and a plain MCP client. The files and commands for the others come from their documentation. Tell us what breaks.
-- **Update:** `uv cache clean skillgate`, then start a new session. This runs the newest version on `main`. To stay on one version, replace `refs/heads/main` with a commit id.
+- **Update:** `uv cache clean skillgate`, run the download command again, then start a new session. This runs the newest version on `main`. To stay on one version, replace `refs/heads/main` with a commit id.
 - **Remove:** delete the entry, or run `claude mcp remove --scope user skillgate`.
 - **"uvx not found":** close and reopen the tool after installing uv, or write the full path to `uvx` as the command.
 

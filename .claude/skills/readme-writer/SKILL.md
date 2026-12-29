@@ -25,7 +25,7 @@ Leave out: a table of contents, "Features" lists that repeat the intro, API refe
 ## Setup snippets
 
 - `docs/mcp.json` is the one source. The JSON in the README must be identical, and so must the Cursor link. `tests/brain/test_package.py` checks both.
-- Say what must be installed first, in one line, before the JSON.
+- Say what must be installed first, before the JSON, with the one command that downloads SkillGate. Without it the first start can take longer than a tool waits.
 - Only name a tool and a file path that its official documentation confirms. Say which tools were really tried.
 - If the reader already has other servers in the file, tell them to add only the inner part.
 - Never put a real key, a user name or a path from somebody's computer in an example.

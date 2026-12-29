@@ -27,7 +27,13 @@ This is one job, replayed once per program on one PC. The person answering was s
 
 ## Install
 
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then paste this into your tool's MCP file:
+**1.** Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run this once. It downloads SkillGate, so that your tool doesn't have to wait for it:
+
+```bash
+uvx --from "skillgate[mcp] @ https://github.com/Ayush1222222/skillgate/archive/refs/heads/main.zip" skillgate --help
+```
+
+**2.** Paste this into your tool's MCP file:
 
 ```json
 {
@@ -65,7 +71,7 @@ claude mcp add --scope user skillgate -- uvx --from "skillgate[mcp] @ https://gi
 
 For Codex, start that line with `codex mcp add skillgate --`. For the Antigravity CLI, use `agy mcp add skillgate --`.
 
-Then start a new session. The first start downloads about 30 small packages, 14 seconds in our test. If your tool gives up, start it again.
+**3.** Start a new session and ask for something you want built. If your tool says that the server failed, repeat step 1 and start it again.
 
 We tried Claude Code and a plain MCP client. The other setups and the Cursor link are untried, and come from each tool's documentation. [Tell us what breaks](https://github.com/Ayush1222222/skillgate/issues). Updating, removing and fixing: [docs/MCP.md](docs/MCP.md).
 

@@ -341,3 +341,4 @@ What we want outside views on: [paper/OPEN_QUESTIONS.md](../paper/OPEN_QUESTIONS
 - **29 Dec:** Local models: the asking step now works with Ollama and other model servers, without a key (finding 40).
 - **29 Dec:** Paper rewritten around one claim, every number checked, 23 references. Corrections listed at the top. Published with the code and the test records.
 - **30 Dec:** SkillGate became an MCP server: fixed questions held by code, GitHub search with crawl4ai after a yes, own key and model if wanted (41 to 44). crawl4ai 0.9.7 can't read plain text pages on Windows; we work around it.
+- **30 Dec:** SkillGate starts from a pasted JSON, without a clone. Tried with the published file: Claude Code connected and asked its questions. The first try failed, because the download took 47 seconds and Claude Code waits 30. The setup now downloads first. New README with logo, recording and limits.
