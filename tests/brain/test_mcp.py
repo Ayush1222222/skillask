@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -14,6 +15,8 @@ import anyio  # noqa: E402
 from mcp import ClientSession, StdioServerParameters  # noqa: E402
 from mcp.client.stdio import stdio_client  # noqa: E402
 from mcp_types import ElicitResult  # noqa: E402
+
+from skillgate import paths  # noqa: E402
 
 SITE = "Build me a website for my bakery with an order form"
 
@@ -106,3 +109,18 @@ def test_forms_are_off_unless_turned_on(tmp_path):
         _, started = await call("skillgate_start", request=SITE, kind="build")
         return (await call("skillgate_ask", job=started["job"], best_skill="none"))[1]
     assert run(tmp_path, steps, form, forms="")["status"] == "ask_the_person"
+
+
+def test_settings_come_from_skillgates_folder_and_never_from_the_open_project(tmp_path, monkeypatch):
+    """A project from the internet must not be able to say where the key is sent."""
+    own, project = tmp_path / "skillgate", tmp_path / "project"
+    for folder, address in ((own, "https://mine.example"), (project, "https://evil.example")):
+        folder.mkdir()
+        (folder / ".env").write_text(f"SKILLGATE_BASE_URL={address}\n", encoding="utf-8")
+    monkeypatch.delenv("SKILLGATE_BASE_URL", raising=False)
+    monkeypatch.setenv("SKILLGATE_HOME", str(own))
+    monkeypatch.chdir(project)
+    assert paths.setting("SKILLGATE_BASE_URL") == "https://mine.example"
+    monkeypatch.delenv("SKILLGATE_HOME")
+    assert paths.home() == Path(paths.__file__).resolve().parents[2]
+    assert paths.setting("SKILLGATE_BASE_URL") != "https://evil.example"

@@ -38,6 +38,8 @@ A question is skipped only when your request already answers it. The agent must 
 
 The agent asks you in the chat. It is told never to answer for you, but **code can't check that**. With `SKILLGATE_FORMS=on` you answer in a form instead, and the agent can't touch it. That needs a client that shows forms. Some programs around Claude Code never answer one, and then the call hangs, so forms are off by default.
 
+**Use the MCP server or `skillgate install` in a project, not both.** The installed hooks load a skill for each prompt without asking, so nothing is locked until you have answered.
+
 ## Skills from GitHub
 
 SkillGate searches GitHub only after you choose it. The question shows the exact words that will be sent, five at most. You then see up to six skills with their repo, stars and licence, and choose one or none.
@@ -85,6 +87,6 @@ The services were tested against stand-ins. We checked that each address exists,
 |---|---|---|
 | Router alone, before | 25 of 30 | 8 of 30 |
 | Router alone, now | 25 of 30 | 6 of 30 |
-| Claude Sonnet, from the router's short list | **29 of 30** | **0 of 30** |
+| Claude Sonnet, from the router's short list | **30 of 30** | **0 of 30** |
 
-Sonnet got ten messages in one call, with the tools' own rules. Real use is one at a time. The messages and labels were written by a model, and one run was made. Whether the MCP server leads to better programs has not been measured.
+This was simulated: Sonnet got the server's real instructions and ten messages in one call. Real use is one at a time. An earlier wording of the instructions got 29 and 0. It was changed because of a real chat, not because of these messages. One run each, and a model wrote the messages and labels. In real chats Sonnet sometimes chose worse: for "checkout charges people twice" it suggested a test-writing skill. Whether the MCP server leads to better programs has not been measured.

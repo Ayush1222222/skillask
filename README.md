@@ -97,7 +97,7 @@ The server listens on 127.0.0.1 only, refuses other websites, and doesn't write 
 |---|---|
 | Programs that held up went from 1 of 8 to 7 of 8 when SkillGate asked first | Two jobs. The person answering was simulated. **Asked by Claude Sonnet, not by a small local model** |
 | The right skill was loaded in 16 of 16 runs. Claude Haiku alone opened it in 1 of 16 | It also loads a skill when none is needed: 13 of 80 new messages |
-| As an MCP server, Claude Sonnet chose the right skill for 29 of 30 new jobs and none for 30 of 30 messages that need none. The router alone: 25 and 24 | One run. A model wrote the messages. Not measured: whether the programs get better |
+| Given the MCP server's instructions, Claude Sonnet chose the right skill for 30 of 30 new jobs and none for 30 of 30 messages that need none. The router alone: 25 and 24 | Simulated, ten messages in one call, one run. An earlier wording got 29 and 30. A model wrote the messages. Not measured: whether the programs get better |
 | 10 of 11 projects looked better with our bold style | The project's author cast all the votes, and picked the style from the first five. On the six later projects it won 5 and tied 1 |
 | On everyday coding, a skill did **not** make more tests pass: 207 of 208 with, 208 of 208 without | |
 

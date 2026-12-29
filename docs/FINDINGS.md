@@ -32,7 +32,7 @@ Found on 29 December 2026 while the paper was rewritten and every number was che
 - On hard analysis, giving the model steps made it worse on one of two tasks. Adding "make sure the method fits the data" seemed to win that back, but on fresh data it changed nothing. So: state the goal (20, 21).
 - **For reliability, knowing the situation matters more than any skill we tried.** Told how a program is used in daily life, plain Haiku got 11 of 13 jobs right. With that one sentence left out, five of nine jobs broke, and skills repaired few of them (25, 26).
 - **So the brain should ask.** On two jobs it had never seen, its questions took Haiku from 1 of 8 to 7 of 8 (28).
-- **SkillGate now works as an MCP server.** With Claude choosing from the router's short list, 29 of 30 new jobs got the right skill, and 30 of 30 messages that need none got none (41). Whether the finished work gets better is not measured.
+- **SkillGate now works as an MCP server.** In a simulation, Claude chose the right skill from the router's short list for 30 of 30 new jobs, and none for 30 of 30 messages that need none (41). Whether the finished work gets better is not measured.
 - The largest gap is not technical: nobody outside this project has seen it yet.
 
 ## The three buckets
@@ -213,9 +213,10 @@ Haiku builds, hidden tests check. They switch the program off in the middle, sta
     |---|---|---|
     | Router alone, before | 25 of 30 | 8 of 30 |
     | Router alone, with the new tiny-job check | 25 of 30 | 6 of 30 |
-    | Sonnet, from the router's five best | **29 of 30** | **0 of 30** |
+    | Sonnet, from the router's five best, first instructions | 29 of 30 | 0 of 30 |
+    | The same with the instructions we published | **30 of 30** | **0 of 30** |
 
-    The right skill was in the short list 30 of 30 times. Limits: one run, ten messages for each call, messages and labels by a model.
+    The right skill was in the short list 30 of 30 times. The instructions changed because of a real chat (44), not because of these messages. Limits: simulated, one run each, ten messages for each call, messages and labels by a model.
 42. **HINT: a small local model can choose between skills, but not whether one is needed.** `qwen3:1.7b`, choosing from all 32: 9 of 12 real jobs right, but it named a skill for 6 of 6 tiny ones. From the short list: 10 of 10 real jobs, and 5 of 8 needless ones. So with a local model, the router now decides whether, and the model only which.
 43. **FACT: our tiny-job check looked better than it is.** On the messages we had seen while writing it, needless skills fell from 6 to 0 of 22. On unseen ones only from 8 to 6 of 30.
 44. **HINT: Claude Code uses the MCP server by itself, once the instructions are clear.** Real sessions with Sonnet, one try each:
