@@ -1,4 +1,4 @@
-"""Command line: install, uninstall, status, lint, route, think, models, doctor, serve, daemon.
+"""Command line: install, uninstall, status, lint, route, think, find, mcp, models, doctor, serve, daemon.
 
 Exit codes: 0 ok, 1 problem found (status: broken or not installed), 2 wrong usage, 3 the model could not be asked and
 `think` returned the request unchanged.
@@ -100,6 +100,38 @@ def _think(args: argparse.Namespace) -> int:
     return 3 if got["step"] == "not_asked" else 0
 
 
+def _mcp(args: argparse.Namespace) -> int:
+    try:
+        from . import mcp_server
+    except ModuleNotFoundError as error:
+        if (error.name or "").split(".")[0] not in ("mcp", "mcp_types", "pydantic"):
+            raise
+        raise ImportError('the MCP server needs one more package: pip install "skillgate[mcp]"') from None
+    return mcp_server.main()
+
+
+def _find(args: argparse.Namespace) -> int:
+    from . import github_skills
+
+    words = github_skills.clean_words(args.words)
+    repo = github_skills.repo_name(args.repo) if args.repo else ""
+    if args.repo and not repo:
+        raise ValueError("--repo must be owner/name or a GitHub link")
+    print(f"Asking GitHub for: {' '.join(words)}" + (f" in {repo}" if repo else ""), file=sys.stderr)
+    try:
+        found = github_skills.find(words, repo)
+    except github_skills.SearchError as error:
+        print(f"skillgate: {error}", file=sys.stderr)
+        return 1
+    if args.json:
+        _print_json([{k: v for k, v in s.items() if k != "text"} for s in found])
+        return 0
+    for s in found:
+        print(f"\n{s['name']}  ({s['repo']}, {s['stars']} stars, {s['licence']})\n  {s['about'][:300]}\n  {s['url']}")
+    print("\nStrangers wrote these. Read one before you use it.")
+    return 0
+
+
 def _models(args: argparse.Namespace) -> int:
     found = providers.find()
     for server in found:
@@ -174,6 +206,12 @@ def _parser() -> argparse.ArgumentParser:
     think.add_argument("--cwd", default=".", metavar="DIR")
     think.set_defaults(action=_think)
     _model_options(think)
+    find = commands.add_parser("find", help="search GitHub for a skill; sends only the words you type")
+    find.add_argument("words", nargs="+")
+    find.add_argument("--repo", default="", metavar="OWNER/NAME", help="look in this repo only")
+    find.add_argument("--json", action="store_true")
+    find.set_defaults(action=_find)
+    commands.add_parser("mcp", help="run as an MCP server, for Claude Code and other agents").set_defaults(action=_mcp)
     for name, action, text in (("models", _models, "list the models found on this computer and the one that would be used"),
                                ("doctor", _doctor, "check the setup and say what to fix")):
         command = commands.add_parser(name, help=text)

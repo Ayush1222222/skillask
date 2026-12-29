@@ -1,0 +1,266 @@
+[
+ {
+  "prompt": "My aunt tried ordering from my bakery site using just the Tab key because her mouse broke, and she couldn't even reach the checkout button. Also the light grey text on the cream background is super hard to read. Can you check the whole storefront and fix whatever is broken?",
+  "skill": "accessibility-audit"
+ },
+ {
+  "prompt": "We have a WCAG 2.1 AA compliance deadline next week for the customer portal in src/pages. Audit the modals, form labels, focus traps, and ARIA attributes and patch the failing components.",
+  "skill": "accessibility-audit"
+ },
+ {
+  "prompt": "Someone figured out they can just change the user ID in the URL of my booking app and see other people's appointments?? I'm using Express and JWTs, please go through my routes and lock everything down so random people can't poke around.",
+  "skill": "backend-api-hardening"
+ },
+ {
+  "prompt": "Before we launch the v2 REST endpoints, review auth middleware, rate limiting, CORS headers, and request payload validation in api/routes/ and harden anything that looks sketchy.",
+  "skill": "backend-api-hardening"
+ },
+ {
+  "prompt": "I wrote a little .sh script to clear out old temp folders on our server, but I'm terrified that if a variable is empty it's gonna wipe the whole drive. Can you make it stop immediately if anything goes wrong and not do anything destructive?",
+  "skill": "bash-script-safety"
+ },
+ {
+  "prompt": "Audit scripts/deploy.sh and scripts/backup.sh—add strict mode, proper quoting, trap cleanup, and safer temp file handling so they don't silently half-fail in cron.",
+  "skill": "bash-script-safety"
+ },
+ {
+  "prompt": "I run a small dog grooming studio and need a fresh website from zero—homepage, services with prices, a gallery, and a booking request form. Something warm and modern, not a boring template.",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "Spin up a brand new internal ops dashboard from scratch in Next.js for tracking warehouse shipments, live status cards, and driver routes. Make it look sharp and ready to demo on Friday.",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "Our product catalog page hits the database on every single refresh and the server is sweating. We want to store the results in Redis for a bit, but when I update a price in admin the old price shouldn't stick around forever. Help me design this?",
+  "skill": "caching-strategy"
+ },
+ {
+  "prompt": "Review our HTTP Cache-Control headers and Redis TTLs across the catalog and user-profile services. We're seeing stale reads after writes and way too many cache misses during traffic spikes.",
+  "skill": "caching-strategy"
+ },
+ {
+  "prompt": "I'm building a little terminal utility for my team to convert CSVs to invoices. Right now you have to edit the script to change the file path. Help me add proper flags, a --help menu, and sensible error messages when someone types the wrong thing.",
+  "skill": "cli-tool-design"
+ },
+ {
+  "prompt": "Redesign the subcommand structure, flag parsing, exit codes, and machine-readable JSON output for our internal `shipctl` CLI so it plays nicely in CI pipes and scripts.",
+  "skill": "cli-tool-design"
+ },
+ {
+  "prompt": "Every night we pull orders from Shopify and load them into our warehouse table, and somehow we keep ending up with double rows and half-empty customer records whenever the job retries. Can you fix the import job?",
+  "skill": "data-pipeline-quality"
+ },
+ {
+  "prompt": "Add idempotency, schema validation, deduplication, and dead-letter handling to our ETL pipeline in pipelines/ingest_events.py so bad upstream records don't poison downstream analytics.",
+  "skill": "data-pipeline-quality"
+ },
+ {
+  "prompt": "We need to split the `full_name` column into first and last name on our 40-million-row users table, and we can't take the store offline while it runs. How do we do this safely without locking everyone out?",
+  "skill": "db-migration-safety"
+ },
+ {
+  "prompt": "Review migrations/0042_alter_orders.sql before prod rollout. It adds a NOT NULL column and an index on a hot table—rewrite it as a zero-downtime expand-and-contract migration.",
+  "skill": "db-migration-safety"
+ },
+ {
+  "prompt": "Our container takes like 9 minutes to build and ends up being 1.8GB for a tiny Node app, and someone told me running as root inside it is bad. Can you clean up the Dockerfile?",
+  "skill": "dockerfile-hardening"
+ },
+ {
+  "prompt": "Optimize our multi-stage Dockerfile for the Go service: switch to a minimal base image, pin digests, drop privileges to a non-root user, and fix layer ordering so deps stay cached.",
+  "skill": "dockerfile-hardening"
+ },
+ {
+  "prompt": "Payments are silently failing for some customers and we literally have no clue why—nothing shows up in the logs and the app just returns a blank 200. Can you go through checkout/ and make sure errors actually get recorded and retried properly?",
+  "skill": "error-handling-observability"
+ },
+ {
+  "prompt": "Instrument the order-fulfillment service with structured JSON logging, correlation IDs, and bounded exponential backoff on transient upstream 5xxs; also strip out all the bare `catch {}` blocks.",
+  "skill": "error-handling-observability"
+ },
+ {
+  "prompt": "uhh i messed up my branch badly, i have like 14 commits that just say 'wip' and 'fix' and i accidentally committed my .env file two commits ago. can you help me clean this up before i open a PR?",
+  "skill": "git-commit-hygiene"
+ },
+ {
+  "prompt": "Squash and reorganize the last 9 commits on feature/billing into logical atomic commits with conventional commit messages, and draft a clear PR description summarizing the changes.",
+  "skill": "git-commit-hygiene"
+ },
+ {
+  "prompt": "Every time someone pushes a change on GitHub I want it to automatically run our tests and build the app, and only deploy to staging when we merge to main. Can you set that up?",
+  "skill": "github-actions-ci"
+ },
+ {
+  "prompt": "Our .github/workflows/ci.yml is taking 18 minutes per PR. Add dependency caching, matrix parallelization, concurrency cancellation, and least-privilege permissions.",
+  "skill": "github-actions-ci"
+ },
+ {
+  "prompt": "My homepage copy sounds like a robot wrote it—\"unlock seamless synergy\" and \"elevate your workflow\" lol. We sell scheduling software for plumbers. Can you rewrite the hero and features so it actually sounds like a real human?",
+  "skill": "landing-copy-deslop"
+ },
+ {
+  "prompt": "Deslop the landing page copy in src/content/home.ts. Cut the vague buzzwords, tighten the headlines, and replace generic claims with concrete, verifiable value props.",
+  "skill": "landing-copy-deslop"
+ },
+ {
+  "prompt": "My FastAPI server freezes completely for everyone whenever one user downloads a big report, even though I put `async def` on all my endpoints. What am I doing wrong?",
+  "skill": "python-async-correctness"
+ },
+ {
+  "prompt": "Audit worker/scraper.py for asyncio antipatterns—blocking I/O on the event loop, unawaited coroutines, missing cancellation handling, and unbounded `asyncio.gather` fan-out.",
+  "skill": "python-async-correctness"
+ },
+ {
+  "prompt": "`billing.py` has grown into a 900-line monster function with 6 levels of nested if-statements and nobody dares touch it. Can you break it up into cleaner pieces without changing how it calculates totals?",
+  "skill": "python-refactoring"
+ },
+ {
+  "prompt": "Refactor services/pricing_engine.py to eliminate duplicated discount logic and extract cohesive helper modules while preserving exact external behavior.",
+  "skill": "python-refactoring"
+ },
+ {
+  "prompt": "I just finished writing the invoice calculator in `invoices.py` and I have zero automated tests for it. Can you write a bunch of tests covering normal cases, discounts, and weird edge cases like negative quantities?",
+  "skill": "python-test-author"
+ },
+ {
+  "prompt": "Write comprehensive pytest unit and parametrized tests for src/auth/tokens.py, including expiry, clock skew, revoked tokens, and malformed signatures, using fixtures cleanly.",
+  "skill": "python-test-author"
+ },
+ {
+  "prompt": "Whenever I type in the search box on our React inventory page, the whole screen lags for half a second per keystroke. It's driving my staff crazy, can you figure out why it's so sluggish?",
+  "skill": "react-perf-audit"
+ },
+ {
+  "prompt": "Profile and fix the unnecessary re-renders and heavy client bundle in our Next.js dashboard (app/analytics/page.tsx). The filter sidebar is causing the entire chart grid to re-render.",
+  "skill": "react-perf-audit"
+ },
+ {
+  "prompt": "I need a pattern to grab US phone numbers out of messy customer notes, and also my current email check hangs the whole browser when someone pastes a super long string of A's. Can you fix both?",
+  "skill": "regex-safety"
+ },
+ {
+  "prompt": "Audit the regexes in validators/patterns.ts for catastrophic backtracking (ReDoS) and simplify the URL-matching expression so it's readable and linear-time.",
+  "skill": "regex-safety"
+ },
+ {
+  "prompt": "Our monthly sales report takes 45 seconds to load in Postgres and sometimes times out. Here's the query—can you make it fast?",
+  "skill": "sql-query-optimizer"
+ },
+ {
+  "prompt": "Analyze the EXPLAIN ANALYZE output for the main feed query in queries/feed.sql, eliminate the sequential scan and correlated subquery, and recommend the right composite index.",
+  "skill": "sql-query-optimizer"
+ },
+ {
+  "prompt": "My repo has no README at all and a new developer is starting Monday. Can you write a clear setup guide explaining how to run the project locally, what env vars are needed, and how the endpoints work?",
+  "skill": "technical-docs-writer"
+ },
+ {
+  "prompt": "Write API reference docs and a quickstart guide for our webhooks v2 endpoints in docs/webhooks.md, with realistic request/response examples and signature verification steps.",
+  "skill": "technical-docs-writer"
+ },
+ {
+  "prompt": "We're moving our staging setup onto AWS using Terraform and I'm new to it. Can you look over my `.tf` files and tell me if I'm exposing anything publicly or setting up state wrong?",
+  "skill": "terraform-review"
+ },
+ {
+  "prompt": "Review infra/prod/*.tf before we run apply—check remote state locking, IAM least privilege, hardcoded secrets, and any resource changes that would trigger destructive replacements.",
+  "skill": "terraform-review"
+ },
+ {
+  "prompt": "Half my TypeScript files just say `any` everywhere because I got tired of red squiggly lines, and now bugs keep slipping into production. Can you tighten up the types in `src/checkout/`?",
+  "skill": "typescript-strictness"
+ },
+ {
+  "prompt": "Enable `strict: true` and `noUncheckedIndexedAccess` in tsconfig.json and resolve the resulting type errors across src/api/ without resorting to `as any` casts.",
+  "skill": "typescript-strictness"
+ },
+ {
+  "prompt": "Rename the variable `foo` to `userCount` in `src/stats.ts`.",
+  "skill": "none"
+ },
+ {
+  "prompt": "Change the port from 3000 to 3001 in server.js.",
+  "skill": "none"
+ },
+ {
+  "prompt": "Fix the typo 'teh' -> 'the' on line 14 of README.md.",
+  "skill": "none"
+ },
+ {
+  "prompt": "In the Dockerfile, change `NODE_VERSION=18` to `NODE_VERSION=20`.",
+  "skill": "none"
+ },
+ {
+  "prompt": "What does `git stash pop` do?",
+  "skill": "none"
+ },
+ {
+  "prompt": "Hey, are you still there?",
+  "skill": "none"
+ },
+ {
+  "prompt": "Thanks, that worked!",
+  "skill": "none"
+ },
+ {
+  "prompt": "How many files are in the `src/` folder right now?",
+  "skill": "none"
+ },
+ {
+  "prompt": "What's the difference between `==` and `===` in JavaScript?",
+  "skill": "none"
+ },
+ {
+  "prompt": "In `.github/workflows/ci.yml`, change the node version from 20 to 22.",
+  "skill": "none"
+ },
+ {
+  "prompt": "What does `EXPLAIN` mean in SQL? Just a quick 1-sentence answer.",
+  "skill": "none"
+ },
+ {
+  "prompt": "Can you update the copyright year in the footer from 2025 to 2026?",
+  "skill": "none"
+ },
+ {
+  "prompt": "In `tests/test_math.py`, change the expected value on line 8 from 42 to 43.",
+  "skill": "none"
+ },
+ {
+  "prompt": "What is the `await` keyword in Python?",
+  "skill": "none"
+ },
+ {
+  "prompt": "Change the Redis TTL constant in `config.ts` from 300 to 600.",
+  "skill": "none"
+ },
+ {
+  "prompt": "In `infra/main.tf`, rename the tag `env` value from `dev` to `sandbox`.",
+  "skill": "none"
+ },
+ {
+  "prompt": "Add a console.log('here') at the top of handleSubmit in Form.tsx.",
+  "skill": "none"
+ },
+ {
+  "prompt": "What's the bash command to list hidden files?",
+  "skill": "none"
+ },
+ {
+  "prompt": "Write a quick birthday message for my coworker Sam who loves cycling.",
+  "skill": "none"
+ },
+ {
+  "prompt": "Convert 72 Fahrenheit to Celsius.",
+  "skill": "none"
+ },
+ {
+  "prompt": "Did the last build finish yet?",
+  "skill": "none"
+ },
+ {
+  "prompt": "Delete the unused import on line 1 of `src/utils/format.ts`.",
+  "skill": "none"
+ }
+]

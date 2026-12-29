@@ -30,14 +30,25 @@ skillgate doctor      # what to fix
 
 If no model answers, SkillGate says so and gives your request back unchanged. It never makes up questions.
 
+## Use it as an MCP server
+
+Then your agent calls SkillGate itself, and there is nothing to copy. It asks you fixed questions, offers to search GitHub for a skill, and keeps the skill locked until you have answered.
+
+```bash
+.venv/bin/pip install -e ".[mcp]"      # Windows: .venv\Scripts\pip install -e ".[mcp]"
+claude mcp add --scope user skillgate -- /full/path/to/skillgate/.venv/bin/skillgate mcp
+```
+
+The agent you already use does the thinking, so no key is needed. You can also give it your own key and model. How it works, other clients, GitHub search and keys: [docs/MCP.md](docs/MCP.md).
+
 ## Use another model
 
 | You have | Set in `.env` | Leaves your computer |
 |---|---|---|
 | Ollama, LM Studio, Jan, llama.cpp or vLLM on its usual port | nothing, it is found | no |
 | One of those on another port | `SKILLGATE_PROVIDER=openai`, `SKILLGATE_BASE_URL`, `SKILLGATE_MODEL` | no |
-| OpenRouter, Groq, OpenAI or another OpenAI-compatible service | the same, and `SKILLGATE_API_KEY` | **yes, and it may cost money** |
-| An Anthropic key | `SKILLGATE_PROVIDER=anthropic`, `ANTHROPIC_API_KEY` | **yes, and it costs money** |
+| A key for OpenAI, OpenRouter, Groq, Gemini, Mistral or DeepSeek | `SKILLGATE_PROVIDER` with its name in small letters, `SKILLGATE_MODEL`, `SKILLGATE_API_KEY` | **yes, and it may cost money** |
+| An Anthropic key | `SKILLGATE_PROVIDER=anthropic`, `SKILLGATE_API_KEY` | **yes, and it costs money** |
 | Claude Code, signed in | `SKILLGATE_PROVIDER=claude-code` | **yes, and it uses your plan** |
 
 Copy `.env.example` to `.env` to start. Without settings, SkillGate only looks on this computer and never picks a cloud model. For one run, use `--provider` and `--model`.
@@ -86,10 +97,11 @@ The server listens on 127.0.0.1 only, refuses other websites, and doesn't write 
 |---|---|
 | Programs that held up went from 1 of 8 to 7 of 8 when SkillGate asked first | Two jobs. The person answering was simulated. **Asked by Claude Sonnet, not by a small local model** |
 | The right skill was loaded in 16 of 16 runs. Claude Haiku alone opened it in 1 of 16 | It also loads a skill when none is needed: 13 of 80 new messages |
+| As an MCP server, Claude Sonnet chose the right skill for 29 of 30 new jobs and none for 30 of 30 messages that need none. The router alone: 25 and 24 | One run. A model wrote the messages. Not measured: whether the programs get better |
 | 10 of 11 projects looked better with our bold style | The project's author cast all the votes, and picked the style from the first five. On the six later projects it won 5 and tied 1 |
 | On everyday coding, a skill did **not** make more tests pass: 207 of 208 with, 208 of 208 without | |
 
-Small local models ask weaker questions than Sonnet. In our short trial they often named the wrong skill, and one of them sometimes asked nothing about a very vague request. Nobody has measured yet whether their questions lead to better programs.
+With a local model, the first questions are now fixed ones and the model only chooses between skills the router found. Small local models ask weaker questions than Sonnet. In our short trial they often named the wrong skill, and one of them sometimes asked nothing about a very vague request. Nobody has measured yet whether their questions lead to better programs.
 
 Other limits: the router matches English software words. Checks look at whole files. Files written by shell commands aren't checked. Read a skill before you add it.
 

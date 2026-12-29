@@ -24,10 +24,20 @@ It is made for one person on their own computer. It has no sign-in, so don't put
 ## Keys and your text
 
 - Keys come from the environment or `.env`. They are sent only in a header to the provider they belong to, and never over unprotected `http` to another computer.
-- `SKILLGATE_API_KEY` goes only to `SKILLGATE_BASE_URL`.
+- `SKILLGATE_API_KEY` goes only to the service named in `SKILLGATE_PROVIDER`, or to `SKILLGATE_BASE_URL` if you set one. A provider named with `--provider` does not get it.
+- The MCP server uses a key only when `SKILLGATE_PROVIDER` names a service. The agent never sees the key.
 - The server and `skillgate think` don't store your request. `think` remembers answers about taste (look and style) in the log folder, to ask less next time.
 - With a remote provider your request, your answers and a short summary of the files in the folder are sent to it. The web page sends no file summary.
 
 ## Skills
 
 A skill is text that a coding agent will follow. Some patterns of hidden instructions are removed, but that is a safety net and not a guarantee. Read a skill before you add it.
+
+**Skills from GitHub** (`skillgate mcp`, `skillgate find`):
+
+- GitHub is contacted only after the person chose it, or typed `skillgate find`. At most five plain words are sent. Words with a path, an address or an @ are dropped.
+- Only `https://api.github.com` and `https://raw.githubusercontent.com` are opened, and redirects are not followed.
+- Only `SKILL.md` files are read. Scripts next to them are never downloaded or run.
+- crawl4ai runs in a separate process with a throwaway folder and without your keys in its environment.
+- The text is still a stranger's. A cleverly worded skill can mislead an agent. Look at the source before you choose it.
+- Unless `SKILLGATE_FORMS=on`, nothing can prove that the answers came from you and not from the agent.

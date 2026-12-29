@@ -1,0 +1,242 @@
+[
+ {
+  "prompt": "in src/styles/theme.css change --brand-primary from #2563eb to #1d4ed8",
+  "skill": "none"
+ },
+ {
+  "prompt": "bump TIMEOUT from 10 to 30 in client.py pls",
+  "skill": "none"
+ },
+ {
+  "prompt": "fix the typo in Header.tsx, \"Submt\" should be \"Submit\"",
+  "skill": "none"
+ },
+ {
+  "prompt": "add `\"lint:fix\": \"eslint . --fix\"` to scripts in package.json",
+  "skill": "none"
+ },
+ {
+  "prompt": "rename local var `usr` to `user` inside GetProfile in handlers/profile.go",
+  "skill": "none"
+ },
+ {
+  "prompt": "add #[derive(Debug)] above the Config struct in src/config.rs",
+  "skill": "none"
+ },
+ {
+  "prompt": "put a short comment above the WHERE clause in queries/monthly.sql saying it excludes test accounts",
+  "skill": "none"
+ },
+ {
+  "prompt": "change the exposed port in docker-compose.yml from 8080 to 8081",
+  "skill": "none"
+ },
+ {
+  "prompt": "update the copyright year to 2026 in LICENSE.md",
+  "skill": "none"
+ },
+ {
+  "prompt": "delete the unused `require 'pry'` on line 3 of app/models/order.rb",
+  "skill": "none"
+ },
+ {
+  "prompt": "make `validate()` protected instead of private in BaseValidator.java",
+  "skill": "none"
+ },
+ {
+  "prompt": "add target=\"_blank\" to the docs link in footer.html",
+  "skill": "none"
+ },
+ {
+  "prompt": "bump version from \"0.4.1\" to \"0.4.2\" in Cargo.toml",
+  "skill": "none"
+ },
+ {
+  "prompt": "in scripts/start.sh change `echo \"Starting...\"` to `echo \"Starting worker...\"`",
+  "skill": "none"
+ },
+ {
+  "prompt": "add `#include <cstdint>` at the top of src/buffer.hpp",
+  "skill": "none"
+ },
+ {
+  "prompt": "in ModalVC.swift change the default value of `animated: Bool` from true to false",
+  "skill": "none"
+ },
+ {
+  "prompt": "remove the `!` on the `nickname` field in schema.graphql so it's optional",
+  "skill": "none"
+ },
+ {
+  "prompt": "add FEATURE_DARK_MODE=true to .env.example",
+  "skill": "none"
+ },
+ {
+  "prompt": "whats the difference between list.sort() and sorted() in python?",
+  "skill": "none"
+ },
+ {
+  "prompt": "how do i check which git branches contain a specific commit hash?",
+  "skill": "none"
+ },
+ {
+  "prompt": "what does `??=` do in js?",
+  "skill": "none"
+ },
+ {
+  "prompt": "quick reminder: when should an API return 401 vs 403?",
+  "skill": "none"
+ },
+ {
+  "prompt": "in SQL, what's the difference between UNION and UNION ALL?",
+  "skill": "none"
+ },
+ {
+  "prompt": "what permissions does chmod 644 set again?",
+  "skill": "none"
+ },
+ {
+  "prompt": "hey, just getting back from lunch, give me a sec to pull latest",
+  "skill": "none"
+ },
+ {
+  "prompt": "thanks, that worked!",
+  "skill": "none"
+ },
+ {
+  "prompt": "morning! ready to knock out a few tickets today",
+  "skill": "none"
+ },
+ {
+  "prompt": "hold on, my vpn dropped, brb",
+  "skill": "none"
+ },
+ {
+  "prompt": "nice, tests are green now. appreciate the help",
+  "skill": "none"
+ },
+ {
+  "prompt": "ok pushing that up now, will let u know if ci complains",
+  "skill": "none"
+ },
+ {
+  "prompt": "quick one — can we rename `user_email` to `email` on the `orders` table? it has about 40M rows in prod",
+  "skill": "db-migration-safety"
+ },
+ {
+  "prompt": "someone filed a ticket saying they cant tab through our checkout modal, can u fix it",
+  "skill": "accessibility-audit"
+ },
+ {
+  "prompt": "just make sure `/api/v1/export` is locked down before we open it up to customers tomorrow",
+  "skill": "backend-api-hardening"
+ },
+ {
+  "prompt": "our nightly `cleanup.sh` script deleted the wrong folder on staging when an env var was empty, pls fix",
+  "skill": "bash-script-safety"
+ },
+ {
+  "prompt": "We need to build a brand new internal analytics dashboard from scratch for our ops team—login, live order volume charts, warehouse filters, and CSV export. Can we spin up a Next.js app with a clean modern look?",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "just slap redis in front of `/products` so the db stops sweating during flash sales",
+  "skill": "caching-strategy"
+ },
+ {
+  "prompt": "I want to build a command-line tool in Go for our support engineers to inspect customer tenants, replay webhooks, and tail audit logs. Needs subcommands, `--json` output for scripting, proper exit codes, and readable help text.",
+  "skill": "cli-tool-design"
+ },
+ {
+  "prompt": "the nightly csv import keeps creating duplicate invoices whenever the job retries, can u patch it",
+  "skill": "data-pipeline-quality"
+ },
+ {
+  "prompt": "security scanner flagged our `Dockerfile` for running as root and being 1.4GB, quick cleanup?",
+  "skill": "dockerfile-hardening"
+ },
+ {
+  "prompt": "Payments are silently failing for about 2% of EU users and we have zero visibility in Datadog. Half the catch blocks in `billing/` just return `null` and there's no correlation IDs or retry backoff on the Stripe calls.",
+  "skill": "error-handling-observability"
+ },
+ {
+  "prompt": "can you clean up my last 14 commits on this feature branch before i open the PR? lots of 'wip' and 'fix typo' stuff",
+  "skill": "git-commit-hygiene"
+ },
+ {
+  "prompt": "Our `.github/workflows/ci.yml` takes 24 minutes on every PR, doesn't cache pnpm or Rust targets properly, and sometimes deploys staging even when integration tests fail. Need to overhaul the whole workflow.",
+  "skill": "github-actions-ci"
+ },
+ {
+  "prompt": "rewrite the hero and pricing blurbs on `index.html`, they sound super generic and buzzwordy right now",
+  "skill": "landing-copy-deslop"
+ },
+ {
+  "prompt": "my FastAPI endpoint hangs every few hours under load, pretty sure something in `fetch_reports` is blocking the event loop",
+  "skill": "python-async-correctness"
+ },
+ {
+  "prompt": "The `invoice_processor.py` file has grown to 1,800 lines of nested ifs and global state. We need to split it into clean modules with clear boundaries without changing any of the existing billing outputs.",
+  "skill": "python-refactoring"
+ },
+ {
+  "prompt": "We have almost no test coverage on `src/pricing/` and we're about to launch tiered discounts. Can you write a thorough pytest suite covering edge cases, currency rounding, and expired coupons?",
+  "skill": "python-test-author"
+ },
+ {
+  "prompt": "typing in the search box on the leads table lags like crazy when there's 500 rows, can u make it snappy",
+  "skill": "react-perf-audit"
+ },
+ {
+  "prompt": "this email/url parser regex in `validators.js` froze our node process on a weird user input yesterday, pls take a look",
+  "skill": "regex-safety"
+ },
+ {
+  "prompt": "The monthly cohort retention query in `reports/retention.sql` is taking 45 seconds on Postgres and timing out the admin dashboard. We need to inspect the execution plan, fix the joins/subqueries, and figure out what indexes we need.",
+  "skill": "sql-query-optimizer"
+ },
+ {
+  "prompt": "We're open-sourcing our SDK next week and the README is still a 5-line placeholder. Need a proper README, quickstart guide, auth setup, and API examples so external devs can actually get running.",
+  "skill": "technical-docs-writer"
+ },
+ {
+  "prompt": "Before we apply `infra/prod/` to our AWS account, can you do a full pass over the Terraform modules? Especially worried about overly broad IAM policies, public S3 buckets, and state locking.",
+  "skill": "terraform-review"
+ },
+ {
+  "prompt": "We want to turn on `strict: true` in `tsconfig.json` across the frontend monorepo. Right now there are tons of `any`s, implicit nulls, and loose API response types that keep causing runtime crashes.",
+  "skill": "typescript-strictness"
+ },
+ {
+  "prompt": "We need to split the `addresses` JSONB column on `customers` into a normalized `customer_addresses` table with zero downtime while traffic is still writing to the old column.",
+  "skill": "db-migration-safety"
+ },
+ {
+  "prompt": "We're about to undergo a SOC2 pentest on our Node/Express API. Need a thorough review of rate limiting, JWT validation, CORS, input validation, and IDOR risks across our `/api/admin` and `/api/users` routes.",
+  "skill": "backend-api-hardening"
+ },
+ {
+  "prompt": "Our asyncio worker pool is leaking tasks and occasionally deadlocking when the upstream API times out. Need to audit the task cancellation, semaphore usage, and graceful shutdown logic in `worker/runner.py`.",
+  "skill": "python-async-correctness"
+ },
+ {
+  "prompt": "Our main workspace view in React re-renders the entire sidebar, canvas, and inspector panel every time you hover over a node. Need to profile it, fix the context/state structure, and stop the jank.",
+  "skill": "react-perf-audit"
+ },
+ {
+  "prompt": "Our search endpoint runs a Postgres query with 4 `LEFT JOIN`s and `ILIKE '%...%'` across 12M rows and it's pegging CPU at 95%. Help me redesign the query and indexing strategy.",
+  "skill": "sql-query-optimizer"
+ },
+ {
+  "prompt": "We're serving personalized pricing and inventory counts across 3 regions and our cache invalidation is a mess—users keep seeing stale stock after checkout. Need a proper caching and invalidation design.",
+  "skill": "caching-strategy"
+ },
+ {
+  "prompt": "When our webhook consumer crashes mid-batch we lose events and can't tell which tenant was affected. Need structured logging, dead-letter handling, idempotent retries, and proper alerting hooks.",
+  "skill": "error-handling-observability"
+ },
+ {
+  "prompt": "I'm launching a small SaaS for local coffee roasters to manage wholesale orders. Can you build out the full web app—marketing landing page, customer ordering portal, and an admin order board?",
+  "skill": "bold-full-build"
+ }
+]

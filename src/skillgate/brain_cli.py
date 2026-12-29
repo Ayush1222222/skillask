@@ -92,7 +92,7 @@ def _not_asked(step: dict[str, Any], message: str, asked_before: bool, out: Call
 
 def talk(request: str, folder: str, ask: Callable[[str], str] = input, out: Callable[[str], None] = print,
          kind: str = "", model: str = "") -> dict[str, Any]:
-    state: dict[str, Any] = {"request": request, "files": files_in(folder, request), "taste": taste(), "skills": catalogue(), "answers": [], "round": 0}
+    state: dict[str, Any] = {"request": request, "files": files_in(folder, request), "taste": taste(), "skills": catalogue(), "answers": [], "round": 0, "rules": True}
     chosen: list[dict[str, str]] = []
     try:
         provider: Provider = choose(kind, model)
@@ -131,7 +131,7 @@ def one_round(path: str, kind: str = "", model: str = "") -> dict[str, Any]:
     state = json.loads(text)
     if not isinstance(state, dict):
         raise brain.BrainError("the state must be a JSON object")
-    state = {"skills": catalogue(), "taste": taste()} | state
+    state = {"skills": catalogue(), "taste": taste(), "rules": True} | state
     try:
         step = brain.think(state, choose(kind, model))
     except NotReady as error:

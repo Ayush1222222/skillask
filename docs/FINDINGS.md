@@ -32,6 +32,7 @@ Found on 29 December 2026 while the paper was rewritten and every number was che
 - On hard analysis, giving the model steps made it worse on one of two tasks. Adding "make sure the method fits the data" seemed to win that back, but on fresh data it changed nothing. So: state the goal (20, 21).
 - **For reliability, knowing the situation matters more than any skill we tried.** Told how a program is used in daily life, plain Haiku got 11 of 13 jobs right. With that one sentence left out, five of nine jobs broke, and skills repaired few of them (25, 26).
 - **So the brain should ask.** On two jobs it had never seen, its questions took Haiku from 1 of 8 to 7 of 8 (28).
+- **SkillGate now works as an MCP server.** With Claude choosing from the router's short list, 29 of 30 new jobs got the right skill, and 30 of 30 messages that need none got none (41). Whether the finished work gets better is not measured.
 - The largest gap is not technical: nobody outside this project has seen it yet.
 
 ## The three buckets
@@ -206,6 +207,24 @@ Haiku builds, hidden tests check. They switch the program off in the middle, sta
 39. **HINT: without the question, the shop program also loses sales, not only refuses them.** We ran the 8 saved shop programs again, 12 sales at once, without the artificial slow disk of the first test. Without the question 27 of 48 sales were counted right, 9 crashed and 12 were sold but never counted. With the question it was 48 of 48. One run per program, one job, one PC. The slow disk had mostly hidden the lost sales. Evidence: `site/build/evidence/`.
 
 40. **HINT: a small free model on a laptop can ask useful questions, but not reliably.** `qwen3:1.7b` ran on this PC through Ollama. It asked who uses the program or how often for 5 of 5 vague requests in the terminal and 4 of 5 through the web page, and left two complete requests alone. It asked nothing about "Write stock.py for our shop." in 2 of 10 tries, and named the wrong skill most of the time. We changed its instructions while looking at these same requests. Whether its questions lead to better programs is untested: the 7 of 8 result (28) used Claude Sonnet. Details: LOCAL_MODELS.md in the public repository.
+41. **FACT: a good model with a short list picks skills far better than the router alone.** 60 new messages, written by another AI after the code was finished: 30 real jobs, 30 that need nothing.
+
+    | Who chooses | Right skill | Needless skill |
+    |---|---|---|
+    | Router alone, before | 25 of 30 | 8 of 30 |
+    | Router alone, with the new tiny-job check | 25 of 30 | 6 of 30 |
+    | Sonnet, from the router's five best | **29 of 30** | **0 of 30** |
+
+    The right skill was in the short list 30 of 30 times. Limits: one run, ten messages for each call, messages and labels by a model.
+42. **HINT: a small local model can choose between skills, but not whether one is needed.** `qwen3:1.7b`, choosing from all 32: 9 of 12 real jobs right, but it named a skill for 6 of 6 tiny ones. From the short list: 10 of 10 real jobs, and 5 of 8 needless ones. So with a local model, the router now decides whether, and the model only which.
+43. **FACT: our tiny-job check looked better than it is.** On the messages we had seen while writing it, needless skills fell from 6 to 0 of 22. On unseen ones only from 8 to 6 of 30.
+44. **HINT: Claude Code uses the MCP server by itself, once the instructions are clear.** Real sessions with Sonnet, one try each:
+
+    - With our first instructions ("larger changes") it skipped SkillGate for "our dashboard is slow, fix it". Now they say to call it first for any fix, build, test or review. Then it called it in 3 of 3 such requests, and left a question and a one-line edit alone.
+    - The full path worked: questions in the chat, a GitHub search after the yes, six skills with stars and licence, the chosen one handed over. The first result was for mobile apps. Claude said so, so its judgement is still needed.
+    - It wasn't always right: for "checkout charges people twice" it suggested our test-writing skill.
+    - **Forms are off by default.** `claude -p` says it can show them and closes them at once. Driven by another program, it never answered and the call hung.
+
 ### What other people found
 Their numbers, not ours.
 - **Finding the skill matters more as libraries grow.** With 1,000 irrelevant skills added, agents loaded the right one 27% of the time instead of 74% (*Lost in Implicit Routing*, 2610.18522).
@@ -320,3 +339,4 @@ What we want outside views on: [paper/OPEN_QUESTIONS.md](../paper/OPEN_QUESTIONS
 - **29 Dec:** Website rebuilt in `site`. Its 3D scene replays a real recording of the shop programs (finding 39).
 - **29 Dec:** Local models: the asking step now works with Ollama and other model servers, without a key (finding 40).
 - **29 Dec:** Paper rewritten around one claim, every number checked, 23 references. Corrections listed at the top. Published with the code and the test records.
+- **30 Dec:** SkillGate became an MCP server: fixed questions held by code, GitHub search with crawl4ai after a yes, own key and model if wanted (41 to 44). crawl4ai 0.9.7 can't read plain text pages on Windows; we work around it.

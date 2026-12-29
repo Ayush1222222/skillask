@@ -15,6 +15,10 @@ dependencies = ["PyYAML>=6.0"]
 [project.optional-dependencies]
 embeddings = ["sentence-transformers>=3.0"]
 local-ir = ["fastembed>=0.9", "onnxruntime>=1.19", "numpy>=1.26", "tokenizers>=0.20", "huggingface-hub>=0.25"]
+# skillgate mcp
+mcp = ["mcp>=2.4,<3"]
+# reading GitHub with crawl4ai. Large (about 0.6 GB); without it Python reads the same pages
+github = ["crawl4ai>=0.9.7,<0.10"]
 
 [project.scripts]
 skillgate = "skillgate.cli:main"

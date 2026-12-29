@@ -87,7 +87,7 @@ def think_state(body: Any) -> dict[str, Any]:
         raise WebError(400, f"answers must be a list of at most {MAX_ANSWERS}")
     said = [_fields(a, {"question", "answer"}) for a in answers]
     return {
-        "request": _words(body.get("request"), "request", MAX_REQUEST), "round": done, "skills": brain_cli.catalogue(),
+        "request": _words(body.get("request"), "request", MAX_REQUEST), "round": done, "skills": brain_cli.catalogue(), "rules": True,
         "answers": [{"question": _words(a.get("question"), "question", MAX_ANSWER), "answer": _words(a.get("answer"), "answer", MAX_ANSWER)}
                     for a in said],
     }

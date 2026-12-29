@@ -174,17 +174,26 @@ def for_claude(request: str, answers: list[dict[str, Any]]) -> str:
     return request + ("\n\nMore about what I need:\n" + "\n".join(said) if said else "")
 
 
+def _by_code(request: str, questions: list[dict[str, Any]], skill: str, done: int, provider: Provider) -> dict[str, Any]:
+    """A round that needs no model: the fixed questions, or nothing to ask because the job is tiny."""
+    brief = {"goal": _line(request, 600), "must": [], "assumptions": [], "skill": skill, "skill_reason": "It matches your request best." if skill != "none" else ""}
+    return {"step": "ask" if questions else "go", "questions": questions, "brief": brief, "round": done + 1, "call": None, "model": provider.public()}
+
+
 def think(state: dict[str, Any], provider: Provider | None = None, stopped: Callable[[], bool] | None = None) -> dict[str, Any]:
     """One round. `state`: request, files, taste, skills, answers [{question, answer}], round (from 0).
 
     Returns {"step": "ask", "questions", "brief"} or {"step": "go", "brief"}. The brief is always there, so the
     person can stop at any time. Everything that was guessed is in brief["assumptions"].
     When no model could be asked it returns {"step": "not_asked", "reason"}, without questions or a brief.
+    With state["rules"], other models than Claude Code get help from code: the fixed questions come first, tiny jobs get
+    none, and the model chooses from the few skills that the router found instead of all of them.
     `stopped` is checked while waiting, and ends the call when it returns True.
     """
     if not str(state.get("request", "")).strip():
         raise BrainError("there is no request")
     answers = list(state.get("answers") or [])
+    backup = state.get("router")  # what the offline router chose, if it was asked
     skills = list(state.get("skills") or [])
     done = int(state.get("round") or 0)
     system = Path(__file__).with_name("brain_prompt.md").read_text(encoding="utf-8")
@@ -192,6 +201,17 @@ def think(state: dict[str, Any], provider: Provider | None = None, stopped: Call
              "questions_and_answers": answers, "skills": skills, "rounds_left": MAX_ROUNDS - done}
     try:
         provider = provider or providers.choose()
+        if state.get("rules") and provider.kind != "claude-code":  # Sonnet was tested without these, and does well
+            from . import must_ask, shortlist
+
+            listed = shortlist.shortlist(state["request"])
+            backup, near = listed["best"], [s["id"] for s in listed["skills"]]
+            if listed["small"]:
+                return _by_code(state["request"], [], "none", done, provider)
+            skills = [s for i in near for s in skills if s["id"] == i]
+            fixed = must_ask.questions(state["request"], shortlist.kind(state["request"], backup)) if done == 0 else []
+            if fixed:
+                return _by_code(state["request"], fixed, backup, done, provider)
         if provider.kind != "claude-code":
             # The skills are the same every time. In front, and short, a local model has to read them only once.
             del facts["skills"]
@@ -202,7 +222,11 @@ def think(state: dict[str, Any], provider: Provider | None = None, stopped: Call
         return {"step": "not_asked", "reason": reason, "questions": [], "brief": None, "round": done, "call": None,
                 "model": provider.public() if provider else None}
     brief = thought["brief"]
-    if brief["skill"] not in {s["id"] for s in skills}:
+    known = {s["id"] for s in skills}
+    if backup in known and brief["skill"] not in known:
+        brief["skill"], brief["skill_reason"] = backup, "It matches your request best."
+    # Small local models name a skill for almost anything, "thanks" included. They may choose between skills, not whether.
+    if brief["skill"] not in known or (backup == "none" and provider.local):
         brief["skill"] = "none"
     questions = usable(thought["questions"], answers) if done < MAX_ROUNDS else []
     return {"step": "ask" if questions else "go", "questions": questions, "brief": brief, "round": done + 1, "call": call,

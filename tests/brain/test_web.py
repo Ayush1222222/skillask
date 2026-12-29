@@ -64,14 +64,16 @@ def raw(server, data: bytes) -> bytes:
 
 
 def test_think_asks_then_hands_over(server, with_ollama):
-    with_ollama.replies += [ollama(good("Who uses it?", skill="caching-strategy")), ollama(good())]
-    status, _, text = call(server, "POST", "/api/think", {"request": "Write stock.py"})
+    request = "Make me a website for my bakery"
+    status, _, text = call(server, "POST", "/api/think", {"request": request})
     got = json.loads(text)
-    assert status == 200 and got["step"] == "ask" and got["round"] == 1 and got["questions"][0]["options"] == ["A", "B"]
-    assert got["model"] == {"provider": "ollama", "label": "Ollama", "model": "small:1b", "local": True} and got["skill"] == "caching-strategy"
+    assert status == 200 and got["step"] == "ask" and got["round"] == 1 and "at the same moment" in got["questions"][0]["question"]
+    assert not with_ollama.posts and len(got["questions"]) == 4  # the first questions are fixed, so nobody waits for a model
+    assert got["model"] == {"provider": "ollama", "label": "Ollama", "model": "small:1b", "local": True}
+    with_ollama.replies.append(ollama(good()))
     said = [{"question": "Who uses it?", "answer": "A"}, {"question": "And?", "answer": brain.YOU_DECIDE}]
-    got = json.loads(call(server, "POST", "/api/think", {"request": "Write stock.py", "answers": said, "round": 1})[2])
-    assert got["step"] == "go" and got["message"] == "Write stock.py\n\nMore about what I need:\n- Who uses it? A"
+    got = json.loads(call(server, "POST", "/api/think", {"request": request, "answers": said, "round": 1})[2])
+    assert got["step"] == "go" and got["message"] == request + "\n\nMore about what I need:\n- Who uses it? A"
     assert got["assumptions"] == ["x"] and "x" not in got["message"].split()  # the model's own guesses aren't passed on
 
 

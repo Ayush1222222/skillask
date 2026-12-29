@@ -1,0 +1,90 @@
+# SkillGate as an MCP server
+
+Your coding agent calls SkillGate itself. You answer a few questions, and the work starts with your answers and the right skill. Nothing to copy or paste.
+
+## Setup
+
+```bash
+cd skillgate
+.venv/bin/pip install -e ".[mcp]"             # Windows: .venv\Scripts\pip install -e ".[mcp]"
+claude mcp add --scope user skillgate -- /full/path/to/skillgate/.venv/bin/skillgate mcp
+```
+
+On Windows the last part is `C:\full\path\to\skillgate\.venv\Scripts\skillgate.exe mcp`. Start a new Claude Code session afterwards. To remove it: `claude mcp remove --scope user skillgate`.
+
+Any other MCP client that starts local programs works the same way:
+
+```json
+{"mcpServers": {"skillgate": {"command": "/full/path/to/skillgate/.venv/bin/skillgate", "args": ["mcp"]}}}
+```
+
+## What happens
+
+| Step | Tool | Who decides |
+|---|---|---|
+| 1 | `skillgate_start` gets your request word for word. A tiny edit ends here: no questions, no skill. Otherwise it returns up to five skills that could fit | Code. No model, nothing leaves your computer |
+| 2 | `skillgate_ask` asks the fixed questions, up to three extra ones, and where the skill should come from | The questions are fixed by code. The agent picks the best skill from the short list and may add questions |
+| 3 | `skillgate_finish` gives the agent your request, your answers and the skill's text | Code. **It refuses while a question is open** |
+
+The fixed questions:
+
+| Kind of job | Always asked |
+|---|---|
+| Something new | Who uses it and whether several do at once, how often it runs, what should happen when it stops halfway, and how it should look if it is visual |
+| A change | What must stay as it is, and how to show that it works |
+| Every job | Which skill: SkillGate's own, one from GitHub, one from a repo you name, or none |
+
+A question is skipped only when your request already answers it. The agent must quote your words, and code checks that they are really there.
+
+The agent asks you in the chat. It is told never to answer for you, but **code can't check that**. With `SKILLGATE_FORMS=on` you answer in a form instead, and the agent can't touch it. That needs a client that shows forms. Some programs around Claude Code never answer one, and then the call hangs, so forms are off by default.
+
+## Skills from GitHub
+
+SkillGate searches GitHub only after you choose it. The question shows the exact words that will be sent, five at most. You then see up to six skills with their repo, stars and licence, and choose one or none.
+
+```bash
+.venv/bin/pip install -e ".[github]"      # optional: reads GitHub with crawl4ai (Apache 2.0), about 0.6 GB
+skillgate find react performance          # the same search from the terminal
+skillgate find pdf forms --repo anthropics/skills
+```
+
+[crawl4ai](https://github.com/unclecode/crawl4ai) runs in its plain mode, without a browser, in a process of its own. Without it, Python reads the same pages and finds the same skills. GitHub allows 60 lookups an hour without an account. Answers are kept for a day.
+
+**A skill from GitHub is a stranger's text.** Known tricks are cut out of it, and the agent is told to treat it as advice, but neither is a guarantee. Files next to the skill are never downloaded. "No standard licence" means that you may not have the right to reuse it.
+
+## Use your own key and model
+
+Without settings, the agent you already use does the thinking. That is free and works best in our test. To use another model for picking the skill and writing the extra questions, put this in `skillgate/.env`:
+
+```bash
+SKILLGATE_PROVIDER=openrouter     # or openai, anthropic, groq, gemini, mistral, deepseek, ollama, claude-code
+SKILLGATE_MODEL=the-model-name    # never chosen for you when it costs money
+SKILLGATE_API_KEY=your-key        # not needed for ollama and claude-code
+```
+
+Or give them to the MCP client, which then stores the key in its own settings file:
+
+```json
+{"mcpServers": {"skillgate": {"command": "/full/path/to/skillgate/.venv/bin/skillgate", "args": ["mcp"],
+  "env": {"SKILLGATE_PROVIDER": "openrouter", "SKILLGATE_MODEL": "the-model-name", "SKILLGATE_API_KEY": "your-key"}}}}
+```
+
+- The key is sent only to the service you named, in a header. The agent never sees it, and it is not in answers, errors or logs. Don't type it into the chat.
+- That service gets your request and the short list of skills. It is asked once for each job, with one more try if its answer can't be used.
+- A key that happens to be in your environment is never used unless you set `SKILLGATE_PROVIDER`.
+- If the model fails, the agent's own choice is used and you are told why.
+- Another service with the OpenAI protocol: `SKILLGATE_PROVIDER=openai` and `SKILLGATE_BASE_URL`.
+
+The services were tested against stand-ins. We checked that each address exists, but we have not paid for a real call.
+
+## Measured
+
+60 new messages, written by another AI (Google Antigravity) after the code was finished: 30 real jobs and 30 that need nothing.
+
+| Who chooses | Right skill for a real job | Needless skill |
+|---|---|---|
+| Router alone, before | 25 of 30 | 8 of 30 |
+| Router alone, now | 25 of 30 | 6 of 30 |
+| Claude Sonnet, from the router's short list | **29 of 30** | **0 of 30** |
+
+Sonnet got ten messages in one call, with the tools' own rules. Real use is one at a time. The messages and labels were written by a model, and one run was made. Whether the MCP server leads to better programs has not been measured.

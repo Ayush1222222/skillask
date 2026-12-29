@@ -23,7 +23,11 @@ from urllib.parse import urlsplit
 
 from . import paths
 
-KINDS = ("auto", "ollama", "openai", "anthropic", "claude-code")
+KINDS = ("auto", "ollama", "openai", "anthropic", "openrouter", "groq", "gemini", "mistral", "deepseek", "claude-code")
+# Services that speak the OpenAI protocol. Naming one is enough: the address is known, and the key goes only there.
+SERVICES = {"openai": ("OpenAI", "https://api.openai.com/v1"), "openrouter": ("OpenRouter", "https://openrouter.ai/api/v1"),
+            "groq": ("Groq", "https://api.groq.com/openai/v1"), "gemini": ("Google Gemini", "https://generativelanguage.googleapis.com/v1beta/openai"),
+            "mistral": ("Mistral", "https://api.mistral.ai/v1"), "deepseek": ("DeepSeek", "https://api.deepseek.com/v1")}
 CLAUDE = "claude-sonnet-5-6"  # the model behind the asking results in the paper
 SUGGESTED = "qwen3:1.7b"  # see docs/LOCAL_MODELS.md
 OLLAMA = "http://127.0.0.1:11434"
@@ -248,7 +252,8 @@ def choose(kind: str = "", model: str = "") -> Provider:
     if kind == "claude-code":
         return Provider(kind, "Claude Code", model or CLAUDE, False)
     if kind == "anthropic":
-        key = paths.setting("ANTHROPIC_API_KEY").strip()
+        # SKILLGATE_API_KEY belongs to the service named in the settings, so it isn't sent to one named on the command line.
+        key = paths.setting("ANTHROPIC_API_KEY").strip() or (paths.setting("SKILLGATE_API_KEY").strip() if configured == kind else "")
         if not key:
             raise NotReady("ANTHROPIC_API_KEY is not set")
         return Provider(kind, "Anthropic API", model or CLAUDE, False, ANTHROPIC, key)
@@ -262,6 +267,16 @@ def choose(kind: str = "", model: str = "") -> Provider:
     if kind == "ollama":
         # The base address may belong to the other kind of server when --provider overrules the settings.
         return _ollama(base if configured == "ollama" and base else paths.setting("OLLAMA_HOST") or OLLAMA, model)
+    key = paths.setting("SKILLGATE_API_KEY").strip() if configured == kind else ""
+    if kind in SERVICES and not (kind == "openai" and (base or not key)):
+        label, address = SERVICES[kind]
+        if base:
+            raise NotReady(f"{label}'s address is known, so remove SKILLGATE_BASE_URL. For another address use SKILLGATE_PROVIDER=openai")
+        if not key:
+            raise NotReady(f"SKILLGATE_API_KEY is not set. It must hold your {label} key, with SKILLGATE_PROVIDER={kind}")
+        if not model:
+            raise NotReady(f"set SKILLGATE_MODEL to the {label} model to use. SkillGate never picks a paid model for you")
+        return Provider("openai", label, model, False, address, key)
     if not (base and configured in ("openai", "auto")):
         return _automatic(model, [f for f in find() if f.kind == "openai"])
     return _openai(base, model)

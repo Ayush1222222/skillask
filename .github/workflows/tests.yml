@@ -30,3 +30,7 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m pip install -e . pytest numpy
       - run: python -m pytest -q
+      - name: The MCP server, which needs one more package
+        run: |
+          python -m pip install -e ".[mcp]"
+          python -m pytest -q tests/brain/test_mcp.py tests/brain/test_gate.py

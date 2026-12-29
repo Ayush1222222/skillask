@@ -43,6 +43,10 @@ flowchart LR
 | `src/skillgate/web.py` | The website and the JSON API |
 | `src/skillgate/brain_cli.py`, `cli.py`, `doctor.py` | The commands |
 | `src/skillgate/catalogue.json` | The skills the asking step can name |
+| `src/skillgate/mcp_server.py` | The tools for coding agents. See [MCP.md](MCP.md) |
+| `src/skillgate/gate.py`, `must_ask.py` | The order of a job, and the questions that are always asked |
+| `src/skillgate/shortlist.py` | The few skills worth considering, from the router |
+| `src/skillgate/github_skills.py`, `_crawl.py` | Searches GitHub for skills, with crawl4ai if it is installed |
 | `src/router/` | Picks a skill from `registry/skills/` |
 | `src/skillgate/hooks.py`, `verifier.py`, `installer.py`, `.claude/hooks/` | Claude Code: load the skill, check the written files |
 | `src/skillgate/daemon.py` | Optional: keeps the router loaded for the hooks |
@@ -52,10 +56,11 @@ flowchart LR
 
 1. You send a request, from the page or the terminal.
 2. `providers.choose()` picks the model. With no settings it asks the usual ports on this computer, Ollama first. A remote model is used only if you named its provider.
-3. The model gets the request, your answers so far and the list of skills. It must answer in a fixed form. If the server can't enforce the form, the answer is searched for the JSON.
-4. `brain.check()` drops questions without 2 to 4 different options and shortens long texts. If nothing usable is left, the model gets one more try, within the same time limit.
-5. You answer. There are at most 2 rounds of 4 questions.
-6. `for_claude()` joins your request and your answers. Your message holds nothing the model assumed. That is listed next to it, for you to read.
+3. With any model except Claude Code's, code helps: a tiny edit gets no questions, the first round holds the fixed questions and needs no model, and the model sees only the router's short list. A local model can't name a skill when the router finds none.
+4. The model gets the request, your answers so far and the list of skills. It must answer in a fixed form. If the server can't enforce the form, the answer is searched for the JSON.
+5. `brain.check()` drops questions without 2 to 4 different options and shortens long texts. If nothing usable is left, the model gets one more try, within the same time limit.
+6. You answer. There are at most 2 rounds of 4 questions.
+7. `for_claude()` joins your request and your answers. Your message holds nothing the model assumed. That is listed next to it, for you to read.
 
 If any step fails, the result is `not_asked` with the reason, and your message is your request as you wrote it, with any answers you had given. Nothing switches to another provider by itself.
 
@@ -67,6 +72,8 @@ If any step fails, the result is `not_asked` with the reason, and your message i
 | Model | `brain.py` | None. Its answer is data: checked, shortened, shown as text, never run. A skill that isn't in the catalogue becomes `none` |
 | `.env` and environment | `providers.py` | Full. Whoever can change them decides where your text goes |
 | Other programs on this computer | `web.py` | They can use the API like you can |
+| Agent | `mcp_server.py` | Partly. It chooses the skill and adds questions. It can't skip a fixed question without quoting the request, or get the skill before the answers |
+| GitHub | `github_skills.py` | None. Two addresses only, size limits, text cleaned and labelled as a stranger's |
 | Skill files | Your coding agent | Read them first. See [SECURITY.md](../SECURITY.md) |
 
 ## What leaves your computer
@@ -75,7 +82,9 @@ If any step fails, the result is `not_asked` with the reason, and your message i
 |---|---|---|
 | No settings | Nothing | |
 | `ollama`, or `openai` with an address on this computer | Nothing, unless you name one of Ollama's cloud models yourself. The automatic choice skips them | |
-| `openai` with another address, `anthropic`, `claude-code` | Your request, answers, remembered taste, the skill list, and from the terminal a short summary of the folder's files | The service you set |
+| `skillgate mcp` without `SKILLGATE_PROVIDER` | Nothing by SkillGate. Your agent sees the chat, as always | |
+| GitHub search, if you choose it | Up to five words | GitHub |
+| `openai` with another address, any named service, `claude-code` | Your request, answers, remembered taste, the skill list, and from the terminal a short summary of the folder's files | The service you set |
 | `skillgate route` and the hooks | Nothing by default. `SKILLGATE_RERANKER` and `SKILLGATE_EMBEDDINGS` can send prompt text if you set them to a remote service | The service you set |
 | `POST /api/route` | Nothing, whatever `.env` says | |
 

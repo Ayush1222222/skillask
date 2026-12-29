@@ -12,7 +12,7 @@ from typing import Any
 
 from .config import RouterConfig
 from .index import Index
-from .intent import BUILD_SKILL, classify_intent, is_build_request, may_be_build_request, strip_envelopes
+from .intent import BUILD_SKILL, classify_intent, is_build_request, is_small_edit, may_be_build_request, strip_envelopes
 from .models import RouteResult, Skill, SkillNotFound
 from .registry import ID_PATTERN, SkillFormatError, parse_skill, scan_registry
 from .routelog import append_line
@@ -160,6 +160,9 @@ def _route(prompt: str, cwd: str | Path, registry_dir: Path, config: RouterConfi
             result.candidates = [{"id": BUILD_SKILL, "score": 0.95}]
             result.injected_tokens = index.body_tokens(result.selected_skills)
             result.tokens_saved = max(0, total - result.injected_tokens)
+            return
+        if not named and is_small_edit(prompt):
+            result.decided_by, result.reason = "small_edit", "one small edit, no skill needed" + note
             return
         if not query.terms and not named:
             result.reason = "the prompt has no content words to match" + note

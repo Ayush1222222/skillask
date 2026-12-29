@@ -317,3 +317,26 @@ def may_be_build_request(prompt: str) -> bool:
         if found and not _ASKING.search(part) and not _NOT_NOW.search(part[: found.start()]):
             return True
     return False
+
+
+# --- is it one tiny edit? ----------------------------------------------------------------
+# "Change the port from 3000 to 3001" names a topic, but no skill makes it better. Reading one costs time and tokens.
+_TINY = re.compile(
+    r"^\W*(?:(?:hi|hey|hello|ok|okay|so|please|pls|can\s+(?:you|u)|could\s+(?:you|u)|just|quickly|now)\W+)*"
+    r"(?:in\s+(?:the\s+)?[`'\"]?[\w./\\-]+[`'\"]?(?:\s+file)?\s*,?\s+)?(?:please\s+|just\s+)?"
+    r"(?:"
+    r"rename\b.{1,80}\bto\b"
+    r"|(?:change|set|bump|update|switch|swap|replace|raise|lower|increase|decrease)\b.{1,90}(?:\bto\b|\bwith\b|->|=>|\u2192)\s*[`'\"]?[\w.#$%:/=-]+"
+    r"|(?:fix|correct)\b.{0,30}\b(?:typo|spelling|misspell\w*)\b"
+    r"|(?:delete|remove|drop)\b.{0,30}\b(?:unused\s+(?:import|variable)|import|comment|line|semicolon|blank\s+line|console\.log|print)\b"
+    r"|(?:add|put|insert)\b.{0,20}\b(?:console\.log|print\s*\(|comment|semicolon|newline|comma|import)"
+    r")", re.I | re.S)
+_NOT_TINY = re.compile(
+    r"\b(?:all|every\w*|each|whole|entire|across|throughout|tables?|columns?|schema|migrat\w*|databases?|prod(?:uction)?|live|safely|without|refactor\w*"
+    r"|strict|slow\w*|secure\w*|tests?\s+for|why|then|also|make\s+sure|so\s+that|because|design|theme|redesign|convert|rewrite|framework|library|any)\b", re.I)
+
+
+def is_small_edit(prompt: str) -> bool:
+    """True for one short, fully described edit, such as a new number, a new name or a typo."""
+    text = prompt.strip()
+    return len(text.split()) <= 25 and bool(_TINY.match(text)) and not _NOT_TINY.search(text)
