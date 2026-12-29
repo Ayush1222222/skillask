@@ -1,0 +1,27 @@
+[
+ {
+  "prompt_summary": "Long request to run this evaluation, naming benchmark files and several unrelated technologies",
+  "selected": "python-async-correctness",
+  "expected": "none"
+ },
+ {
+  "prompt_summary": "Automated status report from a background agent about hooks and a daemon (not typed by the user)",
+  "selected": "cli-tool-design",
+  "expected": "none"
+ },
+ {
+  "prompt_summary": "Automated status report from a background agent about the evaluation harness (not typed by the user)",
+  "selected": "python-test-author",
+  "expected": "none"
+ },
+ {
+  "prompt_summary": "Automated status report from a background agent about the routing evaluation (not typed by the user)",
+  "selected": "cli-tool-design",
+  "expected": "none"
+ },
+ {
+  "prompt_summary": "Automated status report from a background agent about the judge and its budget (not typed by the user)",
+  "selected": "db-migration-safety",
+  "expected": "none"
+ }
+]

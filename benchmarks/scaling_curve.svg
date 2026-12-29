@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 996 446" font-family="system-ui, sans-serif" font-size="12" fill="#222"><title>Routing accuracy by library size</title><rect width="100%" height="100%" fill="#fff"/>
+<text x="56" y="36" font-size="14" font-weight="600">routing prompts (n = 24 with gold)</text>
+<line x1="56" x2="456" y1="316.0" y2="316.0" stroke="#ddd"/><text x="48" y="320.0" text-anchor="end">0%</text>
+<line x1="56" x2="456" y1="251.0" y2="251.0" stroke="#ddd"/><text x="48" y="255.0" text-anchor="end">25%</text>
+<line x1="56" x2="456" y1="186.0" y2="186.0" stroke="#ddd"/><text x="48" y="190.0" text-anchor="end">50%</text>
+<line x1="56" x2="456" y1="121.0" y2="121.0" stroke="#ddd"/><text x="48" y="125.0" text-anchor="end">75%</text>
+<line x1="56" x2="456" y1="56.0" y2="56.0" stroke="#ddd"/><text x="48" y="60.0" text-anchor="end">100%</text>
+<text x="70.0" y="336" text-anchor="middle">30</text>
+<text x="194.0" y="336" text-anchor="middle">300</text>
+<text x="318.0" y="336" text-anchor="middle">3,000</text>
+<text x="442.0" y="336" text-anchor="middle">30,000</text>
+<text x="256.0" y="356" text-anchor="middle">skills in the library (log scale)</text>
+<line x1="65.5" x2="65.5" y1="123.2" y2="62.0" stroke="#1f5fbf" opacity="0.35"/>
+<line x1="189.5" x2="189.5" y1="136.6" y2="67.3" stroke="#1f5fbf" opacity="0.35"/>
+<line x1="313.5" x2="313.5" y1="215.0" y2="119.6" stroke="#1f5fbf" opacity="0.35"/>
+<line x1="437.5" x2="437.5" y1="234.3" y2="137.7" stroke="#1f5fbf" opacity="0.35"/>
+<polyline points="65.5,77.7 189.5,88.5 313.5,164.3 437.5,186.0" fill="none" stroke="#1f5fbf" stroke-width="2" stroke-dasharray=""/>
+<circle cx="65.5" cy="77.7" r="3" fill="#1f5fbf"/>
+<circle cx="189.5" cy="88.5" r="3" fill="#1f5fbf"/>
+<circle cx="313.5" cy="164.3" r="3" fill="#1f5fbf"/>
+<circle cx="437.5" cy="186.0" r="3" fill="#1f5fbf"/>
+<line x1="68.5" x2="68.5" y1="123.2" y2="62.0" stroke="#1f5fbf" opacity="0.35"/>
+<line x1="192.5" x2="192.5" y1="136.6" y2="67.3" stroke="#1f5fbf" opacity="0.35"/>
+<line x1="316.5" x2="316.5" y1="215.0" y2="119.6" stroke="#1f5fbf" opacity="0.35"/>
+<line x1="440.5" x2="440.5" y1="234.3" y2="137.7" stroke="#1f5fbf" opacity="0.35"/>
+<polyline points="68.5,77.7 192.5,88.5 316.5,164.3 440.5,186.0" fill="none" stroke="#1f5fbf" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="68.5" cy="77.7" r="3" fill="#1f5fbf"/>
+<circle cx="192.5" cy="88.5" r="3" fill="#1f5fbf"/>
+<circle cx="316.5" cy="164.3" r="3" fill="#1f5fbf"/>
+<circle cx="440.5" cy="186.0" r="3" fill="#1f5fbf"/>
+<line x1="71.5" x2="71.5" y1="183.8" y2="94.8" stroke="#b4530a" opacity="0.35"/>
+<line x1="195.5" x2="195.5" y1="194.6" y2="102.7" stroke="#b4530a" opacity="0.35"/>
+<line x1="319.5" x2="319.5" y1="215.0" y2="119.6" stroke="#b4530a" opacity="0.35"/>
+<line x1="443.5" x2="443.5" y1="215.0" y2="119.6" stroke="#b4530a" opacity="0.35"/>
+<polyline points="71.5,131.8 195.5,142.7 319.5,164.3 443.5,164.3" fill="none" stroke="#b4530a" stroke-width="2" stroke-dasharray=""/>
+<circle cx="71.5" cy="131.8" r="3" fill="#b4530a"/>
+<circle cx="195.5" cy="142.7" r="3" fill="#b4530a"/>
+<circle cx="319.5" cy="164.3" r="3" fill="#b4530a"/>
+<circle cx="443.5" cy="164.3" r="3" fill="#b4530a"/>
+<line x1="74.5" x2="74.5" y1="136.6" y2="67.3" stroke="#3d7a3a" opacity="0.35"/>
+<line x1="198.5" x2="198.5" y1="149.2" y2="73.4" stroke="#3d7a3a" opacity="0.35"/>
+<line x1="322.5" x2="322.5" y1="149.2" y2="73.4" stroke="#3d7a3a" opacity="0.35"/>
+<line x1="446.5" x2="446.5" y1="172.7" y2="87.2" stroke="#3d7a3a" opacity="0.35"/>
+<polyline points="74.5,88.5 198.5,99.3 322.5,99.3 446.5,121.0" fill="none" stroke="#3d7a3a" stroke-width="2" stroke-dasharray=""/>
+<circle cx="74.5" cy="88.5" r="3" fill="#3d7a3a"/>
+<circle cx="198.5" cy="99.3" r="3" fill="#3d7a3a"/>
+<circle cx="322.5" cy="99.3" r="3" fill="#3d7a3a"/>
+<circle cx="446.5" cy="121.0" r="3" fill="#3d7a3a"/>
+<text x="526" y="36" font-size="14" font-weight="600">stress prompts (n = 80 with gold)</text>
+<line x1="526" x2="926" y1="316.0" y2="316.0" stroke="#ddd"/><text x="518" y="320.0" text-anchor="end">0%</text>
+<line x1="526" x2="926" y1="251.0" y2="251.0" stroke="#ddd"/><text x="518" y="255.0" text-anchor="end">25%</text>
+<line x1="526" x2="926" y1="186.0" y2="186.0" stroke="#ddd"/><text x="518" y="190.0" text-anchor="end">50%</text>
+<line x1="526" x2="926" y1="121.0" y2="121.0" stroke="#ddd"/><text x="518" y="125.0" text-anchor="end">75%</text>
+<line x1="526" x2="926" y1="56.0" y2="56.0" stroke="#ddd"/><text x="518" y="60.0" text-anchor="end">100%</text>
+<text x="540.0" y="336" text-anchor="middle">30</text>
+<text x="664.0" y="336" text-anchor="middle">300</text>
+<text x="788.0" y="336" text-anchor="middle">3,000</text>
+<text x="912.0" y="336" text-anchor="middle">30,000</text>
+<text x="726.0" y="356" text-anchor="middle">skills in the library (log scale)</text>
+<line x1="535.5" x2="535.5" y1="130.5" y2="86.4" stroke="#1f5fbf" opacity="0.35"/>
+<line x1="659.5" x2="659.5" y1="182.0" y2="128.0" stroke="#1f5fbf" opacity="0.35"/>
+<line x1="783.5" x2="783.5" y1="210.7" y2="155.1" stroke="#1f5fbf" opacity="0.35"/>
+<line x1="907.5" x2="907.5" y1="238.1" y2="183.5" stroke="#1f5fbf" opacity="0.35"/>
+<polyline points="535.5,104.8 659.5,153.5 783.5,182.8 907.5,212.0" fill="none" stroke="#1f5fbf" stroke-width="2" stroke-dasharray=""/>
+<circle cx="535.5" cy="104.8" r="3" fill="#1f5fbf"/>
+<circle cx="659.5" cy="153.5" r="3" fill="#1f5fbf"/>
+<circle cx="783.5" cy="182.8" r="3" fill="#1f5fbf"/>
+<circle cx="907.5" cy="212.0" r="3" fill="#1f5fbf"/>
+<line x1="538.5" x2="538.5" y1="123.2" y2="81.3" stroke="#1f5fbf" opacity="0.35"/>
+<line x1="662.5" x2="662.5" y1="175.4" y2="122.2" stroke="#1f5fbf" opacity="0.35"/>
+<line x1="786.5" x2="786.5" y1="207.6" y2="152.0" stroke="#1f5fbf" opacity="0.35"/>
+<line x1="910.5" x2="910.5" y1="238.1" y2="183.5" stroke="#1f5fbf" opacity="0.35"/>
+<polyline points="538.5,98.2 662.5,147.0 786.5,179.5 910.5,212.0" fill="none" stroke="#1f5fbf" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="538.5" cy="98.2" r="3" fill="#1f5fbf"/>
+<circle cx="662.5" cy="147.0" r="3" fill="#1f5fbf"/>
+<circle cx="786.5" cy="179.5" r="3" fill="#1f5fbf"/>
+<circle cx="910.5" cy="212.0" r="3" fill="#1f5fbf"/>
+<line x1="541.5" x2="541.5" y1="141.2" y2="94.3" stroke="#b4530a" opacity="0.35"/>
+<line x1="665.5" x2="665.5" y1="185.2" y2="130.9" stroke="#b4530a" opacity="0.35"/>
+<line x1="789.5" x2="789.5" y1="213.8" y2="158.2" stroke="#b4530a" opacity="0.35"/>
+<line x1="913.5" x2="913.5" y1="226.1" y2="170.7" stroke="#b4530a" opacity="0.35"/>
+<polyline points="541.5,114.5 665.5,156.8 789.5,186.0 913.5,199.0" fill="none" stroke="#b4530a" stroke-width="2" stroke-dasharray=""/>
+<circle cx="541.5" cy="114.5" r="3" fill="#b4530a"/>
+<circle cx="665.5" cy="156.8" r="3" fill="#b4530a"/>
+<circle cx="789.5" cy="186.0" r="3" fill="#b4530a"/>
+<circle cx="913.5" cy="199.0" r="3" fill="#b4530a"/>
+<line x1="544.5" x2="544.5" y1="126.9" y2="83.9" stroke="#3d7a3a" opacity="0.35"/>
+<line x1="668.5" x2="668.5" y1="137.7" y2="91.7" stroke="#3d7a3a" opacity="0.35"/>
+<line x1="792.5" x2="792.5" y1="148.3" y2="99.7" stroke="#3d7a3a" opacity="0.35"/>
+<line x1="916.5" x2="916.5" y1="165.4" y2="113.6" stroke="#3d7a3a" opacity="0.35"/>
+<polyline points="544.5,101.5 668.5,111.2 792.5,121.0 916.5,137.2" fill="none" stroke="#3d7a3a" stroke-width="2" stroke-dasharray=""/>
+<circle cx="544.5" cy="101.5" r="3" fill="#3d7a3a"/>
+<circle cx="668.5" cy="111.2" r="3" fill="#3d7a3a"/>
+<circle cx="792.5" cy="121.0" r="3" fill="#3d7a3a"/>
+<circle cx="916.5" cy="137.2" r="3" fill="#3d7a3a"/>
+<line x1="56" x2="84" y1="386" y2="386" stroke="#1f5fbf" stroke-width="2" stroke-dasharray=""/><text x="92" y="390">SkillGate, shipped decision (Acc)</text>
+<line x1="356" x2="384" y1="386" y2="386" stroke="#1f5fbf" stroke-width="2" stroke-dasharray="5 4"/><text x="392" y="390">SkillGate ranking (Hit@1)</text>
+<line x1="56" x2="84" y1="408" y2="408" stroke="#b4530a" stroke-width="2" stroke-dasharray=""/><text x="92" y="412">BM25, name and description (Hit@1)</text>
+<line x1="356" x2="384" y1="408" y2="408" stroke="#3d7a3a" stroke-width="2" stroke-dasharray=""/><text x="392" y="412">BM25, full listing (Hit@1)</text>
+</svg>

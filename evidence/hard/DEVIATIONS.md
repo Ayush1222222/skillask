@@ -1,0 +1,13 @@
+# Changes to the plan, in order
+
+1. Pilot of the first six tasks (styles A and C, one data set): 71 of 72 answers right, and none of the 18 trap answers followed the misleading recipe. Too easy to separate the styles, so they are not run further. The pilot is reported only as a hint.
+2. Grader fault found before any counted run: a missing answer was read as the word "none". Fixed, and the proof now tries missing and null answers.
+3. Four harder tasks replace them (tasks2.py): sensor, leaflets, tills, kiln. There is no `fits` version. The given recipe is what a sensible person might suggest, and followed to the letter it is wrong in at least 3 of 6 cases.
+4. A screening run (styles A and C, one or two data sets) picks the tasks where the model is neither always right nor always wrong. Screening data is not counted; the counted runs use new data.
+5. Screening result: kiln and tills 48 of 48 right, so they are left out of the counted runs. sensor and leaflets are kept.
+6. leaflets: an answer within 0.30 of a true 0 now counts as right (it was 0.15). The real effects are 1.5 or more, so 0.2 means "no real effect". Decided after screening and before the counted runs. Screening then gives sensor and leaflets 28 of 48 instead of 25.
+7. A fifth style, E: the goal and the short skill look_first.md. It was written after reading the screening mistakes, so it is aimed at this weakness. It names no task. Prediction: E is better than A on both tasks. A gain here shows that a skill aimed at a known gap helps on new data of the same kind. It does not show that it helps on other kinds of tasks.
+8. Counted runs: sensor and leaflets, styles A to E, data sets 1 to 4, 40 runs, 48 answers per style. One round, no tuning after it.
+9. After 13 finished runs the rest moved from the Claude plan to an API key (run7.py). Model, prompts, time limit and data are the same. Runs that were cut off by the switch are made again. No scores had been looked at.
+10. Grading page, before any vote: the first draw held a report that gave no answers (the run gave up). Such reports are now left out and the 10 reports were drawn again. Only 2 sensor reports were mostly wrong, so there are 4 sensor and 6 leaflet reports instead of 12 in all.
+11. Limit of the grading page: several reports use the same data set (sensor set 1 three times, leaflet sets 3 and 4 twice each), so a grader can compare two different answers under the same charts. Not redrawn, because both mostly wrong sensor reports come from set 1. The vote shows whether a person can tell good from bad with that help, not from one report alone.

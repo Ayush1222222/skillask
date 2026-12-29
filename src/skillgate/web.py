@@ -1,0 +1,347 @@
+"""`skillgate serve`: the website and a small JSON API, for the person at this computer only.
+
+What a page may send is a request, answers and a round number. The model, its address, the key, files and skills are
+set by whoever starts the server. Prompts are never written down.
+"""
+
+from __future__ import annotations
+
+import json
+import select
+import signal
+import socket
+import sys
+import tempfile
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from importlib import metadata
+from pathlib import Path
+from typing import Any
+from urllib.parse import urlsplit
+
+from . import brain, brain_cli, paths, providers
+
+PORT = 8765
+MAX_BODY = 64 * 1024
+MAX_REQUEST, MAX_ANSWER, MAX_ANSWERS = 8000, 1000, brain.MAX_ROUNDS * brain.PER_ROUND
+READ_TIMEOUT = 10  # seconds to send a request
+THINKING, CONNECTIONS = 2, 32  # at the same time
+TYPES = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
+         ".svg": "image/svg+xml", ".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8"}
+HEADERS = {
+    "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; "
+                               "font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "no-referrer",
+    "Cross-Origin-Opener-Policy": "same-origin",
+    "Cross-Origin-Resource-Policy": "same-origin",
+    "Cache-Control": "no-store",
+}
+
+
+class WebError(Exception):
+    """An answer other than 200. The message is shown to the caller."""
+
+    def __init__(self, code: int, message: str):
+        super().__init__(message)
+        self.code = code
+
+
+def site_files(folder: Path) -> dict[str, Path]:
+    """Every address that serves a file. Anything not in this list doesn't exist, so no path can lead out of the site."""
+    found = {}
+    for pattern in ("index.html", "app.js", "style.css", "logo.svg", "fonts/*.woff2", "licenses/*.txt"):
+        for path in folder.glob(pattern):
+            if path.is_file() and not path.is_symlink():
+                found["/" + path.relative_to(folder).as_posix()] = path
+    if "/index.html" in found:
+        found["/"] = found["/index.html"]
+    return found
+
+
+def _fields(body: Any, known: set[str]) -> dict[str, Any]:
+    if not isinstance(body, dict):
+        raise WebError(400, "send a JSON object")
+    if set(body) - known:
+        raise WebError(400, f"only these fields are allowed: {', '.join(sorted(known))}")
+    return body
+
+
+def _words(value: Any, name: str, most: int) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise WebError(400, f"{name} must be text")
+    if len(value) > most:
+        raise WebError(413, f"{name} is longer than {most} characters")
+    return value.encode("utf-8", "replace").decode("utf-8")
+
+
+def think_state(body: Any) -> dict[str, Any]:
+    """The state for the brain, built from what a page may send. Everything else is set here."""
+    body = _fields(body, {"request", "answers", "round"})
+    answers, done = body.get("answers", []), body.get("round", 0)
+    if type(done) is not int or not 0 <= done <= brain.MAX_ROUNDS:
+        raise WebError(400, f"round must be a number from 0 to {brain.MAX_ROUNDS}")
+    if not isinstance(answers, list) or len(answers) > MAX_ANSWERS:
+        raise WebError(400, f"answers must be a list of at most {MAX_ANSWERS}")
+    said = [_fields(a, {"question", "answer"}) for a in answers]
+    return {
+        "request": _words(body.get("request"), "request", MAX_REQUEST), "round": done, "skills": brain_cli.catalogue(),
+        "answers": [{"question": _words(a.get("question"), "question", MAX_ANSWER), "answer": _words(a.get("answer"), "answer", MAX_ANSWER)}
+                    for a in said],
+    }
+
+
+class Server(ThreadingHTTPServer):
+    daemon_threads = True
+    allow_reuse_address = sys.platform != "win32"  # on Windows it would let another program share the port
+    request_queue_size = 32
+
+    def __init__(self, port: int = PORT, provider: str = "", model: str = "", site: Path | None = None):
+        self.wanted = (provider, model)
+        self.files = site_files(site or paths.home() / "site")
+        self.thinking = threading.BoundedSemaphore(THINKING)
+        self.connections = threading.BoundedSemaphore(CONNECTIONS)
+        self.closing = threading.Event()
+        self.scratch = tempfile.TemporaryDirectory(prefix="skillgate-web-", ignore_cleanup_errors=True)
+        try:
+            super().__init__(("127.0.0.1", port), Handler)
+        except BaseException:
+            self.scratch.cleanup()
+            raise
+        self.names = {f"{name}:{self.server_port}" for name in ("127.0.0.1", "localhost")}
+        if self.server_port == 80:
+            self.names |= {"127.0.0.1", "localhost"}
+
+    def server_bind(self) -> None:
+        if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+    def process_request(self, request: Any, client_address: Any) -> None:
+        if not self.connections.acquire(blocking=False):
+            self.shutdown_request(request)
+            return
+        try:
+            super().process_request(request, client_address)
+        except BaseException:
+            self.connections.release()
+            raise
+
+    def process_request_thread(self, request: Any, client_address: Any) -> None:
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self.connections.release()
+
+    def handle_error(self, request: Any, client_address: Any) -> None:
+        kind = sys.exc_info()[0]
+        if kind and not issubclass(kind, OSError):  # a caller that hangs up is normal
+            print(f"skillgate: a request failed ({kind.__name__})", file=sys.stderr)
+
+    def server_close(self) -> None:
+        self.closing.set()
+        super().server_close()
+        self.scratch.cleanup()
+
+    # -- what the API does
+
+    def choose(self) -> providers.Provider:
+        return providers.choose(*self.wanted)
+
+    def models(self) -> dict[str, Any]:
+        """What was found here and what would be used. Addresses and keys are left out."""
+        found = [{"label": f.label, "models": list(f.models)} for f in providers.find()]
+        try:
+            return {"ready": True, "chosen": self.choose().public(), "message": "", "found": found}
+        except providers.BrainError as error:
+            return {"ready": False, "chosen": None, "message": str(error), "found": found}
+
+    def think(self, body: Any, stopped: Any) -> dict[str, Any]:
+        state = think_state(body)
+        if not self.thinking.acquire(blocking=False):
+            raise WebError(429, "The model is still busy with earlier requests. Try again in a moment.")
+        try:
+            try:
+                step = brain.think(state, self.choose(), stopped)
+            except providers.NotReady as error:
+                step = {"step": "not_asked", "reason": str(error), "questions": [], "brief": None, "round": state["round"], "model": None}
+        finally:
+            self.thinking.release()
+        brief = step["brief"] or {}
+        return {k: step.get(k) for k in ("step", "reason", "round", "questions", "model")} | {
+            "seconds": (step.get("call") or {}).get("seconds"),
+            "assumptions": brief.get("assumptions", []), "skill": brief.get("skill", "none"), "skill_reason": brief.get("skill_reason", ""),
+            "message": brain.for_claude(state["request"], state["answers"])}
+
+    def route(self, body: Any) -> dict[str, Any]:
+        """The offline router. Remote stages stay off whatever .env says, and its log goes to a folder that is deleted."""
+        from router import RouterConfig, route
+
+        prompt = _words(_fields(body, {"prompt"}).get("prompt"), "prompt", MAX_REQUEST)
+        scratch = Path(self.scratch.name)
+        empty = scratch / "empty"
+        empty.mkdir(exist_ok=True)
+        config = RouterConfig.from_env()
+        config.embeddings, config.reranker, config.keys, config.log_prompts, config.log_dir = "off", "off", {}, False, scratch
+        got = route(prompt, empty, config=config)
+        return {"skill": got.selected_skills[0] if got.selected_skills else "none", "confidence": got.confidence, "reason": got.reason,
+                "candidates": got.candidates, "milliseconds": got.latency_ms}
+
+
+class Handler(BaseHTTPRequestHandler):
+    server: Server
+    server_version, sys_version = "SkillGate", ""
+    timeout = READ_TIMEOUT
+
+    def log_message(self, *_: Any) -> None:
+        """Nothing is logged."""
+
+    def send_error(self, code: int, message: str | None = None, explain: str | None = None) -> None:
+        self.reply({"error": message or "bad request"}, code)
+
+    def reply(self, value: Any, code: int = 200, kind: str = "application/json; charset=utf-8") -> None:
+        data = value if isinstance(value, bytes) else json.dumps(value, ensure_ascii=False).encode("utf-8", "replace")
+        self.close_connection = True
+        self.send_response(code)
+        for name, text in HEADERS.items():
+            self.send_header(name, text)
+        self.send_header("Content-Type", kind)
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Connection", "close")
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(data)
+        if code >= 400 and self.command != "HEAD":
+            self.hear_out()
+
+    def hear_out(self) -> None:
+        """Reads what a refused caller is still sending. Closing at once could make its system throw our reply away."""
+        end, left = time.monotonic() + 1, 4 * MAX_BODY
+        try:
+            self.connection.shutdown(socket.SHUT_WR)
+            self.connection.settimeout(0.5)
+            while left > 0 and time.monotonic() < end and (part := self.connection.recv(65536)):
+                left -= len(part)
+        except OSError:
+            pass
+
+    def guard(self) -> str:
+        """The path, if the request comes from this server's own page or from a program on this computer.
+
+        The Host check stops a website that points its own name at 127.0.0.1. The Origin check stops a page on
+        another site, or on another port here, from using the API.
+        """
+        hosts, origins = self.headers.get_all("Host") or [], self.headers.get_all("Origin") or []
+        if len(hosts) != 1 or hosts[0].lower() not in self.server.names:
+            raise WebError(403, "this address is not allowed")
+        if any(o.lower() != f"http://{hosts[0].lower()}" for o in origins):
+            raise WebError(403, "requests from other sites are not allowed")
+        path = urlsplit(self.path).path if self.path.startswith("/") else ""
+        if path.startswith("/api/") and self.headers.get("Sec-Fetch-Site", "same-origin") not in ("same-origin", "none"):
+            raise WebError(403, "requests from other sites are not allowed")
+        return path
+
+    def body(self) -> Any:
+        if self.headers.get_content_type() != "application/json":
+            raise WebError(415, "send application/json")
+        sizes = self.headers.get_all("Content-Length") or []
+        if self.headers.get("Transfer-Encoding") or len(sizes) != 1 or not (sizes[0].isascii() and sizes[0].isdigit()):
+            raise WebError(411, "send one Content-Length")
+        if len(sizes[0]) > 9 or int(sizes[0]) > MAX_BODY:
+            raise WebError(413, f"the request is larger than {MAX_BODY} bytes")
+        left, parts, end = int(sizes[0]), [], time.monotonic() + READ_TIMEOUT
+        while left:
+            part = self.rfile.read1(left)
+            if not part or time.monotonic() > end:
+                raise WebError(408, "the request did not arrive in full")
+            parts.append(part)
+            left -= len(part)
+        try:
+            return json.loads(b"".join(parts))
+        except (ValueError, RecursionError):
+            raise WebError(400, "that is not JSON") from None
+
+    def gone(self) -> bool:
+        """True when the caller hung up or the server is stopping, so that the model can stop too."""
+        if self.server.closing.is_set():
+            return True
+        try:
+            readable = select.select([self.connection], [], [], 0)[0]
+            return bool(readable) and self.connection.recv(1, socket.MSG_PEEK) == b""
+        except (OSError, ValueError):
+            return True
+
+    def handle_safely(self, work: Any) -> None:
+        try:
+            work(self.guard())
+        except WebError as error:
+            self.reply({"error": str(error)}, error.code)
+        except OSError:
+            self.close_connection = True  # the caller is gone, or too slow
+        except Exception as error:  # noqa: BLE001 - the caller gets no details, the owner gets the type
+            print(f"skillgate: a request failed ({type(error).__name__})", file=sys.stderr)
+            self.reply({"error": "something went wrong"}, 500)
+
+    def get(self, path: str) -> None:
+        if path == "/api/health":
+            self.reply({"ok": True, "name": "skillgate", "version": version()})
+        elif path == "/api/models":
+            self.reply(self.server.models())
+        elif path in ("/api/think", "/api/route"):
+            raise WebError(405, "use POST")
+        elif path in self.server.files:
+            file = self.server.files[path]
+            self.reply(file.read_bytes(), 200, TYPES[file.suffix])
+        else:
+            raise WebError(404, "not found")
+
+    def post(self, path: str) -> None:
+        if path == "/api/think":
+            self.reply(self.server.think(self.body(), self.gone))
+        elif path == "/api/route":
+            self.reply(self.server.route(self.body()))
+        else:
+            raise WebError(405 if path in self.server.files or path.startswith("/api/") else 404, "not found")
+
+    def do_GET(self) -> None:
+        self.handle_safely(self.get)
+
+    do_HEAD = do_GET
+
+    def do_POST(self) -> None:
+        self.handle_safely(self.post)
+
+
+def version() -> str:
+    try:
+        return metadata.version("skillgate")
+    except metadata.PackageNotFoundError:
+        return "unknown"
+
+
+def _stop(*_: Any) -> None:
+    raise KeyboardInterrupt
+
+
+def serve(port: int = PORT, provider: str = "", model: str = "") -> int:
+    """Runs until Ctrl+C or a request to end."""
+    if threading.current_thread() is threading.main_thread():
+        signal.signal(signal.SIGTERM, _stop)
+    with Server(port, provider, model) as server:
+        state = server.models()
+        print(f"SkillGate is at http://127.0.0.1:{server.server_port}  (Ctrl+C stops it)")
+        if not server.files:
+            print("The site folder was not found, so only the API is there.")
+        if state["ready"]:
+            chosen = state["chosen"]
+            print(f"Model: {chosen['model']} ({chosen['label']})" + ("" if chosen["local"] else ". Requests LEAVE this computer."))
+        else:
+            print(f"No model yet: {state['message']}")
+        sys.stdout.flush()
+        try:
+            server.serve_forever(poll_interval=0.2)
+        except KeyboardInterrupt:
+            print("\nStopped.")
+    return 0

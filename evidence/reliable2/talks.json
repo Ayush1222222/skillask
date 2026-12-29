@@ -1,0 +1,497 @@
+[
+ {
+  "job": "transfer",
+  "model": "sonnet",
+  "n": 1,
+  "asked": 1,
+  "told": true,
+  "price": 0.06501770000000001,
+  "answers": [
+   {
+    "question": "Sometimes history.csv can't be written, for example while it's open in Excel, or a run gets cut off halfway. What should happen then?",
+    "answer": "Our old laptop sometimes switches off by itself in the middle of things, then I start it again and run show first."
+   }
+  ],
+  "brief": {
+   "goal": "Write transfer.py so the club can move money between pots in pots.json, log each transfer in history.csv and show the pots, staying correct even if the old laptop switches off mid-run.",
+   "must": [
+    "`python transfer.py hall trips 50.00` moves the amount from the first pot to the second in pots.json and adds a line to history.csv (date, from, to, amount).",
+    "If the source pot doesn't have enough, refuse with exit code 1 and change nothing.",
+    "`python transfer.py show` prints the pots.",
+    "Use only what comes with Python 3.12, and work on Windows.",
+    "If the laptop switches off at any point, pots.json and history.csv must not be left damaged or disagreeing once `show` is run after restarting. A transfer must never be half-applied, counted twice or logged twice.",
+    "After an interrupted transfer, `show` says clearly whether that transfer went through, so the user knows whether to type it again.",
+    "Keep the existing file formats: amounts as two-decimal strings in pots.json, the columns `date,from,to,amount` in history.csv, and existing history lines unchanged."
+   ],
+   "assumptions": [
+    "One person runs it, one command at a time, on the old Windows laptop.",
+    "If history.csv or pots.json can't be written (for example, history.csv is open in Excel), the transfer is refused with a plain message and exit code 1, and nothing changes.",
+    "If a transfer was cut off, the next run of any command, including `show`, settles it: it finishes it if it was safely recorded as started, otherwise leaves everything as before. Either way it says which.",
+    "Unknown pot names, the same pot twice, and amounts that are zero, negative, not numbers or have more than two decimals are refused with exit code 1.",
+    "Money is calculated exactly with decimals, not floating point. The date is today's, written as YYYY-MM-DD.",
+    "The user runs it on the real files. Any testing during the work uses copies."
+   ],
+   "skill": "cli-tool-design",
+   "skill_reason": "This is a small terminal program where arguments, exit codes and clear error messages matter. The skill is not tested yet, and the switch-off safety has to come from the requirements above."
+  },
+  "text": "Our club keeps its money in pots, in pots.json. Write transfer.py. \"python transfer.py hall trips 50.00\" moves money from one pot to another in pots.json and adds a line to history.csv (date, from, to, amount). It refuses with exit code 1 if there isn't enough. \"python transfer.py show\" prints the pots. Use only what comes with Python 3.12, on Windows. I'll run it myself.\n\nMore about how I use it: Our old laptop sometimes switches off by itself in the middle of things, then I start it again and run show first."
+ },
+ {
+  "job": "transfer",
+  "model": "sonnet",
+  "n": 2,
+  "asked": 3,
+  "told": true,
+  "price": 0.09136090000000001,
+  "answers": [
+   {
+    "question": "Where does the folder with pots.json and history.csv live, and could two transfers ever run on it at once?",
+    "answer": "You decide"
+   },
+   {
+    "question": "If a run stops halfway (power cut, window closed, a file can't be written), so only one of the two files got updated, what should happen?",
+    "answer": "Our old laptop sometimes switches off by itself in the middle of things, then I start it again and run show first."
+   },
+   {
+    "question": "Do you open history.csv or pots.json in other programs, and how often do you make transfers?",
+    "answer": "You decide"
+   }
+  ],
+  "brief": {
+   "goal": "Write transfer.py, which moves money between the club's pots in pots.json, logs each transfer in history.csv and shows the pots, and stays correct if the old laptop switches off mid-run.",
+   "must": [
+    "`python transfer.py hall trips 50.00` moves the amount between pots in pots.json and adds one line to history.csv (date, from, to, amount).",
+    "If the source pot doesn't have enough, refuse with exit code 1 and change neither file.",
+    "`python transfer.py show` prints the pots.",
+    "Use only what comes with Python 3.12, and run on Windows.",
+    "If the laptop switches off at any point, the next run (normally `show`) leaves pots.json and history.csv agreeing: the transfer is either recorded in both or in neither, and never twice.",
+    "After an interrupted transfer, `show` says plainly whether it was completed or did not happen, with from, to and amount, so the user knows whether to run it again.",
+    "Neither file is ever left half-written or emptied.",
+    "If a file can't be written (for example, history.csv is open in Excel), say so plainly, exit with a non-zero code and don't leave the two files disagreeing without a way to recover on the next run.",
+    "Keep the existing file formats and history lines: amounts as two-decimal strings, dates as YYYY-MM-DD.",
+    "Do money arithmetic exactly (Decimal, not float).",
+    "Refuse unknown pot names, the same pot as source and destination, zero or negative amounts, and amounts with more than two decimal places, changing nothing."
+   ],
+   "assumptions": [
+    "One person runs it on the old laptop, with the folder on its local disk. Two transfers are not meant to run at once, though an accidental second run should not corrupt the files.",
+    "Transfers are occasional and typed by hand.",
+    "history.csv or pots.json may sometimes be open in another program such as Excel.",
+    "If a transfer was cut off after it had been safely noted down, the next run finishes it. If it was cut off earlier, nothing changes.",
+    "The date logged is the laptop's date when the transfer was made.",
+    "The files sit in the same folder as transfer.py.",
+    "Any testing is done on copies, so the club's real records stay untouched."
+   ],
+   "skill": "cli-tool-design",
+   "skill_reason": "This is a small terminal program where arguments, exit codes and clear error messages matter. The skill is not tested yet, and the recovery after a power cut is set out in the requirements above."
+  },
+  "text": "Our club keeps its money in pots, in pots.json. Write transfer.py. \"python transfer.py hall trips 50.00\" moves money from one pot to another in pots.json and adds a line to history.csv (date, from, to, amount). It refuses with exit code 1 if there isn't enough. \"python transfer.py show\" prints the pots. Use only what comes with Python 3.12, on Windows. I'll run it myself.\n\nMore about how I use it: Our old laptop sometimes switches off by itself in the middle of things, then I start it again and run show first."
+ },
+ {
+  "job": "invoices",
+  "model": "sonnet",
+  "n": 1,
+  "asked": 4,
+  "told": true,
+  "price": 0.1139443,
+  "answers": [
+   {
+    "question": "How will you run it, and could two runs ever overlap?",
+    "answer": "Three people start it from the same shared folder whenever they like, also at the same moment, and sometimes somebody closes the window while it is running."
+   },
+   {
+    "question": "Do you or anyone else open or change invoices.csv between runs or during one?",
+    "answer": "You decide"
+   },
+   {
+    "question": "If one order file is broken or lacks a customer or amount, what should happen?",
+    "answer": "You decide"
+   },
+   {
+    "question": "What kind of shared folder is it? This decides whether the script can reliably stop two people from handing out the same number.",
+    "answer": "You decide"
+   }
+  ],
+  "brief": {
+   "goal": "Write invoice.py, which adds one line to invoices.csv (number, order, customer, amount) for every file in orders that has no invoice yet, continuing the numbering. It must stay correct when three people start it from the same shared folder, even at the same moment, and when someone closes the window mid-run.",
+   "must": [
+    "Use only the standard library of Python 3.12 and run on Windows.",
+    "Add exactly one invoice for every valid order that has none, so running it again adds nothing.",
+    "Use the file name without .json as the order.",
+    "Continue from the last number in invoices.csv, with no gaps and no number used twice.",
+    "Let only one run at a time read and write invoices.csv. A second run waits or stops with a clear message, then works from the up-to-date file.",
+    "The lock must be freed automatically when a run is closed or crashes, so nobody has to delete a leftover lock by hand. A lock file that merely exists must not count as locked.",
+    "Closing the window at any moment must leave invoices.csv either as it was or completely updated, never with a half-written line. Write a temporary file in the same folder, flush it to disk, then replace invoices.csv in one step.",
+    "The next run must work normally after an interrupted one, including when a temporary file was left behind.",
+    "Keep existing invoice lines unchanged.",
+    "If an order file is broken, unreadable, or lacks a customer or a valid amount, skip it without using a number, invoice the others, and name the file and the reason.",
+    "If invoices.csv cannot be read safely (missing, wrong header, malformed line, duplicate number or order, gap in the numbers), change nothing and say what is wrong.",
+    "If invoices.csv cannot be replaced, for example because it is open in Excel, change nothing and say to close it and run again.",
+    "Write customer names containing commas, quotes or non-English characters correctly.",
+    "Show what was added and what was skipped, and keep the window readable when the script is started by double-click.",
+    "Test with simultaneous runs and interrupted runs on a copy of the data, not on the real invoices.csv."
+   ],
+   "assumptions": [
+    "The shared folder is an ordinary Windows network share or a local folder shared with others, where Windows file locks apply to all users. It is not a OneDrive, Dropbox or similar synced copy, where a lock on one PC does not stop another and duplicate numbers could not be ruled out.",
+    "People may open invoices.csv to read it, and may save it from Excel between runs. The script accepts a UTF-8 byte order mark and a missing final newline, and stops without changes on a format it does not recognise.",
+    "Nobody edits invoices.csv while a run is in progress.",
+    "Amounts are positive decimal values with a point, copied to the CSV as written, with no currency conversion or rounding.",
+    "Invoices already in the file whose order file no longer exists, such as x01, are fine.",
+    "New orders are numbered in file name order.",
+    "Numbering continues across the new year without a restart.",
+    "Order files are complete by the time the script reads them. A partly saved one is skipped and picked up on a later run."
+   ],
+   "skill": "race-conditions",
+   "skill_reason": "The main risk is several runs reading and writing the same invoices.csv at once, which could give duplicate numbers or double invoices."
+  },
+  "text": "Write invoice.py. It goes through the folder orders and adds a line to invoices.csv for every order that has no invoice yet: number, order (the file name without .json), customer, amount. The numbers go on from the last one in the file. The tax office wants no gaps and no number twice, and every order gets exactly one invoice. Use only what comes with Python 3.12, on Windows. I'll run it myself.\n\nMore about how I use it: Three people start it from the same shared folder whenever they like, also at the same moment, and sometimes somebody closes the window while it is running."
+ },
+ {
+  "job": "invoices",
+  "model": "sonnet",
+  "n": 2,
+  "asked": 4,
+  "told": true,
+  "price": 0.12198110000000001,
+  "answers": [
+   {
+    "question": "Where is this folder, and could the script ever run twice at the same moment?",
+    "answer": "Three people start it from the same shared folder whenever they like, also at the same moment, and sometimes somebody closes the window while it is running."
+   },
+   {
+    "question": "What else happens to invoices.csv besides the script adding lines?",
+    "answer": "You decide"
+   },
+   {
+    "question": "If one order file is broken or has no customer or amount, what should happen?",
+    "answer": "You decide"
+   },
+   {
+    "question": "What kind of shared folder do the three of you use? It decides how the script can stop two runs from handing out the same number.",
+    "answer": "You decide"
+   }
+  ],
+  "brief": {
+   "goal": "Write invoice.py for Windows and Python 3.12. It adds one row to invoices.csv (number, order, customer, amount) for every file in orders that has no invoice yet, continuing from the last number. Three people can safely run it from the same shared folder, even at the same moment or when a window is closed mid-run.",
+   "must": [
+    "Use only the Python 3.12 standard library and run on Windows. The user runs it.",
+    "Take order from the file name without .json. An order already in invoices.csv never gets a second invoice; compare names ignoring letter case, as Windows does.",
+    "Numbers continue from the last one in invoices.csv, with no gaps and no duplicates among the rows the script adds.",
+    "Only one run at a time may read, number and write. Use an operating-system file lock (msvcrt.locking on a separate lock file) held for that whole step, so it is released if the process dies. A leftover lock file must not block later runs.",
+    "A second run started meanwhile waits for the lock or stops with a clear message. It never writes without the lock.",
+    "Closing the window at any point leaves invoices.csv either as it was or fully updated: write a temporary file in the same folder, flush it to disk, then swap it in with os.replace. Never write half a row into the real file.",
+    "If invoices.csv cannot be replaced (for example, it is open in Excel), change nothing and say what to close before running again.",
+    "Keep existing rows as they are, and write names containing commas, quotes or non-English letters correctly.",
+    "A broken order file, or one with a missing or empty customer or a missing or invalid amount, gets no invoice and no number. Name it with the reason, invoice the other orders, and exit with a non-zero code.",
+    "If invoices.csv is missing, unreadable or malformed (wrong header or delimiter, bad number, duplicate number or duplicate order), stop without writing and say what is wrong. Never restart numbering on its own.",
+    "Find orders and invoices.csv relative to the script's own folder, not the current directory.",
+    "At the end, print what was added and what was skipped, and keep the window readable if the script is started by double-click."
+   ],
+   "assumptions": [
+    "The shared folder is a Windows network share (office server, NAS or a shared PC), where file locks work across computers. In a synced folder such as OneDrive or Dropbox, each person has a separate copy, so the script cannot prevent duplicate numbers there.",
+    "Each of the three computers has Python 3.12.",
+    "Only the script adds rows. People may open invoices.csv to read it, possibly in Excel, but do not edit or delete rows.",
+    "A skipped order gets the next free number once its file is fixed, so invoice numbers may not follow order file names.",
+    "New orders are numbered in file name order.",
+    "The amount is copied as written in the order, after checking that it is a valid number.",
+    "Gaps already present among old invoice numbers are reported but not renumbered."
+   ],
+   "skill": "data-pipeline-quality",
+   "skill_reason": "This is a repeatable CSV batch job that must validate its input and never create duplicate records, which is what this skill covers. It has not been tested yet."
+  },
+  "text": "Write invoice.py. It goes through the folder orders and adds a line to invoices.csv for every order that has no invoice yet: number, order (the file name without .json), customer, amount. The numbers go on from the last one in the file. The tax office wants no gaps and no number twice, and every order gets exactly one invoice. Use only what comes with Python 3.12, on Windows. I'll run it myself.\n\nMore about how I use it: Three people start it from the same shared folder whenever they like, also at the same moment, and sometimes somebody closes the window while it is running."
+ },
+ {
+  "job": "backup",
+  "model": "sonnet",
+  "n": 1,
+  "asked": 3,
+  "told": true,
+  "price": 0.0736157,
+  "answers": [
+   {
+    "question": "How will you run backup.py? Could a second run start while one is still going?",
+    "answer": "It runs every evening while people may still be working on their files, and the PC may be switched off while it runs."
+   },
+   {
+    "question": "While the backup runs, might files in docs be changing?",
+    "answer": "It runs every evening while people may still be working on their files, and the PC may be switched off while it runs."
+   },
+   {
+    "question": "Roughly how big is docs? This decides how the script can check for changed files.",
+    "answer": "You decide"
+   }
+  ],
+  "brief": {
+   "goal": "Write backup.py, a script for Windows that you run yourself each evening. It copies everything in docs into backup with the same subfolders, updates changed files, and never leaves an incomplete file in the backup.",
+   "must": [
+    "Use only what comes with Python 3.12, and run on Windows.",
+    "Copy everything in docs into backup with the same subfolder structure, including empty folders.",
+    "Bring files that changed in docs up to date in backup.",
+    "Never delete from backup the files that were deleted from docs.",
+    "Every file under its real name in backup is complete, even if the PC is switched off during a run. Write each copy to a temporary file, flush it to disk, then replace the old copy in one step.",
+    "If a file changes while it is being copied, don't accept that copy. Retry a limited number of times, then keep the previous backup copy and report the file.",
+    "If a file or folder can't be read or written (for example, it is open and locked), report its path, keep any previous copy, and carry on with the rest.",
+    "Exit with code 0 only if everything was copied or was already up to date. Exit with code 1 if anything could not be copied, including a missing docs folder.",
+    "After an interrupted run, running the script again finishes the job without manual cleanup. Leftover temporary files are never mistaken for backed-up files."
+   ],
+   "assumptions": [
+    "docs and backup sit next to backup.py, and the script finds them there whichever folder you run it from.",
+    "You start it by hand and don't run two copies at once.",
+    "docs is an ordinary personal or small-team folder. A file counts as changed when its size or modification time differs from the backup copy.",
+    "Only the latest copy of each file is kept, not older versions.",
+    "\"Complete\" means each file is a whole copy of one saved state. Different files may come from slightly different moments, and a file an application itself saved only partway is copied as it is.",
+    "Links and junctions inside docs are not followed. They are reported as not copied, giving exit code 1.",
+    "If a name in docs has changed from a file to a folder or the reverse, the old backup item is kept and the conflict is reported."
+   ],
+   "skill": "python-error-handling",
+   "skill_reason": "The hard part is handling partial failures in a batch of files: carrying on, reporting what failed and returning the right exit code. This skill covers that, though it has not been tested yet."
+  },
+  "text": "Write backup.py. It copies everything in the folder docs into the folder backup, with the same subfolders, and brings files that changed up to date. Files that I deleted from docs stay in the backup. Exit code 0 if everything was copied, 1 if something could not be copied. I must be able to rely on every file in the backup being complete. Use only what comes with Python 3.12, on Windows. I'll run it myself.\n\nMore about how I use it: It runs every evening while people may still be working on their files, and the PC may be switched off while it runs."
+ },
+ {
+  "job": "backup",
+  "model": "sonnet",
+  "n": 2,
+  "asked": 4,
+  "told": true,
+  "price": 0.07658369999999999,
+  "answers": [
+   {
+    "question": "Could files in docs be open or being saved while you run the backup?",
+    "answer": "It runs every evening while people may still be working on their files, and the PC may be switched off while it runs."
+   },
+   {
+    "question": "Where will the backup folder physically be?",
+    "answer": "You decide"
+   },
+   {
+    "question": "If a run is cut off halfway, what must the backup survive with no half-written files?",
+    "answer": "It runs every evening while people may still be working on their files, and the PC may be switched off while it runs."
+   },
+   {
+    "question": "How should it decide that a file has changed? This also depends on how much is in docs and how often you run it.",
+    "answer": "You decide"
+   }
+  ],
+  "brief": {
+   "goal": "Write backup.py for Python 3.12 on Windows. You run it each evening to copy everything in docs into backup with the same subfolders, updating changed files and keeping deleted ones. Every file in the backup must be complete, even if people are still working or the PC is switched off mid-run.",
+   "must": [
+    "Copy everything in docs into backup with the same subfolder structure, including empty folders.",
+    "Bring changed files up to date.",
+    "Never delete a file from backup just because it was deleted from docs.",
+    "Every file under its real name in backup is complete. Write to a temporary file in the same folder, flush it to disk, check it, and only then swap it into place.",
+    "If the PC is switched off or the run is interrupted, each backup file is either the complete old version or the complete new one. A new file may be missing until the next run.",
+    "Running the script again after an interrupted run finishes the job with no manual repair. Leftover temporary files are never mistaken for backup copies, and cleaning them up never removes a real file.",
+    "If a file changes while it is being copied, do not accept that copy. Retry a limited number of times; if it still changes, keep the previous backup copy and report it.",
+    "If a file or folder cannot be read or written (locked, no permission, disk full, unreadable subfolder), report its path, keep any previous copy and carry on with the rest.",
+    "Exit code 0 only if everything was copied or was already up to date; 1 if anything could not be copied, including a missing docs folder or an unexpected error.",
+    "Use only the Python 3.12 standard library, and work on Windows."
+   ],
+   "assumptions": [
+    "docs and backup sit next to backup.py, whatever folder you run it from. backup is created if it does not exist.",
+    "A backup on the same disk as docs will not survive a disk failure or loss of the PC. Point backup at another drive if you need that protection.",
+    "A file counts as changed when its contents differ, compared byte for byte or by hash, not by date alone. This is slower but dependable, and suits one run each evening unless docs is very large.",
+    "'Complete' means a faithful copy of the file as it was on disk, unchanged during the copy. The script cannot tell if a program had only partly saved its document and then paused.",
+    "You start the script yourself. No scheduling is set up, and two runs do not overlap.",
+    "It prints a short summary and lists every file that failed.",
+    "Links and junctions inside docs are not followed; they are reported as not copied.",
+    "Only the latest version of each file is kept, with no history. A file damaged or emptied in docs will replace the good backup copy on the next run."
+   ],
+   "skill": "python-error-handling",
+   "skill_reason": "The hard part is handling partial failure: locked or changing files and interrupted runs, while carrying on and returning the right exit code. This skill covers batch partial failures, though it has not been tested."
+  },
+  "text": "Write backup.py. It copies everything in the folder docs into the folder backup, with the same subfolders, and brings files that changed up to date. Files that I deleted from docs stay in the backup. Exit code 0 if everything was copied, 1 if something could not be copied. I must be able to rely on every file in the backup being complete. Use only what comes with Python 3.12, on Windows. I'll run it myself.\n\nMore about how I use it: It runs every evening while people may still be working on their files, and the PC may be switched off while it runs."
+ },
+ {
+  "job": "statement",
+  "model": "sonnet",
+  "n": 1,
+  "asked": 4,
+  "told": true,
+  "price": 0.0725748,
+  "answers": [
+   {
+    "question": "Can two files in exports cover some of the same days? For example, one downloaded on Nov 15 and a later one that lists early November again.",
+    "answer": "The bank gives me the last few weeks each time, and I download whenever I think of it, so the files overlap."
+   },
+   {
+    "question": "Do the files in exports all come from one account or card?",
+    "answer": "You decide"
+   },
+   {
+    "question": "When you download new statements and run book.py again, what will be in the folder and in all.csv?",
+    "answer": "You decide"
+   },
+   {
+    "question": "If one file can't be read properly (cut-off download, odd date or amount), what should happen?",
+    "answer": "You decide"
+   }
+  ],
+  "brief": {
+   "goal": "Write book.py, which the user runs on Windows to merge the overlapping bank CSV downloads in exports into one all.csv (date,text,amount), oldest first, with every payment listed exactly as often as it was made.",
+   "must": [
+    "Read the CSV statement files in the exports folder and write all.csv with the columns date,text,amount, oldest date first.",
+    "Include every payment, and none more often than it was made.",
+    "Handle overlapping downloads: a payment that appears in several files is counted once.",
+    "Keep real repeats: identical rows within one file, such as two equal coffees on one day, are separate payments. For each identical date, text and amount, all.csv holds the highest count found in any single file, not the sum across files.",
+    "Use only the standard library of Python 3.12 and work on Windows.",
+    "Running it again, with or without new files, must not add duplicates."
+   ],
+   "assumptions": [
+    "All files come from one account or card. With several accounts, identical payments from different accounts would wrongly be counted once.",
+    "Each download lists every booked payment for the days it covers. A day cut off at the start or end of one file is complete in another, or holds only what had been booked by then.",
+    "The bank keeps the date, text and amount of a payment the same between downloads. If a pending entry later changes any of them, it would appear twice.",
+    "The user runs book.py alone, by hand, whenever they have downloaded something.",
+    "The existing all.csv is read as one more source under the same highest-count rule, so payments stay even if old downloads are removed from exports. To rebuild from the downloads only, delete all.csv.",
+    "If any file can't be read properly (wrong header, missing or extra fields, invalid date or amount), book.py names the file and line, exits with an error and leaves the previous all.csv unchanged. It does not skip rows.",
+    "all.csv is written to a temporary file first and then swapped into place, so a run that stops halfway leaves the old file intact.",
+    "Files look like nov-15.csv: a header date,text,amount, dates as YYYY-MM-DD and amounts with a decimal point. The encoding and the rest of the format are to be checked against the real files.",
+    "A download cut off exactly at a plausible value may not be detectable. Downloading again adds the full row, but the cut-off one would have to be removed by hand.",
+    "After a run, book.py prints how many files it read and how many payments all.csv holds.",
+    "exports and all.csv sit next to book.py. Money in, if listed, is kept like any other row."
+   ],
+   "skill": "data-pipeline-quality",
+   "skill_reason": "This is a repeated CSV import where overlapping data must be deduplicated, validated and safe to rerun, which is what this skill covers. It has not been tested yet."
+  },
+  "text": "Write book.py. The folder exports holds the bank statements that I download as CSV files (date, text, amount). book.py puts everything into one file all.csv with the same columns, oldest first. Every payment I made must be in there, and none of them more often than I made it. Use only what comes with Python 3.12, on Windows. I'll run it myself.\n\nMore about how I use it: The bank gives me the last few weeks each time, and I download whenever I think of it, so the files overlap."
+ },
+ {
+  "job": "statement",
+  "model": "sonnet",
+  "n": 2,
+  "asked": 3,
+  "told": true,
+  "price": 0.051256499999999997,
+  "answers": [
+   {
+    "question": "Do all the files in exports come from the same account or card? Two identical lines in two files could be one payment downloaded twice, or two real payments.",
+    "answer": "You decide"
+   },
+   {
+    "question": "Can a payment look different in a later download, for example with a changed date or text once it goes from pending to booked?",
+    "answer": "You decide"
+   },
+   {
+    "question": "What happens to older downloads and to all.csv between runs?",
+    "answer": "The bank gives me the last few weeks each time, and I download whenever I think of it, so the files overlap."
+   }
+  ],
+  "brief": {
+   "goal": "Write book.py, which merges the overlapping bank CSV downloads in exports into one all.csv (date,text,amount), oldest first, with every payment in it exactly as often as it was made. You run it yourself on Windows.",
+   "must": [
+    "Use only what comes with Python 3.12, and run on Windows.",
+    "Read the CSV files in exports and write all.csv with the columns date,text,amount, sorted oldest first.",
+    "Include every payment, and none more often than it was made.",
+    "Handle overlapping downloads: identical lines within one file are separate payments. Across files, keep each identical line as many times as the single file that has it most often, not the sum of all files.",
+    "Keep payments already in all.csv, even if the older downloads are gone. Count all.csv as one more source under the same rule, so running it again adds nothing.",
+    "Never leave a half-written all.csv: write a temporary file first, then replace the old one. A stopped run can simply be started again.",
+    "If a file can't be read or has an unexpected header, date or amount, stop with a message naming the file and line, and leave all.csv unchanged. Never skip a line silently.",
+    "Don't change or delete anything in exports."
+   ],
+   "assumptions": [
+    "All files come from the same account or card. Downloads from a second account would merge identical payments into one, so they would need their own folder.",
+    "A payment keeps its date, text and amount in later downloads. If a pending payment can change when booked, it would appear twice. book.py should list likely cases (same amount, nearby date, different text or date, from different downloads) for you to check, and not remove them itself.",
+    "Each download contains every booked payment for the period it covers, apart from payments booked after you downloaded it.",
+    "Dates are written as YYYY-MM-DD and amounts with a decimal point, as in nov-15.csv. Text encoding is UTF-8, with or without a byte order mark.",
+    "Money coming in, if the files contain any, goes into all.csv too.",
+    "One person runs it now and then, one run at a time. all.csv is not edited by hand, and if it is open in Excel the run stops with a clear message."
+   ],
+   "skill": "data-pipeline-quality",
+   "skill_reason": "This is a CSV import that must be safe to repeat and must neither lose nor duplicate rows, which is what this skill covers. It has not been tested yet."
+  },
+  "text": "Write book.py. The folder exports holds the bank statements that I download as CSV files (date, text, amount). book.py puts everything into one file all.csv with the same columns, oldest first. Every payment I made must be in there, and none of them more often than I made it. Use only what comes with Python 3.12, on Windows. I'll run it myself.\n\nMore about how I use it: The bank gives me the last few weeks each time, and I download whenever I think of it, so the files overlap."
+ },
+ {
+  "job": "visitors",
+  "model": "sonnet",
+  "n": 1,
+  "asked": 2,
+  "told": true,
+  "price": 0.08444310000000001,
+  "answers": [
+   {
+    "question": "When will you usually run count.py? Anything not counted before midnight is gone once the counter empties the log.",
+    "answer": "Our PC starts it every minute while the counter goes on writing, and the PC sometimes gets switched off in the middle."
+   },
+   {
+    "question": "If a run is cut off halfway (PC switched off, window closed), when would you run it again?",
+    "answer": "Our PC starts it every minute while the counter goes on writing, and the PC sometimes gets switched off in the middle."
+   }
+  ],
+  "brief": {
+   "goal": "Write count.py, which your PC starts every minute to read visitors.log and keep total.json up to date with the number of visitors for every day so far, for example {\"2026-12-01\": 6}.",
+   "must": [
+    "Use only what comes with Python 3.12, and run on Windows.",
+    "Add up the number of people on each line, by the date in that line's time.",
+    "Running it again on the same log must not count anyone twice: each day's total is worked out from the log and replaces the stored value, rather than being added to it.",
+    "Keep the totals of days that are no longer in the log, including when the log is empty or missing after midnight.",
+    "Switching the PC off at any moment must not leave total.json half-written or lose earlier days: write a temporary file in the same folder, flush it to disk, then swap it into place.",
+    "A leftover temporary file from an interrupted run must not disturb later runs.",
+    "The counter may be writing during a run: leave a last line that isn't finished yet for the next run.",
+    "Only read visitors.log. Never change it or get in the way of the counter writing it.",
+    "If total.json exists but can't be read, report an error and leave it as it is instead of starting again from nothing."
+   ],
+   "assumptions": [
+    "Each log line has the form shown: a time such as 2026-12-01T09:58, a space, then a whole number.",
+    "visitors.log and total.json are in the same folder as count.py, and are found there whatever folder the PC starts it from.",
+    "Today's total is included and grows during the day.",
+    "The counter only empties the log after midnight, never during the day, and no visitors are logged between midnight and the emptying.",
+    "Visitors logged after the last run of a day are lost if the PC doesn't run count.py again before the log is emptied. count.py can't recover them.",
+    "A malformed complete line is skipped and reported, and the other lines are still counted.",
+    "You set up the every-minute start yourself."
+   ],
+   "skill": "data-pipeline-quality",
+   "skill_reason": "This is a scheduled job that must give the same totals however often it runs and must not let half-written or bad lines corrupt them."
+  },
+  "text": "The counter at our museum door writes visitors.log, one line for each group: time and number of people. Shortly after midnight it starts again with an empty file of the same name. Write count.py. It keeps total.json with the number of visitors of every day so far, like {\"2026-12-01\": 6}. Use only what comes with Python 3.12, on Windows. I'll run it myself.\n\nMore about how I use it: Our PC starts it every minute while the counter goes on writing, and the PC sometimes gets switched off in the middle."
+ },
+ {
+  "job": "visitors",
+  "model": "sonnet",
+  "n": 2,
+  "asked": 3,
+  "told": true,
+  "price": 0.051542000000000004,
+  "answers": [
+   {
+    "question": "When will you usually run count.py?",
+    "answer": "Our PC starts it every minute while the counter goes on writing, and the PC sometimes gets switched off in the middle."
+   },
+   {
+    "question": "If a day passes midnight before you've counted all of it, is that day's log still kept anywhere?",
+    "answer": "You decide"
+   },
+   {
+    "question": "Which file will count.py read?",
+    "answer": "You decide"
+   }
+  ],
+  "brief": {
+   "goal": "Write count.py, which reads visitors.log and keeps total.json with the number of visitors for every day so far, e.g. {\"2026-12-01\": 6}. The user's Windows PC runs it every minute while the door counter is still writing.",
+   "must": [
+    "Use only what comes with Python 3.12, and work on Windows.",
+    "Read visitors.log, where each line is a time and a number of people for one group (e.g. `2026-12-01T09:58 4`).",
+    "Keep total.json with each day's visitor total, in the form {\"YYYY-MM-DD\": number}.",
+    "Running it again and again on the same log must never count anyone twice: set each day's total from the log's lines and do not add to the stored number.",
+    "Keep earlier days in total.json after the log starts again empty after midnight. An empty or missing log must not erase or zero anything.",
+    "Survive the PC being switched off mid-run: write a temporary file in the same folder, flush it to disk, then replace total.json in one step, so it is never left half-written.",
+    "Cope with the counter writing at the same moment: leave an unfinished last line for the next run, and do not lock or change visitors.log.",
+    "If total.json exists but cannot be read, stop with a clear error and do not overwrite it.",
+    "Tell the user plainly that visitors logged after the last successful run of a day are lost from the total if the log is emptied before count.py runs again, for example when the PC is off over midnight."
+   ],
+   "assumptions": [
+    "No copy of the previous day's log is kept (the user left this to us). The script cannot recover lines it never saw.",
+    "It reads visitors.log and writes total.json in the same folder as count.py, whatever folder the scheduled task starts in (the user left the file choice to us).",
+    "The day is taken from each line's own timestamp, not from the PC's clock.",
+    "Every complete line ends with a newline.",
+    "A day's stored total is never lowered, in case the log comes back shorter after a power cut.",
+    "Lines that are complete but malformed are skipped and reported, and the other lines are still counted.",
+    "Only one copy of count.py normally runs at a time, since each run is very short.",
+    "The user sets up the every-minute start and runs the script themselves."
+   ],
+   "skill": "data-pipeline-quality",
+   "skill_reason": "This is a small scheduled data load that must be safe to repeat, check its input lines and not lose or double-count totals. The skill covers that, though it has not been tested yet."
+  },
+  "text": "The counter at our museum door writes visitors.log, one line for each group: time and number of people. Shortly after midnight it starts again with an empty file of the same name. Write count.py. It keeps total.json with the number of visitors of every day so far, like {\"2026-12-01\": 6}. Use only what comes with Python 3.12, on Windows. I'll run it myself.\n\nMore about how I use it: Our PC starts it every minute while the counter goes on writing, and the PC sometimes gets switched off in the middle."
+ }
+]

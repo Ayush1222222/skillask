@@ -1,0 +1,2913 @@
+[
+ {
+  "n": 0,
+  "want": "error-handling-observability",
+  "kind": "need",
+  "got": [
+   "error-handling-observability"
+  ],
+  "hint": null,
+  "top": [
+   "error-handling-observability",
+   "backend-api-hardening",
+   "caching-strategy",
+   "next-js-connection-draining-in-a-large-monorepo",
+   "mermaid-broken-link-checking-in-an-air-gapped-network"
+  ],
+  "by": "local_hybrid",
+  "ms": 1769.76,
+  "steps": false
+ },
+ {
+  "n": 1,
+  "want": "data-pipeline-quality",
+  "kind": "need",
+  "got": [
+   "data-pipeline-quality"
+  ],
+  "hint": null,
+  "top": [
+   "data-pipeline-quality",
+   "redis-duplicate-image-detection-in-a-regulated-environment",
+   "python-refactoring",
+   "stripe-spreadsheet-model-cleanup-in-an-early-stage-startup",
+   "pandas-model-serving-for-a-public-sector-client"
+  ],
+  "by": "local_hybrid",
+  "ms": 196.63,
+  "steps": false
+ },
+ {
+  "n": 2,
+  "want": null,
+  "kind": "ramble",
+  "got": [],
+  "hint": null,
+  "top": [
+   "landing-copy-deslop",
+   "oracle-expert-for-a-small-team",
+   "odoo-shipping-rate-lookup",
+   "sqlalchemy-expert-after-an-acquisition",
+   "qwik-expert-for-a-platform-team"
+  ],
+  "by": "local_hybrid",
+  "ms": 374.73,
+  "steps": false
+ },
+ {
+  "n": 3,
+  "want": "backend-api-hardening",
+  "kind": "need",
+  "got": [
+   "backend-api-hardening"
+  ],
+  "hint": null,
+  "top": [
+   "backend-api-hardening",
+   "flask-bulk-operation-endpoints-for-a-platform-team",
+   "zod-client-side-route-guards-in-a-classroom-setting",
+   "markdown-issue-triage-automation-in-a-classroom-setting",
+   "bold-full-build"
+  ],
+  "by": "local_hybrid",
+  "ms": 263.15,
+  "steps": false
+ },
+ {
+  "n": 4,
+  "want": null,
+  "kind": "near",
+  "got": [],
+  "hint": null,
+  "top": [
+   "github-actions-ci",
+   "sql-query-optimizer",
+   "github-bot-and-scraper-blocking-in-a-legacy-codebase",
+   "python-async-correctness",
+   "docker-rollback-automation"
+  ],
+  "by": "local_hybrid",
+  "ms": 249.2,
+  "steps": false
+ },
+ {
+  "n": 5,
+  "want": null,
+  "kind": "near",
+  "got": [],
+  "hint": null,
+  "top": [
+   "python-test-author",
+   "pytest-toolkit-in-an-air-gapped-network",
+   "pytest-native-extension-speedups-on-a-tight-budget",
+   "github-actions-ci",
+   "fish-file-synchronisation-for-a-hospital-system"
+  ],
+  "by": "local_hybrid",
+  "ms": 204.15,
+  "steps": false
+ },
+ {
+  "n": 6,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "stripe-spreadsheet-model-cleanup-in-an-early-stage-startup",
+   "data-pipeline-quality",
+   "mongodb-full-text-search-in-a-multi-tenant-product",
+   "sql-data-sharing-with-partners-in-an-early-stage-startup",
+   "mysql-full-text-search-for-a-hospital-system"
+  ],
+  "by": "local_hybrid",
+  "ms": 201.59,
+  "steps": false
+ },
+ {
+  "n": 7,
+  "want": "git-commit-hygiene",
+  "kind": "need",
+  "got": [],
+  "hint": null,
+  "top": [
+   "github-actions-ci",
+   "git-commit-hygiene",
+   "teamcity-merge-queues-for-an-open-source-project",
+   "typescript-worker-threads-for-a-small-team",
+   "caching-strategy"
+  ],
+  "by": "local_hybrid",
+  "ms": 265.26,
+  "steps": false
+ },
+ {
+  "n": 8,
+  "want": null,
+  "kind": "near",
+  "got": [],
+  "hint": null,
+  "top": [
+   "terraform-review",
+   "pinecone-faceted-filtering-in-an-early-stage-startup",
+   "panda-css-design-token-sync-in-an-early-stage-startup",
+   "db-migration-safety",
+   "python-refactoring"
+  ],
+  "by": "local_hybrid",
+  "ms": 190.33,
+  "steps": false
+ },
+ {
+  "n": 9,
+  "want": "bash-script-safety",
+  "kind": "need",
+  "got": [
+   "bash-script-safety"
+  ],
+  "hint": null,
+  "top": [
+   "bash-script-safety",
+   "github-actions-ci",
+   "regex-safety",
+   "bash-review-turnaround-for-a-hospital-system",
+   "cli-tool-design"
+  ],
+  "by": "local_hybrid",
+  "ms": 510.38,
+  "steps": false
+ },
+ {
+  "n": 10,
+  "want": "landing-copy-deslop",
+  "kind": "need",
+  "got": [
+   "landing-copy-deslop"
+  ],
+  "hint": null,
+  "top": [
+   "landing-copy-deslop",
+   "frontend-deslop",
+   "google-cloud-quota-and-limit-tracking-for-a-small-team",
+   "writing-assistant",
+   "bold-full-build"
+  ],
+  "by": "local_hybrid",
+  "ms": 215.46,
+  "steps": false
+ },
+ {
+  "n": 11,
+  "want": "bash-script-safety",
+  "kind": "need",
+  "got": [
+   "bash-script-safety"
+  ],
+  "hint": null,
+  "top": [
+   "bash-script-safety",
+   "bash-review-turnaround-for-a-hospital-system",
+   "jenkins-deployment-approvals-for-an-open-source-project",
+   "powershell-key-bindings",
+   "cli-tool-design"
+  ],
+  "by": "local_hybrid",
+  "ms": 145.47,
+  "steps": false
+ },
+ {
+  "n": 12,
+  "want": "git-commit-hygiene",
+  "kind": "need",
+  "got": [
+   "git-commit-hygiene"
+  ],
+  "hint": null,
+  "top": [
+   "git-commit-hygiene",
+   "markdown-split-testing-for-a-high-traffic-product",
+   "github-actions-ci",
+   "sapling-stale-branch-cleanup-on-a-tight-budget",
+   "git-submodule-replacement"
+  ],
+  "by": "local_hybrid",
+  "ms": 104.89,
+  "steps": false
+ },
+ {
+  "n": 13,
+  "want": "frontend-deslop",
+  "kind": "need",
+  "got": [
+   "frontend-deslop"
+  ],
+  "hint": null,
+  "top": [
+   "frontend-deslop",
+   "bold-full-build",
+   "redis-shipping-rate-lookup",
+   "tailwind-unused-style-removal-for-a-hospital-system",
+   "vue-right-to-left-layouts-in-a-regulated-environment"
+  ],
+  "by": "local_hybrid",
+  "ms": 341.19,
+  "steps": false
+ },
+ {
+  "n": 14,
+  "want": "python-test-author",
+  "kind": "need",
+  "got": [
+   "python-test-author"
+  ],
+  "hint": null,
+  "top": [
+   "python-test-author",
+   "pytest-toolkit-in-an-air-gapped-network",
+   "pytest-native-extension-speedups-on-a-tight-budget",
+   "postgresql-event-replay-in-an-online-shop",
+   "postgresql-vector-similarity-search-on-a-tight-budget"
+  ],
+  "by": "local_hybrid",
+  "ms": 144.35,
+  "steps": false
+ },
+ {
+  "n": 15,
+  "want": null,
+  "kind": "other",
+  "got": [
+   "c-scheduling-algorithms-in-a-multi-tenant-product"
+  ],
+  "hint": null,
+  "top": [
+   "c-scheduling-algorithms-in-a-multi-tenant-product",
+   "python-refactoring",
+   "notion-screenshot-automation-in-an-online-shop",
+   "istio-health-probe-settings-after-an-acquisition",
+   "java-data-structure-choice-in-a-multi-tenant-product"
+  ],
+  "by": "local_hybrid",
+  "ms": 281.17,
+  "steps": false
+ },
+ {
+  "n": 16,
+  "want": null,
+  "kind": "ramble",
+  "got": [],
+  "hint": null,
+  "top": [
+   "sql-server-change-history-tables-in-an-online-shop",
+   "java-state-machine-modelling-in-an-online-shop",
+   "bold-full-build",
+   "landing-copy-deslop",
+   "odoo-shipping-rate-lookup"
+  ],
+  "by": "local_hybrid",
+  "ms": 451.04,
+  "steps": false
+ },
+ {
+  "n": 17,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "python-async-correctness",
+   "pandas-model-serving-for-a-public-sector-client",
+   "html-geographic-heat-maps",
+   "square-tax-calculation-for-a-high-traffic-product",
+   "elasticsearch-time-based-data-retention-in-a-multi-tenant-product"
+  ],
+  "by": "local_hybrid",
+  "ms": 222.75,
+  "steps": false
+ },
+ {
+  "n": 18,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "click-troubleshooter-in-a-large-monorepo",
+   "robot-framework-troubleshooter-for-a-small-team",
+   "backend-work-troubleshooter-for-a-platform-team",
+   "deno-troubleshooter-for-a-public-sector-client",
+   "ratatui-troubleshooter-in-a-multi-tenant-product"
+  ],
+  "by": "local_hybrid",
+  "ms": 299.7,
+  "steps": false
+ },
+ {
+  "n": 19,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "kotlin-push-notifications-during-a-vendor-switch",
+   "looker-year-over-year-comparison-for-a-hospital-system",
+   "landing-copy-deslop",
+   "sentry-alert-fatigue-reduction-for-a-public-sector-client",
+   "react-perf-audit"
+  ],
+  "by": "local_hybrid",
+  "ms": 181.3,
+  "steps": false
+ },
+ {
+  "n": 20,
+  "want": "git-commit-hygiene",
+  "kind": "need",
+  "got": [
+   "git-commit-hygiene"
+  ],
+  "hint": null,
+  "top": [
+   "git-commit-hygiene",
+   "github-actions-ci",
+   "teamcity-merge-queues-for-an-open-source-project",
+   "docker-rollback-automation",
+   "circleci-rollback-automation"
+  ],
+  "by": "local_hybrid",
+  "ms": 114.4,
+  "steps": false
+ },
+ {
+  "n": 21,
+  "want": "python-async-correctness",
+  "kind": "need",
+  "got": [
+   "python-async-correctness"
+  ],
+  "hint": null,
+  "top": [
+   "python-async-correctness",
+   "openapi-background-location-in-a-classroom-setting",
+   "nushell-colour-and-theme-setup-across-several-regions",
+   "typescript-worker-threads-for-a-small-team",
+   "swiftui-biometric-unlock-in-an-early-stage-startup"
+  ],
+  "by": "local_hybrid",
+  "ms": 140.78,
+  "steps": false
+ },
+ {
+  "n": 22,
+  "want": "terraform-review",
+  "kind": "need",
+  "got": [
+   "terraform-review",
+   "backend-api-hardening"
+  ],
+  "hint": null,
+  "top": [
+   "terraform-review",
+   "backend-api-hardening",
+   "s3-vulnerability-disclosure-policy-on-a-tight-budget",
+   "db-migration-safety",
+   "dynamodb-change-history-tables-for-a-platform-team"
+  ],
+  "by": "local_hybrid",
+  "ms": 492.5,
+  "steps": false
+ },
+ {
+  "n": 23,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "sentry-alert-fatigue-reduction-for-a-public-sector-client",
+   "python-audio-normalisation-for-an-open-source-project",
+   "github-scheduled-reminders-for-embedded-devices",
+   "emotion-print-stylesheets-for-a-high-traffic-product",
+   "lit-drag-and-drop-ordering-in-an-early-stage-startup"
+  ],
+  "by": "local_hybrid",
+  "ms": 154.56,
+  "steps": false
+ },
+ {
+  "n": 24,
+  "want": "data-pipeline-quality",
+  "kind": "need",
+  "got": [
+   "data-pipeline-quality"
+  ],
+  "hint": null,
+  "top": [
+   "data-pipeline-quality",
+   "postgresql-event-replay-in-an-online-shop",
+   "postgresql-vector-similarity-search-on-a-tight-budget",
+   "regex-safety",
+   "backend-api-hardening"
+  ],
+  "by": "local_hybrid",
+  "ms": 317.56,
+  "steps": false
+ },
+ {
+  "n": 25,
+  "want": "landing-copy-deslop",
+  "kind": "need",
+  "got": [
+   "frontend-deslop"
+  ],
+  "hint": null,
+  "top": [
+   "frontend-deslop",
+   "landing-copy-deslop",
+   "bold-full-build",
+   "vue-micro-frontend-composition-for-embedded-devices",
+   "material-ui-icon-sprite-systems-in-an-early-stage-startup"
+  ],
+  "by": "local_hybrid",
+  "ms": 143.05,
+  "steps": false
+ },
+ {
+  "n": 26,
+  "want": "regex-safety",
+  "kind": "need",
+  "got": [
+   "regex-safety"
+  ],
+  "hint": null,
+  "top": [
+   "regex-safety",
+   "sentry-alert-fatigue-reduction-for-a-public-sector-client",
+   "data-pipeline-quality",
+   "error-handling-observability",
+   "terraform-review"
+  ],
+  "by": "local_hybrid",
+  "ms": 176.55,
+  "steps": false
+ },
+ {
+  "n": 27,
+  "want": null,
+  "kind": "near",
+  "got": [
+   "terraform-documentation-versioning-across-several-regions",
+   "terraform-review"
+  ],
+  "hint": null,
+  "top": [
+   "terraform-documentation-versioning-across-several-regions",
+   "terraform-review",
+   "next-js-print-ready-reports-in-a-legacy-codebase",
+   "technical-docs-writer",
+   "cli-tool-design"
+  ],
+  "by": "local_hybrid",
+  "ms": 192.1,
+  "steps": false
+ },
+ {
+  "n": 28,
+  "want": "technical-docs-writer",
+  "kind": "need",
+  "got": [
+   "technical-docs-writer"
+  ],
+  "hint": null,
+  "top": [
+   "technical-docs-writer",
+   "terraform-documentation-versioning-across-several-regions",
+   "gitbook-glossary-building-on-a-tight-budget",
+   "general-asciidoc-assistant-in-a-large-monorepo",
+   "bold-full-build"
+  ],
+  "by": "local_hybrid",
+  "ms": 276.27,
+  "steps": false
+ },
+ {
+  "n": 29,
+  "want": "dockerfile-hardening",
+  "kind": "need",
+  "got": [
+   "dockerfile-hardening"
+  ],
+  "hint": null,
+  "top": [
+   "dockerfile-hardening",
+   "docker-marker-and-tag-governance-in-an-online-shop",
+   "docker-rollback-automation",
+   "docker-compose-helper",
+   "docker-dns-cutover-in-an-air-gapped-network"
+  ],
+  "by": "local_hybrid",
+  "ms": 107.9,
+  "steps": false
+ },
+ {
+  "n": 30,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "stripe-social-media-scheduling-in-a-large-monorepo",
+   "python-statistical-significance-for-a-platform-team",
+   "hubspot-social-media-scheduling-in-an-early-stage-startup",
+   "postgresql-vector-similarity-search-on-a-tight-budget",
+   "docker-vector-similarity-search"
+  ],
+  "by": "local_hybrid",
+  "ms": 114.93,
+  "steps": false
+ },
+ {
+  "n": 31,
+  "want": "backend-api-hardening",
+  "kind": "need",
+  "got": [
+   "backend-api-hardening"
+  ],
+  "hint": null,
+  "top": [
+   "backend-api-hardening",
+   "express-stream-processing-in-a-multi-tenant-product",
+   "express-module-format-interop-for-a-platform-team",
+   "express-scheduling-algorithms-in-a-regulated-environment",
+   "python-api-versioning-in-a-large-monorepo"
+  ],
+  "by": "local_hybrid",
+  "ms": 139.78,
+  "steps": false
+ },
+ {
+  "n": 32,
+  "want": null,
+  "kind": "near",
+  "got": [
+   "python-language-version-adoption-in-a-legacy-codebase",
+   "python-api-versioning-in-a-large-monorepo"
+  ],
+  "hint": null,
+  "top": [
+   "python-language-version-adoption-in-a-legacy-codebase",
+   "python-api-versioning-in-a-large-monorepo",
+   "python-audio-normalisation-for-an-open-source-project",
+   "python-refactoring",
+   "github-actions-ci"
+  ],
+  "by": "local_hybrid",
+  "ms": 142.08,
+  "steps": false
+ },
+ {
+  "n": 33,
+  "want": "db-migration-safety",
+  "kind": "need",
+  "got": [],
+  "hint": null,
+  "top": [
+   "db-migration-safety",
+   "sql-server-change-history-tables-in-an-online-shop",
+   "dynamodb-change-history-tables-for-a-platform-team",
+   "sql-data-sharing-with-partners-in-an-early-stage-startup",
+   "mailchimp-email-newsletter-planning-for-a-platform-team"
+  ],
+  "by": "local_hybrid",
+  "ms": 129.74,
+  "steps": false
+ },
+ {
+  "n": 34,
+  "want": null,
+  "kind": "near",
+  "got": [],
+  "hint": null,
+  "top": [
+   "java-data-structure-choice-in-a-multi-tenant-product",
+   "python-order-state-modelling",
+   "python-algorithm-choice-for-an-open-source-project",
+   "gitbook-glossary-building-on-a-tight-budget",
+   "looker-year-over-year-comparison-for-a-hospital-system"
+  ],
+  "by": "local_hybrid",
+  "ms": 104.53,
+  "steps": false
+ },
+ {
+  "n": 35,
+  "want": null,
+  "kind": "near",
+  "got": [
+   "nginx-status-page-updates-in-a-classroom-setting"
+  ],
+  "hint": null,
+  "top": [
+   "nginx-status-page-updates-in-a-classroom-setting",
+   "nginx-uptime-checks",
+   "error-handling-observability",
+   "go-log-file-viewing-in-a-multi-tenant-product",
+   "vim-log-file-viewing-for-a-public-sector-client"
+  ],
+  "by": "local_hybrid",
+  "ms": 133.05,
+  "steps": false
+ },
+ {
+  "n": 36,
+  "want": "backend-api-hardening",
+  "kind": "need",
+  "got": [
+   "backend-api-hardening",
+   "express-stream-processing-in-a-multi-tenant-product"
+  ],
+  "hint": null,
+  "top": [
+   "backend-api-hardening",
+   "express-stream-processing-in-a-multi-tenant-product",
+   "express-module-format-interop-for-a-platform-team",
+   "express-scheduling-algorithms-in-a-regulated-environment",
+   "github-actions-ci"
+  ],
+  "by": "local_hybrid",
+  "ms": 181.22,
+  "steps": false
+ },
+ {
+  "n": 37,
+  "want": "data-pipeline-quality",
+  "kind": "need",
+  "got": [],
+  "hint": null,
+  "top": [
+   "data-pipeline-quality",
+   "python-async-correctness",
+   "error-handling-observability",
+   "react-perf-audit",
+   "sql-query-optimizer"
+  ],
+  "by": "local_hybrid",
+  "ms": 121.02,
+  "steps": false
+ },
+ {
+  "n": 38,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "webpack-date-library-replacement-in-a-classroom-setting",
+   "asp-net-core-file-download-streaming-for-a-small-team",
+   "square-invoice-numbering-in-a-regulated-environment",
+   "go-invoice-numbering-in-an-early-stage-startup",
+   "github-redirect-mapping-in-a-large-monorepo"
+  ],
+  "by": "local_hybrid",
+  "ms": 128.56,
+  "steps": false
+ },
+ {
+  "n": 39,
+  "want": "db-migration-safety",
+  "kind": "need",
+  "got": [
+   "db-migration-safety"
+  ],
+  "hint": null,
+  "top": [
+   "db-migration-safety",
+   "sql-query-optimizer",
+   "postgresql-vector-similarity-search-on-a-tight-budget",
+   "fastapi-workflow-orchestration-for-a-platform-team",
+   "celery-outbox-publishing-during-a-vendor-switch"
+  ],
+  "by": "local_hybrid",
+  "ms": 313.27,
+  "steps": false
+ },
+ {
+  "n": 40,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "sidekiq-priority-queues-in-an-agency-setting",
+   "python-audio-normalisation-for-an-open-source-project",
+   "next-js-connection-draining-in-a-large-monorepo",
+   "backend-api-hardening",
+   "flink-sampling-for-analysis"
+  ],
+  "by": "local_hybrid",
+  "ms": 133.26,
+  "steps": false
+ },
+ {
+  "n": 41,
+  "want": "terraform-review",
+  "kind": "need",
+  "got": [
+   "terraform-review"
+  ],
+  "hint": null,
+  "top": [
+   "terraform-review",
+   "terraform-documentation-versioning-across-several-regions",
+   "s3-vulnerability-disclosure-policy-on-a-tight-budget",
+   "kubernetes-autoscaling-policies-for-a-public-sector-client",
+   "grpc-nullable-field-policy-for-a-platform-team"
+  ],
+  "by": "local_hybrid",
+  "ms": 135.03,
+  "steps": false
+ },
+ {
+  "n": 42,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "postgresql-subscription-plan-changes-in-an-agency-setting",
+   "github-security-incident-response",
+   "python-language-version-adoption-in-a-legacy-codebase",
+   "python-api-versioning-in-a-large-monorepo",
+   "emacs-path-and-version-switching"
+  ],
+  "by": "local_hybrid",
+  "ms": 125.17,
+  "steps": false
+ },
+ {
+  "n": 43,
+  "want": "python-async-correctness",
+  "kind": "need",
+  "got": [],
+  "hint": null,
+  "top": [
+   "python-async-correctness",
+   "flask-bulk-operation-endpoints-for-a-platform-team",
+   "typescript-worker-threads-for-a-small-team",
+   "react-perf-audit",
+   "google-cloud-quota-and-limit-tracking-for-a-small-team"
+  ],
+  "by": "local_hybrid",
+  "ms": 104.78,
+  "steps": false
+ },
+ {
+  "n": 44,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "python-usage-telemetry-with-consent-on-a-tight-budget",
+   "docker-compose-helper",
+   "turborepo-helper-for-a-platform-team",
+   "vitest-helper-in-a-multi-tenant-product",
+   "landing-copy-deslop"
+  ],
+  "by": "local_hybrid",
+  "ms": 170.78,
+  "steps": false
+ },
+ {
+  "n": 45,
+  "want": "accessibility-audit",
+  "kind": "need",
+  "got": [
+   "accessibility-audit"
+  ],
+  "hint": null,
+  "top": [
+   "accessibility-audit",
+   "frontend-deslop",
+   "material-ui-icon-sprite-systems-in-an-early-stage-startup",
+   "bold-full-build",
+   "vue-right-to-left-layouts-in-a-regulated-environment"
+  ],
+  "by": "local_hybrid",
+  "ms": 159.22,
+  "steps": false
+ },
+ {
+  "n": 46,
+  "want": "cli-tool-design",
+  "kind": "need",
+  "got": [
+   "cli-tool-design"
+  ],
+  "hint": null,
+  "top": [
+   "cli-tool-design",
+   "lit-feature-flag-rollout-for-embedded-devices",
+   "regex-safety",
+   "metabase-event-naming-plans",
+   "bash-script-safety"
+  ],
+  "by": "local_hybrid",
+  "ms": 155.74,
+  "steps": false
+ },
+ {
+  "n": 47,
+  "want": null,
+  "kind": "near",
+  "got": [
+   "dockerfile-hardening"
+  ],
+  "hint": null,
+  "top": [
+   "dockerfile-hardening",
+   "api-helper",
+   "docker-dns-cutover-in-an-air-gapped-network",
+   "openapi-plugin-architecture-during-a-vendor-switch",
+   "python-api-versioning-in-a-large-monorepo"
+  ],
+  "by": "local_hybrid",
+  "ms": 160.06,
+  "steps": false
+ },
+ {
+  "n": 48,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "ruby-on-rails-request-localisation-for-a-hospital-system",
+   "mysql-full-text-search-for-a-hospital-system",
+   "landing-copy-deslop",
+   "svelte-translation-loading-after-an-acquisition",
+   "postgresql-vector-similarity-search-on-a-tight-budget"
+  ],
+  "by": "local_hybrid",
+  "ms": 240.21,
+  "steps": false
+ },
+ {
+  "n": 49,
+  "want": null,
+  "kind": "near",
+  "got": [],
+  "hint": null,
+  "top": [
+   "technical-docs-writer",
+   "emacs-path-and-version-switching",
+   "pytorch-distributed-training-in-a-classroom-setting",
+   "fish-file-synchronisation-for-a-hospital-system",
+   "java-state-machine-modelling-in-an-online-shop"
+  ],
+  "by": "local_hybrid",
+  "ms": 132.37,
+  "steps": false
+ },
+ {
+  "n": 50,
+  "want": "python-refactoring",
+  "kind": "need",
+  "got": [
+   "python-refactoring"
+  ],
+  "hint": null,
+  "top": [
+   "python-refactoring",
+   "python-test-author",
+   "python-async-correctness",
+   "python-helper",
+   "markdown-split-testing-for-a-high-traffic-product"
+  ],
+  "by": "local_hybrid",
+  "ms": 260.59,
+  "steps": false
+ },
+ {
+  "n": 51,
+  "want": null,
+  "kind": "ramble",
+  "got": [],
+  "hint": null,
+  "top": [
+   "elastic-continuous-profiling-for-a-small-team",
+   "css-helper",
+   "writing-assistant",
+   "database-helper",
+   "sql-query-optimizer"
+  ],
+  "by": "local_hybrid",
+  "ms": 387.59,
+  "steps": false
+ },
+ {
+  "n": 52,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "javascript-multi-step-form-state",
+   "terraform-review",
+   "go-private-registry-mirrors-on-a-tight-budget",
+   "pagerduty-service-level-objectives-after-an-acquisition",
+   "fastapi-workflow-orchestration-for-a-platform-team"
+  ],
+  "by": "local_hybrid",
+  "ms": 292.96,
+  "steps": false
+ },
+ {
+  "n": 53,
+  "want": null,
+  "kind": "near",
+  "got": [
+   "typescript-strictness"
+  ],
+  "hint": null,
+  "top": [
+   "typescript-strictness",
+   "typescript-workspace-dependencies-in-an-early-stage-startup",
+   "mongodb-full-text-search-in-a-multi-tenant-product",
+   "typescript-typo-tolerance-in-a-legacy-codebase",
+   "typescript-build-reproducibility-after-an-acquisition"
+  ],
+  "by": "local_hybrid",
+  "ms": 127.77,
+  "steps": false
+ },
+ {
+  "n": 54,
+  "want": "python-refactoring",
+  "kind": "need",
+  "got": [
+   "python-refactoring"
+  ],
+  "hint": null,
+  "top": [
+   "python-refactoring",
+   "python-stale-branch-cleanup-for-a-small-team",
+   "typescript-strictness",
+   "stripe-spreadsheet-model-cleanup-in-an-early-stage-startup",
+   "redis-duplicate-image-detection-in-a-regulated-environment"
+  ],
+  "by": "local_hybrid",
+  "ms": 125.74,
+  "steps": false
+ },
+ {
+  "n": 55,
+  "want": "technical-docs-writer",
+  "kind": "need",
+  "got": [
+   "api-helper"
+  ],
+  "hint": null,
+  "top": [
+   "api-helper",
+   "backend-api-hardening",
+   "technical-docs-writer",
+   "fastapi-workflow-orchestration-for-a-platform-team",
+   "flask-bulk-operation-endpoints-for-a-platform-team"
+  ],
+  "by": "local_hybrid",
+  "ms": 129.14,
+  "steps": false
+ },
+ {
+  "n": 56,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "python-threat-modelling-during-a-vendor-switch",
+   "python-helper",
+   "emacs-path-and-version-switching",
+   "fastapi-virtual-environment-setup-across-several-regions",
+   "python-audio-normalisation-for-an-open-source-project"
+  ],
+  "by": "local_hybrid",
+  "ms": 223.71,
+  "steps": false
+ },
+ {
+  "n": 57,
+  "want": null,
+  "kind": "ramble",
+  "got": [
+   "technical-docs-writer"
+  ],
+  "hint": null,
+  "top": [
+   "technical-docs-writer",
+   "writing-assistant",
+   "clickhouse-relationship-traversal-in-a-classroom-setting",
+   "typesense-relationship-traversal-in-an-air-gapped-network",
+   "project-helper"
+  ],
+  "by": "local_hybrid",
+  "ms": 407.01,
+  "steps": false
+ },
+ {
+  "n": 58,
+  "want": "regex-safety",
+  "kind": "need",
+  "got": [
+   "regex-safety"
+  ],
+  "hint": null,
+  "top": [
+   "regex-safety",
+   "mailchimp-email-newsletter-planning-for-a-platform-team",
+   "next-js-cancellation-flow-design-for-a-hospital-system",
+   "sql-data-sharing-with-partners-in-an-early-stage-startup",
+   "data-pipeline-quality"
+  ],
+  "by": "local_hybrid",
+  "ms": 181.51,
+  "steps": false
+ },
+ {
+  "n": 59,
+  "want": "caching-strategy",
+  "kind": "need",
+  "got": [
+   "caching-strategy",
+   "backend-api-hardening"
+  ],
+  "hint": null,
+  "top": [
+   "caching-strategy",
+   "backend-api-hardening",
+   "api-helper",
+   "dockerfile-hardening",
+   "github-actions-ci"
+  ],
+  "by": "local_hybrid",
+  "ms": 166.36,
+  "steps": false
+ },
+ {
+  "n": 60,
+  "want": "react-perf-audit",
+  "kind": "need",
+  "got": [
+   "react-perf-audit"
+  ],
+  "hint": null,
+  "top": [
+   "react-perf-audit",
+   "next-js-connection-draining-in-a-large-monorepo",
+   "react-geographic-sales-reports",
+   "redis-replica-lag-for-a-public-sector-client",
+   "next-js-drag-and-drop-ordering-in-a-legacy-codebase"
+  ],
+  "by": "local_hybrid",
+  "ms": 182.51,
+  "steps": false
+ },
+ {
+  "n": 61,
+  "want": "landing-copy-deslop",
+  "kind": "need",
+  "got": [
+   "landing-copy-deslop"
+  ],
+  "hint": null,
+  "top": [
+   "landing-copy-deslop",
+   "bold-full-build",
+   "kafka-workflow-orchestration-for-a-hospital-system",
+   "fastapi-workflow-orchestration-for-a-platform-team",
+   "terraform-documentation-versioning-across-several-regions"
+  ],
+  "by": "local_hybrid",
+  "ms": 436.17,
+  "steps": false
+ },
+ {
+  "n": 62,
+  "want": "db-migration-safety",
+  "kind": "need",
+  "got": [
+   "db-migration-safety"
+  ],
+  "hint": null,
+  "top": [
+   "db-migration-safety",
+   "mysql-full-text-search-for-a-hospital-system",
+   "sql-query-optimizer",
+   "sql-server-change-history-tables-in-an-online-shop",
+   "sql-dataset-cataloguing"
+  ],
+  "by": "local_hybrid",
+  "ms": 186.23,
+  "steps": false
+ },
+ {
+  "n": 63,
+  "want": "caching-strategy",
+  "kind": "need",
+  "got": [
+   "caching-strategy"
+  ],
+  "hint": null,
+  "top": [
+   "caching-strategy",
+   "datadog-dashboard-sprawl",
+   "github-actions-ci",
+   "dockerfile-hardening",
+   "accessibility-audit"
+  ],
+  "by": "local_hybrid",
+  "ms": 97.44,
+  "steps": false
+ },
+ {
+  "n": 64,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "python-interoperability-with-native-code-after-an-acquisition",
+   "sql-third-party-library-evaluation-in-a-regulated-environment",
+   "python-statistical-significance-for-a-platform-team",
+   "notion-knowledge-base-cleanup",
+   "accessibility-audit"
+  ],
+  "by": "local_hybrid",
+  "ms": 144.47,
+  "steps": false
+ },
+ {
+  "n": 65,
+  "want": "bash-script-safety",
+  "kind": "need",
+  "got": [
+   "bash-script-safety"
+  ],
+  "hint": null,
+  "top": [
+   "bash-script-safety",
+   "landing-copy-deslop",
+   "github-actions-ci",
+   "python-refactoring",
+   "bigquery-troubleshooter-for-an-open-source-project"
+  ],
+  "by": "local_hybrid",
+  "ms": 334.02,
+  "steps": false
+ },
+ {
+  "n": 66,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "accessibility-audit",
+   "github-security-incident-response",
+   "frontend-deslop",
+   "mermaid-broken-link-checking-in-an-air-gapped-network",
+   "lit-drag-and-drop-ordering-in-an-early-stage-startup"
+  ],
+  "by": "local_hybrid",
+  "ms": 236.73,
+  "steps": false
+ },
+ {
+  "n": 67,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "github-scheduled-reminders-for-embedded-devices",
+   "starlight-support-macro-writing-for-a-platform-team",
+   "opencv-page-capture-in-an-air-gapped-network",
+   "s3-serverless-cold-starts-for-a-hospital-system",
+   "notion-knowledge-base-cleanup"
+  ],
+  "by": "local_hybrid",
+  "ms": 196.8,
+  "steps": false
+ },
+ {
+  "n": 68,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "landing-copy-deslop",
+   "github-rolling-release-strategy",
+   "mariadb-seed-data-for-development-in-an-air-gapped-network",
+   "sql-query-optimizer",
+   "docker-storage-lifecycle-rules-in-a-classroom-setting"
+  ],
+  "by": "local_hybrid",
+  "ms": 307.17,
+  "steps": false
+ },
+ {
+  "n": 69,
+  "want": null,
+  "kind": "near",
+  "got": [
+   "git-template-repositories-for-embedded-devices"
+  ],
+  "hint": null,
+  "top": [
+   "git-template-repositories-for-embedded-devices",
+   "git-submodule-replacement",
+   "gitbook-glossary-building-on-a-tight-budget",
+   "git-commit-hygiene",
+   "gitlab-package-publishing"
+  ],
+  "by": "local_hybrid",
+  "ms": 210.67,
+  "steps": false
+ },
+ {
+  "n": 70,
+  "want": "accessibility-audit",
+  "kind": "need",
+  "got": [
+   "accessibility-audit"
+  ],
+  "hint": null,
+  "top": [
+   "accessibility-audit",
+   "react-perf-audit",
+   "vue-right-to-left-layouts-in-a-regulated-environment",
+   "vue-micro-frontend-composition-for-embedded-devices",
+   "redis-payment-event-handling-during-a-vendor-switch"
+  ],
+  "by": "local_hybrid",
+  "ms": 128.54,
+  "steps": false
+ },
+ {
+  "n": 71,
+  "want": "error-handling-observability",
+  "kind": "need",
+  "got": [
+   "error-handling-observability"
+  ],
+  "hint": null,
+  "top": [
+   "error-handling-observability",
+   "mermaid-broken-link-checking-in-an-air-gapped-network",
+   "python-async-correctness",
+   "deno-troubleshooter-in-a-regulated-environment",
+   "robot-framework-troubleshooter-for-a-small-team"
+  ],
+  "by": "local_hybrid",
+  "ms": 147.89,
+  "steps": false
+ },
+ {
+  "n": 72,
+  "want": null,
+  "kind": "ramble",
+  "got": [],
+  "hint": null,
+  "top": [
+   "landing-copy-deslop",
+   "stripe-message-ordering-for-a-public-sector-client",
+   "mongodb-full-text-search-in-a-multi-tenant-product",
+   "git-commit-hygiene",
+   "data-pipeline-quality"
+  ],
+  "by": "local_hybrid",
+  "ms": 381.28,
+  "steps": false
+ },
+ {
+  "n": 73,
+  "want": null,
+  "kind": "ramble",
+  "got": [],
+  "hint": null,
+  "top": [
+   "sql-data-sharing-with-partners-in-an-early-stage-startup",
+   "go-invoice-numbering-in-an-early-stage-startup",
+   "bold-full-build",
+   "stripe-inventory-reservation-after-an-acquisition",
+   "database-helper"
+  ],
+  "by": "local_hybrid",
+  "ms": 357.55,
+  "steps": false
+ },
+ {
+  "n": 74,
+  "want": null,
+  "kind": "ramble",
+  "got": [],
+  "hint": null,
+  "top": [
+   "go-private-registry-mirrors-on-a-tight-budget",
+   "kotlin-camera-capture-for-a-high-traffic-product",
+   "python-audio-normalisation-for-an-open-source-project",
+   "docker-subtitle-generation",
+   "turborepo-helper-for-a-platform-team"
+  ],
+  "by": "local_hybrid",
+  "ms": 319.15,
+  "steps": false
+ },
+ {
+  "n": 75,
+  "want": null,
+  "kind": "ramble",
+  "got": [],
+  "hint": null,
+  "top": [
+   "mongodb-full-text-search-in-a-multi-tenant-product",
+   "database-helper",
+   "landing-copy-deslop",
+   "bold-full-build",
+   "git-commit-hygiene"
+  ],
+  "by": "local_hybrid",
+  "ms": 383.68,
+  "steps": false
+ },
+ {
+  "n": 76,
+  "want": "caching-strategy",
+  "kind": "need",
+  "got": [
+   "caching-strategy",
+   "redis-geospatial-queries"
+  ],
+  "hint": null,
+  "top": [
+   "caching-strategy",
+   "redis-geospatial-queries",
+   "redis-replica-lag-for-a-public-sector-client",
+   "redis-payment-event-handling-during-a-vendor-switch",
+   "redis-shipping-rate-lookup"
+  ],
+  "by": "local_hybrid",
+  "ms": 293.88,
+  "steps": false
+ },
+ {
+  "n": 77,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "backend-api-hardening",
+   "oracle-point-in-time-recovery",
+   "jenkins-deployment-approvals-for-an-open-source-project",
+   "markdown-split-testing-for-a-high-traffic-product",
+   "hugging-face-model-explanation-in-an-early-stage-startup"
+  ],
+  "by": "local_hybrid",
+  "ms": 150.86,
+  "steps": false
+ },
+ {
+  "n": 78,
+  "want": "bash-script-safety",
+  "kind": "need",
+  "got": [
+   "bash-script-safety"
+  ],
+  "hint": null,
+  "top": [
+   "bash-script-safety",
+   "bash-review-turnaround-for-a-hospital-system",
+   "tailwind-unused-style-removal-for-a-hospital-system",
+   "fish-file-synchronisation-for-a-hospital-system",
+   "vite-unused-style-removal-in-a-large-monorepo"
+  ],
+  "by": "local_hybrid",
+  "ms": 213.31,
+  "steps": false
+ },
+ {
+  "n": 79,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "data-pipeline-quality",
+   "nginx-upload-size-settings-during-a-vendor-switch",
+   "typescript-worker-threads-for-a-small-team",
+   "general-solidjs-assistant",
+   "stripe-self-service-reporting-after-an-acquisition"
+  ],
+  "by": "local_hybrid",
+  "ms": 179.89,
+  "steps": false
+ },
+ {
+  "n": 80,
+  "want": "terraform-review",
+  "kind": "need",
+  "got": [],
+  "hint": null,
+  "top": [
+   "s3-vulnerability-disclosure-policy-on-a-tight-budget",
+   "terraform-review",
+   "s3-serverless-cold-starts-for-a-hospital-system",
+   "protocol-buffers-nullable-field-policy",
+   "fastapi-retrieval-for-chatbots-in-a-legacy-codebase"
+  ],
+  "by": "local_hybrid",
+  "ms": 264.33,
+  "steps": false
+ },
+ {
+  "n": 81,
+  "want": null,
+  "kind": "ramble",
+  "got": [],
+  "hint": null,
+  "top": [
+   "api-helper",
+   "hugging-face-model-explanation-in-an-early-stage-startup",
+   "technical-docs-writer",
+   "fastapi-retrieval-for-chatbots-in-a-legacy-codebase",
+   "stripe-inventory-reservation-after-an-acquisition"
+  ],
+  "by": "local_hybrid",
+  "ms": 742.6,
+  "steps": false
+ },
+ {
+  "n": 82,
+  "want": "caching-strategy",
+  "kind": "need",
+  "got": [],
+  "hint": null,
+  "top": [
+   "redis-shipping-rate-lookup",
+   "odoo-shipping-rate-lookup",
+   "cloudformation-infrastructure-cost-estimates-for-embedded-devices",
+   "sql-server-change-history-tables-in-an-online-shop",
+   "python-uptime-checks"
+  ],
+  "by": "local_hybrid",
+  "ms": 696.66,
+  "steps": false
+ },
+ {
+  "n": 83,
+  "want": "technical-docs-writer",
+  "kind": "need",
+  "got": [
+   "technical-docs-writer"
+  ],
+  "hint": null,
+  "top": [
+   "technical-docs-writer",
+   "openapi-plugin-architecture-during-a-vendor-switch",
+   "python-async-correctness",
+   "python-api-versioning-in-a-large-monorepo",
+   "fastapi-workflow-orchestration-for-a-platform-team"
+  ],
+  "by": "local_hybrid",
+  "ms": 670.81,
+  "steps": false
+ },
+ {
+  "n": 84,
+  "want": "sql-query-optimizer",
+  "kind": "need",
+  "got": [
+   "sql-query-optimizer"
+  ],
+  "hint": null,
+  "top": [
+   "sql-query-optimizer",
+   "redis-replica-lag-for-a-public-sector-client",
+   "docker-marker-and-tag-governance-in-an-online-shop",
+   "redis-geospatial-queries",
+   "bigquery-troubleshooter-for-an-open-source-project"
+  ],
+  "by": "local_hybrid",
+  "ms": 226.83,
+  "steps": false
+ },
+ {
+  "n": 85,
+  "want": "cli-tool-design",
+  "kind": "need",
+  "got": [
+   "cli-tool-design",
+   "error-handling-observability"
+  ],
+  "hint": null,
+  "top": [
+   "cli-tool-design",
+   "error-handling-observability",
+   "fish-file-synchronisation-for-a-hospital-system",
+   "bash-script-safety",
+   "technical-docs-writer"
+  ],
+  "by": "local_hybrid",
+  "ms": 571.99,
+  "steps": false
+ },
+ {
+  "n": 86,
+  "want": "typescript-strictness",
+  "kind": "need",
+  "got": [
+   "typescript-strictness"
+  ],
+  "hint": null,
+  "top": [
+   "typescript-strictness",
+   "typescript-typo-tolerance-in-a-legacy-codebase",
+   "typescript-search-and-filter-parameters-for-a-public-sector-client",
+   "typescript-build-reproducibility-after-an-acquisition",
+   "typescript-package-publishing-in-a-large-monorepo"
+  ],
+  "by": "local_hybrid",
+  "ms": 278.26,
+  "steps": false
+ },
+ {
+  "n": 87,
+  "want": "accessibility-audit",
+  "kind": "need",
+  "got": [],
+  "hint": null,
+  "top": [
+   "accessibility-audit",
+   "sidekiq-priority-queues-in-an-agency-setting",
+   "next-js-chart-tooltips-on-a-tight-budget",
+   "frontend-deslop",
+   "datadog-dashboard-sprawl"
+  ],
+  "by": "local_hybrid",
+  "ms": 462.19,
+  "steps": false
+ },
+ {
+  "n": 88,
+  "want": null,
+  "kind": "ramble",
+  "got": [
+   "docker-marker-and-tag-governance-in-an-online-shop",
+   "dockerfile-hardening"
+  ],
+  "hint": null,
+  "top": [
+   "docker-marker-and-tag-governance-in-an-online-shop",
+   "dockerfile-hardening",
+   "docker-rollback-automation",
+   "docker-compose-helper",
+   "homebrew-binary-signing"
+  ],
+  "by": "local_hybrid",
+  "ms": 680.2,
+  "steps": false
+ },
+ {
+  "n": 89,
+  "want": "python-async-correctness",
+  "kind": "need",
+  "got": [
+   "python-async-correctness"
+  ],
+  "hint": null,
+  "top": [
+   "python-async-correctness",
+   "python-stale-branch-cleanup-for-a-small-team",
+   "typescript-worker-threads-for-a-small-team",
+   "stripe-spreadsheet-model-cleanup-in-an-early-stage-startup",
+   "mariadb-seed-data-for-development-in-an-air-gapped-network"
+  ],
+  "by": "local_hybrid",
+  "ms": 329.05,
+  "steps": false
+ },
+ {
+  "n": 90,
+  "want": "python-refactoring",
+  "kind": "need",
+  "got": [
+   "python-refactoring",
+   "python-test-author"
+  ],
+  "hint": null,
+  "top": [
+   "python-refactoring",
+   "python-test-author",
+   "python-helper",
+   "go-manual-test-plans",
+   "python-algorithm-choice-for-an-open-source-project"
+  ],
+  "by": "local_hybrid",
+  "ms": 490.04,
+  "steps": false
+ },
+ {
+  "n": 91,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "writing-assistant",
+   "unocss-white-label-theming-for-a-small-team",
+   "next-js-white-label-theming-in-a-regulated-environment",
+   "css-helper",
+   "landing-copy-deslop"
+  ],
+  "by": "local_hybrid",
+  "ms": 396.94,
+  "steps": false
+ },
+ {
+  "n": 92,
+  "want": null,
+  "kind": "near",
+  "got": [],
+  "hint": null,
+  "top": [
+   "meilisearch-shard-balancing-in-a-large-monorepo",
+   "typesense-relationship-traversal-in-an-air-gapped-network",
+   "python-api-versioning-in-a-large-monorepo",
+   "python-language-version-adoption-in-a-legacy-codebase",
+   "terraform-documentation-versioning-across-several-regions"
+  ],
+  "by": "local_hybrid",
+  "ms": 153.73,
+  "steps": false
+ },
+ {
+  "n": 93,
+  "want": "github-actions-ci",
+  "kind": "need",
+  "got": [
+   "github-actions-ci"
+  ],
+  "hint": null,
+  "top": [
+   "github-actions-ci",
+   "caching-strategy",
+   "kafka-workflow-orchestration-for-a-hospital-system",
+   "fastapi-workflow-orchestration-for-a-platform-team",
+   "dockerfile-hardening"
+  ],
+  "by": "local_hybrid",
+  "ms": 143.82,
+  "steps": false
+ },
+ {
+  "n": 94,
+  "want": null,
+  "kind": "ramble",
+  "got": [],
+  "hint": null,
+  "top": [
+   "landing-copy-deslop",
+   "elastic-continuous-profiling-for-a-small-team",
+   "python-order-state-modelling",
+   "circleci-rollback-automation",
+   "github-rolling-release-strategy"
+  ],
+  "by": "local_hybrid",
+  "ms": 692.88,
+  "steps": false
+ },
+ {
+  "n": 95,
+  "want": "error-handling-observability",
+  "kind": "need",
+  "got": [
+   "datadog-dashboard-sprawl",
+   "error-handling-observability"
+  ],
+  "hint": null,
+  "top": [
+   "datadog-dashboard-sprawl",
+   "error-handling-observability",
+   "python-async-correctness",
+   "frontend-deslop",
+   "landing-copy-deslop"
+  ],
+  "by": "local_hybrid",
+  "ms": 1131.47,
+  "steps": false
+ },
+ {
+  "n": 96,
+  "want": "regex-safety",
+  "kind": "need",
+  "got": [
+   "regex-safety"
+  ],
+  "hint": null,
+  "top": [
+   "regex-safety",
+   "python-async-correctness",
+   "sql-query-optimizer",
+   "python-test-author",
+   "git-submodule-replacement"
+  ],
+  "by": "local_hybrid",
+  "ms": 945.6,
+  "steps": false
+ },
+ {
+  "n": 97,
+  "want": null,
+  "kind": "near",
+  "got": [
+   "express-scheduling-algorithms-in-a-regulated-environment"
+  ],
+  "hint": null,
+  "top": [
+   "express-scheduling-algorithms-in-a-regulated-environment",
+   "express-stream-processing-in-a-multi-tenant-product",
+   "express-module-format-interop-for-a-platform-team",
+   "backend-api-hardening",
+   "postgresql-vector-similarity-search-on-a-tight-budget"
+  ],
+  "by": "local_hybrid",
+  "ms": 534.81,
+  "steps": false
+ },
+ {
+  "n": 98,
+  "want": null,
+  "kind": "near",
+  "got": [
+   "github-actions-ci"
+  ],
+  "hint": null,
+  "top": [
+   "github-actions-ci",
+   "github-bot-and-scraper-blocking-in-a-legacy-codebase",
+   "sql-query-optimizer",
+   "python-compute-minute-budgeting-in-a-legacy-codebase",
+   "python-async-correctness"
+  ],
+  "by": "local_hybrid",
+  "ms": 337.73,
+  "steps": false
+ },
+ {
+  "n": 99,
+  "want": "db-migration-safety",
+  "kind": "need",
+  "got": [
+   "db-migration-safety"
+  ],
+  "hint": null,
+  "top": [
+   "db-migration-safety",
+   "jenkins-deployment-approvals-for-an-open-source-project",
+   "docker-rollback-automation",
+   "circleci-rollback-automation",
+   "mongodb-full-text-search-in-a-multi-tenant-product"
+  ],
+  "by": "local_hybrid",
+  "ms": 358.61,
+  "steps": false
+ },
+ {
+  "n": 100,
+  "want": "typescript-strictness",
+  "kind": "need",
+  "got": [
+   "typescript-strictness"
+  ],
+  "hint": null,
+  "top": [
+   "typescript-strictness",
+   "typescript-typo-tolerance-in-a-legacy-codebase",
+   "typescript-package-publishing-in-a-large-monorepo",
+   "typescript-build-reproducibility-after-an-acquisition",
+   "typescript-worker-threads-for-a-small-team"
+  ],
+  "by": "local_hybrid",
+  "ms": 858.9,
+  "steps": false
+ },
+ {
+  "n": 101,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "three-js-canvas-drawing-tools-across-several-regions",
+   "markdown-issue-triage-automation-in-a-classroom-setting",
+   "bold-full-build",
+   "fastapi-workflow-orchestration-for-a-platform-team",
+   "express-scheduling-algorithms-in-a-regulated-environment"
+  ],
+  "by": "local_hybrid",
+  "ms": 888.66,
+  "steps": false
+ },
+ {
+  "n": 102,
+  "want": "github-actions-ci",
+  "kind": "need",
+  "got": [
+   "github-actions-ci"
+  ],
+  "hint": null,
+  "top": [
+   "github-actions-ci",
+   "kafka-workflow-orchestration-for-a-hospital-system",
+   "error-handling-observability",
+   "fastapi-workflow-orchestration-for-a-platform-team",
+   "docker-rollback-automation"
+  ],
+  "by": "local_hybrid",
+  "ms": 437.36,
+  "steps": false
+ },
+ {
+  "n": 103,
+  "want": null,
+  "kind": "chat",
+  "got": [
+   "postgresql-subscription-plan-changes-in-an-agency-setting"
+  ],
+  "hint": null,
+  "top": [
+   "postgresql-subscription-plan-changes-in-an-agency-setting",
+   "terraform-review",
+   "jenkins-deployment-approvals-for-an-open-source-project",
+   "fish-file-synchronisation-for-a-hospital-system",
+   "next-js-cancellation-flow-design-for-a-hospital-system"
+  ],
+  "by": "local_hybrid",
+  "ms": 541.51,
+  "steps": false
+ },
+ {
+  "n": 104,
+  "want": "error-handling-observability",
+  "kind": "need",
+  "got": [
+   "error-handling-observability"
+  ],
+  "hint": null,
+  "top": [
+   "error-handling-observability",
+   "github-actions-ci",
+   "go-log-file-viewing-in-a-multi-tenant-product",
+   "regex-safety",
+   "fastapi-log-storage-cost-in-a-classroom-setting"
+  ],
+  "by": "local_hybrid",
+  "ms": 648.1,
+  "steps": false
+ },
+ {
+  "n": 105,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "fish-file-synchronisation-for-a-hospital-system",
+   "python-api-versioning-in-a-large-monorepo",
+   "confluence-request-for-comments-process-across-several-regions",
+   "bash-script-safety",
+   "landing-copy-deslop"
+  ],
+  "by": "local_hybrid",
+  "ms": 463.71,
+  "steps": false
+ },
+ {
+  "n": 106,
+  "want": "landing-copy-deslop",
+  "kind": "need",
+  "got": [],
+  "hint": null,
+  "top": [
+   "landing-copy-deslop",
+   "go-invoice-numbering-in-an-early-stage-startup",
+   "writing-assistant",
+   "python-compute-minute-budgeting-in-a-legacy-codebase",
+   "square-invoice-numbering-in-a-regulated-environment"
+  ],
+  "by": "local_hybrid",
+  "ms": 823.42,
+  "steps": false
+ },
+ {
+  "n": 107,
+  "want": "backend-api-hardening",
+  "kind": "need",
+  "got": [],
+  "hint": null,
+  "top": [
+   "backend-api-hardening",
+   "flask-bulk-operation-endpoints-for-a-platform-team",
+   "go-invoice-numbering-in-an-early-stage-startup",
+   "sidekiq-priority-queues-in-an-agency-setting",
+   "panda-css-design-token-sync-in-an-early-stage-startup"
+  ],
+  "by": "local_hybrid",
+  "ms": 488.19,
+  "steps": false
+ },
+ {
+  "n": 108,
+  "want": "sql-query-optimizer",
+  "kind": "need",
+  "got": [
+   "sql-query-optimizer"
+  ],
+  "hint": null,
+  "top": [
+   "sql-query-optimizer",
+   "db-migration-safety",
+   "sql-dataset-cataloguing",
+   "sql-revenue-recognition-reports-for-a-hospital-system",
+   "database-helper"
+  ],
+  "by": "local_hybrid",
+  "ms": 573.58,
+  "steps": false
+ },
+ {
+  "n": 109,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "java-data-structure-choice-in-a-multi-tenant-product",
+   "python-compute-minute-budgeting-in-a-legacy-codebase",
+   "s3-vulnerability-disclosure-policy-on-a-tight-budget",
+   "remix-client-side-route-guards-on-a-tight-budget",
+   "go-private-registry-mirrors-on-a-tight-budget"
+  ],
+  "by": "local_hybrid",
+  "ms": 332.54,
+  "steps": false
+ },
+ {
+  "n": 110,
+  "want": null,
+  "kind": "near",
+  "got": [
+   "bash-script-safety"
+  ],
+  "hint": null,
+  "top": [
+   "bash-script-safety",
+   "bash-review-turnaround-for-a-hospital-system",
+   "github-actions-ci",
+   "powershell-key-bindings",
+   "cli-tool-design"
+  ],
+  "by": "local_hybrid",
+  "ms": 315.58,
+  "steps": false
+ },
+ {
+  "n": 111,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "panda-css-design-token-sync-in-an-early-stage-startup",
+   "java-state-machine-modelling-in-an-online-shop",
+   "pinecone-aggregated-rollups-in-an-early-stage-startup",
+   "protocol-buffers-nullable-field-policy",
+   "javascript-settings-file-precedence"
+  ],
+  "by": "local_hybrid",
+  "ms": 355.88,
+  "steps": false
+ },
+ {
+  "n": 112,
+  "want": "python-async-correctness",
+  "kind": "need",
+  "got": [
+   "python-async-correctness"
+  ],
+  "hint": null,
+  "top": [
+   "python-async-correctness",
+   "backend-api-hardening",
+   "fastapi-feature-leakage-for-embedded-devices",
+   "fastapi-anomaly-detection-thresholds",
+   "fastapi-virtual-environment-setup-across-several-regions"
+  ],
+  "by": "local_hybrid",
+  "ms": 617.05,
+  "steps": false
+ },
+ {
+  "n": 113,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "bitbucket-line-ending-settings-for-a-platform-team",
+   "redis-shipping-rate-lookup",
+   "parquet-report-scheduling",
+   "markdown-split-testing-for-a-high-traffic-product",
+   "github-actions-ci"
+  ],
+  "by": "local_hybrid",
+  "ms": 245.29,
+  "steps": false
+ },
+ {
+  "n": 114,
+  "want": "data-pipeline-quality",
+  "kind": "need",
+  "got": [
+   "data-pipeline-quality"
+  ],
+  "hint": null,
+  "top": [
+   "data-pipeline-quality",
+   "svelte-translation-loading-after-an-acquisition",
+   "sql-query-optimizer",
+   "kubernetes-autoscaling-policies-for-a-public-sector-client",
+   "pinecone-faceted-filtering-in-an-early-stage-startup"
+  ],
+  "by": "local_hybrid",
+  "ms": 229.7,
+  "steps": false
+ },
+ {
+  "n": 115,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "python-compute-minute-budgeting-in-a-legacy-codebase",
+   "parquet-report-scheduling",
+   "bash-review-turnaround-for-a-hospital-system",
+   "sidekiq-priority-queues-in-an-agency-setting",
+   "prisma-geo-distributed-replicas-for-a-public-sector-client"
+  ],
+  "by": "local_hybrid",
+  "ms": 524.28,
+  "steps": false
+ },
+ {
+  "n": 116,
+  "want": "react-perf-audit",
+  "kind": "need",
+  "got": [
+   "react-perf-audit"
+  ],
+  "hint": null,
+  "top": [
+   "react-perf-audit",
+   "sql-query-optimizer",
+   "bold-full-build",
+   "new-relic-continuous-profiling-in-a-multi-tenant-product",
+   "github-bot-and-scraper-blocking-in-a-legacy-codebase"
+  ],
+  "by": "local_hybrid",
+  "ms": 402.35,
+  "steps": false
+ },
+ {
+  "n": 117,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "next-js-connection-draining-in-a-large-monorepo",
+   "landing-copy-deslop",
+   "ray-model-serving-in-a-classroom-setting",
+   "jenkins-build-reproducibility",
+   "typesense-relationship-traversal-in-an-air-gapped-network"
+  ],
+  "by": "local_hybrid",
+  "ms": 282.59,
+  "steps": false
+ },
+ {
+  "n": 118,
+  "want": "react-perf-audit",
+  "kind": "need",
+  "got": [
+   "react-perf-audit"
+  ],
+  "hint": null,
+  "top": [
+   "react-perf-audit",
+   "react-geographic-sales-reports",
+   "react-text-recognition-in-scans-across-several-regions",
+   "next-js-connection-draining-in-a-large-monorepo",
+   "next-js-drag-and-drop-ordering-in-a-legacy-codebase"
+  ],
+  "by": "local_hybrid",
+  "ms": 504.9,
+  "steps": false
+ },
+ {
+  "n": 119,
+  "want": null,
+  "kind": "ramble",
+  "got": [],
+  "hint": null,
+  "top": [
+   "docker-storage-lifecycle-rules-in-a-classroom-setting",
+   "odoo-shipping-rate-lookup",
+   "redis-shipping-rate-lookup",
+   "docker-rollback-automation",
+   "docker-compose-helper"
+  ],
+  "by": "local_hybrid",
+  "ms": 690.98,
+  "steps": false
+ },
+ {
+  "n": 120,
+  "want": null,
+  "kind": "chat",
+  "got": [
+   "go-manual-test-plans"
+  ],
+  "hint": null,
+  "top": [
+   "go-manual-test-plans",
+   "neovim-history-search-for-a-hospital-system",
+   "jenkins-deployment-approvals-for-an-open-source-project",
+   "terraform-review",
+   "express-scheduling-algorithms-in-a-regulated-environment"
+  ],
+  "by": "local_hybrid",
+  "ms": 380.95,
+  "steps": false
+ },
+ {
+  "n": 121,
+  "want": null,
+  "kind": "ramble",
+  "got": [
+   "postgresql-subscription-plan-changes-in-an-agency-setting"
+  ],
+  "hint": null,
+  "top": [
+   "postgresql-subscription-plan-changes-in-an-agency-setting",
+   "ruby-on-rails-request-localisation-for-a-hospital-system",
+   "celery-payment-event-handling-after-an-acquisition",
+   "landing-copy-deslop",
+   "stripe-message-ordering-for-a-public-sector-client"
+  ],
+  "by": "local_hybrid",
+  "ms": 484.17,
+  "steps": false
+ },
+ {
+  "n": 122,
+  "want": null,
+  "kind": "near",
+  "got": [
+   "react-perf-audit"
+  ],
+  "hint": null,
+  "top": [
+   "react-perf-audit",
+   "react-geographic-sales-reports",
+   "react-text-recognition-in-scans-across-several-regions",
+   "next-js-print-ready-reports-in-a-legacy-codebase",
+   "typescript-package-publishing-in-a-large-monorepo"
+  ],
+  "by": "local_hybrid",
+  "ms": 230.38,
+  "steps": false
+ },
+ {
+  "n": 123,
+  "want": "cli-tool-design",
+  "kind": "need",
+  "got": [
+   "cli-tool-design"
+  ],
+  "hint": null,
+  "top": [
+   "cli-tool-design",
+   "bash-script-safety",
+   "powershell-key-bindings",
+   "nushell-colour-and-theme-setup-across-several-regions",
+   "python-async-correctness"
+  ],
+  "by": "local_hybrid",
+  "ms": 111.92,
+  "steps": false
+ },
+ {
+  "n": 124,
+  "want": null,
+  "kind": "ramble",
+  "got": [
+   "jenkins-deployment-approvals-for-an-open-source-project"
+  ],
+  "hint": null,
+  "top": [
+   "jenkins-deployment-approvals-for-an-open-source-project",
+   "github-rolling-release-strategy",
+   "landing-copy-deslop",
+   "css-helper",
+   "accessibility-audit"
+  ],
+  "by": "local_hybrid",
+  "ms": 498.39,
+  "steps": false
+ },
+ {
+  "n": 125,
+  "want": "dockerfile-hardening",
+  "kind": "need",
+  "got": [
+   "dockerfile-hardening"
+  ],
+  "hint": null,
+  "top": [
+   "dockerfile-hardening",
+   "docker-compose-helper",
+   "docker-rollback-automation",
+   "docker-marker-and-tag-governance-in-an-online-shop",
+   "docker-storage-lifecycle-rules-in-a-classroom-setting"
+  ],
+  "by": "local_hybrid",
+  "ms": 344.22,
+  "steps": false
+ },
+ {
+  "n": 126,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "dockerfile-hardening",
+   "emotion-vendor-prefix-support-in-a-legacy-codebase",
+   "emotion-print-stylesheets-for-a-high-traffic-product",
+   "mermaid-broken-link-checking-in-an-air-gapped-network",
+   "nushell-colour-and-theme-setup-across-several-regions"
+  ],
+  "by": "local_hybrid",
+  "ms": 187.13,
+  "steps": false
+ },
+ {
+  "n": 127,
+  "want": null,
+  "kind": "near",
+  "got": [
+   "docker-compose-helper"
+  ],
+  "hint": null,
+  "top": [
+   "docker-compose-helper",
+   "dockerfile-hardening",
+   "docker-dns-cutover-in-an-air-gapped-network",
+   "docker-storage-lifecycle-rules-in-a-classroom-setting",
+   "docker-rollback-automation"
+  ],
+  "by": "local_hybrid",
+  "ms": 256.68,
+  "steps": false
+ },
+ {
+  "n": 128,
+  "want": "typescript-strictness",
+  "kind": "need",
+  "got": [
+   "typescript-strictness"
+  ],
+  "hint": null,
+  "top": [
+   "typescript-strictness",
+   "next-js-connection-draining-in-a-large-monorepo",
+   "auth0-certificate-renewal-for-a-small-team",
+   "backend-api-hardening",
+   "github-bot-and-scraper-blocking-in-a-legacy-codebase"
+  ],
+  "by": "local_hybrid",
+  "ms": 200.29,
+  "steps": false
+ },
+ {
+  "n": 129,
+  "want": "github-actions-ci",
+  "kind": "need",
+  "got": [
+   "github-actions-ci"
+  ],
+  "hint": null,
+  "top": [
+   "github-actions-ci",
+   "powershell-key-bindings",
+   "terraform-review",
+   "landing-copy-deslop",
+   "backend-api-hardening"
+  ],
+  "by": "local_hybrid",
+  "ms": 168.54,
+  "steps": false
+ },
+ {
+  "n": 130,
+  "want": "frontend-deslop",
+  "kind": "need",
+  "got": [
+   "frontend-deslop"
+  ],
+  "hint": null,
+  "top": [
+   "frontend-deslop",
+   "landing-copy-deslop",
+   "typescript-strictness",
+   "bold-full-build",
+   "terraform-documentation-versioning-across-several-regions"
+  ],
+  "by": "local_hybrid",
+  "ms": 204.17,
+  "steps": false
+ },
+ {
+  "n": 131,
+  "want": null,
+  "kind": "ramble",
+  "got": [],
+  "hint": null,
+  "top": [
+   "lit-drag-and-drop-ordering-in-an-early-stage-startup",
+   "cloudformation-infrastructure-cost-estimates-for-embedded-devices",
+   "bold-full-build",
+   "landing-copy-deslop",
+   "swiftui-biometric-unlock-in-an-early-stage-startup"
+  ],
+  "by": "local_hybrid",
+  "ms": 480.06,
+  "steps": false
+ },
+ {
+  "n": 132,
+  "want": null,
+  "kind": "near",
+  "got": [],
+  "hint": null,
+  "top": [
+   "python-compute-minute-budgeting-in-a-legacy-codebase",
+   "apache-websocket-proxying-for-a-hospital-system",
+   "python-statistical-significance-for-a-platform-team",
+   "nginx-status-page-updates-in-a-classroom-setting",
+   "notion-knowledge-base-cleanup"
+  ],
+  "by": "local_hybrid",
+  "ms": 192.96,
+  "steps": false
+ },
+ {
+  "n": 133,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "landing-copy-deslop",
+   "writing-assistant",
+   "python-audio-normalisation-for-an-open-source-project",
+   "jenkins-deployment-approvals-for-an-open-source-project",
+   "next-js-testimonial-collection-for-a-public-sector-client"
+  ],
+  "by": "local_hybrid",
+  "ms": 237.64,
+  "steps": false
+ },
+ {
+  "n": 134,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "lit-drag-and-drop-ordering-in-an-early-stage-startup",
+   "next-js-drag-and-drop-ordering-in-a-legacy-codebase",
+   "java-state-machine-modelling-in-an-online-shop",
+   "error-handling-observability",
+   "react-perf-audit"
+  ],
+  "by": "local_hybrid",
+  "ms": 226.28,
+  "steps": false
+ },
+ {
+  "n": 135,
+  "want": "sql-query-optimizer",
+  "kind": "need",
+  "got": [
+   "sql-query-optimizer"
+  ],
+  "hint": null,
+  "top": [
+   "sql-query-optimizer",
+   "redis-geospatial-queries",
+   "bigquery-troubleshooter-for-an-open-source-project",
+   "redis-replica-lag-for-a-public-sector-client",
+   "database-helper"
+  ],
+  "by": "local_hybrid",
+  "ms": 211.62,
+  "steps": false
+ },
+ {
+  "n": 136,
+  "want": "dockerfile-hardening",
+  "kind": "need",
+  "got": [
+   "dockerfile-hardening"
+  ],
+  "hint": null,
+  "top": [
+   "dockerfile-hardening",
+   "flask-bulk-operation-endpoints-for-a-platform-team",
+   "docker-compose-helper",
+   "docker-dns-cutover-in-an-air-gapped-network",
+   "docker-storage-lifecycle-rules-in-a-classroom-setting"
+  ],
+  "by": "local_hybrid",
+  "ms": 351.94,
+  "steps": false
+ },
+ {
+  "n": 137,
+  "want": "python-test-author",
+  "kind": "need",
+  "got": [
+   "python-test-author",
+   "pytest-native-extension-speedups-on-a-tight-budget"
+  ],
+  "hint": null,
+  "top": [
+   "python-test-author",
+   "pytest-native-extension-speedups-on-a-tight-budget",
+   "pytest-toolkit-in-an-air-gapped-network",
+   "tensorflow-experiment-tracking-for-an-open-source-project",
+   "webpack-date-library-replacement-in-a-classroom-setting"
+  ],
+  "by": "local_hybrid",
+  "ms": 486.79,
+  "steps": false
+ },
+ {
+  "n": 138,
+  "want": null,
+  "kind": "ramble",
+  "got": [],
+  "hint": null,
+  "top": [
+   "landing-copy-deslop",
+   "ruby-on-rails-request-localisation-for-a-hospital-system",
+   "svelte-translation-loading-after-an-acquisition",
+   "sql-data-sharing-with-partners-in-an-early-stage-startup",
+   "fish-file-synchronisation-for-a-hospital-system"
+  ],
+  "by": "local_hybrid",
+  "ms": 650.16,
+  "steps": false
+ },
+ {
+  "n": 139,
+  "want": null,
+  "kind": "ramble",
+  "got": [],
+  "hint": null,
+  "top": [
+   "go-manual-test-plans",
+   "sql-data-sharing-with-partners-in-an-early-stage-startup",
+   "stripe-spreadsheet-model-cleanup-in-an-early-stage-startup",
+   "metabase-event-naming-plans",
+   "data-pipeline-quality"
+  ],
+  "by": "local_hybrid",
+  "ms": 761.18,
+  "steps": false
+ },
+ {
+  "n": 140,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "gitbook-glossary-building-on-a-tight-budget",
+   "s3-vulnerability-disclosure-policy-on-a-tight-budget",
+   "remix-client-side-route-guards-on-a-tight-budget",
+   "postgresql-vector-similarity-search-on-a-tight-budget",
+   "sapling-stale-branch-cleanup-on-a-tight-budget"
+  ],
+  "by": "local_hybrid",
+  "ms": 399.19,
+  "steps": false
+ },
+ {
+  "n": 141,
+  "want": null,
+  "kind": "near",
+  "got": [],
+  "hint": null,
+  "top": [
+   "redis-server-patching-after-an-acquisition",
+   "redis-payment-event-handling-during-a-vendor-switch",
+   "redis-shipping-rate-lookup",
+   "redis-replica-lag-for-a-public-sector-client",
+   "redis-seed-data-for-development-in-an-agency-setting"
+  ],
+  "by": "local_hybrid",
+  "ms": 335.38,
+  "steps": false
+ },
+ {
+  "n": 142,
+  "want": null,
+  "kind": "other",
+  "got": [
+   "ffmpeg-subtitle-generation"
+  ],
+  "hint": null,
+  "top": [
+   "ffmpeg-subtitle-generation",
+   "fastapi-virtual-environment-setup-across-several-regions",
+   "flutter-beta-distribution-for-a-high-traffic-product",
+   "emacs-path-and-version-switching",
+   "bitbucket-line-ending-settings-for-a-platform-team"
+  ],
+  "by": "local_hybrid",
+  "ms": 310.11,
+  "steps": false
+ },
+ {
+  "n": 143,
+  "want": null,
+  "kind": "near",
+  "got": [
+   "python-async-correctness"
+  ],
+  "hint": null,
+  "top": [
+   "python-async-correctness",
+   "typescript-worker-threads-for-a-small-team",
+   "remix-client-side-route-guards-on-a-tight-budget",
+   "python-uptime-checks",
+   "markdown-split-testing-for-a-high-traffic-product"
+  ],
+  "by": "local_hybrid",
+  "ms": 505.35,
+  "steps": false
+ },
+ {
+  "n": 144,
+  "want": "frontend-deslop",
+  "kind": "need",
+  "got": [
+   "frontend-deslop"
+  ],
+  "hint": null,
+  "top": [
+   "frontend-deslop",
+   "bold-full-build",
+   "unocss-white-label-theming-for-a-small-team",
+   "css-style-isolation",
+   "landing-copy-deslop"
+  ],
+  "by": "local_hybrid",
+  "ms": 868.82,
+  "steps": false
+ },
+ {
+  "n": 145,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "meilisearch-shard-balancing-in-a-large-monorepo",
+   "emacs-path-and-version-switching",
+   "postgresql-subscription-plan-changes-in-an-agency-setting",
+   "bitbucket-line-ending-settings-for-a-platform-team",
+   "typesense-relationship-traversal-in-an-air-gapped-network"
+  ],
+  "by": "local_hybrid",
+  "ms": 285.53,
+  "steps": false
+ },
+ {
+  "n": 146,
+  "want": "git-commit-hygiene",
+  "kind": "need",
+  "got": [
+   "git-commit-hygiene"
+  ],
+  "hint": null,
+  "top": [
+   "git-commit-hygiene",
+   "python-stale-branch-cleanup-for-a-small-team",
+   "teamcity-merge-queues-for-an-open-source-project",
+   "git-submodule-replacement",
+   "github-actions-ci"
+  ],
+  "by": "local_hybrid",
+  "ms": 777.63,
+  "steps": false
+ },
+ {
+  "n": 147,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "postgresql-subscription-plan-changes-in-an-agency-setting",
+   "go-random-number-use-for-a-public-sector-client",
+   "go-manual-test-plans",
+   "express-scheduling-algorithms-in-a-regulated-environment",
+   "mailchimp-email-newsletter-planning-for-a-platform-team"
+  ],
+  "by": "local_hybrid",
+  "ms": 278.84,
+  "steps": false
+ },
+ {
+  "n": 148,
+  "want": "python-test-author",
+  "kind": "need",
+  "got": [],
+  "hint": null,
+  "top": [
+   "python-test-author",
+   "teamcity-merge-queues-for-an-open-source-project",
+   "github-actions-ci",
+   "celery-payment-event-handling-after-an-acquisition",
+   "markdown-split-testing-for-a-high-traffic-product"
+  ],
+  "by": "local_hybrid",
+  "ms": 514.43,
+  "steps": false
+ },
+ {
+  "n": 149,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "svelte-translation-loading-after-an-acquisition",
+   "python-refactoring",
+   "data-pipeline-quality",
+   "docker-storage-lifecycle-rules-in-a-classroom-setting",
+   "elasticsearch-time-based-data-retention-in-a-multi-tenant-product"
+  ],
+  "by": "local_hybrid",
+  "ms": 376.24,
+  "steps": false
+ },
+ {
+  "n": 150,
+  "want": "cli-tool-design",
+  "kind": "need",
+  "got": [
+   "cli-tool-design"
+  ],
+  "hint": null,
+  "top": [
+   "cli-tool-design",
+   "error-handling-observability",
+   "python-refactoring",
+   "bash-script-safety",
+   "frontend-deslop"
+  ],
+  "by": "local_hybrid",
+  "ms": 391.17,
+  "steps": false
+ },
+ {
+  "n": 151,
+  "want": null,
+  "kind": "ramble",
+  "got": [],
+  "hint": null,
+  "top": [
+   "redis-payment-event-handling-during-a-vendor-switch",
+   "celery-payment-event-handling-after-an-acquisition",
+   "hubspot-social-media-scheduling-in-an-early-stage-startup",
+   "java-data-structure-choice-in-a-multi-tenant-product",
+   "next-js-testimonial-collection-for-a-public-sector-client"
+  ],
+  "by": "local_hybrid",
+  "ms": 669.45,
+  "steps": false
+ },
+ {
+  "n": 152,
+  "want": "accessibility-audit",
+  "kind": "need",
+  "got": [
+   "accessibility-audit"
+  ],
+  "hint": null,
+  "top": [
+   "accessibility-audit",
+   "ruby-on-rails-request-localisation-for-a-hospital-system",
+   "javascript-multi-step-form-state",
+   "backend-api-hardening",
+   "stripe-message-ordering-for-a-public-sector-client"
+  ],
+  "by": "local_hybrid",
+  "ms": 532.05,
+  "steps": false
+ },
+ {
+  "n": 153,
+  "want": null,
+  "kind": "ramble",
+  "got": [],
+  "hint": null,
+  "top": [
+   "data-pipeline-quality",
+   "lit-drag-and-drop-ordering-in-an-early-stage-startup",
+   "pinecone-faceted-filtering-in-an-early-stage-startup",
+   "hubspot-social-media-scheduling-in-an-early-stage-startup",
+   "swiftui-biometric-unlock-in-an-early-stage-startup"
+  ],
+  "by": "local_hybrid",
+  "ms": 471.14,
+  "steps": false
+ },
+ {
+  "n": 154,
+  "want": "github-actions-ci",
+  "kind": "need",
+  "got": [
+   "github-actions-ci"
+  ],
+  "hint": null,
+  "top": [
+   "github-actions-ci",
+   "python-api-versioning-in-a-large-monorepo",
+   "backend-api-hardening",
+   "circleci-package-publishing-for-a-high-traffic-product",
+   "dockerfile-hardening"
+  ],
+  "by": "local_hybrid",
+  "ms": 557.75,
+  "steps": false
+ },
+ {
+  "n": 155,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "apache-websocket-proxying-for-a-hospital-system",
+   "regex-safety",
+   "hugging-face-model-explanation-in-an-early-stage-startup",
+   "oracle-point-in-time-recovery",
+   "remix-client-side-route-guards-on-a-tight-budget"
+  ],
+  "by": "local_hybrid",
+  "ms": 387.66,
+  "steps": false
+ },
+ {
+  "n": 156,
+  "want": null,
+  "kind": "ramble",
+  "got": [],
+  "hint": null,
+  "top": [
+   "landing-copy-deslop",
+   "jenkins-deployment-approvals-for-an-open-source-project",
+   "github-rolling-release-strategy",
+   "docker-rollback-automation",
+   "circleci-rollback-automation"
+  ],
+  "by": "local_hybrid",
+  "ms": 522.19,
+  "steps": false
+ },
+ {
+  "n": 157,
+  "want": "frontend-deslop",
+  "kind": "need",
+  "got": [
+   "frontend-deslop"
+  ],
+  "hint": null,
+  "top": [
+   "frontend-deslop",
+   "bold-full-build",
+   "landing-copy-deslop",
+   "terraform-documentation-versioning-across-several-regions",
+   "material-ui-icon-sprite-systems-in-an-early-stage-startup"
+  ],
+  "by": "local_hybrid",
+  "ms": 286.96,
+  "steps": false
+ },
+ {
+  "n": 158,
+  "want": "dockerfile-hardening",
+  "kind": "need",
+  "got": [
+   "dockerfile-hardening"
+  ],
+  "hint": null,
+  "top": [
+   "dockerfile-hardening",
+   "docker-marker-and-tag-governance-in-an-online-shop",
+   "typescript-workspace-dependencies-in-an-early-stage-startup",
+   "fastapi-virtual-environment-setup-across-several-regions",
+   "zod-workspace-dependencies-in-an-agency-setting"
+  ],
+  "by": "local_hybrid",
+  "ms": 488.18,
+  "steps": false
+ },
+ {
+  "n": 159,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "bitbucket-line-ending-settings-for-a-platform-team",
+   "github-actions-ci",
+   "openapi-background-location-in-a-classroom-setting",
+   "css-live-data-streaming-views-for-a-high-traffic-product",
+   "python-async-correctness"
+  ],
+  "by": "local_hybrid",
+  "ms": 453.38,
+  "steps": false
+ }
+]

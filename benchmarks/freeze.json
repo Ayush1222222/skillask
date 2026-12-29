@@ -1,0 +1,110 @@
+{
+ "created_at": "2026-12-28T16:46:08+00:00",
+ "trees": {
+  "src": {
+   "sha256": "3dfe2c800d16724d7af78bfd9704f41f88b9eeb0847e1fc34c4fbcf21cbd32c6",
+   "files": {
+    "src/router/__init__.py": "58d2b34094a7125f53e74e0b02894b3596a2b9f77f269661f1d47dfe9f3241dc",
+    "src/router/config.py": "d94c00bc21a62de0fc4b38432de8f3436f226ef80cba615e6518dd2cd652bd4f",
+    "src/router/embeddings.py": "b144fbf15de536a94d358d8cfc8b25066cf8603683daae98b51e48e13cb39832",
+    "src/router/engine.py": "9bbd1f517e9755c5b21d1f98b25869e5c921a779db52a6986920164effc568c0",
+    "src/router/index.py": "04b18ba98d6f443420da74032eef5d5b72140d3c01a1e72137fa063d8c99f3a5",
+    "src/router/lint.py": "45c4ddc954b2e9474a02165d5ccea8bef771900c9e1ac88db13de7ed700bde5c",
+    "src/router/models.py": "d12da0f900cf6b175dc47ebed739957d6b107b2956059a3c73cb83fca70b47c0",
+    "src/router/net.py": "b13b73b93d18ffb6b9d9f2d310682c8f5bd5a3d1a922f18aa3379a7ac1f09b59",
+    "src/router/registry.py": "9e86ecbb046a1fcfad4a0badb8e90321f5f511ba2e0d7636d319c8fb3320ba3d",
+    "src/router/rerank.py": "0de4f9d4844d0a0d6a3ff566261b9e6355c5aca252af5e872ba40cf7a7272597",
+    "src/router/routelog.py": "c4207570424bd54d1dd1ea5b8c5050eaa2a5f73127d4ecdb274093b57c12b613",
+    "src/router/sanitizer.py": "785026c19ada926ce92c2cc7862b54f4af4ce5fac88f1a7d0c03170c4512889d",
+    "src/router/scoring.py": "26aa3027ad04bd6862aba055aa8ce485f0edba8a18814b329dd8eb3c68814bea",
+    "src/router/text.py": "19947b8dce905ac70be874a84a4ce184b7ae1b77d8d2544c817766caffd15040",
+    "src/router/workspace.py": "cfce48701ecc555d64c3217533c0682c69d64b382145f43ece362e9853cda23b",
+    "src/skillgate/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/skillgate/cli.py": "212c4c667cf1cd621987fc69c3112f59004fa2eaa03cfaf0a331eb169c7fd429",
+    "src/skillgate/daemon.py": "639e697134d9e553b70adedbce7dbc8f9f599162c6931d91366e28bb591f487e",
+    "src/skillgate/daemon_client.py": "a10c6e448876681aebdafa6c9c0991d18ba0c7210605c06db3478e654d4fc863",
+    "src/skillgate/hooks.py": "1df6fe5759be56ded74639c779f7464b0e27b5a2d31a75f153eac07f24097f89",
+    "src/skillgate/installer.py": "b5ed7f10cf790a842d976523cc1bbc1a5c51fa4bd619f4baf1a8f4bcdf7c712a",
+    "src/skillgate/paths.py": "9332faea26d6ca43a3fe9911628c6bbb1390d0bddcdbc45930bea543b10721b9",
+    "src/skillgate/state.py": "ffae2b4ed7c46e860d36404296db6767d5191d6f5e7a643f6eae3e9c24774ba4",
+    "src/skillgate/verifier.py": "49c36118ba7369cc56d2dfdf4892350a3aefe43bef64551129c4df39b4c16bfc"
+   }
+  },
+  "registry": {
+   "sha256": "2777fba83f9bf56bd1f83a022ca808606e337c4f915a9a923a7650968b3d230a",
+   "files": {
+    "registry/skills/accessibility-audit.md": "8218a32e675c619b9570273cc34b4701fe2d3227ea2f16ec50b98e3f9b9cda57",
+    "registry/skills/api-helper.md": "d127575f1da03986dd5e056548484f31a7787d244659ab931f83d3d24b043660",
+    "registry/skills/backend-api-hardening.md": "bf8221f0609ed68b86ffe3639e41cdc58137463aa3ceb686e1c7c79b26ae9ac7",
+    "registry/skills/bash-script-safety.md": "c575faf27f80d072699455423c08c5a5dbfd4308f1e3c247bde3cbad3ae74376",
+    "registry/skills/caching-strategy.md": "75263b41453b0e380e25ffaea938713d41362adbda12433d0e0d8c219d70290d",
+    "registry/skills/cli-tool-design.md": "a5e3926e665a27431d38309b042e71f23d2934dc941f934aaac36e7d4272bdf0",
+    "registry/skills/code-assistant.md": "d5d7e576cd109b932b2a2a7afcaf23cf8d6970323acbb8874834ef5c1629b9ab",
+    "registry/skills/css-helper.md": "e1178f85cf80863e8151ff3530c89af3293cdfbc52440a932f5c5bdfac2b0f3a",
+    "registry/skills/data-pipeline-quality.md": "725034a9e8ce4f62b7c8ab849184be86498f6c93eb5511b7553893471ab5465d",
+    "registry/skills/database-helper.md": "bed33e1901a1b09c13e7ce1ac7e89683400f9240129aa6906278d67fe9f47c9b",
+    "registry/skills/db-migration-safety.md": "aece37b9f81520d37a036176fb94a200ee5783c92c4b6c7f457611c14f587b1c",
+    "registry/skills/dockerfile-hardening.md": "1f7c3012d828b2f00511d8fbf904a0715f13e4fffb08e6da0aa78b3f0ef75731",
+    "registry/skills/error-handling-observability.md": "6d4b2f1c80b574a58d18b21a1cd54bca7ec24ad7448eba31c0e78582bf60cabd",
+    "registry/skills/frontend-deslop.md": "0a5b4fe1606d46c5a3e00cd6e3e4ceb06a5e119682d1dc12cb4650f7576b8ef0",
+    "registry/skills/git-commit-hygiene.md": "754362403df3cb3b9ad68e23a0cce4b864860fac9f021f91aad246720a4e9ba7",
+    "registry/skills/github-actions-ci.md": "5948ae92b6322b04cd0f5b7f5e2036d3eacd34ea3b4c297b53948c403113781e",
+    "registry/skills/landing-copy-deslop.md": "092f7d5174b34df12295b7cdc238af68d309497319e6780ff3cf6779cf6d3c6d",
+    "registry/skills/project-helper.md": "1543e0f8a76d36797e66fec46d2757e2a9a740e17c842f6992f7c1b500a9fd0a",
+    "registry/skills/python-async-correctness.md": "b362442e9387670a08e2eb311a5359ea8a6ee118a9860a828c637d7bee971135",
+    "registry/skills/python-helper.md": "7c66c77e0c034e574aea8ab84180255134b8a01f7ab902e38cfdfd4250523fcc",
+    "registry/skills/python-refactoring.md": "ed2d5138cca639a7d5a7a687c8e096475168469a6d5408fcc237bc1b57269d31",
+    "registry/skills/python-test-author.md": "4ff8c4bd7de1018ab3d4530bf37b38c668689e479a2b3f4b664aa718dab58bab",
+    "registry/skills/react-perf-audit.md": "72b97f7328cbb19c0d44929b8c0e1f13a5789ecf023f03602ecd16a1276523f8",
+    "registry/skills/regex-safety.md": "ce165c688e23237e2e1ea23f8d3238f827d289f4e78fcf4bda8ed0dd87b72297",
+    "registry/skills/sql-query-optimizer.md": "9a6b87d964f3bd0b4ac0f0696b602b44b3f7b1cb5f2a8c8dd3b96add8c1e7701",
+    "registry/skills/technical-docs-writer.md": "3a5d5ca5da3d8e7ca30baeb041a582d036c2ae6631ca1118fea20c9520aa094e",
+    "registry/skills/terraform-review.md": "7b2654da5b468415876d2c85a64ca5334092e5b89be9682d811a1e71e0259651",
+    "registry/skills/typescript-strictness.md": "34f040ac77a9551180836329102c745a87eecd74eafdd18d914c1a050c288c98",
+    "registry/skills/web-helper.md": "956e3caa29133eeab4e45f6213901db2938698e3770b3341a5551648de04bb82",
+    "registry/skills/writing-assistant.md": "97d7ea929213c88cb277bc83b351e0848eee94eaf20af4eb03b1a58170f57d7f"
+   }
+  },
+  ".claude/hooks": {
+   "sha256": "3e0010d8cc8c51efa3ddae0ba6cba2b928665aed04dbea44a815f0ff4deda1ef",
+   "files": {
+    ".claude/hooks/audit_output.py": "d0459c734331ad5edf7932cacc69f2b1ed3656633d3b6eb36b092cf07ae5afa3",
+    ".claude/hooks/enforce_gate.py": "46dd76d997506868b89ac2ed410668d748837eb042dda307356e09c3a82c1138",
+    ".claude/hooks/route_skill.py": "c0683a8d54c2844022b9c93e6c860f3b24093c4f0e5dc41ebb22ff27653cc18f"
+   }
+  }
+ },
+ "suite_sha256": "e5e743ba848d1b3d59aa13b2da807ec78ffd1b9e870e1f6695952b28efec1f4a",
+ "git": {
+  "head": "dc6cb13cf9ea1475ba34e438d21282edcc8a0b96",
+  "system_commit": "69f04a43037e991b85f1fc695c4434b16ed238f1",
+  "suite_commit": "dc6cb13cf9ea1475ba34e438d21282edcc8a0b96"
+ },
+ "router_config": {
+  "threshold": 0.42,
+  "embeddings": "off",
+  "reranker": "off",
+  "total_budget": 4.5
+ },
+ "harness_files": {
+  "bench_arms.py": "4fd9a2b0c81e348cd7c8af5dcb94730c3f7930e551d1bfa9b0f0f957d7c937d3",
+  "bench_latency.py": "31fc15bcf972a34e6eb95db24046a437039db46bd23600944d9037e3da86da33",
+  "bench_proc.py": "74464e4070e5b952dd03a67c7ebcfbb5caf6ac35887da1aeacb879e92c1e666e",
+  "bench_report.py": "7db48c999b7c6077628d4144d5d5ead4e220828ef3a7a1a25661d1afa6bd9696",
+  "bench_score.py": "272fa48dc4e15ff4dcf9e9ba2233cae4d0f9db03e01e73087a017db5255e905a",
+  "bench_stream.py": "9183c3819a12e46becbeb9dcbe296ce948d381f568dff08c12a1943c1943c998",
+  "bench_tasks.py": "82f7de80288b7a00bd99831912cb1d2d7f76644f38dda2c0aa6c9c3a846a3984",
+  "build_suite.py": "087887a5f8c088ad3cde522022afc6e688e949aa7193995b5cfe6e4950b2bfe3",
+  "eval_checks.py": "db80613e1efd3e69dd5417b6531c7074c5eb61fc8833479886da5b70d72297dd",
+  "eval_common.py": "395af357035ae98e3872f1c8357824de08a4bdbf9608c7cf472a68c633a44946",
+  "eval_e2e.py": "675ea770572a2c60832fcc8655eeecb1f2a1dda29581bc448c91dced3bfd3737",
+  "eval_judge.py": "4f1f7604afe632ffe296a05eec1ae3b27a2126421caf4748f3dd32adfb9e7fca",
+  "eval_library.py": "53730bcafd39c8c7bb38c12f0ec043d181e57b2b298a6c638790f1bf5661cb4b",
+  "eval_report.py": "97bf8547c7927b088782bcf47daffb9155ee914144c77900e5a9893c4f136951",
+  "eval_routing.py": "e28d970913909ca94329ca171291299018c49cca5dfe4c1b6689ca20237c29df",
+  "final_eval.py": "1d4a49a4ecb828ce89580783a3d3102e112df2255bcfda7eb78fe90c40f34f2e",
+  "run_ab.py": "0264c8b82777091961bf79fd3e19e0b851a31bdfbc1f92e447bb3d7cab8c3204"
+ },
+ "python": "3.14.8",
+ "platform": "Windows-11-10.0.26300-SP0"
+}

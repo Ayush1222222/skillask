@@ -1,0 +1,22 @@
+[
+ {"prompt": "need a site for my cousins wedding with rsvp form, make it pretty", "skill": "bold-full-build"},
+ {"prompt": "Build a web page for a dog walking service in Pune. Prices, a contact form and a big colourful header.", "skill": "bold-full-build"},
+ {"prompt": "create an inventory app for our shop. page to add and remove stock, server stores everything", "skill": "bold-full-build"},
+ {"prompt": "make a habit tracker web app that looks amazing", "skill": "bold-full-build"},
+ {"prompt": "i want a launch page for my mobile game with cool effects", "skill": "bold-full-build"},
+ {"prompt": "build an admin dashboard with charts and a users table from scratch", "skill": "bold-full-build"},
+ {"prompt": "make a polling website where classmates vote and the results are saved", "skill": "bold-full-build"},
+ {"prompt": "Create a one page site for a law firm, professional and modern", "skill": "bold-full-build"},
+ {"prompt": "this page screams chatgpt made it, fix the design", "skill": "frontend-deslop"},
+ {"prompt": "tone down the emojis and gradients on the settings screen, it looks like a template", "skill": "frontend-deslop"},
+ {"prompt": "lock down our endpoints so users can only read their own invoices", "skill": "backend-api-hardening"},
+ {"prompt": "the button text and tagline on the site are full of buzzwords, make them plain", "skill": "landing-copy-deslop"},
+ {"prompt": "is our checkout form usable without a mouse? check contrast too", "skill": "accessibility-audit"},
+ {"prompt": "i scored the pages already, whats next", "skill": null},
+ {"prompt": "do u think a website is enough or do i need an app store app", "skill": null},
+ {"prompt": "the website is down again lol, anyway what time is the call", "skill": null},
+ {"prompt": "what did u change on the page yesterday", "skill": null},
+ {"prompt": "thanks the app looks great", "skill": null},
+ {"prompt": "how much would an agency charge for a page like this", "skill": null},
+ {"prompt": "stop, dont build anything yet, i want to think", "skill": null}
+]

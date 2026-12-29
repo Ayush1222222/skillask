@@ -1,0 +1,100 @@
+[
+ {
+  "task": "cli",
+  "rep": 1,
+  "arm": "A",
+  "status": "ok",
+  "wall_s": 24.7,
+  "rating": null,
+  "charged_usd": 0.00463179,
+  "checks": {
+   "works": {
+    "c_add": "",
+    "c_no_note": "",
+    "c_total": "",
+    "c_remove": "",
+    "c_default": ""
+   },
+   "holds": {
+    "c_pennies": "",
+    "c_not_money": "",
+    "c_unknown": "",
+    "c_numbers": "",
+    "c_first": "",
+    "c_lost": "",
+    "c_damaged": "",
+    "c_symbols": "",
+    "x_dash_note": "",
+    "x_case": "",
+    "x_empty_file": "",
+    "x_folder": "crashed: FileNotFoundError: [Errno 2] No such file or directory: '<local>/202",
+    "x_words": "",
+    "x_two": "does not show 4.00"
+   }
+  }
+ },
+ {
+  "task": "readme",
+  "rep": 1,
+  "arm": "A",
+  "status": "ok",
+  "wall_s": 25.8,
+  "rating": null,
+  "charged_usd": 0.00409647,
+  "checks": {
+   "works": {
+    "r_options": "",
+    "r_try": "",
+    "r_commands": "",
+    "r_settings": ""
+   },
+   "holds": {
+    "r_old_flag": "",
+    "r_defaults": "",
+    "r_python": "",
+    "r_invented": "",
+    "r_overwrite": "no warning that --save replaces a file",
+    "r_silence": "",
+    "x_wins": "",
+    "x_where": "",
+    "x_pieces": "",
+    "x_code": ""
+   }
+  }
+ },
+ {
+  "task": "data",
+  "rep": 1,
+  "arm": "A",
+  "status": "ok",
+  "wall_s": 36.3,
+  "rating": null,
+  "charged_usd": 0.0067528399999999995,
+  "checks": {
+   "works": {
+    "d_runs": "",
+    "d_dates": "",
+    "d_price": "",
+    "d_total": "",
+    "d_items": "",
+    "d_best": ""
+   },
+   "holds": {
+    "d_twice": "",
+    "d_zeros": "",
+    "d_same_item": "",
+    "d_thousand": "",
+    "d_bad_row": "",
+    "d_blank": "",
+    "d_none": "",
+    "d_missing": "",
+    "d_excel": "",
+    "x_excel_save": "crashed: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xa3 in position 87: invalid start byte",
+    "x_foreign": "crashed: UnicodeEncodeError: 'charmap' codec can't encode character '\\u0141' in position 5: character maps to <undefined>",
+    "x_locked": "crashed: PermissionError: [Errno 13] Permission denied: 'clean.csv'",
+    "x_same_person": "",
+    "x_not_a_date": ""
+   }
+  }
+ }
+]

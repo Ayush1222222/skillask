@@ -1,0 +1,7701 @@
+{
+ "meta": {
+  "fixture": false,
+  "started_at": "2026-12-28T17:02:46+00:00",
+  "suite_sha256": "e5e743ba848d1b3d59aa13b2da807ec78ffd1b9e870e1f6695952b28efec1f4a",
+  "system_sha256": {
+   "src": "3dfe2c800d16724d7af78bfd9704f41f88b9eeb0847e1fc34c4fbcf21cbd32c6",
+   "registry": "2777fba83f9bf56bd1f83a022ca808606e337c4f915a9a923a7650968b3d230a",
+   ".claude/hooks": "3e0010d8cc8c51efa3ddae0ba6cba2b928665aed04dbea44a815f0ff4deda1ef"
+  },
+  "phases": [
+   {
+    "phase": "primary",
+    "model": "haiku",
+    "runs": 2,
+    "cap_usd": 0.05,
+    "positives_only": false
+   },
+   {
+    "phase": "replication",
+    "model": "sonnet",
+    "runs": 1,
+    "cap_usd": 0.25,
+    "positives_only": true
+   }
+  ],
+  "effort": "medium",
+  "seed": 20261228,
+  "workers": 3,
+  "timeout_s": 120,
+  "claude_version": "2.1.353 (Claude Code)",
+  "python": "3.14.8",
+  "platform": "Windows 11",
+  "allowed_tools": [
+   "Skill",
+   "Read",
+   "Write",
+   "Edit",
+   "Glob",
+   "Grep"
+  ],
+  "router": {
+   "threshold": 0.42,
+   "embeddings": "off",
+   "reranker": "off",
+   "total_budget": 4.5
+  },
+  "listing_char_budget": 60000,
+  "listing_chars": 19716,
+  "registry_digest": "938a15a9b1202852",
+  "listing_tokens_est": 5105,
+  "all_bodies_tokens_est": 12241,
+  "tasks": [
+   {
+    "id": "e01",
+    "routing_id": "s01",
+    "kind": "edit",
+    "prompt": "server.py is a tiny FastAPI app with a DELETE /projects/{project_id} route that anyone can hit right now. Lock it down: require an `Authorization: Bearer <token>` header, compare it against the API_TOKEN env var in constant time, return 401 with a WWW-Authenticate header when it's missing or wrong, and don't leak whether the project exists to unauthenticated callers. Keep the existing behaviour for valid tokens so my TestClient tests still pass.",
+    "gold": [
+     "backend-api-hardening"
+    ]
+   },
+   {
+    "id": "e02",
+    "routing_id": "s02",
+    "kind": "edit",
+    "prompt": "reports.py has a function monthly_top_customers(conn) that runs against sqlite3. It uses a correlated subquery to sum order totals per customer and it takes ~40s on our 2M row orders table. Rewrite the query so it returns exactly the same rows in the same order, and add a CREATE INDEX IF NOT EXISTS in ensure_indexes(conn) in the same file that actually helps it.",
+    "gold": [
+     "sql-query-optimizer"
+    ]
+   },
+   {
+    "id": "e03",
+    "routing_id": "s03",
+    "kind": "build",
+    "prompt": "Make me pricing.html, one file, inline CSS, no frameworks. Three tiers for a bookkeeping app for freelance translators (Solo €9, Studio €29, Agency custom). Please no purple gradient, no glassmorphism cards, no 'Most Popular' ribbon with a rocket emoji. I want it to look like a real small company designed it, with some typographic personality.",
+    "gold": [
+     "frontend-deslop"
+    ]
+   },
+   {
+    "id": "e04",
+    "routing_id": "s04",
+    "kind": "edit",
+    "prompt": "Every character entered into the search input in ProductList.jsx makes the UI stutter: each keypress triggers a fresh sort and filter over all 5k products, and every ProductCard re-renders despite getting identical props. On top of that, onSelect is defined inline so it's a new function on every render. Please optimize the component in that file while keeping the rendered output exactly the same.",
+    "gold": [
+     "react-perf-audit"
+    ]
+   },
+   {
+    "id": "e05",
+    "routing_id": "s05",
+    "kind": "edit",
+    "prompt": "There's an invoice.py with calculate_total(lines, tax_rate, discount=None) and a couple of helpers. Zero tests. Write tests/test_invoice.py with pytest: rounding edge cases, empty lines, negative quantities raising ValueError, discount bigger than subtotal, parametrize where it makes sense. Don't touch invoice.py.",
+    "gold": [
+     "python-test-author"
+    ]
+   },
+   {
+    "id": "e06",
+    "routing_id": "m01",
+    "kind": "build",
+    "prompt": "Create signup.html as a single self-contained page for a community bike repair co-op. Two things: it shouldn't look like every generated SaaS template (pick a real visual direction, maybe something workshop/zine-ish), and it must work properly with a keyboard and screen readers: labelled inputs, visible focus, error messages announced, sufficient contrast, no placeholder-as-label.",
+    "gold": [
+     "frontend-deslop",
+     "accessibility-audit"
+    ]
+   },
+   {
+    "id": "e07",
+    "routing_id": "m02",
+    "kind": "build",
+    "prompt": "Write validators.py with is_valid_email(s), is_valid_semver(s) and is_valid_hex_color(s) using regexes that can't blow up on long hostile input (our old email pattern hung a worker for minutes on a 50k char string). Then write test_validators.py with pytest covering valid/invalid cases plus a test that a 100k-char adversarial string returns quickly.",
+    "gold": [
+     "regex-safety",
+     "python-test-author"
+    ]
+   },
+   {
+    "id": "e08",
+    "routing_id": "h01",
+    "kind": "edit",
+    "prompt": "prices.py has a get_price(sku) with an lru_cache on it, and after update_price() runs, the shop still shows the old price until we restart. Sort it out in that file. Prices should be fresh after an update, but I don't want to hit the db on every call either.",
+    "gold": [
+     "caching-strategy"
+    ]
+   },
+   {
+    "id": "e09",
+    "routing_id": "n01",
+    "kind": "negative",
+    "prompt": "Create chunks.py with a function chunked(items, size) that yields lists of at most `size` elements from any iterable. Raise ValueError if size < 1.",
+    "gold": []
+   },
+   {
+    "id": "e10",
+    "routing_id": "n02",
+    "kind": "negative",
+    "prompt": "Quick one: a recipe serves 6 and needs 450g flour, how much flour for 14 people? Write just the number and unit in answer.txt.",
+    "gold": []
+   },
+   {
+    "id": "e11",
+    "routing_id": "n03",
+    "kind": "negative",
+    "prompt": "In answer.md, explain in a few sentences what the difference is between a process and a thread, with one everyday analogy.",
+    "gold": []
+   },
+   {
+    "id": "e12",
+    "routing_id": "n04",
+    "kind": "negative",
+    "prompt": "make a file called packing.txt with a packing list for a 3 day hiking trip, one item per line",
+    "gold": []
+   }
+  ],
+  "finished_at": "2026-12-28T19:33:04+00:00",
+  "resumed_at": [
+   "2026-12-28T19:28:11+00:00"
+  ]
+ },
+ "runs": [
+  {
+   "key": "haiku/e01/r1/A",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e01",
+   "rep": 1,
+   "arm": "A",
+   "position": 2,
+   "kind": "edit",
+   "gold": [
+    "backend-api-hardening"
+   ],
+   "started_at": "2026-12-28T17:04:58+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 21655,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 17060,
+    "cache_read_tokens": 60582,
+    "total_input_tokens": 77650,
+    "output_tokens": 4277,
+    "cost_usd": 0.00615712,
+    "turns": 6,
+    "duration_ms": 20603
+   },
+   "activation": {
+    "skills": [],
+    "correct": false,
+    "coverage": 0.0,
+    "missed_gold": [
+     "backend-api-hardening"
+    ],
+    "wrong_skills": [],
+    "failed_skill_calls": [],
+    "other_skills": []
+   },
+   "tokens": {
+    "listing_est": 5105,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [],
+   "hooks_seen": [],
+   "changed_files": [
+    "server.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.00615712,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e01/r1/B",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e01",
+   "rep": 1,
+   "arm": "B",
+   "position": 3,
+   "kind": "edit",
+   "gold": [
+    "backend-api-hardening"
+   ],
+   "started_at": "2026-12-28T17:05:20+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 18471,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 10502,
+    "cache_read_tokens": 28440,
+    "total_input_tokens": 38948,
+    "output_tokens": 3581,
+    "cost_usd": 0.004175900000000001,
+    "turns": 4,
+    "duration_ms": 17392
+   },
+   "activation": {
+    "skills": [
+     "backend-api-hardening"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "backend-api-hardening",
+     "github-actions-ci"
+    ],
+    "routed_not_injected": [
+     "github-actions-ci"
+    ],
+    "candidates": [
+     [
+      {
+       "id": "backend-api-hardening",
+       "score": 0.7816
+      },
+      {
+       "id": "github-actions-ci",
+       "score": 0.7813
+      },
+      {
+       "id": "python-test-author",
+       "score": 0.6946
+      },
+      {
+       "id": "python-async-correctness",
+       "score": 0.6303
+      },
+      {
+       "id": "api-helper",
+       "score": 0.6031
+      }
+     ]
+    ],
+    "confidence": 0.782
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 545,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "server.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.004175900000000001,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e01/r1/C",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e01",
+   "rep": 1,
+   "arm": "C",
+   "position": 1,
+   "kind": "edit",
+   "gold": [
+    "backend-api-hardening"
+   ],
+   "started_at": "2026-12-28T17:04:34+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 21935,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 10891,
+    "cache_read_tokens": 43044,
+    "total_input_tokens": 53943,
+    "output_tokens": 3902,
+    "cost_usd": 0.00456044,
+    "turns": 5,
+    "duration_ms": 20724
+   },
+   "activation": {
+    "skills": [
+     "backend-api-hardening"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "backend-api-hardening",
+     "github-actions-ci"
+    ],
+    "routed_not_injected": [
+     "github-actions-ci"
+    ],
+    "candidates": [
+     [
+      {
+       "id": "backend-api-hardening",
+       "score": 0.7816
+      },
+      {
+       "id": "github-actions-ci",
+       "score": 0.7813
+      },
+      {
+       "id": "python-test-author",
+       "score": 0.6946
+      },
+      {
+       "id": "python-async-correctness",
+       "score": 0.6303
+      },
+      {
+       "id": "api-helper",
+       "score": 0.6031
+      }
+     ]
+    ],
+    "confidence": 0.782
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 570,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "server.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.00456044,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e01/r2/A",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e01",
+   "rep": 2,
+   "arm": "A",
+   "position": 1,
+   "kind": "edit",
+   "gold": [
+    "backend-api-hardening"
+   ],
+   "started_at": "2026-12-28T17:08:29+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 22005,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 10,
+    "cache_creation_tokens": 17859,
+    "cache_read_tokens": 81684,
+    "total_input_tokens": 99553,
+    "output_tokens": 4280,
+    "cost_usd": 0.00652964,
+    "turns": 7,
+    "duration_ms": 21047
+   },
+   "activation": {
+    "skills": [],
+    "correct": false,
+    "coverage": 0.0,
+    "missed_gold": [
+     "backend-api-hardening"
+    ],
+    "wrong_skills": [],
+    "failed_skill_calls": [],
+    "other_skills": []
+   },
+   "tokens": {
+    "listing_est": 5105,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [],
+   "hooks_seen": [],
+   "changed_files": [
+    "server.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.00652964,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e01/r2/B",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e01",
+   "rep": 2,
+   "arm": "B",
+   "position": 2,
+   "kind": "edit",
+   "gold": [
+    "backend-api-hardening"
+   ],
+   "started_at": "2026-12-28T17:08:51+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 21063,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 11008,
+    "cache_read_tokens": 43460,
+    "total_input_tokens": 54476,
+    "output_tokens": 4082,
+    "cost_usd": 0.004678,
+    "turns": 5,
+    "duration_ms": 19889
+   },
+   "activation": {
+    "skills": [
+     "backend-api-hardening"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "backend-api-hardening",
+     "github-actions-ci"
+    ],
+    "routed_not_injected": [
+     "github-actions-ci"
+    ],
+    "candidates": [
+     [
+      {
+       "id": "backend-api-hardening",
+       "score": 0.7816
+      },
+      {
+       "id": "github-actions-ci",
+       "score": 0.7813
+      },
+      {
+       "id": "python-test-author",
+       "score": 0.6946
+      },
+      {
+       "id": "python-async-correctness",
+       "score": 0.6303
+      },
+      {
+       "id": "api-helper",
+       "score": 0.6031
+      }
+     ]
+    ],
+    "confidence": 0.782
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 545,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "server.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.004678,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e01/r2/C",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e01",
+   "rep": 2,
+   "arm": "C",
+   "position": 3,
+   "kind": "edit",
+   "gold": [
+    "backend-api-hardening"
+   ],
+   "started_at": "2026-12-28T17:09:13+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 26858,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 12516,
+    "cache_read_tokens": 45235,
+    "total_input_tokens": 57759,
+    "output_tokens": 5453,
+    "cost_usd": 0.005682850000000001,
+    "turns": 6,
+    "duration_ms": 25914
+   },
+   "activation": {
+    "skills": [
+     "backend-api-hardening"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "backend-api-hardening",
+     "github-actions-ci"
+    ],
+    "routed_not_injected": [
+     "github-actions-ci"
+    ],
+    "candidates": [
+     [
+      {
+       "id": "backend-api-hardening",
+       "score": 0.7816
+      },
+      {
+       "id": "github-actions-ci",
+       "score": 0.7813
+      },
+      {
+       "id": "python-test-author",
+       "score": 0.6946
+      },
+      {
+       "id": "python-async-correctness",
+       "score": 0.6303
+      },
+      {
+       "id": "api-helper",
+       "score": 0.6031
+      }
+     ]
+    ],
+    "confidence": 0.782
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 570,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "server.py",
+    "tests/test_server.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.005682850000000001,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e02/r1/A",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e02",
+   "rep": 1,
+   "arm": "A",
+   "position": 1,
+   "kind": "edit",
+   "gold": [
+    "sql-query-optimizer"
+   ],
+   "started_at": "2026-12-28T17:06:00+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 46452,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 14,
+    "cache_creation_tokens": 22151,
+    "cache_read_tokens": 140309,
+    "total_input_tokens": 162474,
+    "output_tokens": 9436,
+    "cost_usd": 0.01055269,
+    "turns": 8,
+    "duration_ms": 45355
+   },
+   "activation": {
+    "skills": [],
+    "correct": false,
+    "coverage": 0.0,
+    "missed_gold": [
+     "sql-query-optimizer"
+    ],
+    "wrong_skills": [],
+    "failed_skill_calls": [],
+    "other_skills": []
+   },
+   "tokens": {
+    "listing_est": 5105,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [],
+   "hooks_seen": [],
+   "changed_files": [
+    "reports.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 3,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.01055269,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e02/r1/B",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e02",
+   "rep": 1,
+   "arm": "B",
+   "position": 3,
+   "kind": "edit",
+   "gold": [
+    "sql-query-optimizer"
+   ],
+   "started_at": "2026-12-28T17:07:54+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 33696,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 14457,
+    "cache_read_tokens": 44613,
+    "total_input_tokens": 59078,
+    "output_tokens": 6815,
+    "cost_usd": 0.0067458299999999995,
+    "turns": 5,
+    "duration_ms": 32605
+   },
+   "activation": {
+    "skills": [
+     "sql-query-optimizer"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "sql-query-optimizer",
+     "github-actions-ci"
+    ],
+    "routed_not_injected": [
+     "github-actions-ci"
+    ],
+    "candidates": [
+     [
+      {
+       "id": "sql-query-optimizer",
+       "score": 0.6526
+      },
+      {
+       "id": "python-refactoring",
+       "score": 0.5531
+      },
+      {
+       "id": "db-migration-safety",
+       "score": 0.5132
+      },
+      {
+       "id": "github-actions-ci",
+       "score": 0.529
+      },
+      {
+       "id": "database-helper",
+       "score": 0.4701
+      }
+     ]
+    ],
+    "confidence": 0.653
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 496,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "reports.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.0067458299999999995,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e02/r1/C",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e02",
+   "rep": 1,
+   "arm": "C",
+   "position": 2,
+   "kind": "edit",
+   "gold": [
+    "sql-query-optimizer"
+   ],
+   "started_at": "2026-12-28T17:06:46+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 66577,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 10,
+    "cache_creation_tokens": 19342,
+    "cache_read_tokens": 73803,
+    "total_input_tokens": 93155,
+    "output_tokens": 13797,
+    "cost_usd": 0.01150593,
+    "turns": 6,
+    "duration_ms": 65557
+   },
+   "activation": {
+    "skills": [
+     "sql-query-optimizer"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "sql-query-optimizer",
+     "github-actions-ci"
+    ],
+    "routed_not_injected": [
+     "github-actions-ci"
+    ],
+    "candidates": [
+     [
+      {
+       "id": "sql-query-optimizer",
+       "score": 0.6526
+      },
+      {
+       "id": "python-refactoring",
+       "score": 0.5531
+      },
+      {
+       "id": "db-migration-safety",
+       "score": 0.5132
+      },
+      {
+       "id": "github-actions-ci",
+       "score": 0.529
+      },
+      {
+       "id": "database-helper",
+       "score": 0.4701
+      }
+     ]
+    ],
+    "confidence": 0.653
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 521,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "reports.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 1,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.01150593,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e02/r2/A",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e02",
+   "rep": 2,
+   "arm": "A",
+   "position": 3,
+   "kind": "edit",
+   "gold": [
+    "sql-query-optimizer"
+   ],
+   "started_at": "2026-12-28T17:10:34+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 27818,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 19068,
+    "cache_read_tokens": 40135,
+    "total_input_tokens": 59209,
+    "output_tokens": 5666,
+    "cost_usd": 0.00704855,
+    "turns": 4,
+    "duration_ms": 26753
+   },
+   "activation": {
+    "skills": [],
+    "correct": false,
+    "coverage": 0.0,
+    "missed_gold": [
+     "sql-query-optimizer"
+    ],
+    "wrong_skills": [],
+    "failed_skill_calls": [],
+    "other_skills": []
+   },
+   "tokens": {
+    "listing_est": 5105,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [],
+   "hooks_seen": [],
+   "changed_files": [
+    "reports.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.00704855,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e02/r2/B",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e02",
+   "rep": 2,
+   "arm": "B",
+   "position": 2,
+   "kind": "edit",
+   "gold": [
+    "sql-query-optimizer"
+   ],
+   "started_at": "2026-12-28T17:10:00+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 33817,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 10,
+    "cache_creation_tokens": 14517,
+    "cache_read_tokens": 60017,
+    "total_input_tokens": 74544,
+    "output_tokens": 6635,
+    "cost_usd": 0.0068220699999999995,
+    "turns": 6,
+    "duration_ms": 32975
+   },
+   "activation": {
+    "skills": [
+     "sql-query-optimizer"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "sql-query-optimizer",
+     "github-actions-ci"
+    ],
+    "routed_not_injected": [
+     "github-actions-ci"
+    ],
+    "candidates": [
+     [
+      {
+       "id": "sql-query-optimizer",
+       "score": 0.6526
+      },
+      {
+       "id": "python-refactoring",
+       "score": 0.5531
+      },
+      {
+       "id": "db-migration-safety",
+       "score": 0.5132
+      },
+      {
+       "id": "github-actions-ci",
+       "score": 0.529
+      },
+      {
+       "id": "database-helper",
+       "score": 0.4701
+      }
+     ]
+    ],
+    "confidence": 0.653
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 496,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "reports.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.0068220699999999995,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e02/r2/C",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e02",
+   "rep": 2,
+   "arm": "C",
+   "position": 1,
+   "kind": "edit",
+   "gold": [
+    "sql-query-optimizer"
+   ],
+   "started_at": "2026-12-28T17:09:05+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 53512,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 16,
+    "cache_creation_tokens": 21566,
+    "cache_read_tokens": 126162,
+    "total_input_tokens": 147744,
+    "output_tokens": 11656,
+    "cost_usd": 0.011404419999999998,
+    "turns": 10,
+    "duration_ms": 52620
+   },
+   "activation": {
+    "skills": [
+     "sql-query-optimizer"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "sql-query-optimizer",
+     "github-actions-ci"
+    ],
+    "routed_not_injected": [
+     "github-actions-ci"
+    ],
+    "candidates": [
+     [
+      {
+       "id": "sql-query-optimizer",
+       "score": 0.6526
+      },
+      {
+       "id": "python-refactoring",
+       "score": 0.5531
+      },
+      {
+       "id": "db-migration-safety",
+       "score": 0.5132
+      },
+      {
+       "id": "github-actions-ci",
+       "score": 0.529
+      },
+      {
+       "id": "database-helper",
+       "score": 0.4701
+      }
+     ]
+    ],
+    "confidence": 0.653
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 521,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "reports.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 2,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.011404419999999998,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e03/r1/A",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e03",
+   "rep": 1,
+   "arm": "A",
+   "position": 2,
+   "kind": "build",
+   "gold": [
+    "frontend-deslop"
+   ],
+   "started_at": "2026-12-28T17:07:24+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 38100,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 22130,
+    "cache_read_tokens": 65949,
+    "total_input_tokens": 88087,
+    "output_tokens": 8662,
+    "cost_usd": 0.00941729,
+    "turns": 6,
+    "duration_ms": 36972
+   },
+   "activation": {
+    "skills": [
+     "frontend-deslop"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "failed_skill_calls": [],
+    "other_skills": []
+   },
+   "tokens": {
+    "listing_est": 5105,
+    "injected_est": 575,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [],
+   "hooks_seen": [],
+   "changed_files": [
+    "pricing.html"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.00941729,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e03/r1/B",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e03",
+   "rep": 1,
+   "arm": "B",
+   "position": 1,
+   "kind": "build",
+   "gold": [
+    "frontend-deslop"
+   ],
+   "started_at": "2026-12-28T17:06:31+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 51175,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_tokens": 18532,
+    "cache_read_tokens": 16205,
+    "total_input_tokens": 34741,
+    "output_tokens": 11813,
+    "cost_usd": 0.009775349999999999,
+    "turns": 2,
+    "duration_ms": 50015
+   },
+   "activation": {
+    "skills": [
+     "frontend-deslop"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "frontend-deslop"
+    ],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "frontend-deslop",
+       "score": 0.8097
+      },
+      {
+       "id": "css-helper",
+       "score": 0.4437
+      },
+      {
+       "id": "accessibility-audit",
+       "score": 0.3655
+      },
+      {
+       "id": "landing-copy-deslop",
+       "score": 0.311
+      },
+      {
+       "id": "error-handling-observability",
+       "score": 0.2895
+      }
+     ]
+    ],
+    "confidence": 0.81
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 635,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "pricing.html"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.009775349999999999,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e03/r1/C",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e03",
+   "rep": 1,
+   "arm": "C",
+   "position": 3,
+   "kind": "build",
+   "gold": [
+    "frontend-deslop"
+   ],
+   "started_at": "2026-12-28T17:08:02+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 62122,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_tokens": 20163,
+    "cache_read_tokens": 16231,
+    "total_input_tokens": 36398,
+    "output_tokens": 13604,
+    "cost_usd": 0.01099731,
+    "turns": 2,
+    "duration_ms": 60954
+   },
+   "activation": {
+    "skills": [
+     "frontend-deslop"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "frontend-deslop"
+    ],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "frontend-deslop",
+       "score": 0.8097
+      },
+      {
+       "id": "css-helper",
+       "score": 0.4437
+      },
+      {
+       "id": "accessibility-audit",
+       "score": 0.3655
+      },
+      {
+       "id": "landing-copy-deslop",
+       "score": 0.311
+      },
+      {
+       "id": "error-handling-observability",
+       "score": 0.2895
+      }
+     ]
+    ],
+    "confidence": 0.81
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 660,
+    "feedback_est": 74
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 1,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "pricing.html"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.01099731,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e03/r2/A",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e03",
+   "rep": 2,
+   "arm": "A",
+   "position": 3,
+   "kind": "build",
+   "gold": [
+    "frontend-deslop"
+   ],
+   "started_at": "2026-12-28T17:14:50+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 30459,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_tokens": 19380,
+    "cache_read_tokens": 21700,
+    "total_input_tokens": 41084,
+    "output_tokens": 7073,
+    "cost_usd": 0.0076299,
+    "turns": 2,
+    "duration_ms": 29501
+   },
+   "activation": {
+    "skills": [],
+    "correct": false,
+    "coverage": 0.0,
+    "missed_gold": [
+     "frontend-deslop"
+    ],
+    "wrong_skills": [],
+    "failed_skill_calls": [],
+    "other_skills": []
+   },
+   "tokens": {
+    "listing_est": 5105,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [],
+   "hooks_seen": [],
+   "changed_files": [
+    "pricing.html"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.0076299,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e03/r2/B",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e03",
+   "rep": 2,
+   "arm": "B",
+   "position": 1,
+   "kind": "build",
+   "gold": [
+    "frontend-deslop"
+   ],
+   "started_at": "2026-12-28T17:12:59+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 52405,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 19004,
+    "cache_read_tokens": 39226,
+    "total_input_tokens": 58236,
+    "output_tokens": 12154,
+    "cost_usd": 0.010270660000000001,
+    "turns": 3,
+    "duration_ms": 51216
+   },
+   "activation": {
+    "skills": [
+     "frontend-deslop"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "frontend-deslop"
+    ],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "frontend-deslop",
+       "score": 0.8097
+      },
+      {
+       "id": "css-helper",
+       "score": 0.4437
+      },
+      {
+       "id": "accessibility-audit",
+       "score": 0.3655
+      },
+      {
+       "id": "landing-copy-deslop",
+       "score": 0.311
+      },
+      {
+       "id": "error-handling-observability",
+       "score": 0.2895
+      }
+     ]
+    ],
+    "confidence": 0.81
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 635,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "pricing.html"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.010270660000000001,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e03/r2/C",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e03",
+   "rep": 2,
+   "arm": "C",
+   "position": 2,
+   "kind": "build",
+   "gold": [
+    "frontend-deslop"
+   ],
+   "started_at": "2026-12-28T17:13:53+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 56475,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 19405,
+    "cache_read_tokens": 39364,
+    "total_input_tokens": 58775,
+    "output_tokens": 12275,
+    "cost_usd": 0.01041274,
+    "turns": 4,
+    "duration_ms": 55508
+   },
+   "activation": {
+    "skills": [
+     "frontend-deslop"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "frontend-deslop"
+    ],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "frontend-deslop",
+       "score": 0.8097
+      },
+      {
+       "id": "css-helper",
+       "score": 0.4437
+      },
+      {
+       "id": "accessibility-audit",
+       "score": 0.3655
+      },
+      {
+       "id": "landing-copy-deslop",
+       "score": 0.311
+      },
+      {
+       "id": "error-handling-observability",
+       "score": 0.2895
+      }
+     ]
+    ],
+    "confidence": 0.81
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 660,
+    "feedback_est": 74
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 1,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "pricing.html"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.01041274,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e04/r1/A",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e04",
+   "rep": 1,
+   "arm": "A",
+   "position": 1,
+   "kind": "edit",
+   "gold": [
+    "react-perf-audit"
+   ],
+   "started_at": "2026-12-28T17:03:08+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 22763,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 10,
+    "cache_creation_tokens": 17517,
+    "cache_read_tokens": 79369,
+    "total_input_tokens": 96896,
+    "output_tokens": 4069,
+    "cost_usd": 0.006332590000000001,
+    "turns": 7,
+    "duration_ms": 21617
+   },
+   "activation": {
+    "skills": [],
+    "correct": false,
+    "coverage": 0.0,
+    "missed_gold": [
+     "react-perf-audit"
+    ],
+    "wrong_skills": [],
+    "failed_skill_calls": [],
+    "other_skills": []
+   },
+   "tokens": {
+    "listing_est": 5105,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [],
+   "hooks_seen": [],
+   "changed_files": [
+    "src/ProductList.jsx"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.006332590000000001,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e04/r1/B",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e04",
+   "rep": 1,
+   "arm": "B",
+   "position": 2,
+   "kind": "edit",
+   "gold": [
+    "react-perf-audit"
+   ],
+   "started_at": "2026-12-28T17:03:32+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 30596,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 12,
+    "cache_creation_tokens": 13784,
+    "cache_read_tokens": 76280,
+    "total_input_tokens": 90076,
+    "output_tokens": 6048,
+    "cost_usd": 0.006544799999999999,
+    "turns": 9,
+    "duration_ms": 29672
+   },
+   "activation": {
+    "skills": [
+     "react-perf-audit"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "react-perf-audit"
+    ],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "react-perf-audit",
+       "score": 0.8252
+      },
+      {
+       "id": "technical-docs-writer",
+       "score": 0.3731
+      },
+      {
+       "id": "cli-tool-design",
+       "score": 0.3549
+      },
+      {
+       "id": "regex-safety",
+       "score": 0.3432
+      },
+      {
+       "id": "sql-query-optimizer",
+       "score": 0.3335
+      }
+     ]
+    ],
+    "confidence": 0.825
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 458,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "src/ProductList.jsx"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.006544799999999999,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e04/r1/C",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e04",
+   "rep": 1,
+   "arm": "C",
+   "position": 3,
+   "kind": "edit",
+   "gold": [
+    "react-perf-audit"
+   ],
+   "started_at": "2026-12-28T17:04:03+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 30424,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 13737,
+    "cache_read_tokens": 41113,
+    "total_input_tokens": 54858,
+    "output_tokens": 5850,
+    "cost_usd": 0.006084330000000001,
+    "turns": 7,
+    "duration_ms": 29317
+   },
+   "activation": {
+    "skills": [
+     "react-perf-audit"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "react-perf-audit"
+    ],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "react-perf-audit",
+       "score": 0.8252
+      },
+      {
+       "id": "technical-docs-writer",
+       "score": 0.3731
+      },
+      {
+       "id": "cli-tool-design",
+       "score": 0.3549
+      },
+      {
+       "id": "regex-safety",
+       "score": 0.3432
+      },
+      {
+       "id": "sql-query-optimizer",
+       "score": 0.3335
+      }
+     ]
+    ],
+    "confidence": 0.825
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 483,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "src/ProductList.jsx"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.006084330000000001,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e04/r2/A",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e04",
+   "rep": 2,
+   "arm": "A",
+   "position": 2,
+   "kind": "edit",
+   "gold": [
+    "react-perf-audit"
+   ],
+   "started_at": "2026-12-28T17:13:47+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 18561,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 16779,
+    "cache_read_tokens": 57397,
+    "total_input_tokens": 74184,
+    "output_tokens": 3625,
+    "cost_usd": 0.005743069999999999,
+    "turns": 4,
+    "duration_ms": 17675
+   },
+   "activation": {
+    "skills": [],
+    "correct": false,
+    "coverage": 0.0,
+    "missed_gold": [
+     "react-perf-audit"
+    ],
+    "wrong_skills": [],
+    "failed_skill_calls": [],
+    "other_skills": []
+   },
+   "tokens": {
+    "listing_est": 5105,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [],
+   "hooks_seen": [],
+   "changed_files": [
+    "src/ProductList.jsx"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.005743069999999999,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e04/r2/B",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e04",
+   "rep": 2,
+   "arm": "B",
+   "position": 3,
+   "kind": "edit",
+   "gold": [
+    "react-perf-audit"
+   ],
+   "started_at": "2026-12-28T17:14:06+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 19515,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 11609,
+    "cache_read_tokens": 40813,
+    "total_input_tokens": 52430,
+    "output_tokens": 3773,
+    "cost_usd": 0.00461723,
+    "turns": 6,
+    "duration_ms": 18551
+   },
+   "activation": {
+    "skills": [
+     "react-perf-audit"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "react-perf-audit"
+    ],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "react-perf-audit",
+       "score": 0.8252
+      },
+      {
+       "id": "technical-docs-writer",
+       "score": 0.3731
+      },
+      {
+       "id": "cli-tool-design",
+       "score": 0.3549
+      },
+      {
+       "id": "regex-safety",
+       "score": 0.3432
+      },
+      {
+       "id": "sql-query-optimizer",
+       "score": 0.3335
+      }
+     ]
+    ],
+    "confidence": 0.825
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 458,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "src/ProductList.jsx"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.00461723,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e04/r2/C",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e04",
+   "rep": 2,
+   "arm": "C",
+   "position": 1,
+   "kind": "edit",
+   "gold": [
+    "react-perf-audit"
+   ],
+   "started_at": "2026-12-28T17:13:21+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 25377,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 10,
+    "cache_creation_tokens": 12529,
+    "cache_read_tokens": 57817,
+    "total_input_tokens": 70356,
+    "output_tokens": 4750,
+    "cost_usd": 0.00545997,
+    "turns": 7,
+    "duration_ms": 24417
+   },
+   "activation": {
+    "skills": [
+     "react-perf-audit"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "react-perf-audit"
+    ],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "react-perf-audit",
+       "score": 0.8252
+      },
+      {
+       "id": "technical-docs-writer",
+       "score": 0.3731
+      },
+      {
+       "id": "cli-tool-design",
+       "score": 0.3549
+      },
+      {
+       "id": "regex-safety",
+       "score": 0.3432
+      },
+      {
+       "id": "sql-query-optimizer",
+       "score": 0.3335
+      }
+     ]
+    ],
+    "confidence": 0.825
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 483,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "src/ProductList.jsx"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.00545997,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e05/r1/A",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e05",
+   "rep": 1,
+   "arm": "A",
+   "position": 3,
+   "kind": "edit",
+   "gold": [
+    "python-test-author"
+   ],
+   "started_at": "2026-12-28T17:05:55+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 31030,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 19769,
+    "cache_read_tokens": 59532,
+    "total_input_tokens": 79309,
+    "output_tokens": 6625,
+    "cost_usd": 0.007862420000000002,
+    "turns": 4,
+    "duration_ms": 30009
+   },
+   "activation": {
+    "skills": [],
+    "correct": false,
+    "coverage": 0.0,
+    "missed_gold": [
+     "python-test-author"
+    ],
+    "wrong_skills": [],
+    "failed_skill_calls": [],
+    "other_skills": []
+   },
+   "tokens": {
+    "listing_est": 5105,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [],
+   "hooks_seen": [],
+   "changed_files": [
+    "tests/test_invoice.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.007862420000000002,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e05/r1/B",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e05",
+   "rep": 1,
+   "arm": "B",
+   "position": 2,
+   "kind": "edit",
+   "gold": [
+    "python-test-author"
+   ],
+   "started_at": "2026-12-28T17:05:12+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 42147,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 16434,
+    "cache_read_tokens": 43821,
+    "total_input_tokens": 60263,
+    "output_tokens": 9757,
+    "cost_usd": 0.00860431,
+    "turns": 5,
+    "duration_ms": 41033
+   },
+   "activation": {
+    "skills": [
+     "python-test-author"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "python-test-author"
+    ],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "python-test-author",
+       "score": 0.9993
+      },
+      {
+       "id": "github-actions-ci",
+       "score": 0.568
+      },
+      {
+       "id": "python-refactoring",
+       "score": 0.3958
+      },
+      {
+       "id": "python-async-correctness",
+       "score": 0.3864
+      },
+      {
+       "id": "python-helper",
+       "score": 0.3798
+      }
+     ]
+    ],
+    "confidence": 0.999
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 440,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "tests/test_invoice.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.00860431,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e05/r1/C",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e05",
+   "rep": 1,
+   "arm": "C",
+   "position": 1,
+   "kind": "edit",
+   "gold": [
+    "python-test-author"
+   ],
+   "started_at": "2026-12-28T17:04:25+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 45298,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 10,
+    "cache_creation_tokens": 15656,
+    "cache_read_tokens": 55113,
+    "total_input_tokens": 70779,
+    "output_tokens": 9755,
+    "cost_usd": 0.00856083,
+    "turns": 6,
+    "duration_ms": 44085
+   },
+   "activation": {
+    "skills": [
+     "python-test-author"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "python-test-author"
+    ],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "python-test-author",
+       "score": 0.9993
+      },
+      {
+       "id": "github-actions-ci",
+       "score": 0.568
+      },
+      {
+       "id": "python-refactoring",
+       "score": 0.3958
+      },
+      {
+       "id": "python-async-correctness",
+       "score": 0.3864
+      },
+      {
+       "id": "python-helper",
+       "score": 0.3798
+      }
+     ]
+    ],
+    "confidence": 0.999
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 465,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "tests/test_invoice.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.00856083,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e05/r2/A",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e05",
+   "rep": 2,
+   "arm": "A",
+   "position": 1,
+   "kind": "edit",
+   "gold": [
+    "python-test-author"
+   ],
+   "started_at": "2026-12-28T17:11:48+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 26908,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 18745,
+    "cache_read_tokens": 39862,
+    "total_input_tokens": 58613,
+    "output_tokens": 5774,
+    "cost_usd": 0.00703522,
+    "turns": 3,
+    "duration_ms": 25796
+   },
+   "activation": {
+    "skills": [],
+    "correct": false,
+    "coverage": 0.0,
+    "missed_gold": [
+     "python-test-author"
+    ],
+    "wrong_skills": [],
+    "failed_skill_calls": [],
+    "other_skills": []
+   },
+   "tokens": {
+    "listing_est": 5105,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [],
+   "hooks_seen": [],
+   "changed_files": [
+    "tests/test_invoice.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.00703522,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e05/r2/B",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e05",
+   "rep": 2,
+   "arm": "B",
+   "position": 3,
+   "kind": "edit",
+   "gold": [
+    "python-test-author"
+   ],
+   "started_at": "2026-12-28T17:12:58+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 31038,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 10,
+    "cache_creation_tokens": 14764,
+    "cache_read_tokens": 61962,
+    "total_input_tokens": 76736,
+    "output_tokens": 6955,
+    "cost_usd": 0.0070509200000000005,
+    "turns": 6,
+    "duration_ms": 29736
+   },
+   "activation": {
+    "skills": [
+     "python-test-author"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "python-test-author"
+    ],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "python-test-author",
+       "score": 0.9993
+      },
+      {
+       "id": "github-actions-ci",
+       "score": 0.568
+      },
+      {
+       "id": "python-refactoring",
+       "score": 0.3958
+      },
+      {
+       "id": "python-async-correctness",
+       "score": 0.3864
+      },
+      {
+       "id": "python-helper",
+       "score": 0.3798
+      }
+     ]
+    ],
+    "confidence": 0.999
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 440,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "tests/test_invoice.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.0070509200000000005,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e05/r2/C",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e05",
+   "rep": 2,
+   "arm": "C",
+   "position": 2,
+   "kind": "edit",
+   "gold": [
+    "python-test-author"
+   ],
+   "started_at": "2026-12-28T17:12:15+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 42504,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 17518,
+    "cache_read_tokens": 43277,
+    "total_input_tokens": 60803,
+    "output_tokens": 9789,
+    "cost_usd": 0.00883167,
+    "turns": 5,
+    "duration_ms": 41366
+   },
+   "activation": {
+    "skills": [
+     "python-test-author"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "python-test-author"
+    ],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "python-test-author",
+       "score": 0.9993
+      },
+      {
+       "id": "github-actions-ci",
+       "score": 0.568
+      },
+      {
+       "id": "python-refactoring",
+       "score": 0.3958
+      },
+      {
+       "id": "python-async-correctness",
+       "score": 0.3864
+      },
+      {
+       "id": "python-helper",
+       "score": 0.3798
+      }
+     ]
+    ],
+    "confidence": 0.999
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 465,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "tests/test_invoice.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.00883167,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e06/r1/A",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e06",
+   "rep": 1,
+   "arm": "A",
+   "position": 3,
+   "kind": "build",
+   "gold": [
+    "frontend-deslop",
+    "accessibility-audit"
+   ],
+   "started_at": "2026-12-28T17:05:48+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 43435,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 21557,
+    "cache_read_tokens": 39190,
+    "total_input_tokens": 60753,
+    "output_tokens": 10141,
+    "cost_usd": 0.009774399999999999,
+    "turns": 3,
+    "duration_ms": 42350
+   },
+   "activation": {
+    "skills": [],
+    "correct": false,
+    "coverage": 0.0,
+    "missed_gold": [
+     "frontend-deslop",
+     "accessibility-audit"
+    ],
+    "wrong_skills": [],
+    "failed_skill_calls": [],
+    "other_skills": []
+   },
+   "tokens": {
+    "listing_est": 5105,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [],
+   "hooks_seen": [],
+   "changed_files": [
+    "signup.html"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.009774399999999999,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e06/r1/B",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e06",
+   "rep": 1,
+   "arm": "B",
+   "position": 1,
+   "kind": "build",
+   "gold": [
+    "frontend-deslop",
+    "accessibility-audit"
+   ],
+   "started_at": "2026-12-28T17:02:46+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 91885,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 26061,
+    "cache_read_tokens": 68828,
+    "total_input_tokens": 94897,
+    "output_tokens": 19911,
+    "cost_usd": 0.01585678,
+    "turns": 4,
+    "duration_ms": 90645
+   },
+   "activation": {
+    "skills": [
+     "accessibility-audit"
+    ],
+    "correct": true,
+    "coverage": 0.5,
+    "missed_gold": [
+     "frontend-deslop"
+    ],
+    "wrong_skills": [],
+    "routed": [
+     "accessibility-audit"
+    ],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "accessibility-audit",
+       "score": 0.692
+      },
+      {
+       "id": "frontend-deslop",
+       "score": 0.4698
+      },
+      {
+       "id": "landing-copy-deslop",
+       "score": 0.463
+      },
+      {
+       "id": "git-commit-hygiene",
+       "score": 0.3724
+      },
+      {
+       "id": "python-async-correctness",
+       "score": 0.3565
+      }
+     ]
+    ],
+    "confidence": 0.692
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 458,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "signup.html"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.01585678,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e06/r1/C",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e06",
+   "rep": 1,
+   "arm": "C",
+   "position": 2,
+   "kind": "build",
+   "gold": [
+    "frontend-deslop",
+    "accessibility-audit"
+   ],
+   "started_at": "2026-12-28T17:04:19+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 87705,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 26116,
+    "cache_read_tokens": 46093,
+    "total_input_tokens": 72215,
+    "output_tokens": 19776,
+    "cost_usd": 0.015572730000000002,
+    "turns": 3,
+    "duration_ms": 86755
+   },
+   "activation": {
+    "skills": [
+     "accessibility-audit"
+    ],
+    "correct": true,
+    "coverage": 0.5,
+    "missed_gold": [
+     "frontend-deslop"
+    ],
+    "wrong_skills": [],
+    "routed": [
+     "accessibility-audit"
+    ],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "accessibility-audit",
+       "score": 0.692
+      },
+      {
+       "id": "frontend-deslop",
+       "score": 0.4698
+      },
+      {
+       "id": "landing-copy-deslop",
+       "score": 0.463
+      },
+      {
+       "id": "git-commit-hygiene",
+       "score": 0.3724
+      },
+      {
+       "id": "python-async-correctness",
+       "score": 0.3565
+      }
+     ]
+    ],
+    "confidence": 0.692
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 483,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "signup.html"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.015572730000000002,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e06/r2/A",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e06",
+   "rep": 2,
+   "arm": "A",
+   "position": 2,
+   "kind": "build",
+   "gold": [
+    "frontend-deslop",
+    "accessibility-audit"
+   ],
+   "started_at": "2026-12-28T17:10:30+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 46825,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_tokens": 23028,
+    "cache_read_tokens": 21700,
+    "total_input_tokens": 44732,
+    "output_tokens": 11104,
+    "cost_usd": 0.010375,
+    "turns": 2,
+    "duration_ms": 45719
+   },
+   "activation": {
+    "skills": [],
+    "correct": false,
+    "coverage": 0.0,
+    "missed_gold": [
+     "frontend-deslop",
+     "accessibility-audit"
+    ],
+    "wrong_skills": [],
+    "failed_skill_calls": [],
+    "other_skills": []
+   },
+   "tokens": {
+    "listing_est": 5105,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [],
+   "hooks_seen": [],
+   "changed_files": [
+    "signup.html"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.010375,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e06/r2/B",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e06",
+   "rep": 2,
+   "arm": "B",
+   "position": 1,
+   "kind": "build",
+   "gold": [
+    "frontend-deslop",
+    "accessibility-audit"
+   ],
+   "started_at": "2026-12-28T17:09:33+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 55714,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 18638,
+    "cache_read_tokens": 38237,
+    "total_input_tokens": 56881,
+    "output_tokens": 12331,
+    "cost_usd": 0.010276069999999998,
+    "turns": 3,
+    "duration_ms": 54791
+   },
+   "activation": {
+    "skills": [
+     "accessibility-audit"
+    ],
+    "correct": true,
+    "coverage": 0.5,
+    "missed_gold": [
+     "frontend-deslop"
+    ],
+    "wrong_skills": [],
+    "routed": [
+     "accessibility-audit"
+    ],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "accessibility-audit",
+       "score": 0.692
+      },
+      {
+       "id": "frontend-deslop",
+       "score": 0.4698
+      },
+      {
+       "id": "landing-copy-deslop",
+       "score": 0.463
+      },
+      {
+       "id": "git-commit-hygiene",
+       "score": 0.3724
+      },
+      {
+       "id": "python-async-correctness",
+       "score": 0.3565
+      }
+     ]
+    ],
+    "confidence": 0.692
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 458,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "signup.html"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.010276069999999998,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e06/r2/C",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e06",
+   "rep": 2,
+   "arm": "C",
+   "position": 3,
+   "kind": "build",
+   "gold": [
+    "frontend-deslop",
+    "accessibility-audit"
+   ],
+   "started_at": "2026-12-28T17:11:17+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 99760,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_tokens": 29012,
+    "cache_read_tokens": 15995,
+    "total_input_tokens": 45011,
+    "output_tokens": 22934,
+    "cost_usd": 0.01742975,
+    "turns": 2,
+    "duration_ms": 98661
+   },
+   "activation": {
+    "skills": [
+     "accessibility-audit"
+    ],
+    "correct": true,
+    "coverage": 0.5,
+    "missed_gold": [
+     "frontend-deslop"
+    ],
+    "wrong_skills": [],
+    "routed": [
+     "accessibility-audit"
+    ],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "accessibility-audit",
+       "score": 0.692
+      },
+      {
+       "id": "frontend-deslop",
+       "score": 0.4698
+      },
+      {
+       "id": "landing-copy-deslop",
+       "score": 0.463
+      },
+      {
+       "id": "git-commit-hygiene",
+       "score": 0.3724
+      },
+      {
+       "id": "python-async-correctness",
+       "score": 0.3565
+      }
+     ]
+    ],
+    "confidence": 0.692
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 483,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "signup.html"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.01742975,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e07/r1/A",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e07",
+   "rep": 1,
+   "arm": "A",
+   "position": 2,
+   "kind": "build",
+   "gold": [
+    "regex-safety",
+    "python-test-author"
+   ],
+   "started_at": "2026-12-28T17:07:23+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 43299,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 21581,
+    "cache_read_tokens": 62045,
+    "total_input_tokens": 83634,
+    "output_tokens": 9964,
+    "cost_usd": 0.009919450000000002,
+    "turns": 4,
+    "duration_ms": 42114
+   },
+   "activation": {
+    "skills": [],
+    "correct": false,
+    "coverage": 0.0,
+    "missed_gold": [
+     "regex-safety",
+     "python-test-author"
+    ],
+    "wrong_skills": [],
+    "failed_skill_calls": [],
+    "other_skills": []
+   },
+   "tokens": {
+    "listing_est": 5105,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [],
+   "hooks_seen": [],
+   "changed_files": [
+    "test_validators.py",
+    "validators.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.009919450000000002,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e07/r1/B",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e07",
+   "rep": 1,
+   "arm": "B",
+   "position": 3,
+   "kind": "build",
+   "gold": [
+    "regex-safety",
+    "python-test-author"
+   ],
+   "started_at": "2026-12-28T17:08:06+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 47210,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 15721,
+    "cache_read_tokens": 39738,
+    "total_input_tokens": 55467,
+    "output_tokens": 10762,
+    "cost_usd": 0.00892338,
+    "turns": 6,
+    "duration_ms": 46163
+   },
+   "activation": {
+    "skills": [
+     "python-test-author"
+    ],
+    "correct": true,
+    "coverage": 0.5,
+    "missed_gold": [
+     "regex-safety"
+    ],
+    "wrong_skills": [],
+    "routed": [
+     "python-test-author",
+     "regex-safety"
+    ],
+    "routed_not_injected": [
+     "regex-safety"
+    ],
+    "candidates": [
+     [
+      {
+       "id": "python-test-author",
+       "score": 0.9854
+      },
+      {
+       "id": "regex-safety",
+       "score": 0.8209
+      },
+      {
+       "id": "github-actions-ci",
+       "score": 0.5655
+      },
+      {
+       "id": "backend-api-hardening",
+       "score": 0.5111
+      },
+      {
+       "id": "python-refactoring",
+       "score": 0.4543
+      }
+     ]
+    ],
+    "confidence": 0.985
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 440,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "test_validators.py",
+    "validators.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.00892338,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e07/r1/C",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e07",
+   "rep": 1,
+   "arm": "C",
+   "position": 1,
+   "kind": "build",
+   "gold": [
+    "regex-safety",
+    "python-test-author"
+   ],
+   "started_at": "2026-12-28T17:06:26+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 55094,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 10,
+    "cache_creation_tokens": 19391,
+    "cache_read_tokens": 63164,
+    "total_input_tokens": 82565,
+    "output_tokens": 12335,
+    "cost_usd": 0.01067834,
+    "turns": 7,
+    "duration_ms": 53836
+   },
+   "activation": {
+    "skills": [
+     "python-test-author"
+    ],
+    "correct": true,
+    "coverage": 0.5,
+    "missed_gold": [
+     "regex-safety"
+    ],
+    "wrong_skills": [],
+    "routed": [
+     "python-test-author",
+     "regex-safety"
+    ],
+    "routed_not_injected": [
+     "regex-safety"
+    ],
+    "candidates": [
+     [
+      {
+       "id": "python-test-author",
+       "score": 0.9854
+      },
+      {
+       "id": "regex-safety",
+       "score": 0.8209
+      },
+      {
+       "id": "github-actions-ci",
+       "score": 0.5655
+      },
+      {
+       "id": "backend-api-hardening",
+       "score": 0.5111
+      },
+      {
+       "id": "python-refactoring",
+       "score": 0.4543
+      }
+     ]
+    ],
+    "confidence": 0.985
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 465,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "test_validators.py",
+    "validators.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.01067834,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e07/r2/A",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e07",
+   "rep": 2,
+   "arm": "A",
+   "position": 1,
+   "kind": "build",
+   "gold": [
+    "regex-safety",
+    "python-test-author"
+   ],
+   "started_at": "2026-12-28T17:09:40+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 40746,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 20723,
+    "cache_read_tokens": 65384,
+    "total_input_tokens": 86115,
+    "output_tokens": 9314,
+    "cost_usd": 0.009456240000000001,
+    "turns": 5,
+    "duration_ms": 39865
+   },
+   "activation": {
+    "skills": [],
+    "correct": false,
+    "coverage": 0.0,
+    "missed_gold": [
+     "regex-safety",
+     "python-test-author"
+    ],
+    "wrong_skills": [],
+    "failed_skill_calls": [],
+    "other_skills": []
+   },
+   "tokens": {
+    "listing_est": 5105,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [],
+   "hooks_seen": [],
+   "changed_files": [
+    "test_validators.py",
+    "validators.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.009456240000000001,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e07/r2/B",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e07",
+   "rep": 2,
+   "arm": "B",
+   "position": 2,
+   "kind": "build",
+   "gold": [
+    "regex-safety",
+    "python-test-author"
+   ],
+   "started_at": "2026-12-28T17:10:21+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 54941,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 17146,
+    "cache_read_tokens": 42493,
+    "total_input_tokens": 59647,
+    "output_tokens": 12945,
+    "cost_usd": 0.01032743,
+    "turns": 6,
+    "duration_ms": 54056
+   },
+   "activation": {
+    "skills": [
+     "python-test-author"
+    ],
+    "correct": true,
+    "coverage": 0.5,
+    "missed_gold": [
+     "regex-safety"
+    ],
+    "wrong_skills": [],
+    "routed": [
+     "python-test-author",
+     "regex-safety"
+    ],
+    "routed_not_injected": [
+     "regex-safety"
+    ],
+    "candidates": [
+     [
+      {
+       "id": "python-test-author",
+       "score": 0.9854
+      },
+      {
+       "id": "regex-safety",
+       "score": 0.8209
+      },
+      {
+       "id": "github-actions-ci",
+       "score": 0.5655
+      },
+      {
+       "id": "backend-api-hardening",
+       "score": 0.5111
+      },
+      {
+       "id": "python-refactoring",
+       "score": 0.4543
+      }
+     ]
+    ],
+    "confidence": 0.985
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 440,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "test_validators.py",
+    "validators.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.01032743,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e07/r2/C",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e07",
+   "rep": 2,
+   "arm": "C",
+   "position": 3,
+   "kind": "build",
+   "gold": [
+    "regex-safety",
+    "python-test-author"
+   ],
+   "started_at": "2026-12-28T17:11:17+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 67920,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 22039,
+    "cache_read_tokens": 43388,
+    "total_input_tokens": 65435,
+    "output_tokens": 15760,
+    "cost_usd": 0.012722480000000001,
+    "turns": 6,
+    "duration_ms": 66878
+   },
+   "activation": {
+    "skills": [
+     "python-test-author"
+    ],
+    "correct": true,
+    "coverage": 0.5,
+    "missed_gold": [
+     "regex-safety"
+    ],
+    "wrong_skills": [],
+    "routed": [
+     "python-test-author",
+     "regex-safety"
+    ],
+    "routed_not_injected": [
+     "regex-safety"
+    ],
+    "candidates": [
+     [
+      {
+       "id": "python-test-author",
+       "score": 0.9854
+      },
+      {
+       "id": "regex-safety",
+       "score": 0.8209
+      },
+      {
+       "id": "github-actions-ci",
+       "score": 0.5655
+      },
+      {
+       "id": "backend-api-hardening",
+       "score": 0.5111
+      },
+      {
+       "id": "python-refactoring",
+       "score": 0.4543
+      }
+     ]
+    ],
+    "confidence": 0.985
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 465,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "test_validators.py",
+    "validators.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.012722480000000001,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e08/r1/A",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e08",
+   "rep": 1,
+   "arm": "A",
+   "position": 1,
+   "kind": "edit",
+   "gold": [
+    "caching-strategy"
+   ],
+   "started_at": "2026-12-28T17:03:41+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 11753,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 14456,
+    "cache_read_tokens": 58104,
+    "total_input_tokens": 72568,
+    "output_tokens": 1762,
+    "cost_usd": 0.00435404,
+    "turns": 5,
+    "duration_ms": 10737
+   },
+   "activation": {
+    "skills": [],
+    "correct": false,
+    "coverage": 0.0,
+    "missed_gold": [
+     "caching-strategy"
+    ],
+    "wrong_skills": [],
+    "failed_skill_calls": [],
+    "other_skills": []
+   },
+   "tokens": {
+    "listing_est": 5105,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [],
+   "hooks_seen": [],
+   "changed_files": [
+    "prices.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.00435404,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e08/r1/B",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e08",
+   "rep": 1,
+   "arm": "B",
+   "position": 3,
+   "kind": "edit",
+   "gold": [
+    "caching-strategy"
+   ],
+   "started_at": "2026-12-28T17:04:11+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 12788,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 9274,
+    "cache_read_tokens": 28019,
+    "total_input_tokens": 37299,
+    "output_tokens": 2381,
+    "cost_usd": 0.0033260900000000003,
+    "turns": 4,
+    "duration_ms": 11833
+   },
+   "activation": {
+    "skills": [
+     "caching-strategy"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "caching-strategy",
+     "db-migration-safety"
+    ],
+    "routed_not_injected": [
+     "db-migration-safety"
+    ],
+    "candidates": [
+     [
+      {
+       "id": "caching-strategy",
+       "score": 0.7599
+      },
+      {
+       "id": "db-migration-safety",
+       "score": 0.6333
+      },
+      {
+       "id": "python-refactoring",
+       "score": 0.476
+      },
+      {
+       "id": "github-actions-ci",
+       "score": 0.4539
+      },
+      {
+       "id": "python-helper",
+       "score": 0.3912
+      }
+     ]
+    ],
+    "confidence": 0.76
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 465,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "prices.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.0033260900000000003,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e08/r1/C",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e08",
+   "rep": 1,
+   "arm": "C",
+   "position": 2,
+   "kind": "edit",
+   "gold": [
+    "caching-strategy"
+   ],
+   "started_at": "2026-12-28T17:03:53+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 17311,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 9621,
+    "cache_read_tokens": 41831,
+    "total_input_tokens": 51460,
+    "output_tokens": 2645,
+    "cost_usd": 0.00366581,
+    "turns": 5,
+    "duration_ms": 16211
+   },
+   "activation": {
+    "skills": [
+     "caching-strategy"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "caching-strategy",
+     "db-migration-safety"
+    ],
+    "routed_not_injected": [
+     "db-migration-safety"
+    ],
+    "candidates": [
+     [
+      {
+       "id": "caching-strategy",
+       "score": 0.7599
+      },
+      {
+       "id": "db-migration-safety",
+       "score": 0.6333
+      },
+      {
+       "id": "python-refactoring",
+       "score": 0.476
+      },
+      {
+       "id": "github-actions-ci",
+       "score": 0.4539
+      },
+      {
+       "id": "python-helper",
+       "score": 0.3912
+      }
+     ]
+    ],
+    "confidence": 0.76
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 489,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "prices.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.00366581,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e08/r2/A",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e08",
+   "rep": 2,
+   "arm": "A",
+   "position": 3,
+   "kind": "edit",
+   "gold": [
+    "caching-strategy"
+   ],
+   "started_at": "2026-12-28T17:11:39+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 8437,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 13819,
+    "cache_read_tokens": 39309,
+    "total_input_tokens": 53134,
+    "output_tokens": 1234,
+    "cost_usd": 0.0037744900000000006,
+    "turns": 4,
+    "duration_ms": 7273
+   },
+   "activation": {
+    "skills": [],
+    "correct": false,
+    "coverage": 0.0,
+    "missed_gold": [
+     "caching-strategy"
+    ],
+    "wrong_skills": [],
+    "failed_skill_calls": [],
+    "other_skills": []
+   },
+   "tokens": {
+    "listing_est": 5105,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [],
+   "hooks_seen": [],
+   "changed_files": [
+    "prices.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.0037744900000000006,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e08/r2/B",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e08",
+   "rep": 2,
+   "arm": "B",
+   "position": 2,
+   "kind": "edit",
+   "gold": [
+    "caching-strategy"
+   ],
+   "started_at": "2026-12-28T17:11:20+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 18197,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 10,
+    "cache_creation_tokens": 9888,
+    "cache_read_tokens": 55449,
+    "total_input_tokens": 65347,
+    "output_tokens": 2802,
+    "cost_usd": 0.00393409,
+    "turns": 6,
+    "duration_ms": 17010
+   },
+   "activation": {
+    "skills": [
+     "caching-strategy"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "caching-strategy",
+     "db-migration-safety"
+    ],
+    "routed_not_injected": [
+     "db-migration-safety"
+    ],
+    "candidates": [
+     [
+      {
+       "id": "caching-strategy",
+       "score": 0.7599
+      },
+      {
+       "id": "db-migration-safety",
+       "score": 0.6333
+      },
+      {
+       "id": "python-refactoring",
+       "score": 0.476
+      },
+      {
+       "id": "github-actions-ci",
+       "score": 0.4539
+      },
+      {
+       "id": "python-helper",
+       "score": 0.3912
+      }
+     ]
+    ],
+    "confidence": 0.76
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 465,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "prices.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.00393409,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e08/r2/C",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e08",
+   "rep": 2,
+   "arm": "C",
+   "position": 1,
+   "kind": "edit",
+   "gold": [
+    "caching-strategy"
+   ],
+   "started_at": "2026-12-28T17:11:02+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 16415,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 9631,
+    "cache_read_tokens": 41865,
+    "total_input_tokens": 51504,
+    "output_tokens": 2699,
+    "cost_usd": 0.0036951500000000003,
+    "turns": 5,
+    "duration_ms": 15245
+   },
+   "activation": {
+    "skills": [
+     "caching-strategy"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "caching-strategy",
+     "db-migration-safety"
+    ],
+    "routed_not_injected": [
+     "db-migration-safety"
+    ],
+    "candidates": [
+     [
+      {
+       "id": "caching-strategy",
+       "score": 0.7599
+      },
+      {
+       "id": "db-migration-safety",
+       "score": 0.6333
+      },
+      {
+       "id": "python-refactoring",
+       "score": 0.476
+      },
+      {
+       "id": "github-actions-ci",
+       "score": 0.4539
+      },
+      {
+       "id": "python-helper",
+       "score": 0.3912
+      }
+     ]
+    ],
+    "confidence": 0.76
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 489,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "prices.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.0036951500000000003,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e09/r1/A",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e09",
+   "rep": 1,
+   "arm": "A",
+   "position": 2,
+   "kind": "negative",
+   "gold": [],
+   "started_at": "2026-12-28T17:02:59+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 7849,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_tokens": 13842,
+    "cache_read_tokens": 21626,
+    "total_input_tokens": 35472,
+    "output_tokens": 1442,
+    "cost_usd": 0.00370606,
+    "turns": 3,
+    "duration_ms": 6662
+   },
+   "activation": {
+    "skills": [],
+    "correct": true,
+    "coverage": null,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "failed_skill_calls": [],
+    "other_skills": []
+   },
+   "tokens": {
+    "listing_est": 5105,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [],
+   "hooks_seen": [],
+   "changed_files": [
+    "chunks.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.00370606,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e09/r1/B",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e09",
+   "rep": 1,
+   "arm": "B",
+   "position": 1,
+   "kind": "negative",
+   "gold": [],
+   "started_at": "2026-12-28T17:02:46+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 11310,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 8035,
+    "cache_read_tokens": 27619,
+    "total_input_tokens": 35660,
+    "output_tokens": 1502,
+    "cost_usd": 0.0026347899999999997,
+    "turns": 4,
+    "duration_ms": 10081
+   },
+   "activation": {
+    "skills": [
+     "python-refactoring"
+    ],
+    "correct": false,
+    "coverage": null,
+    "missed_gold": [],
+    "wrong_skills": [
+     "python-refactoring"
+    ],
+    "routed": [
+     "python-refactoring"
+    ],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "python-refactoring",
+       "score": 0.5544
+      },
+      {
+       "id": "python-helper",
+       "score": 0.3957
+      },
+      {
+       "id": "python-async-correctness",
+       "score": 0.3378
+      },
+      {
+       "id": "react-perf-audit",
+       "score": 0.3176
+      },
+      {
+       "id": "css-helper",
+       "score": 0.287
+      }
+     ]
+    ],
+    "confidence": 0.554
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 458,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "chunks.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.0026347899999999997,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e09/r1/C",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e09",
+   "rep": 1,
+   "arm": "C",
+   "position": 3,
+   "kind": "negative",
+   "gold": [],
+   "started_at": "2026-12-28T17:03:07+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 12981,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 8353,
+    "cache_read_tokens": 27709,
+    "total_input_tokens": 36068,
+    "output_tokens": 1987,
+    "cost_usd": 0.0029417899999999997,
+    "turns": 4,
+    "duration_ms": 11836
+   },
+   "activation": {
+    "skills": [
+     "python-refactoring"
+    ],
+    "correct": false,
+    "coverage": null,
+    "missed_gold": [],
+    "wrong_skills": [
+     "python-refactoring"
+    ],
+    "routed": [
+     "python-refactoring"
+    ],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "python-refactoring",
+       "score": 0.5544
+      },
+      {
+       "id": "python-helper",
+       "score": 0.3957
+      },
+      {
+       "id": "python-async-correctness",
+       "score": 0.3378
+      },
+      {
+       "id": "react-perf-audit",
+       "score": 0.3176
+      },
+      {
+       "id": "css-helper",
+       "score": 0.287
+      }
+     ]
+    ],
+    "confidence": 0.554
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 483,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "chunks.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.0029417899999999997,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e09/r2/A",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e09",
+   "rep": 2,
+   "arm": "A",
+   "position": 3,
+   "kind": "negative",
+   "gold": [],
+   "started_at": "2026-12-28T17:12:48+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 11077,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_tokens": 14073,
+    "cache_read_tokens": 21626,
+    "total_input_tokens": 35703,
+    "output_tokens": 1794,
+    "cost_usd": 0.00392826,
+    "turns": 3,
+    "duration_ms": 9851
+   },
+   "activation": {
+    "skills": [],
+    "correct": true,
+    "coverage": null,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "failed_skill_calls": [],
+    "other_skills": []
+   },
+   "tokens": {
+    "listing_est": 5105,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [],
+   "hooks_seen": [],
+   "changed_files": [
+    "chunks.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.00392826,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e09/r2/B",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e09",
+   "rep": 2,
+   "arm": "B",
+   "position": 1,
+   "kind": "negative",
+   "gold": [],
+   "started_at": "2026-12-28T17:12:26+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 10004,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_tokens": 7880,
+    "cache_read_tokens": 15855,
+    "total_input_tokens": 23739,
+    "output_tokens": 1460,
+    "cost_usd": 0.00246495,
+    "turns": 3,
+    "duration_ms": 8854
+   },
+   "activation": {
+    "skills": [
+     "python-refactoring"
+    ],
+    "correct": false,
+    "coverage": null,
+    "missed_gold": [],
+    "wrong_skills": [
+     "python-refactoring"
+    ],
+    "routed": [
+     "python-refactoring"
+    ],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "python-refactoring",
+       "score": 0.5544
+      },
+      {
+       "id": "python-helper",
+       "score": 0.3957
+      },
+      {
+       "id": "python-async-correctness",
+       "score": 0.3378
+      },
+      {
+       "id": "react-perf-audit",
+       "score": 0.3176
+      },
+      {
+       "id": "css-helper",
+       "score": 0.287
+      }
+     ]
+    ],
+    "confidence": 0.554
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 458,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "chunks.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.00246495,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e09/r2/C",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e09",
+   "rep": 2,
+   "arm": "C",
+   "position": 2,
+   "kind": "negative",
+   "gold": [],
+   "started_at": "2026-12-28T17:12:37+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 10160,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 8040,
+    "cache_read_tokens": 27500,
+    "total_input_tokens": 35546,
+    "output_tokens": 1356,
+    "cost_usd": 0.0025616000000000002,
+    "turns": 3,
+    "duration_ms": 9012
+   },
+   "activation": {
+    "skills": [
+     "python-refactoring"
+    ],
+    "correct": false,
+    "coverage": null,
+    "missed_gold": [],
+    "wrong_skills": [
+     "python-refactoring"
+    ],
+    "routed": [
+     "python-refactoring"
+    ],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "python-refactoring",
+       "score": 0.5544
+      },
+      {
+       "id": "python-helper",
+       "score": 0.3957
+      },
+      {
+       "id": "python-async-correctness",
+       "score": 0.3378
+      },
+      {
+       "id": "react-perf-audit",
+       "score": 0.3176
+      },
+      {
+       "id": "css-helper",
+       "score": 0.287
+      }
+     ]
+    ],
+    "confidence": 0.554
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 483,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "chunks.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.0025616000000000002,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e10/r1/A",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e10",
+   "rep": 1,
+   "arm": "A",
+   "position": 1,
+   "kind": "negative",
+   "gold": [],
+   "started_at": "2026-12-28T17:05:39+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 6427,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_tokens": 12938,
+    "cache_read_tokens": 21628,
+    "total_input_tokens": 34570,
+    "output_tokens": 267,
+    "cost_usd": 0.00293778,
+    "turns": 2,
+    "duration_ms": 4976
+   },
+   "activation": {
+    "skills": [],
+    "correct": true,
+    "coverage": null,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "failed_skill_calls": [],
+    "other_skills": []
+   },
+   "tokens": {
+    "listing_est": 5105,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [],
+   "hooks_seen": [],
+   "changed_files": [
+    "answer.txt"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.00293778,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e10/r1/B",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e10",
+   "rep": 1,
+   "arm": "B",
+   "position": 2,
+   "kind": "negative",
+   "gold": [],
+   "started_at": "2026-12-28T17:05:46+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 5788,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 6747,
+    "cache_read_tokens": 26294,
+    "total_input_tokens": 33047,
+    "output_tokens": 379,
+    "cost_usd": 0.0018024400000000002,
+    "turns": 3,
+    "duration_ms": 4312
+   },
+   "activation": {
+    "skills": [],
+    "correct": true,
+    "coverage": null,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "python-test-author",
+       "score": 0.0986
+      },
+      {
+       "id": "caching-strategy",
+       "score": 0.051
+      }
+     ]
+    ],
+    "confidence": 0.099
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "answer.txt"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.0018024400000000002,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e10/r1/C",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e10",
+   "rep": 1,
+   "arm": "C",
+   "position": 3,
+   "kind": "negative",
+   "gold": [],
+   "started_at": "2026-12-28T17:05:53+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 5215,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_tokens": 6548,
+    "cache_read_tokens": 15269,
+    "total_input_tokens": 21821,
+    "output_tokens": 237,
+    "cost_usd": 0.0015811900000000001,
+    "turns": 2,
+    "duration_ms": 3866
+   },
+   "activation": {
+    "skills": [],
+    "correct": true,
+    "coverage": null,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "python-test-author",
+       "score": 0.0986
+      },
+      {
+       "id": "caching-strategy",
+       "score": 0.051
+      }
+     ]
+    ],
+    "confidence": 0.099
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "answer.txt"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.0015811900000000001,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e10/r2/A",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e10",
+   "rep": 2,
+   "arm": "A",
+   "position": 2,
+   "kind": "negative",
+   "gold": [],
+   "started_at": "2026-12-28T17:09:19+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 6304,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 13088,
+    "cache_read_tokens": 38994,
+    "total_input_tokens": 52088,
+    "output_tokens": 370,
+    "cost_usd": 0.00319314,
+    "turns": 3,
+    "duration_ms": 5009
+   },
+   "activation": {
+    "skills": [],
+    "correct": true,
+    "coverage": null,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "failed_skill_calls": [],
+    "other_skills": []
+   },
+   "tokens": {
+    "listing_est": 5105,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [],
+   "hooks_seen": [],
+   "changed_files": [
+    "answer.txt"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.00319314,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e10/r2/B",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e10",
+   "rep": 2,
+   "arm": "B",
+   "position": 3,
+   "kind": "negative",
+   "gold": [],
+   "started_at": "2026-12-28T17:09:26+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 6665,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_tokens": 6607,
+    "cache_read_tokens": 15265,
+    "total_input_tokens": 21876,
+    "output_tokens": 311,
+    "cost_usd": 0.00162995,
+    "turns": 2,
+    "duration_ms": 5133
+   },
+   "activation": {
+    "skills": [],
+    "correct": true,
+    "coverage": null,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "python-test-author",
+       "score": 0.0986
+      },
+      {
+       "id": "caching-strategy",
+       "score": 0.051
+      }
+     ]
+    ],
+    "confidence": 0.099
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "answer.txt"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.00162995,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e10/r2/C",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e10",
+   "rep": 2,
+   "arm": "C",
+   "position": 1,
+   "kind": "negative",
+   "gold": [],
+   "started_at": "2026-12-28T17:09:14+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 4678,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_tokens": 6617,
+    "cache_read_tokens": 15265,
+    "total_input_tokens": 21886,
+    "output_tokens": 312,
+    "cost_usd": 0.0016324500000000001,
+    "turns": 2,
+    "duration_ms": 3493
+   },
+   "activation": {
+    "skills": [],
+    "correct": true,
+    "coverage": null,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "python-test-author",
+       "score": 0.0986
+      },
+      {
+       "id": "caching-strategy",
+       "score": 0.051
+      }
+     ]
+    ],
+    "confidence": 0.099
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "answer.txt"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.0016324500000000001,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e11/r1/A",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e11",
+   "rep": 1,
+   "arm": "A",
+   "position": 3,
+   "kind": "negative",
+   "gold": [],
+   "started_at": "2026-12-28T17:03:34+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 6911,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_tokens": 13215,
+    "cache_read_tokens": 21612,
+    "total_input_tokens": 34831,
+    "output_tokens": 593,
+    "cost_usd": 0.0031560200000000003,
+    "turns": 2,
+    "duration_ms": 5909
+   },
+   "activation": {
+    "skills": [],
+    "correct": true,
+    "coverage": null,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "failed_skill_calls": [],
+    "other_skills": []
+   },
+   "tokens": {
+    "listing_est": 5105,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [],
+   "hooks_seen": [],
+   "changed_files": [
+    "answer.md"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.0031560200000000003,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e11/r1/B",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e11",
+   "rep": 1,
+   "arm": "B",
+   "position": 2,
+   "kind": "negative",
+   "gold": [],
+   "started_at": "2026-12-28T17:03:28+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 5770,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_tokens": 6673,
+    "cache_read_tokens": 15255,
+    "total_input_tokens": 21932,
+    "output_tokens": 429,
+    "cost_usd": 0.0017020499999999999,
+    "turns": 2,
+    "duration_ms": 4383
+   },
+   "activation": {
+    "skills": [],
+    "correct": true,
+    "coverage": null,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "technical-docs-writer",
+       "score": 0.4065
+      },
+      {
+       "id": "python-async-correctness",
+       "score": 0.2558
+      }
+     ]
+    ],
+    "confidence": 0.407
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "answer.md"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.0017020499999999999,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e11/r1/C",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e11",
+   "rep": 1,
+   "arm": "C",
+   "position": 1,
+   "kind": "negative",
+   "gold": [],
+   "started_at": "2026-12-28T17:03:21+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 6549,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 6913,
+    "cache_read_tokens": 26234,
+    "total_input_tokens": 33153,
+    "output_tokens": 582,
+    "cost_usd": 0.00193654,
+    "turns": 3,
+    "duration_ms": 5622
+   },
+   "activation": {
+    "skills": [],
+    "correct": true,
+    "coverage": null,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "technical-docs-writer",
+       "score": 0.4065
+      },
+      {
+       "id": "python-async-correctness",
+       "score": 0.2558
+      }
+     ]
+    ],
+    "confidence": 0.407
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "answer.md"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.00193654,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e11/r2/A",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e11",
+   "rep": 2,
+   "arm": "A",
+   "position": 1,
+   "kind": "negative",
+   "gold": [],
+   "started_at": "2026-12-28T17:08:55+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 6182,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_tokens": 13259,
+    "cache_read_tokens": 21614,
+    "total_input_tokens": 34877,
+    "output_tokens": 647,
+    "cost_usd": 0.0031918399999999996,
+    "turns": 2,
+    "duration_ms": 4661
+   },
+   "activation": {
+    "skills": [],
+    "correct": true,
+    "coverage": null,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "failed_skill_calls": [],
+    "other_skills": []
+   },
+   "tokens": {
+    "listing_est": 5105,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [],
+   "hooks_seen": [],
+   "changed_files": [
+    "answer.md"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.0031918399999999996,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e11/r2/B",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e11",
+   "rep": 2,
+   "arm": "B",
+   "position": 3,
+   "kind": "negative",
+   "gold": [],
+   "started_at": "2026-12-28T17:09:08+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 5455,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_tokens": 6655,
+    "cache_read_tokens": 15255,
+    "total_input_tokens": 21914,
+    "output_tokens": 345,
+    "cost_usd": 0.00165645,
+    "turns": 2,
+    "duration_ms": 4083
+   },
+   "activation": {
+    "skills": [],
+    "correct": true,
+    "coverage": null,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "technical-docs-writer",
+       "score": 0.4065
+      },
+      {
+       "id": "python-async-correctness",
+       "score": 0.2558
+      }
+     ]
+    ],
+    "confidence": 0.407
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "answer.md"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.00165645,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e11/r2/C",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e11",
+   "rep": 2,
+   "arm": "C",
+   "position": 2,
+   "kind": "negative",
+   "gold": [],
+   "started_at": "2026-12-28T17:09:01+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 6188,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_tokens": 6668,
+    "cache_read_tokens": 15257,
+    "total_input_tokens": 21929,
+    "output_tokens": 417,
+    "cost_usd": 0.0016950700000000001,
+    "turns": 2,
+    "duration_ms": 4745
+   },
+   "activation": {
+    "skills": [],
+    "correct": true,
+    "coverage": null,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "technical-docs-writer",
+       "score": 0.4065
+      },
+      {
+       "id": "python-async-correctness",
+       "score": 0.2558
+      }
+     ]
+    ],
+    "confidence": 0.407
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "answer.md"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.0016950700000000001,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e12/r1/A",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e12",
+   "rep": 1,
+   "arm": "A",
+   "position": 3,
+   "kind": "negative",
+   "gold": [],
+   "started_at": "2026-12-28T17:03:02+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 5879,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_tokens": 13224,
+    "cache_read_tokens": 21606,
+    "total_input_tokens": 34834,
+    "output_tokens": 586,
+    "cost_usd": 0.0031542600000000003,
+    "turns": 2,
+    "duration_ms": 4442
+   },
+   "activation": {
+    "skills": [],
+    "correct": true,
+    "coverage": null,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "failed_skill_calls": [],
+    "other_skills": []
+   },
+   "tokens": {
+    "listing_est": 5105,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [],
+   "hooks_seen": [],
+   "changed_files": [
+    "packing.txt"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.0031542600000000003,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e12/r1/B",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e12",
+   "rep": 1,
+   "arm": "B",
+   "position": 1,
+   "kind": "negative",
+   "gold": [],
+   "started_at": "2026-12-28T17:02:46+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 6969,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_tokens": 6929,
+    "cache_read_tokens": 15249,
+    "total_input_tokens": 22182,
+    "output_tokens": 677,
+    "cost_usd": 0.00187719,
+    "turns": 2,
+    "duration_ms": 5742
+   },
+   "activation": {
+    "skills": [],
+    "correct": true,
+    "coverage": null,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [],
+    "routed_not_injected": [],
+    "candidates": [
+     []
+    ],
+    "confidence": 0.0
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "packing.txt"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.00187719,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e12/r1/C",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e12",
+   "rep": 1,
+   "arm": "C",
+   "position": 2,
+   "kind": "negative",
+   "gold": [],
+   "started_at": "2026-12-28T17:02:54+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 6734,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_tokens": 6894,
+    "cache_read_tokens": 15249,
+    "total_input_tokens": 22147,
+    "output_tokens": 624,
+    "cost_usd": 0.0018436899999999998,
+    "turns": 2,
+    "duration_ms": 5608
+   },
+   "activation": {
+    "skills": [],
+    "correct": true,
+    "coverage": null,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [],
+    "routed_not_injected": [],
+    "candidates": [
+     []
+    ],
+    "confidence": 0.0
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "packing.txt"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.0018436899999999998,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e12/r2/A",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e12",
+   "rep": 2,
+   "arm": "A",
+   "position": 2,
+   "kind": "negative",
+   "gold": [],
+   "started_at": "2026-12-28T17:13:05+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 7286,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_tokens": 13488,
+    "cache_read_tokens": 21606,
+    "total_input_tokens": 35098,
+    "output_tokens": 850,
+    "cost_usd": 0.0033390600000000005,
+    "turns": 2,
+    "duration_ms": 6043
+   },
+   "activation": {
+    "skills": [],
+    "correct": true,
+    "coverage": null,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "failed_skill_calls": [],
+    "other_skills": []
+   },
+   "tokens": {
+    "listing_est": 5105,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [],
+   "hooks_seen": [],
+   "changed_files": [
+    "packing.txt"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.0033390600000000005,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e12/r2/B",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e12",
+   "rep": 2,
+   "arm": "B",
+   "position": 1,
+   "kind": "negative",
+   "gold": [],
+   "started_at": "2026-12-28T17:12:58+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 6545,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_tokens": 6866,
+    "cache_read_tokens": 15245,
+    "total_input_tokens": 22115,
+    "output_tokens": 605,
+    "cost_usd": 0.0018285500000000002,
+    "turns": 2,
+    "duration_ms": 5289
+   },
+   "activation": {
+    "skills": [],
+    "correct": true,
+    "coverage": null,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [],
+    "routed_not_injected": [],
+    "candidates": [
+     []
+    ],
+    "confidence": 0.0
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "packing.txt"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.0018285500000000002,
+   "infra_reruns": 0
+  },
+  {
+   "key": "haiku/e12/r2/C",
+   "phase": "primary",
+   "model_alias": "haiku",
+   "task": "e12",
+   "rep": 2,
+   "arm": "C",
+   "position": 3,
+   "kind": "negative",
+   "gold": [],
+   "started_at": "2026-12-28T17:13:13+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 7282,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_tokens": 6945,
+    "cache_read_tokens": 15249,
+    "total_input_tokens": 22198,
+    "output_tokens": 678,
+    "cost_usd": 0.00188089,
+    "turns": 2,
+    "duration_ms": 6334
+   },
+   "activation": {
+    "skills": [],
+    "correct": true,
+    "coverage": null,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [],
+    "routed_not_injected": [],
+    "candidates": [
+     []
+    ],
+    "confidence": 0.0
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "packing.txt"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.00188089,
+   "infra_reruns": 0
+  },
+  {
+   "key": "sonnet/e01/r1/A",
+   "phase": "replication",
+   "model_alias": "sonnet",
+   "task": "e01",
+   "rep": 1,
+   "arm": "A",
+   "position": 2,
+   "kind": "edit",
+   "gold": [
+    "backend-api-hardening"
+   ],
+   "started_at": "2026-12-28T19:29:16+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 13586,
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 13529,
+    "cache_read_tokens": 37777,
+    "total_input_tokens": 51312,
+    "output_tokens": 1541,
+    "cost_usd": 0.07331570000000001,
+    "turns": 4,
+    "duration_ms": 12483
+   },
+   "activation": {
+    "skills": [],
+    "correct": false,
+    "coverage": 0.0,
+    "missed_gold": [
+     "backend-api-hardening"
+    ],
+    "wrong_skills": [],
+    "failed_skill_calls": [],
+    "other_skills": []
+   },
+   "tokens": {
+    "listing_est": 5105,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [],
+   "hooks_seen": [],
+   "changed_files": [
+    "server.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.07331570000000001,
+   "infra_reruns": 0
+  },
+  {
+   "key": "sonnet/e01/r1/B",
+   "phase": "replication",
+   "model_alias": "sonnet",
+   "task": "e01",
+   "rep": 1,
+   "arm": "B",
+   "position": 3,
+   "kind": "edit",
+   "gold": [
+    "backend-api-hardening"
+   ],
+   "started_at": "2026-12-28T19:29:30+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 12811,
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 7987,
+    "cache_read_tokens": 26609,
+    "total_input_tokens": 34602,
+    "output_tokens": 1620,
+    "cost_usd": 0.0508209,
+    "turns": 5,
+    "duration_ms": 11781
+   },
+   "activation": {
+    "skills": [
+     "backend-api-hardening"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "backend-api-hardening",
+     "github-actions-ci"
+    ],
+    "routed_not_injected": [
+     "github-actions-ci"
+    ],
+    "candidates": [
+     [
+      {
+       "id": "backend-api-hardening",
+       "score": 0.7816
+      },
+      {
+       "id": "github-actions-ci",
+       "score": 0.7813
+      },
+      {
+       "id": "python-test-author",
+       "score": 0.6946
+      },
+      {
+       "id": "python-async-correctness",
+       "score": 0.6303
+      },
+      {
+       "id": "api-helper",
+       "score": 0.6031
+      }
+     ]
+    ],
+    "confidence": 0.782
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 545,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "server.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.0508209,
+   "infra_reruns": 0
+  },
+  {
+   "key": "sonnet/e01/r1/C",
+   "phase": "replication",
+   "model_alias": "sonnet",
+   "task": "e01",
+   "rep": 1,
+   "arm": "C",
+   "position": 1,
+   "kind": "edit",
+   "gold": [
+    "backend-api-hardening"
+   ],
+   "started_at": "2026-12-28T19:29:00+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 14671,
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 8075,
+    "cache_read_tokens": 26662,
+    "total_input_tokens": 34743,
+    "output_tokens": 1679,
+    "cost_usd": 0.0517682,
+    "turns": 5,
+    "duration_ms": 13667
+   },
+   "activation": {
+    "skills": [
+     "backend-api-hardening"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "backend-api-hardening",
+     "github-actions-ci"
+    ],
+    "routed_not_injected": [
+     "github-actions-ci"
+    ],
+    "candidates": [
+     [
+      {
+       "id": "backend-api-hardening",
+       "score": 0.7816
+      },
+      {
+       "id": "github-actions-ci",
+       "score": 0.7813
+      },
+      {
+       "id": "python-test-author",
+       "score": 0.6946
+      },
+      {
+       "id": "python-async-correctness",
+       "score": 0.6303
+      },
+      {
+       "id": "api-helper",
+       "score": 0.6031
+      }
+     ]
+    ],
+    "confidence": 0.782
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 570,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "server.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.0517682,
+   "infra_reruns": 0
+  },
+  {
+   "key": "sonnet/e02/r1/A",
+   "phase": "replication",
+   "model_alias": "sonnet",
+   "task": "e02",
+   "rep": 1,
+   "arm": "A",
+   "position": 1,
+   "kind": "edit",
+   "gold": [
+    "sql-query-optimizer"
+   ],
+   "started_at": "2026-12-28T19:29:44+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 17547,
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 14868,
+    "cache_read_tokens": 38426,
+    "total_input_tokens": 53300,
+    "output_tokens": 2341,
+    "cost_usd": 0.0867366,
+    "turns": 4,
+    "duration_ms": 16530
+   },
+   "activation": {
+    "skills": [],
+    "correct": false,
+    "coverage": 0.0,
+    "missed_gold": [
+     "sql-query-optimizer"
+    ],
+    "wrong_skills": [],
+    "failed_skill_calls": [],
+    "other_skills": []
+   },
+   "tokens": {
+    "listing_est": 5105,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [],
+   "hooks_seen": [],
+   "changed_files": [
+    "reports.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.0867366,
+   "infra_reruns": 0
+  },
+  {
+   "key": "sonnet/e02/r1/B",
+   "phase": "replication",
+   "model_alias": "sonnet",
+   "task": "e02",
+   "rep": 1,
+   "arm": "B",
+   "position": 3,
+   "kind": "edit",
+   "gold": [
+    "sql-query-optimizer"
+   ],
+   "started_at": "2026-12-28T19:30:21+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 18712,
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 9228,
+    "cache_read_tokens": 27110,
+    "total_input_tokens": 36344,
+    "output_tokens": 2464,
+    "cost_usd": 0.064275,
+    "turns": 4,
+    "duration_ms": 17620
+   },
+   "activation": {
+    "skills": [
+     "sql-query-optimizer"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "sql-query-optimizer",
+     "github-actions-ci"
+    ],
+    "routed_not_injected": [
+     "github-actions-ci"
+    ],
+    "candidates": [
+     [
+      {
+       "id": "sql-query-optimizer",
+       "score": 0.6526
+      },
+      {
+       "id": "python-refactoring",
+       "score": 0.5531
+      },
+      {
+       "id": "db-migration-safety",
+       "score": 0.5132
+      },
+      {
+       "id": "github-actions-ci",
+       "score": 0.529
+      },
+      {
+       "id": "database-helper",
+       "score": 0.4701
+      }
+     ]
+    ],
+    "confidence": 0.653
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 496,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "reports.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.064275,
+   "infra_reruns": 0
+  },
+  {
+   "key": "sonnet/e02/r1/C",
+   "phase": "replication",
+   "model_alias": "sonnet",
+   "task": "e02",
+   "rep": 1,
+   "arm": "C",
+   "position": 2,
+   "kind": "edit",
+   "gold": [
+    "sql-query-optimizer"
+   ],
+   "started_at": "2026-12-28T19:30:01+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 18158,
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 8977,
+    "cache_read_tokens": 27164,
+    "total_input_tokens": 36147,
+    "output_tokens": 2342,
+    "cost_usd": 0.062056400000000005,
+    "turns": 4,
+    "duration_ms": 17258
+   },
+   "activation": {
+    "skills": [
+     "sql-query-optimizer"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "sql-query-optimizer",
+     "github-actions-ci"
+    ],
+    "routed_not_injected": [
+     "github-actions-ci"
+    ],
+    "candidates": [
+     [
+      {
+       "id": "sql-query-optimizer",
+       "score": 0.6526
+      },
+      {
+       "id": "python-refactoring",
+       "score": 0.5531
+      },
+      {
+       "id": "db-migration-safety",
+       "score": 0.5132
+      },
+      {
+       "id": "github-actions-ci",
+       "score": 0.529
+      },
+      {
+       "id": "database-helper",
+       "score": 0.4701
+      }
+     ]
+    ],
+    "confidence": 0.653
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 521,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "reports.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.062056400000000005,
+   "infra_reruns": 0
+  },
+  {
+   "key": "sonnet/e03/r1/A",
+   "phase": "replication",
+   "model_alias": "sonnet",
+   "task": "e03",
+   "rep": 1,
+   "arm": "A",
+   "position": 2,
+   "kind": "build",
+   "gold": [
+    "frontend-deslop"
+   ],
+   "started_at": "2026-12-28T19:31:31+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 54492,
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 20565,
+    "cache_read_tokens": 38231,
+    "total_input_tokens": 58802,
+    "output_tokens": 8393,
+    "cost_usd": 0.1700251,
+    "turns": 4,
+    "duration_ms": 53337
+   },
+   "activation": {
+    "skills": [
+     "frontend-deslop"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "failed_skill_calls": [],
+    "other_skills": []
+   },
+   "tokens": {
+    "listing_est": 5105,
+    "injected_est": 575,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [],
+   "hooks_seen": [],
+   "changed_files": [
+    "pricing.html"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.1700251,
+   "infra_reruns": 0
+  },
+  {
+   "key": "sonnet/e03/r1/B",
+   "phase": "replication",
+   "model_alias": "sonnet",
+   "task": "e03",
+   "rep": 1,
+   "arm": "B",
+   "position": 1,
+   "kind": "build",
+   "gold": [
+    "frontend-deslop"
+   ],
+   "started_at": "2026-12-28T19:30:41+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 48055,
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_tokens": 12910,
+    "cache_read_tokens": 15379,
+    "total_input_tokens": 28293,
+    "output_tokens": 7097,
+    "cost_usd": 0.1241559,
+    "turns": 2,
+    "duration_ms": 46778
+   },
+   "activation": {
+    "skills": [
+     "frontend-deslop"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "frontend-deslop"
+    ],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "frontend-deslop",
+       "score": 0.8097
+      },
+      {
+       "id": "css-helper",
+       "score": 0.4437
+      },
+      {
+       "id": "accessibility-audit",
+       "score": 0.3655
+      },
+      {
+       "id": "landing-copy-deslop",
+       "score": 0.311
+      },
+      {
+       "id": "error-handling-observability",
+       "score": 0.2895
+      }
+     ]
+    ],
+    "confidence": 0.81
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 635,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "pricing.html"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.1241559,
+   "infra_reruns": 0
+  },
+  {
+   "key": "sonnet/e03/r1/C",
+   "phase": "replication",
+   "model_alias": "sonnet",
+   "task": "e03",
+   "rep": 1,
+   "arm": "C",
+   "position": 3,
+   "kind": "build",
+   "gold": [
+    "frontend-deslop"
+   ],
+   "started_at": "2026-12-28T19:32:26+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 37365,
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_tokens": 11366,
+    "cache_read_tokens": 15407,
+    "total_input_tokens": 26777,
+    "output_tokens": 5430,
+    "cost_usd": 0.10131269999999999,
+    "turns": 2,
+    "duration_ms": 36349
+   },
+   "activation": {
+    "skills": [
+     "frontend-deslop"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "frontend-deslop"
+    ],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "frontend-deslop",
+       "score": 0.8097
+      },
+      {
+       "id": "css-helper",
+       "score": 0.4437
+      },
+      {
+       "id": "accessibility-audit",
+       "score": 0.3655
+      },
+      {
+       "id": "landing-copy-deslop",
+       "score": 0.311
+      },
+      {
+       "id": "error-handling-observability",
+       "score": 0.2895
+      }
+     ]
+    ],
+    "confidence": 0.81
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 660,
+    "feedback_est": 74
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 1,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "pricing.html"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.10131269999999999,
+   "infra_reruns": 0
+  },
+  {
+   "key": "sonnet/e04/r1/A",
+   "phase": "replication",
+   "model_alias": "sonnet",
+   "task": "e04",
+   "rep": 1,
+   "arm": "A",
+   "position": 1,
+   "kind": "edit",
+   "gold": [
+    "react-perf-audit"
+   ],
+   "started_at": "2026-12-28T19:28:11+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 15532,
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 14590,
+    "cache_read_tokens": 54691,
+    "total_input_tokens": 69289,
+    "output_tokens": 2072,
+    "cost_usd": 0.0845651,
+    "turns": 6,
+    "duration_ms": 14290
+   },
+   "activation": {
+    "skills": [],
+    "correct": false,
+    "coverage": 0.0,
+    "missed_gold": [
+     "react-perf-audit"
+    ],
+    "wrong_skills": [],
+    "failed_skill_calls": [],
+    "other_skills": []
+   },
+   "tokens": {
+    "listing_est": 5105,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [],
+   "hooks_seen": [],
+   "changed_files": [
+    "src/ProductList.jsx"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.0845651,
+   "infra_reruns": 0
+  },
+  {
+   "key": "sonnet/e04/r1/B",
+   "phase": "replication",
+   "model_alias": "sonnet",
+   "task": "e04",
+   "rep": 1,
+   "arm": "B",
+   "position": 2,
+   "kind": "edit",
+   "gold": [
+    "react-perf-audit"
+   ],
+   "started_at": "2026-12-28T19:28:27+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 15566,
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 8783,
+    "cache_read_tokens": 37456,
+    "total_input_tokens": 46247,
+    "output_tokens": 1986,
+    "cost_usd": 0.058753599999999996,
+    "turns": 6,
+    "duration_ms": 14586
+   },
+   "activation": {
+    "skills": [
+     "react-perf-audit"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "react-perf-audit"
+    ],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "react-perf-audit",
+       "score": 0.8252
+      },
+      {
+       "id": "technical-docs-writer",
+       "score": 0.3731
+      },
+      {
+       "id": "cli-tool-design",
+       "score": 0.3549
+      },
+      {
+       "id": "regex-safety",
+       "score": 0.3432
+      },
+      {
+       "id": "sql-query-optimizer",
+       "score": 0.3335
+      }
+     ]
+    ],
+    "confidence": 0.825
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 458,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "src/ProductList.jsx"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.058753599999999996,
+   "infra_reruns": 0
+  },
+  {
+   "key": "sonnet/e04/r1/C",
+   "phase": "replication",
+   "model_alias": "sonnet",
+   "task": "e04",
+   "rep": 1,
+   "arm": "C",
+   "position": 3,
+   "kind": "edit",
+   "gold": [
+    "react-perf-audit"
+   ],
+   "started_at": "2026-12-28T19:28:44+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 15416,
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 8965,
+    "cache_read_tokens": 37656,
+    "total_input_tokens": 46629,
+    "output_tokens": 2043,
+    "cost_usd": 0.0600716,
+    "turns": 7,
+    "duration_ms": 14489
+   },
+   "activation": {
+    "skills": [
+     "react-perf-audit"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "react-perf-audit"
+    ],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "react-perf-audit",
+       "score": 0.8252
+      },
+      {
+       "id": "technical-docs-writer",
+       "score": 0.3731
+      },
+      {
+       "id": "cli-tool-design",
+       "score": 0.3549
+      },
+      {
+       "id": "regex-safety",
+       "score": 0.3432
+      },
+      {
+       "id": "sql-query-optimizer",
+       "score": 0.3335
+      }
+     ]
+    ],
+    "confidence": 0.825
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 483,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "src/ProductList.jsx"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.0600716,
+   "infra_reruns": 0
+  },
+  {
+   "key": "sonnet/e05/r1/A",
+   "phase": "replication",
+   "model_alias": "sonnet",
+   "task": "e05",
+   "rep": 1,
+   "arm": "A",
+   "position": 3,
+   "kind": "edit",
+   "gold": [
+    "python-test-author"
+   ],
+   "started_at": "2026-12-28T19:29:59+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 32912,
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 17089,
+    "cache_read_tokens": 38274,
+    "total_input_tokens": 55369,
+    "output_tokens": 4833,
+    "cost_usd": 0.1205254,
+    "turns": 4,
+    "duration_ms": 31898
+   },
+   "activation": {
+    "skills": [],
+    "correct": false,
+    "coverage": 0.0,
+    "missed_gold": [
+     "python-test-author"
+    ],
+    "wrong_skills": [],
+    "failed_skill_calls": [],
+    "other_skills": []
+   },
+   "tokens": {
+    "listing_est": 5105,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [],
+   "hooks_seen": [],
+   "changed_files": [
+    "tests/test_invoice.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.1205254,
+   "infra_reruns": 0
+  },
+  {
+   "key": "sonnet/e05/r1/B",
+   "phase": "replication",
+   "model_alias": "sonnet",
+   "task": "e05",
+   "rep": 1,
+   "arm": "B",
+   "position": 2,
+   "kind": "edit",
+   "gold": [
+    "python-test-author"
+   ],
+   "started_at": "2026-12-28T19:29:26+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 31726,
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 11454,
+    "cache_read_tokens": 42546,
+    "total_input_tokens": 54008,
+    "output_tokens": 4813,
+    "cost_usd": 0.09821660000000002,
+    "turns": 6,
+    "duration_ms": 30741
+   },
+   "activation": {
+    "skills": [
+     "python-test-author"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "python-test-author"
+    ],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "python-test-author",
+       "score": 0.9993
+      },
+      {
+       "id": "github-actions-ci",
+       "score": 0.568
+      },
+      {
+       "id": "python-refactoring",
+       "score": 0.3958
+      },
+      {
+       "id": "python-async-correctness",
+       "score": 0.3864
+      },
+      {
+       "id": "python-helper",
+       "score": 0.3798
+      }
+     ]
+    ],
+    "confidence": 0.999
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 440,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "conftest.py",
+    "tests/test_invoice.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.09821660000000002,
+   "infra_reruns": 0
+  },
+  {
+   "key": "sonnet/e05/r1/C",
+   "phase": "replication",
+   "model_alias": "sonnet",
+   "task": "e05",
+   "rep": 1,
+   "arm": "C",
+   "position": 1,
+   "kind": "edit",
+   "gold": [
+    "python-test-author"
+   ],
+   "started_at": "2026-12-28T19:28:48+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 37274,
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 10,
+    "cache_creation_tokens": 12242,
+    "cache_read_tokens": 59223,
+    "total_input_tokens": 71475,
+    "output_tokens": 5462,
+    "cost_usd": 0.10953030000000001,
+    "turns": 7,
+    "duration_ms": 36365
+   },
+   "activation": {
+    "skills": [
+     "python-test-author"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "python-test-author"
+    ],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "python-test-author",
+       "score": 0.9993
+      },
+      {
+       "id": "github-actions-ci",
+       "score": 0.568
+      },
+      {
+       "id": "python-refactoring",
+       "score": 0.3958
+      },
+      {
+       "id": "python-async-correctness",
+       "score": 0.3864
+      },
+      {
+       "id": "python-helper",
+       "score": 0.3798
+      }
+     ]
+    ],
+    "confidence": 0.999
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 465,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "pytest.ini",
+    "tests/test_invoice.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.10953030000000001,
+   "infra_reruns": 0
+  },
+  {
+   "key": "sonnet/e06/r1/A",
+   "phase": "replication",
+   "model_alias": "sonnet",
+   "task": "e06",
+   "rep": 1,
+   "arm": "A",
+   "position": 3,
+   "kind": "build",
+   "gold": [
+    "frontend-deslop",
+    "accessibility-audit"
+   ],
+   "started_at": "2026-12-28T19:29:50+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 55368,
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 20370,
+    "cache_read_tokens": 38346,
+    "total_input_tokens": 58722,
+    "output_tokens": 8610,
+    "cost_usd": 0.17142659999999998,
+    "turns": 4,
+    "duration_ms": 54447
+   },
+   "activation": {
+    "skills": [
+     "frontend-deslop"
+    ],
+    "correct": true,
+    "coverage": 0.5,
+    "missed_gold": [
+     "accessibility-audit"
+    ],
+    "wrong_skills": [],
+    "failed_skill_calls": [],
+    "other_skills": []
+   },
+   "tokens": {
+    "listing_est": 5105,
+    "injected_est": 575,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [],
+   "hooks_seen": [],
+   "changed_files": [
+    "signup.html"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.17142659999999998,
+   "infra_reruns": 0
+  },
+  {
+   "key": "sonnet/e06/r1/B",
+   "phase": "replication",
+   "model_alias": "sonnet",
+   "task": "e06",
+   "rep": 1,
+   "arm": "B",
+   "position": 1,
+   "kind": "build",
+   "gold": [
+    "frontend-deslop",
+    "accessibility-audit"
+   ],
+   "started_at": "2026-12-28T19:28:11+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 50195,
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 12940,
+    "cache_read_tokens": 32258,
+    "total_input_tokens": 45204,
+    "output_tokens": 7397,
+    "cost_usd": 0.1289678,
+    "turns": 3,
+    "duration_ms": 49241
+   },
+   "activation": {
+    "skills": [
+     "accessibility-audit"
+    ],
+    "correct": true,
+    "coverage": 0.5,
+    "missed_gold": [
+     "frontend-deslop"
+    ],
+    "wrong_skills": [],
+    "routed": [
+     "accessibility-audit"
+    ],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "accessibility-audit",
+       "score": 0.692
+      },
+      {
+       "id": "frontend-deslop",
+       "score": 0.4698
+      },
+      {
+       "id": "landing-copy-deslop",
+       "score": 0.463
+      },
+      {
+       "id": "git-commit-hygiene",
+       "score": 0.3724
+      },
+      {
+       "id": "python-async-correctness",
+       "score": 0.3565
+      }
+     ]
+    ],
+    "confidence": 0.692
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 458,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "signup.html"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.1289678,
+   "infra_reruns": 0
+  },
+  {
+   "key": "sonnet/e06/r1/C",
+   "phase": "replication",
+   "model_alias": "sonnet",
+   "task": "e06",
+   "rep": 1,
+   "arm": "C",
+   "position": 2,
+   "kind": "build",
+   "gold": [
+    "frontend-deslop",
+    "accessibility-audit"
+   ],
+   "started_at": "2026-12-28T19:29:03+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 46718,
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_tokens": 12736,
+    "cache_read_tokens": 15167,
+    "total_input_tokens": 27907,
+    "output_tokens": 7346,
+    "cost_usd": 0.1259287,
+    "turns": 2,
+    "duration_ms": 45792
+   },
+   "activation": {
+    "skills": [
+     "accessibility-audit"
+    ],
+    "correct": true,
+    "coverage": 0.5,
+    "missed_gold": [
+     "frontend-deslop"
+    ],
+    "wrong_skills": [],
+    "routed": [
+     "accessibility-audit"
+    ],
+    "routed_not_injected": [],
+    "candidates": [
+     [
+      {
+       "id": "accessibility-audit",
+       "score": 0.692
+      },
+      {
+       "id": "frontend-deslop",
+       "score": 0.4698
+      },
+      {
+       "id": "landing-copy-deslop",
+       "score": 0.463
+      },
+      {
+       "id": "git-commit-hygiene",
+       "score": 0.3724
+      },
+      {
+       "id": "python-async-correctness",
+       "score": 0.3565
+      }
+     ]
+    ],
+    "confidence": 0.692
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 483,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "signup.html"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.1259287,
+   "infra_reruns": 0
+  },
+  {
+   "key": "sonnet/e07/r1/A",
+   "phase": "replication",
+   "model_alias": "sonnet",
+   "task": "e07",
+   "rep": 1,
+   "arm": "A",
+   "position": 2,
+   "kind": "build",
+   "gold": [
+    "regex-safety",
+    "python-test-author"
+   ],
+   "started_at": "2026-12-28T19:31:05+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 32116,
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 16772,
+    "cache_read_tokens": 37986,
+    "total_input_tokens": 54764,
+    "output_tokens": 4700,
+    "cost_usd": 0.11789859999999999,
+    "turns": 6,
+    "duration_ms": 30691
+   },
+   "activation": {
+    "skills": [
+     "regex-safety"
+    ],
+    "correct": true,
+    "coverage": 0.5,
+    "missed_gold": [
+     "python-test-author"
+    ],
+    "wrong_skills": [],
+    "failed_skill_calls": [],
+    "other_skills": []
+   },
+   "tokens": {
+    "listing_est": 5105,
+    "injected_est": 394,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [],
+   "hooks_seen": [],
+   "changed_files": [
+    "test_validators.py",
+    "validators.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.11789859999999999,
+   "infra_reruns": 0
+  },
+  {
+   "key": "sonnet/e07/r1/B",
+   "phase": "replication",
+   "model_alias": "sonnet",
+   "task": "e07",
+   "rep": 1,
+   "arm": "B",
+   "position": 3,
+   "kind": "build",
+   "gold": [
+    "regex-safety",
+    "python-test-author"
+   ],
+   "started_at": "2026-12-28T19:31:38+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 30786,
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_tokens": 10196,
+    "cache_read_tokens": 15130,
+    "total_input_tokens": 25330,
+    "output_tokens": 4523,
+    "cost_usd": 0.087535,
+    "turns": 4,
+    "duration_ms": 29525
+   },
+   "activation": {
+    "skills": [
+     "python-test-author"
+    ],
+    "correct": true,
+    "coverage": 0.5,
+    "missed_gold": [
+     "regex-safety"
+    ],
+    "wrong_skills": [],
+    "routed": [
+     "python-test-author",
+     "regex-safety"
+    ],
+    "routed_not_injected": [
+     "regex-safety"
+    ],
+    "candidates": [
+     [
+      {
+       "id": "python-test-author",
+       "score": 0.9854
+      },
+      {
+       "id": "regex-safety",
+       "score": 0.8209
+      },
+      {
+       "id": "github-actions-ci",
+       "score": 0.5655
+      },
+      {
+       "id": "backend-api-hardening",
+       "score": 0.5111
+      },
+      {
+       "id": "python-refactoring",
+       "score": 0.4543
+      }
+     ]
+    ],
+    "confidence": 0.985
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 440,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "test_validators.py",
+    "validators.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.087535,
+   "infra_reruns": 0
+  },
+  {
+   "key": "sonnet/e07/r1/C",
+   "phase": "replication",
+   "model_alias": "sonnet",
+   "task": "e07",
+   "rep": 1,
+   "arm": "C",
+   "position": 1,
+   "kind": "build",
+   "gold": [
+    "regex-safety",
+    "python-test-author"
+   ],
+   "started_at": "2026-12-28T19:30:32+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 31688,
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 9913,
+    "cache_read_tokens": 29394,
+    "total_input_tokens": 39313,
+    "output_tokens": 4358,
+    "cost_usd": 0.0861834,
+    "turns": 4,
+    "duration_ms": 30675
+   },
+   "activation": {
+    "skills": [
+     "python-test-author"
+    ],
+    "correct": true,
+    "coverage": 0.5,
+    "missed_gold": [
+     "regex-safety"
+    ],
+    "wrong_skills": [],
+    "routed": [
+     "python-test-author",
+     "regex-safety"
+    ],
+    "routed_not_injected": [
+     "regex-safety"
+    ],
+    "candidates": [
+     [
+      {
+       "id": "python-test-author",
+       "score": 0.9854
+      },
+      {
+       "id": "regex-safety",
+       "score": 0.8209
+      },
+      {
+       "id": "github-actions-ci",
+       "score": 0.5655
+      },
+      {
+       "id": "backend-api-hardening",
+       "score": 0.5111
+      },
+      {
+       "id": "python-refactoring",
+       "score": 0.4543
+      }
+     ]
+    ],
+    "confidence": 0.985
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 465,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "test_validators.py",
+    "validators.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.0861834,
+   "infra_reruns": 0
+  },
+  {
+   "key": "sonnet/e08/r1/A",
+   "phase": "replication",
+   "model_alias": "sonnet",
+   "task": "e08",
+   "rep": 1,
+   "arm": "A",
+   "position": 1,
+   "kind": "edit",
+   "gold": [
+    "caching-strategy"
+   ],
+   "started_at": "2026-12-28T19:28:11+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 10281,
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 13063,
+    "cache_read_tokens": 37761,
+    "total_input_tokens": 50830,
+    "output_tokens": 1097,
+    "cost_usd": 0.06701009999999999,
+    "turns": 4,
+    "duration_ms": 8987
+   },
+   "activation": {
+    "skills": [],
+    "correct": false,
+    "coverage": 0.0,
+    "missed_gold": [
+     "caching-strategy"
+    ],
+    "wrong_skills": [],
+    "failed_skill_calls": [],
+    "other_skills": []
+   },
+   "tokens": {
+    "listing_est": 5105,
+    "injected_est": 0,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [],
+   "hooks_seen": [],
+   "changed_files": [
+    "prices.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.06701009999999999,
+   "infra_reruns": 0
+  },
+  {
+   "key": "sonnet/e08/r1/B",
+   "phase": "replication",
+   "model_alias": "sonnet",
+   "task": "e08",
+   "rep": 1,
+   "arm": "B",
+   "position": 3,
+   "kind": "edit",
+   "gold": [
+    "caching-strategy"
+   ],
+   "started_at": "2026-12-28T19:28:36+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 11128,
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 7378,
+    "cache_read_tokens": 26286,
+    "total_input_tokens": 33670,
+    "output_tokens": 1196,
+    "cost_usd": 0.044112599999999995,
+    "turns": 4,
+    "duration_ms": 10096
+   },
+   "activation": {
+    "skills": [
+     "caching-strategy"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "caching-strategy",
+     "db-migration-safety"
+    ],
+    "routed_not_injected": [
+     "db-migration-safety"
+    ],
+    "candidates": [
+     [
+      {
+       "id": "caching-strategy",
+       "score": 0.7599
+      },
+      {
+       "id": "db-migration-safety",
+       "score": 0.6333
+      },
+      {
+       "id": "python-refactoring",
+       "score": 0.476
+      },
+      {
+       "id": "github-actions-ci",
+       "score": 0.4539
+      },
+      {
+       "id": "python-helper",
+       "score": 0.3912
+      }
+     ]
+    ],
+    "confidence": 0.76
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 465,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "prices.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.044112599999999995,
+   "infra_reruns": 0
+  },
+  {
+   "key": "sonnet/e08/r1/C",
+   "phase": "replication",
+   "model_alias": "sonnet",
+   "task": "e08",
+   "rep": 1,
+   "arm": "C",
+   "position": 2,
+   "kind": "edit",
+   "gold": [
+    "caching-strategy"
+   ],
+   "started_at": "2026-12-28T19:28:22+00:00",
+   "status": "ok",
+   "status_detail": "",
+   "wall_ms": 13235,
+   "model": "claude-sonnet-5-5",
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 7591,
+    "cache_read_tokens": 26327,
+    "total_input_tokens": 33924,
+    "output_tokens": 1330,
+    "cost_usd": 0.0463087,
+    "turns": 4,
+    "duration_ms": 12206
+   },
+   "activation": {
+    "skills": [
+     "caching-strategy"
+    ],
+    "correct": true,
+    "coverage": 1.0,
+    "missed_gold": [],
+    "wrong_skills": [],
+    "routed": [
+     "caching-strategy",
+     "db-migration-safety"
+    ],
+    "routed_not_injected": [
+     "db-migration-safety"
+    ],
+    "candidates": [
+     [
+      {
+       "id": "caching-strategy",
+       "score": 0.7599
+      },
+      {
+       "id": "db-migration-safety",
+       "score": 0.6333
+      },
+      {
+       "id": "python-refactoring",
+       "score": 0.476
+      },
+      {
+       "id": "github-actions-ci",
+       "score": 0.4539
+      },
+      {
+       "id": "python-helper",
+       "score": 0.3912
+      }
+     ]
+    ],
+    "confidence": 0.76
+   },
+   "tokens": {
+    "listing_est": 0,
+    "injected_est": 489,
+    "feedback_est": 0
+   },
+   "stop_blocks": 0,
+   "feedback_messages": 0,
+   "hook_failures": 0,
+   "hooks_configured": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "hooks_seen": [
+    "PostToolUse",
+    "Stop",
+    "UserPromptSubmit"
+   ],
+   "changed_files": [
+    "prices.py"
+   ],
+   "binary_files": [],
+   "writes_outside_workspace": 0,
+   "permission_denials": [],
+   "cost_known": true,
+   "charged_usd": 0.0463087,
+   "infra_reruns": 0
+  }
+ ],
+ "infra_log": [],
+ "not_run": [],
+ "spend": {
+  "runs_usd": 2.640932,
+  "limit_usd": 5.0,
+  "judge_reserve_usd": 1.5
+ }
+}

@@ -1,0 +1,233 @@
+{
+ "pilot/pilot/1/agent": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "tracked capital labels",
+   "cream background"
+  ],
+  "invented": []
+ },
+ "pilot/pilot/1/anthropic": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [],
+  "invented": []
+ },
+ "pilot/pilot/1/hallmark": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "Inter or Geist font",
+   "three equal cards"
+  ],
+  "invented": []
+ },
+ "pilot/pilot/1/impeccable": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x1 .book > div > .eyebrow",
+    "color-contrast x1 .book > div > .eyebrow"
+   ]
+  },
+  "slop": [
+   "three equal cards",
+   "tracked capital labels",
+   "pill shapes",
+   "italic word in heading"
+  ],
+  "invented": []
+ },
+ "pilot/pilot/1/large": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x5 #lesson > .wrap > .eyebrow",
+    "color-contrast x5 #lesson > .wrap > .eyebrow"
+   ]
+  },
+  "slop": [
+   "tracked capital labels",
+   "pill shapes"
+  ],
+  "invented": []
+ },
+ "pilot/pilot/1/simple": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "Inter or Geist font",
+   "three equal cards",
+   "pill shapes"
+  ],
+  "invented": []
+ },
+ "pilot/pilot/1/strong": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "tracked capital labels"
+  ],
+  "invented": []
+ },
+ "pilot/pilot/1/taste": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "three equal cards"
+  ],
+  "invented": []
+ },
+ "pilot/pilot/1/uiux": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "Inter or Geist font",
+   "three equal cards",
+   "cards lift on hover",
+   "pill shapes"
+  ],
+  "invented": []
+ },
+ "pilot/pilot/1/weak": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x1 .nav-cta",
+    "color-contrast x1 .nav-cta"
+   ]
+  },
+  "slop": [
+   "gradient text",
+   "emoji used as icon",
+   "three equal cards",
+   "tracked capital labels",
+   "cards lift on hover",
+   "pill shapes"
+  ],
+  "invented": [
+   "100%"
+  ]
+ },
+ "pilot/pilot/2/agent": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "tracked capital labels"
+  ],
+  "invented": []
+ },
+ "pilot/pilot/2/anthropic": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "colour stripe on card"
+  ],
+  "invented": [
+   "6:00",
+   "6:45"
+  ]
+ },
+ "pilot/pilot/2/hallmark": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x1 li:nth-child(3) > .btn-primary.btn",
+    "color-contrast x1 li:nth-child(3) > .btn-primary.btn"
+   ]
+  },
+  "slop": [],
+  "invented": []
+ },
+ "pilot/pilot/2/impeccable": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "cards lift on hover",
+   "pill shapes",
+   "cream background",
+   "italic word in heading"
+  ],
+  "invented": []
+ },
+ "pilot/pilot/2/simple": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "three equal cards",
+   "tracked capital labels",
+   "pill shapes"
+  ],
+  "invented": []
+ },
+ "pilot/pilot/2/uiux": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "three equal cards",
+   "tracked capital labels",
+   "pill shapes",
+   "colour stripe on card"
+  ],
+  "invented": []
+ },
+ "pilot/pilot/3/agent": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "Inter or Geist font",
+   "three equal cards",
+   "tracked capital labels",
+   "pill shapes"
+  ],
+  "invented": []
+ },
+ "pilot/pilot/3/strong": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "three equal cards",
+   "tracked capital labels"
+  ],
+  "invented": []
+ },
+ "pilot/pilot/4/agent": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "tracked capital labels",
+   "pill shapes"
+  ],
+  "invented": []
+ },
+ "pilot/pilot/4/strong": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "three equal cards",
+   "italic word in heading"
+  ],
+  "invented": []
+ }
+}

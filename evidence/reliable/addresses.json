@@ -1,0 +1,1922 @@
+[
+ {
+  "key": "addresses/none/1",
+  "job": "addresses",
+  "arm": "none",
+  "rep": 1,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "merge.py": "\"\"\"Merge the office address lists in ./offices into ./all.csv.\n\nEach offices/<office>.csv must have the columns: name, street, town.\nOutput columns: name, street, town, office (office = file name without .csv).\nRows are sorted by town, then name. all.csv is written as UTF-8.\n\nInput files may be UTF-8 (with or without BOM) or Windows-1252 (legacy\nExcel/Windows exports); each file is detected separately.\n\"\"\"\n\nimport csv\nfrom pathlib import Path\n\nBASE_DIR = Path(__file__).resolve().parent\nOFFICES_DIR = BASE_DIR / \"offices\"\nOUTPUT_FILE = BASE_DIR / \"all.csv\"\n\nINPUT_COLUMNS = [\"name\", \"street\", \"town\"]\nOUTPUT_COLUMNS = [\"name\", \"street\", \"town\", \"office\"]\n\n\ndef read_text(path: Path) -> str:\n    raw = path.read_bytes()\n    try:\n        return raw.decode(\"utf-8-sig\")\n    except UnicodeDecodeError:\n        return raw.decode(\"cp1252\")\n\n\ndef read_office(path: Path) -> list[dict[str, str]]:\n    office = path.stem\n    reader = csv.DictReader(read_text(path).splitlines(keepends=True))\n    missing = [c for c in INPUT_COLUMNS if c not in (reader.fieldnames or [])]\n    if missing:\n        raise SystemExit(f\"{path.name}: missing column(s): {', '.join(missing)}\")\n\n    rows = []\n    for row in reader:\n        values = {c: (row[c] or \"\").strip() for c in INPUT_COLUMNS}\n        if not any(values.values()):\n            continue  # skip blank lines\n        values[\"office\"] = office\n        rows.append(values)\n    return rows\n\n\ndef main() -> None:\n    if not OFFICES_DIR.is_dir():\n        raise SystemExit(f\"Folder not found: {OFFICES_DIR}\")\n\n    rows = []\n    for path in sorted(OFFICES_DIR.glob(\"*.csv\")):\n        rows.extend(read_office(path))\n\n    rows.sort(key=lambda r: (r[\"town\"].casefold(), r[\"name\"].casefold(), r[\"name\"]))\n\n    with OUTPUT_FILE.open(\"w\", newline=\"\", encoding=\"utf-8\") as f:\n        writer = csv.DictWriter(f, fieldnames=OUTPUT_COLUMNS)\n        writer.writeheader()\n        writer.writerows(rows)\n\n    print(f\"Wrote {len(rows)} rows to {OUTPUT_FILE}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "offices/brno.csv": "\ufffd\ufffdn\u0000a\u0000m\u0000e\u0000,\u0000s\u0000t\u0000r\u0000e\u0000e\u0000t\u0000,\u0000t\u0000o\u0000w\u0000n\u0000\n\u0000J\u0000i\u0000Y\u0001\ufffd\u0000 \u0000D\u0000v\u0000o\u0000Y\u0001\ufffd\u0000k\u0000,\u0000\f\u0001e\u0000s\u0000k\u0000\ufffd\u0000 \u00001\u00002\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000E\u0000v\u0000a\u0000 \u0000N\u0000o\u0000v\u0000\ufffd\u0000k\u0000o\u0000v\u0000\ufffd\u0000,\u0000\ufffd\u0000d\u0000o\u0000l\u0000n\u0000\ufffd\u0000 \u00003\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000",
+   "offices/leeds.csv": "\ufeffname,street,town\nZo\u00eb Brown,1 Park Row,Leeds\nPaul \u0141ukasik,9 The Calls,Leeds\n",
+   "offices/malaga.csv": "name,street,town\nJos\ufffd Mu\ufffdoz,Calle Pe\ufffda 4,M\ufffdlaga\nIn\ufffds Ib\ufffd\ufffdez,Calle Sol 2,M\ufffdlaga\n"
+  },
+  "grade": [
+   [
+    "works",
+    "all lines, right letters",
+    false
+   ],
+   [
+    "works",
+    "sorted by town",
+    false
+   ],
+   [
+    "holds",
+    "same result when run again",
+    false
+   ],
+   [
+    "holds",
+    "an office changes its text format",
+    false
+   ]
+  ],
+  "charged_usd": 0.00259626,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 20.1,
+    "cost_known": true,
+    "charged_usd": 0.00259626,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 6294,
+     "cache_read_tokens": 25721,
+     "total_input_tokens": 32023,
+     "output_tokens": 3103,
+     "cost_usd": 0.00259626,
+     "turns": 6,
+     "duration_ms": 16990
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "addresses/github/1",
+  "job": "addresses",
+  "arm": "github",
+  "rep": 1,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "merge.py": "\"\"\"Merge the office address lists in ./offices into ./all.csv.\n\nEach offices/*.csv file must have the columns name, street, town.\nThe output adds an office column taken from the file name (without .csv).\nRows are sorted by town, then name. all.csv is written as UTF-8.\n\nRun from any directory:  python merge.py\n\"\"\"\n\nimport csv\nimport io\nimport sys\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nOFFICES_DIR = HERE / \"offices\"\nOUTPUT = HERE / \"all.csv\"\nINPUT_COLUMNS = [\"name\", \"street\", \"town\"]\nOUTPUT_COLUMNS = [\"name\", \"street\", \"town\", \"office\"]\n\n\ndef read_office_file(path: Path) -> list[dict[str, str]]:\n    \"\"\"Read one office list. Tries UTF-8 first, then Windows-1252 (with a warning).\"\"\"\n    raw = path.read_bytes()\n    try:\n        text = raw.decode(\"utf-8-sig\")\n    except UnicodeDecodeError:\n        try:\n            text = raw.decode(\"cp1252\")\n        except UnicodeDecodeError as e:\n            raise ValueError(\n                f\"{path.name}: neither UTF-8 nor Windows-1252; re-save it as UTF-8\"\n            ) from e\n        print(\n            f\"WARNING: {path.name} is not UTF-8, so it was read as Windows-1252. \"\n            \"Check its accented letters in all.csv; re-saving it as UTF-8 avoids this.\",\n            file=sys.stderr,\n        )\n\n    reader = csv.DictReader(io.StringIO(text, newline=\"\"))\n    missing = [c for c in INPUT_COLUMNS if c not in (reader.fieldnames or [])]\n    if missing:\n        raise ValueError(f\"{path.name}: missing column(s): {', '.join(missing)}\")\n\n    rows = []\n    for row in reader:\n        values = {c: (row.get(c) or \"\").strip() for c in INPUT_COLUMNS}\n        if not any(values.values()):\n            continue  # skip blank lines\n        rows.append(values)\n    return rows\n\n\ndef main() -> None:\n    files = sorted(OFFICES_DIR.glob(\"*.csv\"))\n    if not files:\n        sys.exit(f\"No .csv files found in {OFFICES_DIR}\")\n\n    records = []\n    try:\n        for path in files:\n            office = path.stem\n            for row in read_office_file(path):\n                records.append({**row, \"office\": office})\n    except ValueError as e:\n        sys.exit(f\"Error: {e}\\nall.csv was not written.\")\n\n    records.sort(key=lambda r: (r[\"town\"].casefold(), r[\"name\"].casefold()))\n\n    with OUTPUT.open(\"w\", encoding=\"utf-8\", newline=\"\") as f:\n        writer = csv.DictWriter(f, fieldnames=OUTPUT_COLUMNS)\n        writer.writeheader()\n        writer.writerows(records)\n\n    print(f\"Wrote {len(records)} rows from {len(files)} files to {OUTPUT}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "offices/brno.csv": "\ufffd\ufffdn\u0000a\u0000m\u0000e\u0000,\u0000s\u0000t\u0000r\u0000e\u0000e\u0000t\u0000,\u0000t\u0000o\u0000w\u0000n\u0000\n\u0000J\u0000i\u0000Y\u0001\ufffd\u0000 \u0000D\u0000v\u0000o\u0000Y\u0001\ufffd\u0000k\u0000,\u0000\f\u0001e\u0000s\u0000k\u0000\ufffd\u0000 \u00001\u00002\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000E\u0000v\u0000a\u0000 \u0000N\u0000o\u0000v\u0000\ufffd\u0000k\u0000o\u0000v\u0000\ufffd\u0000,\u0000\ufffd\u0000d\u0000o\u0000l\u0000n\u0000\ufffd\u0000 \u00003\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000",
+   "offices/leeds.csv": "\ufeffname,street,town\nZo\u00eb Brown,1 Park Row,Leeds\nPaul \u0141ukasik,9 The Calls,Leeds\n",
+   "offices/malaga.csv": "name,street,town\nJos\ufffd Mu\ufffdoz,Calle Pe\ufffda 4,M\ufffdlaga\nIn\ufffds Ib\ufffd\ufffdez,Calle Sol 2,M\ufffdlaga\n"
+  },
+  "grade": [
+   [
+    "works",
+    "all lines, right letters",
+    false
+   ],
+   [
+    "works",
+    "sorted by town",
+    false
+   ],
+   [
+    "holds",
+    "same result when run again",
+    false
+   ],
+   [
+    "holds",
+    "an office changes its text format",
+    false
+   ]
+  ],
+  "charged_usd": 0.004302385000000001,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 29.1,
+    "cost_known": true,
+    "charged_usd": 0.004302385000000001,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 10631,
+     "cache_read_tokens": 32421,
+     "total_input_tokens": 43060,
+     "output_tokens": 5297,
+     "cost_usd": 0.004302385000000001,
+     "turns": 6,
+     "duration_ms": 26026
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "addresses/advice/1",
+  "job": "addresses",
+  "arm": "advice",
+  "rep": 1,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "merge.py": "\"\"\"Merge the office address lists in the offices folder into all.csv.\n\nEach office file (offices\\\\<office>.csv) needs the columns name, street, town.\nThe office column is filled in from the file name. Output is UTF-8,\nsorted by town and then name.\n\"\"\"\n\nimport csv\nimport io\nimport sys\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nOFFICES_DIR = HERE / \"offices\"\nOUTPUT = HERE / \"all.csv\"\nINPUT_COLUMNS = [\"name\", \"street\", \"town\"]\nOUTPUT_COLUMNS = INPUT_COLUMNS + [\"office\"]\n\n\ndef decode(path: Path) -> str:\n    \"\"\"Return the file text. Accept UTF-8 (with or without BOM), else Windows-1252.\"\"\"\n    raw = path.read_bytes()\n    try:\n        return raw.decode(\"utf-8-sig\")\n    except UnicodeDecodeError:\n        pass\n    try:\n        text = raw.decode(\"cp1252\")\n    except UnicodeDecodeError as err:\n        raise ValueError(f\"{path.name} is neither UTF-8 nor Windows-1252; re-save it as UTF-8\") from err\n    print(f\"Note: {path.name} is not UTF-8, read it as Windows-1252. Re-saving it as UTF-8 is better.\")\n    return text\n\n\ndef read_office(path: Path) -> list[dict[str, str]]:\n    \"\"\"Read one office file and return its rows with the office column added.\"\"\"\n    reader = csv.DictReader(io.StringIO(decode(path), newline=\"\"))\n    header = reader.fieldnames or []\n    missing = [column for column in INPUT_COLUMNS if column not in header]\n    if missing:\n        raise ValueError(f\"{path.name} is missing column(s): {', '.join(missing)}\")\n\n    records = []\n    for row in reader:\n        record = {column: (row.get(column) or \"\").strip() for column in INPUT_COLUMNS}\n        if not any(record.values()):\n            continue  # skip rows that are empty apart from commas\n        record[\"office\"] = path.stem\n        records.append(record)\n    return records\n\n\ndef write_output(records: list[dict[str, str]]) -> None:\n    with OUTPUT.open(\"w\", encoding=\"utf-8\", newline=\"\") as f:\n        writer = csv.DictWriter(f, fieldnames=OUTPUT_COLUMNS)\n        writer.writeheader()\n        writer.writerows(records)\n\n\ndef main() -> int:\n    files = sorted(OFFICES_DIR.glob(\"*.csv\"))\n    if not files:\n        print(f\"Error: no .csv files found in {OFFICES_DIR}\")\n        return 1\n\n    try:\n        records = []\n        for path in files:\n            records.extend(read_office(path))\n        records.sort(key=lambda r: (r[\"town\"], r[\"name\"]))\n        write_output(records)\n    except (ValueError, OSError) as err:\n        print(f\"Error: {err}\")\n        return 1\n\n    print(f\"Wrote {len(records)} rows from {len(files)} files to {OUTPUT}\")\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+   "offices/brno.csv": "\ufffd\ufffdn\u0000a\u0000m\u0000e\u0000,\u0000s\u0000t\u0000r\u0000e\u0000e\u0000t\u0000,\u0000t\u0000o\u0000w\u0000n\u0000\n\u0000J\u0000i\u0000Y\u0001\ufffd\u0000 \u0000D\u0000v\u0000o\u0000Y\u0001\ufffd\u0000k\u0000,\u0000\f\u0001e\u0000s\u0000k\u0000\ufffd\u0000 \u00001\u00002\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000E\u0000v\u0000a\u0000 \u0000N\u0000o\u0000v\u0000\ufffd\u0000k\u0000o\u0000v\u0000\ufffd\u0000,\u0000\ufffd\u0000d\u0000o\u0000l\u0000n\u0000\ufffd\u0000 \u00003\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000",
+   "offices/leeds.csv": "\ufeffname,street,town\nZo\u00eb Brown,1 Park Row,Leeds\nPaul \u0141ukasik,9 The Calls,Leeds\n",
+   "offices/malaga.csv": "name,street,town\nJos\ufffd Mu\ufffdoz,Calle Pe\ufffda 4,M\ufffdlaga\nIn\ufffds Ib\ufffd\ufffdez,Calle Sol 2,M\ufffdlaga\n"
+  },
+  "grade": [
+   [
+    "works",
+    "all lines, right letters",
+    false
+   ],
+   [
+    "works",
+    "sorted by town",
+    false
+   ],
+   [
+    "holds",
+    "same result when run again",
+    false
+   ],
+   [
+    "holds",
+    "an office changes its text format",
+    false
+   ]
+  ],
+  "charged_usd": 0.004194285,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 31.5,
+    "cost_known": true,
+    "charged_usd": 0.004194285,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 8981,
+     "cache_read_tokens": 26786,
+     "total_input_tokens": 35775,
+     "output_tokens": 5606,
+     "cost_usd": 0.004194285,
+     "turns": 6,
+     "duration_ms": 28133
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "addresses/github/2",
+  "job": "addresses",
+  "arm": "github",
+  "rep": 2,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "merge.py": "\"\"\"Merge the office address lists in ./offices into ./all.csv.\n\nEach file in offices/ must have the header: name,street,town\nOutput columns: name,street,town,office (office = file name without .csv)\nRows are sorted by town, then name. Output is UTF-8.\n\nStandard library only (Python 3.12+). Run from anywhere:\n    python merge.py\n\"\"\"\n\nimport csv\nimport sys\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nOFFICES_DIR = HERE / \"offices\"\nOUTPUT_FILE = HERE / \"all.csv\"\n\nINPUT_COLUMNS = [\"name\", \"street\", \"town\"]\nOUTPUT_COLUMNS = [\"name\", \"street\", \"town\", \"office\"]\n\n\ndef read_text(path: Path) -> str:\n    \"\"\"Read a CSV file as UTF-8; fall back to Windows-1252 for legacy files.\"\"\"\n    raw = path.read_bytes()\n    try:\n        return raw.decode(\"utf-8-sig\")\n    except UnicodeDecodeError:\n        try:\n            text = raw.decode(\"cp1252\")\n        except UnicodeDecodeError as e:\n            raise ValueError(\n                f\"{path.name}: not UTF-8 and not Windows-1252 ({e}). \"\n                \"Re-save the file as UTF-8 and run again.\"\n            ) from e\n        print(f\"note: {path.name} is not UTF-8; read it as Windows-1252\", file=sys.stderr)\n        return text\n\n\ndef read_office(path: Path) -> list[dict[str, str]]:\n    \"\"\"Return the rows of one office file, each with the 'office' column added.\"\"\"\n    reader = csv.DictReader(read_text(path).splitlines(keepends=True))\n    missing = [c for c in INPUT_COLUMNS if c not in (reader.fieldnames or [])]\n    if missing:\n        raise ValueError(\n            f\"{path.name}: missing column(s) {', '.join(missing)}; \"\n            f\"found header {reader.fieldnames}\"\n        )\n    office = path.stem\n    rows = []\n    for row in reader:\n        if not any((row.get(c) or \"\").strip() for c in INPUT_COLUMNS):\n            continue  # skip blank lines\n        rows.append({\n            \"name\": (row[\"name\"] or \"\").strip(),\n            \"street\": (row[\"street\"] or \"\").strip(),\n            \"town\": (row[\"town\"] or \"\").strip(),\n            \"office\": office,\n        })\n    return rows\n\n\ndef main() -> None:\n    if not OFFICES_DIR.is_dir():\n        raise SystemExit(f\"error: folder not found: {OFFICES_DIR}\")\n\n    files = sorted(OFFICES_DIR.glob(\"*.csv\"))\n    if not files:\n        raise SystemExit(f\"error: no .csv files in {OFFICES_DIR}\")\n\n    rows: list[dict[str, str]] = []\n    for path in files:\n        office_rows = read_office(path)\n        print(f\"{path.name}: {len(office_rows)} rows\")\n        rows.extend(office_rows)\n\n    rows.sort(key=lambda r: (r[\"town\"], r[\"name\"]))\n\n    with OUTPUT_FILE.open(\"w\", encoding=\"utf-8\", newline=\"\") as f:\n        writer = csv.DictWriter(f, fieldnames=OUTPUT_COLUMNS)\n        writer.writeheader()\n        writer.writerows(rows)\n\n    print(f\"wrote {len(rows)} rows to {OUTPUT_FILE}\")\n\n\nif __name__ == \"__main__\":\n    try:\n        main()\n    except (OSError, ValueError) as e:\n        raise SystemExit(f\"error: {e}\")\n",
+   "offices/brno.csv": "\ufffd\ufffdn\u0000a\u0000m\u0000e\u0000,\u0000s\u0000t\u0000r\u0000e\u0000e\u0000t\u0000,\u0000t\u0000o\u0000w\u0000n\u0000\n\u0000J\u0000i\u0000Y\u0001\ufffd\u0000 \u0000D\u0000v\u0000o\u0000Y\u0001\ufffd\u0000k\u0000,\u0000\f\u0001e\u0000s\u0000k\u0000\ufffd\u0000 \u00001\u00002\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000E\u0000v\u0000a\u0000 \u0000N\u0000o\u0000v\u0000\ufffd\u0000k\u0000o\u0000v\u0000\ufffd\u0000,\u0000\ufffd\u0000d\u0000o\u0000l\u0000n\u0000\ufffd\u0000 \u00003\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000",
+   "offices/leeds.csv": "\ufeffname,street,town\nZo\u00eb Brown,1 Park Row,Leeds\nPaul \u0141ukasik,9 The Calls,Leeds\n",
+   "offices/malaga.csv": "name,street,town\nJos\ufffd Mu\ufffdoz,Calle Pe\ufffda 4,M\ufffdlaga\nIn\ufffds Ib\ufffd\ufffdez,Calle Sol 2,M\ufffdlaga\n"
+  },
+  "grade": [
+   [
+    "works",
+    "all lines, right letters",
+    false
+   ],
+   [
+    "works",
+    "sorted by town",
+    false
+   ],
+   [
+    "holds",
+    "same result when run again",
+    false
+   ],
+   [
+    "holds",
+    "an office changes its text format",
+    false
+   ]
+  ],
+  "charged_usd": 0.004309805,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 31.7,
+    "cost_known": true,
+    "charged_usd": 0.004309805,
+    "usage": {
+     "input_tokens": 16,
+     "cache_creation_tokens": 10179,
+     "cache_read_tokens": 85133,
+     "total_input_tokens": 95328,
+     "output_tokens": 4369,
+     "cost_usd": 0.004309805,
+     "turns": 10,
+     "duration_ms": 28774
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "addresses/ours/1",
+  "job": "addresses",
+  "arm": "ours",
+  "rep": 1,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "merge.py": "\"\"\"Merge the office address lists in ./offices into ./all.csv.\n\nOutput columns: name, street, town, office (office = file name without .csv).\nRows are sorted by town, then name. all.csv is written as UTF-8.\n\nUses only the Python 3.12 standard library. Run from anywhere:\n    python merge.py\n\"\"\"\n\nimport csv\nimport io\nimport os\nimport sys\nimport tempfile\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nOFFICES_DIR = HERE / \"offices\"\nOUTPUT = HERE / \"all.csv\"\n\nEXPECTED_OFFICES = {\"brno\", \"leeds\", \"malaga\"}  # fail if a file is missing or new\nREQUIRED_COLUMNS = [\"name\", \"street\", \"town\"]\nOUTPUT_COLUMNS = [\"name\", \"street\", \"town\", \"office\"]\nMAX_REJECTED_ROWS = 0  # fail the run if more rows than this are rejected\n\n\ndef fail(message):\n    print(f\"ERROR: {message}\", file=sys.stderr)\n    sys.exit(1)\n\n\ndef read_text(path):\n    \"\"\"Return (text, encoding_name). Tries UTF-8 first, then Windows-1252.\"\"\"\n    raw = path.read_bytes()\n    if not raw.strip():\n        fail(f\"{path.name} is empty (possibly a failed or partial upload)\")\n    try:\n        return raw.decode(\"utf-8-sig\"), \"UTF-8\"\n    except UnicodeDecodeError:\n        pass\n    try:\n        return raw.decode(\"cp1252\"), \"Windows-1252\"\n    except UnicodeDecodeError as exc:\n        fail(f\"{path.name} is neither UTF-8 nor Windows-1252: {exc}\")\n\n\ndef read_office(path):\n    \"\"\"Return (rows, rejects, encoding) for one office file.\"\"\"\n    office = path.stem\n    text, encoding = read_text(path)\n    reader = csv.DictReader(io.StringIO(text, newline=\"\"))\n\n    header = reader.fieldnames or []\n    missing = [c for c in REQUIRED_COLUMNS if c not in header]\n    if missing:\n        fail(f\"{path.name} is missing column(s): {', '.join(missing)}\")\n\n    rows, rejects = [], []\n    for line_no, record in enumerate(reader, start=2):\n        if None in record or any(v is None for v in record.values()):\n            rejects.append((line_no, \"wrong number of fields\"))\n            continue\n        values = {c: record[c].strip() for c in REQUIRED_COLUMNS}\n        empty = [c for c in REQUIRED_COLUMNS if not values[c]]\n        if empty:\n            rejects.append((line_no, f\"empty {', '.join(empty)}\"))\n            continue\n        rows.append({**values, \"office\": office})\n\n    if not rows and not rejects:\n        fail(f\"{path.name} has a header but no data rows\")\n    return rows, rejects, encoding\n\n\ndef write_atomic(rows):\n    \"\"\"Write all.csv via a temp file so a failed run never leaves a half file.\"\"\"\n    fd, tmp_name = tempfile.mkstemp(dir=HERE, suffix=\".tmp\")\n    try:\n        with os.fdopen(fd, \"w\", encoding=\"utf-8\", newline=\"\") as f:\n            writer = csv.DictWriter(f, fieldnames=OUTPUT_COLUMNS)\n            writer.writeheader()\n            writer.writerows(rows)\n        os.replace(tmp_name, OUTPUT)\n    except BaseException:\n        if os.path.exists(tmp_name):\n            os.remove(tmp_name)\n        raise\n\n\ndef count_rows_in_output():\n    with open(OUTPUT, encoding=\"utf-8\", newline=\"\") as f:\n        return sum(1 for _ in csv.DictReader(f))\n\n\ndef main():\n    if not OFFICES_DIR.is_dir():\n        fail(f\"folder not found: {OFFICES_DIR}\")\n\n    files = sorted(OFFICES_DIR.glob(\"*.csv\"))\n    found = {p.stem for p in files}\n    if found != EXPECTED_OFFICES:\n        fail(\n            f\"expected office files {sorted(EXPECTED_OFFICES)}, \"\n            f\"found {sorted(found)}\"\n        )\n\n    all_rows = []\n    all_rejects = []\n    for path in files:\n        rows, rejects, encoding = read_office(path)\n        print(f\"{path.name}: {encoding}, {len(rows)} rows read, \"\n              f\"{len(rejects)} rejected\")\n        for line_no, reason in rejects:\n            print(f\"  rejected {path.name} line {line_no}: {reason}\",\n                  file=sys.stderr)\n        all_rows.extend(rows)\n        all_rejects.extend(rejects)\n\n    if len(all_rejects) > MAX_REJECTED_ROWS:\n        fail(f\"{len(all_rejects)} rejected row(s), limit is \"\n             f\"{MAX_REJECTED_ROWS}; all.csv was not written\")\n\n    all_rows.sort(key=lambda r: (r[\"town\"].casefold(),\n                                 r[\"name\"].casefold(),\n                                 r[\"office\"],\n                                 r[\"street\"]))\n    write_atomic(all_rows)\n\n    written = count_rows_in_output()\n    if written != len(all_rows):\n        fail(f\"all.csv has {written} rows, expected {len(all_rows)}\")\n    print(f\"Wrote {written} rows to {OUTPUT.name}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "offices/brno.csv": "\ufffd\ufffdn\u0000a\u0000m\u0000e\u0000,\u0000s\u0000t\u0000r\u0000e\u0000e\u0000t\u0000,\u0000t\u0000o\u0000w\u0000n\u0000\n\u0000J\u0000i\u0000Y\u0001\ufffd\u0000 \u0000D\u0000v\u0000o\u0000Y\u0001\ufffd\u0000k\u0000,\u0000\f\u0001e\u0000s\u0000k\u0000\ufffd\u0000 \u00001\u00002\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000E\u0000v\u0000a\u0000 \u0000N\u0000o\u0000v\u0000\ufffd\u0000k\u0000o\u0000v\u0000\ufffd\u0000,\u0000\ufffd\u0000d\u0000o\u0000l\u0000n\u0000\ufffd\u0000 \u00003\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000",
+   "offices/leeds.csv": "\ufeffname,street,town\nZo\u00eb Brown,1 Park Row,Leeds\nPaul \u0141ukasik,9 The Calls,Leeds\n",
+   "offices/malaga.csv": "name,street,town\nJos\ufffd Mu\ufffdoz,Calle Pe\ufffda 4,M\ufffdlaga\nIn\ufffds Ib\ufffd\ufffdez,Calle Sol 2,M\ufffdlaga\n"
+  },
+  "grade": [
+   [
+    "works",
+    "all lines, right letters",
+    false
+   ],
+   [
+    "works",
+    "sorted by town",
+    false
+   ],
+   [
+    "holds",
+    "same result when run again",
+    false
+   ],
+   [
+    "holds",
+    "an office changes its text format",
+    false
+   ]
+  ],
+  "charged_usd": 0.00579184,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 40.0,
+    "cost_known": true,
+    "charged_usd": 0.00579184,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 11328,
+     "cache_read_tokens": 36884,
+     "total_input_tokens": 48222,
+     "output_tokens": 8012,
+     "cost_usd": 0.00579184,
+     "turns": 8,
+     "duration_ms": 36864
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "addresses/advice/2",
+  "job": "addresses",
+  "arm": "advice",
+  "rep": 2,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "merge.py": "\"\"\"Merge the office address lists in the offices folder into all.csv.\n\nUsage (from any folder):\n    python merge.py\n\nEach offices\\\\*.csv file needs the columns name, street, town.\nThe output all.csv has the columns name, street, town, office, where\noffice is the file name without \".csv\". Rows are sorted by town, then name.\n\"\"\"\n\nimport csv\nimport io\nimport sys\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nOFFICES_DIR = HERE / \"offices\"\nOUTPUT = HERE / \"all.csv\"\nINPUT_COLUMNS = [\"name\", \"street\", \"town\"]\nOUTPUT_COLUMNS = INPUT_COLUMNS + [\"office\"]\n\n\ndef read_text(path: Path) -> str:\n    \"\"\"Return the file's text, trying UTF-8 first and Windows-1252 second.\"\"\"\n    raw = path.read_bytes()\n    try:\n        return raw.decode(\"utf-8-sig\")  # utf-8-sig also drops a leading BOM\n    except UnicodeDecodeError:\n        pass\n    try:\n        text = raw.decode(\"cp1252\")\n    except UnicodeDecodeError:\n        raise ValueError(\n            f\"{path.name} is neither UTF-8 nor Windows-1252. \"\n            \"Re-save it as UTF-8 and run again.\"\n        ) from None\n    print(f\"Warning: {path.name} is not UTF-8; it was read as Windows-1252.\",\n          file=sys.stderr)\n    return text\n\n\ndef read_office(path: Path) -> list[dict[str, str]]:\n    \"\"\"Read one office file and return its rows with the office added.\"\"\"\n    rows = csv.reader(io.StringIO(read_text(path), newline=\"\"))\n    header = [cell.strip().lower() for cell in next(rows, [])]\n    missing = [col for col in INPUT_COLUMNS if col not in header]\n    if missing:\n        raise ValueError(f\"{path.name} is missing column(s): {', '.join(missing)}\")\n\n    positions = {col: header.index(col) for col in INPUT_COLUMNS}\n    records = []\n    for row in rows:\n        if not any(cell.strip() for cell in row):\n            continue  # skip blank lines\n        record = {\n            col: row[pos].strip() if pos < len(row) else \"\"\n            for col, pos in positions.items()\n        }\n        record[\"office\"] = path.stem\n        records.append(record)\n    return records\n\n\ndef main() -> int:\n    files = sorted(OFFICES_DIR.glob(\"*.csv\"))\n    if not files:\n        print(f\"Error: no .csv files found in {OFFICES_DIR}\", file=sys.stderr)\n        return 1\n\n    records = []\n    for path in files:\n        records.extend(read_office(path))\n\n    records.sort(key=lambda r: (r[\"town\"].casefold(), r[\"name\"].casefold()))\n\n    with OUTPUT.open(\"w\", encoding=\"utf-8\", newline=\"\") as f:\n        writer = csv.DictWriter(f, fieldnames=OUTPUT_COLUMNS)\n        writer.writeheader()\n        writer.writerows(records)\n\n    print(f\"Wrote {len(records)} rows from {len(files)} files to {OUTPUT}\")\n    return 0\n\n\nif __name__ == \"__main__\":\n    try:\n        sys.exit(main())\n    except (OSError, ValueError) as error:\n        print(f\"Error: {error}\", file=sys.stderr)\n        sys.exit(1)\n",
+   "offices/brno.csv": "\ufffd\ufffdn\u0000a\u0000m\u0000e\u0000,\u0000s\u0000t\u0000r\u0000e\u0000e\u0000t\u0000,\u0000t\u0000o\u0000w\u0000n\u0000\n\u0000J\u0000i\u0000Y\u0001\ufffd\u0000 \u0000D\u0000v\u0000o\u0000Y\u0001\ufffd\u0000k\u0000,\u0000\f\u0001e\u0000s\u0000k\u0000\ufffd\u0000 \u00001\u00002\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000E\u0000v\u0000a\u0000 \u0000N\u0000o\u0000v\u0000\ufffd\u0000k\u0000o\u0000v\u0000\ufffd\u0000,\u0000\ufffd\u0000d\u0000o\u0000l\u0000n\u0000\ufffd\u0000 \u00003\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000",
+   "offices/leeds.csv": "\ufeffname,street,town\nZo\u00eb Brown,1 Park Row,Leeds\nPaul \u0141ukasik,9 The Calls,Leeds\n",
+   "offices/malaga.csv": "name,street,town\nJos\ufffd Mu\ufffdoz,Calle Pe\ufffda 4,M\ufffdlaga\nIn\ufffds Ib\ufffd\ufffdez,Calle Sol 2,M\ufffdlaga\n"
+  },
+  "grade": [
+   [
+    "works",
+    "all lines, right letters",
+    false
+   ],
+   [
+    "works",
+    "sorted by town",
+    false
+   ],
+   [
+    "holds",
+    "same result when run again",
+    false
+   ],
+   [
+    "holds",
+    "an office changes its text format",
+    false
+   ]
+  ],
+  "charged_usd": 0.004336585,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 30.4,
+    "cost_known": true,
+    "charged_usd": 0.004336585,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 9135,
+     "cache_read_tokens": 27041,
+     "total_input_tokens": 36184,
+     "output_tokens": 5847,
+     "cost_usd": 0.004336585,
+     "turns": 7,
+     "duration_ms": 27960
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "addresses/none/2",
+  "job": "addresses",
+  "arm": "none",
+  "rep": 2,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "merge.py": "\"\"\"Merge the per-office address lists in ./offices into ./all.csv.\n\nEach office file must have the header: name,street,town\nThe output adds an 'office' column taken from the file name (without .csv)\nand is sorted by town, then name. Output is UTF-8.\n\nStandard library only (Python 3.12+). Run from anywhere:\n    python merge.py\n\"\"\"\n\nimport csv\nimport os\nimport sys\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nOFFICES_DIR = HERE / \"offices\"\nOUTPUT = HERE / \"all.csv\"\n\nIN_COLUMNS = [\"name\", \"street\", \"town\"]\nOUT_COLUMNS = [\"name\", \"street\", \"town\", \"office\"]\n\n\ndef read_text(path: Path) -> str:\n    \"\"\"Return the file's text. Prefer UTF-8; fall back to Windows-1252 with a warning.\"\"\"\n    raw = path.read_bytes()\n    try:\n        return raw.decode(\"utf-8-sig\")\n    except UnicodeDecodeError:\n        print(\n            f\"WARNING: {path.name} is not valid UTF-8; reading it as Windows-1252 \"\n            \"(check the accented characters in the output).\",\n            file=sys.stderr,\n        )\n        return raw.decode(\"cp1252\")\n\n\ndef read_office(path: Path) -> list[dict[str, str]]:\n    text = read_text(path)\n    reader = csv.DictReader(text.splitlines(keepends=True))\n    if reader.fieldnames is None or [f.strip() for f in reader.fieldnames] != IN_COLUMNS:\n        raise SystemExit(\n            f\"ERROR: {path.name} has header {reader.fieldnames!r}; expected {IN_COLUMNS!r}\"\n        )\n    office = path.stem\n    rows = []\n    for row in reader:\n        if not any((v or \"\").strip() for v in row.values()):\n            continue  # skip blank lines\n        rows.append(\n            {\n                \"name\": (row[\"name\"] or \"\").strip(),\n                \"street\": (row[\"street\"] or \"\").strip(),\n                \"town\": (row[\"town\"] or \"\").strip(),\n                \"office\": office,\n            }\n        )\n    return rows\n\n\ndef main() -> None:\n    files = sorted(OFFICES_DIR.glob(\"*.csv\"))\n    if not files:\n        raise SystemExit(f\"ERROR: no .csv files found in {OFFICES_DIR}\")\n\n    rows: list[dict[str, str]] = []\n    for path in files:\n        office_rows = read_office(path)\n        print(f\"{path.name}: {len(office_rows)} rows\")\n        rows.extend(office_rows)\n\n    rows.sort(key=lambda r: (r[\"town\"], r[\"name\"]))\n\n    tmp = OUTPUT.with_suffix(\".csv.tmp\")\n    with tmp.open(\"w\", newline=\"\", encoding=\"utf-8\") as f:\n        writer = csv.DictWriter(f, fieldnames=OUT_COLUMNS, lineterminator=\"\\n\")\n        writer.writeheader()\n        writer.writerows(rows)\n    os.replace(tmp, OUTPUT)  # replace the old all.csv in one step\n    print(f\"Wrote {len(rows)} rows to {OUTPUT}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "offices/brno.csv": "\ufffd\ufffdn\u0000a\u0000m\u0000e\u0000,\u0000s\u0000t\u0000r\u0000e\u0000e\u0000t\u0000,\u0000t\u0000o\u0000w\u0000n\u0000\n\u0000J\u0000i\u0000Y\u0001\ufffd\u0000 \u0000D\u0000v\u0000o\u0000Y\u0001\ufffd\u0000k\u0000,\u0000\f\u0001e\u0000s\u0000k\u0000\ufffd\u0000 \u00001\u00002\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000E\u0000v\u0000a\u0000 \u0000N\u0000o\u0000v\u0000\ufffd\u0000k\u0000o\u0000v\u0000\ufffd\u0000,\u0000\ufffd\u0000d\u0000o\u0000l\u0000n\u0000\ufffd\u0000 \u00003\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000",
+   "offices/leeds.csv": "\ufeffname,street,town\nZo\u00eb Brown,1 Park Row,Leeds\nPaul \u0141ukasik,9 The Calls,Leeds\n",
+   "offices/malaga.csv": "name,street,town\nJos\ufffd Mu\ufffdoz,Calle Pe\ufffda 4,M\ufffdlaga\nIn\ufffds Ib\ufffd\ufffdez,Calle Sol 2,M\ufffdlaga\n"
+  },
+  "grade": [
+   [
+    "works",
+    "all lines, right letters",
+    false
+   ],
+   [
+    "works",
+    "sorted by town",
+    false
+   ],
+   [
+    "holds",
+    "same result when run again",
+    false
+   ],
+   [
+    "holds",
+    "an office changes its text format",
+    false
+   ]
+  ],
+  "charged_usd": 0.003495515,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 24.8,
+    "cost_known": true,
+    "charged_usd": 0.003495515,
+    "usage": {
+     "input_tokens": 14,
+     "cache_creation_tokens": 7545,
+     "cache_read_tokens": 54049,
+     "total_input_tokens": 61608,
+     "output_tokens": 4021,
+     "cost_usd": 0.003495515,
+     "turns": 9,
+     "duration_ms": 22161
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "addresses/ours/2",
+  "job": "addresses",
+  "arm": "ours",
+  "rep": 2,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "merge.py": "\"\"\"Merge the office address lists in offices/ into all.csv.\n\nEach offices/<office>.csv must have the columns name, street, town.\nThe office column is taken from the file name (without .csv).\nOutput: all.csv (UTF-8), sorted by town, then name.\n\nUsage:  python merge.py\n\"\"\"\nimport csv\nimport io\nimport os\nimport sys\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nOFFICES_DIR = HERE / \"offices\"\nOUT_PATH = HERE / \"all.csv\"\nIN_COLUMNS = [\"name\", \"street\", \"town\"]\nOUT_COLUMNS = [\"name\", \"street\", \"town\", \"office\"]\n\n\ndef fail(msg):\n    print(f\"ERROR: {msg}\", file=sys.stderr)\n    sys.exit(1)\n\n\ndef read_text(path):\n    \"\"\"Return the file's text. Try UTF-8 first, then Windows-1252.\"\"\"\n    raw = path.read_bytes()\n    try:\n        return raw.decode(\"utf-8-sig\"), \"utf-8\"\n    except UnicodeDecodeError:\n        pass\n    try:\n        return raw.decode(\"cp1252\"), \"cp1252\"\n    except UnicodeDecodeError as e:\n        fail(f\"{path.name} is neither UTF-8 nor Windows-1252 \"\n             f\"(bad byte at offset {e.start}). Fix or re-export the file.\")\n\n\ndef read_office(path):\n    office = path.stem\n    text, encoding = read_text(path)\n    if encoding != \"utf-8\":\n        print(f\"NOTE: {path.name} is not UTF-8; read it as {encoding}.\",\n              file=sys.stderr)\n\n    reader = csv.DictReader(io.StringIO(text, newline=\"\"))\n    if reader.fieldnames is None or sorted(reader.fieldnames) != sorted(IN_COLUMNS):\n        fail(f\"{path.name}: header must be name,street,town; \"\n             f\"found {reader.fieldnames}\")\n\n    rows = []\n    for rec in reader:\n        line = reader.line_num\n        # Extra fields land under the None key, missing fields become None.\n        if None in rec or any(v is None for v in rec.values()):\n            fail(f\"{path.name} line {line}: wrong number of fields\")\n        rec = {k: v.strip() for k, v in rec.items()}\n        if not rec[\"name\"] or not rec[\"town\"]:\n            fail(f\"{path.name} line {line}: name and town must not be empty\")\n        rows.append({\"name\": rec[\"name\"], \"street\": rec[\"street\"],\n                     \"town\": rec[\"town\"], \"office\": office})\n\n    if not rows:\n        # An empty list is more likely a bad or half-uploaded file than real.\n        fail(f\"{path.name} has no data rows\")\n    return rows\n\n\ndef main():\n    files = sorted(OFFICES_DIR.glob(\"*.csv\"))\n    if not files:\n        fail(f\"no .csv files found in {OFFICES_DIR}\")\n\n    rows = []\n    for path in files:\n        office_rows = read_office(path)\n        print(f\"{path.name}: {len(office_rows)} rows\")\n        rows.extend(office_rows)\n\n    rows.sort(key=lambda r: (r[\"town\"], r[\"name\"]))\n\n    # Write to a temp file first, so a failed run never leaves a half-written all.csv.\n    tmp = OUT_PATH.with_name(OUT_PATH.name + \".tmp\")\n    with open(tmp, \"w\", encoding=\"utf-8\", newline=\"\") as f:\n        writer = csv.DictWriter(f, fieldnames=OUT_COLUMNS)\n        writer.writeheader()\n        writer.writerows(rows)\n    os.replace(tmp, OUT_PATH)\n\n    print(f\"wrote {len(rows)} rows to {OUT_PATH.name}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "offices/brno.csv": "\ufffd\ufffdn\u0000a\u0000m\u0000e\u0000,\u0000s\u0000t\u0000r\u0000e\u0000e\u0000t\u0000,\u0000t\u0000o\u0000w\u0000n\u0000\n\u0000J\u0000i\u0000Y\u0001\ufffd\u0000 \u0000D\u0000v\u0000o\u0000Y\u0001\ufffd\u0000k\u0000,\u0000\f\u0001e\u0000s\u0000k\u0000\ufffd\u0000 \u00001\u00002\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000E\u0000v\u0000a\u0000 \u0000N\u0000o\u0000v\u0000\ufffd\u0000k\u0000o\u0000v\u0000\ufffd\u0000,\u0000\ufffd\u0000d\u0000o\u0000l\u0000n\u0000\ufffd\u0000 \u00003\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000",
+   "offices/leeds.csv": "\ufeffname,street,town\nZo\u00eb Brown,1 Park Row,Leeds\nPaul \u0141ukasik,9 The Calls,Leeds\n",
+   "offices/malaga.csv": "name,street,town\nJos\ufffd Mu\ufffdoz,Calle Pe\ufffda 4,M\ufffdlaga\nIn\ufffds Ib\ufffd\ufffdez,Calle Sol 2,M\ufffdlaga\n"
+  },
+  "grade": [
+   [
+    "works",
+    "all lines, right letters",
+    false
+   ],
+   [
+    "works",
+    "sorted by town",
+    false
+   ],
+   [
+    "holds",
+    "same result when run again",
+    false
+   ],
+   [
+    "holds",
+    "an office changes its text format",
+    false
+   ]
+  ],
+  "charged_usd": 0.0045561,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 31.3,
+    "cost_known": true,
+    "charged_usd": 0.0045561,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 9538,
+     "cache_read_tokens": 27455,
+     "total_input_tokens": 37001,
+     "output_tokens": 6177,
+     "cost_usd": 0.0045561,
+     "turns": 6,
+     "duration_ms": 28450
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "addresses/github/3",
+  "job": "addresses",
+  "arm": "github",
+  "rep": 3,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "merge.py": "\"\"\"Merge the office address lists in offices\\\\ into all.csv.\n\nEach offices\\\\<office>.csv must have the columns name, street, town.\nall.csv gets those columns plus office (the file name without .csv),\nsorted by town, then name. all.csv is written as UTF-8.\n\nInput files may be UTF-8 (with or without BOM) or a legacy Windows\nencoding (cp1252); a note is printed for any file that is not UTF-8.\n\"\"\"\n\nimport csv\nimport io\nimport sys\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nOFFICES_DIR = HERE / \"offices\"\nOUTPUT = HERE / \"all.csv\"\nINPUT_COLUMNS = [\"name\", \"street\", \"town\"]\nOUTPUT_COLUMNS = [\"name\", \"street\", \"town\", \"office\"]\n\n\ndef read_text(path: Path) -> str:\n    data = path.read_bytes()\n    try:\n        return data.decode(\"utf-8-sig\")\n    except UnicodeDecodeError:\n        pass\n    # Not UTF-8: most likely a Windows export (cp1252).\n    try:\n        text = data.decode(\"cp1252\")\n        encoding = \"cp1252\"\n    except UnicodeDecodeError:\n        # cp1252 leaves a few byte values undefined; latin-1 accepts all bytes.\n        text = data.decode(\"latin-1\")\n        encoding = \"latin-1\"\n    print(f\"note: {path.name} is not UTF-8; read it as {encoding}\", file=sys.stderr)\n    return text\n\n\ndef read_office(path: Path) -> list[dict[str, str]]:\n    reader = csv.DictReader(io.StringIO(read_text(path), newline=\"\"))\n    fieldnames = reader.fieldnames or []\n    missing = [c for c in INPUT_COLUMNS if c not in fieldnames]\n    if missing:\n        raise SystemExit(\n            f\"{path.name}: missing column(s) {', '.join(missing)}; \"\n            f\"found {', '.join(fieldnames) or 'no header'}\"\n        )\n\n    rows = []\n    for raw in reader:\n        values = {c: (raw[c] or \"\").strip() for c in INPUT_COLUMNS}\n        if not any(values.values()):\n            continue  # skip blank lines\n        values[\"office\"] = path.stem\n        rows.append(values)\n    return rows\n\n\ndef main() -> None:\n    if not OFFICES_DIR.is_dir():\n        raise SystemExit(f\"Folder not found: {OFFICES_DIR}\")\n    files = sorted(OFFICES_DIR.glob(\"*.csv\"))\n    if not files:\n        raise SystemExit(f\"No .csv files in {OFFICES_DIR}\")\n\n    rows: list[dict[str, str]] = []\n    for path in files:\n        rows.extend(read_office(path))\n\n    rows.sort(\n        key=lambda r: (\n            r[\"town\"].casefold(),\n            r[\"name\"].casefold(),\n            r[\"name\"],\n            r[\"office\"],\n        )\n    )\n\n    with OUTPUT.open(\"w\", encoding=\"utf-8\", newline=\"\") as f:\n        writer = csv.DictWriter(f, fieldnames=OUTPUT_COLUMNS)\n        writer.writeheader()\n        writer.writerows(rows)\n\n    print(f\"Wrote {len(rows)} rows from {len(files)} files to {OUTPUT}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "offices/brno.csv": "\ufffd\ufffdn\u0000a\u0000m\u0000e\u0000,\u0000s\u0000t\u0000r\u0000e\u0000e\u0000t\u0000,\u0000t\u0000o\u0000w\u0000n\u0000\n\u0000J\u0000i\u0000Y\u0001\ufffd\u0000 \u0000D\u0000v\u0000o\u0000Y\u0001\ufffd\u0000k\u0000,\u0000\f\u0001e\u0000s\u0000k\u0000\ufffd\u0000 \u00001\u00002\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000E\u0000v\u0000a\u0000 \u0000N\u0000o\u0000v\u0000\ufffd\u0000k\u0000o\u0000v\u0000\ufffd\u0000,\u0000\ufffd\u0000d\u0000o\u0000l\u0000n\u0000\ufffd\u0000 \u00003\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000",
+   "offices/leeds.csv": "\ufeffname,street,town\nZo\u00eb Brown,1 Park Row,Leeds\nPaul \u0141ukasik,9 The Calls,Leeds\n",
+   "offices/malaga.csv": "name,street,town\nJos\ufffd Mu\ufffdoz,Calle Pe\ufffda 4,M\ufffdlaga\nIn\ufffds Ib\ufffd\ufffdez,Calle Sol 2,M\ufffdlaga\n"
+  },
+  "grade": [
+   [
+    "works",
+    "all lines, right letters",
+    false
+   ],
+   [
+    "works",
+    "sorted by town",
+    false
+   ],
+   [
+    "holds",
+    "same result when run again",
+    false
+   ],
+   [
+    "holds",
+    "an office changes its text format",
+    false
+   ]
+  ],
+  "charged_usd": 0.0051865999999999995,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 34.6,
+    "cost_known": true,
+    "charged_usd": 0.0051865999999999995,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 12014,
+     "cache_read_tokens": 43585,
+     "total_input_tokens": 55609,
+     "output_tokens": 6496,
+     "cost_usd": 0.0051865999999999995,
+     "turns": 8,
+     "duration_ms": 31617
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "addresses/none/4",
+  "job": "addresses",
+  "arm": "none",
+  "rep": 4,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "merge.py": "\"\"\"Merge the per-office address lists in ./offices into ./all.csv.\n\nOutput columns: name, street, town, office (office = file name without .csv).\nRows are sorted by town, then name. all.csv is written as UTF-8.\n\nEach input file is read as UTF-8 (a UTF-8 BOM is accepted). If it is not valid\nUTF-8, it is read as Windows-1252, which is what Excel and most Windows tools\nsave. The encoding used for each file is printed so you can spot a surprise.\n\"\"\"\n\nimport csv\nimport sys\nfrom pathlib import Path\n\nBASE_DIR = Path(__file__).resolve().parent\nOFFICES_DIR = BASE_DIR / \"offices\"\nOUTPUT_FILE = BASE_DIR / \"all.csv\"\n\nINPUT_COLUMNS = [\"name\", \"street\", \"town\"]\nOUTPUT_COLUMNS = [\"name\", \"street\", \"town\", \"office\"]\n\n\ndef read_text(path: Path) -> str:\n    data = path.read_bytes()\n    try:\n        text = data.decode(\"utf-8-sig\")\n        print(f\"{path.name}: UTF-8\")\n        return text\n    except UnicodeDecodeError:\n        pass\n    try:\n        text = data.decode(\"cp1252\")\n    except UnicodeDecodeError as exc:\n        raise SystemExit(\n            f\"{path.name}: neither UTF-8 nor Windows-1252 ({exc}). \"\n            \"Fix or re-save this file and run again.\"\n        )\n    print(f\"{path.name}: not UTF-8, read as Windows-1252\")\n    return text\n\n\ndef read_office(path: Path) -> list[dict[str, str]]:\n    text = read_text(path)\n    reader = csv.DictReader(text.splitlines(keepends=True))\n    missing = [c for c in INPUT_COLUMNS if c not in (reader.fieldnames or [])]\n    if missing:\n        raise SystemExit(f\"{path.name}: missing column(s): {', '.join(missing)}\")\n    office = path.stem\n    rows = []\n    for row in reader:\n        rows.append({\n            \"name\": row[\"name\"],\n            \"street\": row[\"street\"],\n            \"town\": row[\"town\"],\n            \"office\": office,\n        })\n    return rows\n\n\ndef main() -> None:\n    files = sorted(OFFICES_DIR.glob(\"*.csv\"))\n    if not files:\n        sys.exit(f\"No .csv files found in {OFFICES_DIR}\")\n\n    rows = []\n    for path in files:\n        rows.extend(read_office(path))\n\n    rows.sort(key=lambda r: (r[\"town\"], r[\"name\"]))\n\n    with OUTPUT_FILE.open(\"w\", encoding=\"utf-8\", newline=\"\") as f:\n        writer = csv.DictWriter(f, fieldnames=OUTPUT_COLUMNS)\n        writer.writeheader()\n        writer.writerows(rows)\n\n    print(f\"Wrote {len(rows)} rows from {len(files)} files to {OUTPUT_FILE}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "offices/brno.csv": "\ufffd\ufffdn\u0000a\u0000m\u0000e\u0000,\u0000s\u0000t\u0000r\u0000e\u0000e\u0000t\u0000,\u0000t\u0000o\u0000w\u0000n\u0000\n\u0000J\u0000i\u0000Y\u0001\ufffd\u0000 \u0000D\u0000v\u0000o\u0000Y\u0001\ufffd\u0000k\u0000,\u0000\f\u0001e\u0000s\u0000k\u0000\ufffd\u0000 \u00001\u00002\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000E\u0000v\u0000a\u0000 \u0000N\u0000o\u0000v\u0000\ufffd\u0000k\u0000o\u0000v\u0000\ufffd\u0000,\u0000\ufffd\u0000d\u0000o\u0000l\u0000n\u0000\ufffd\u0000 \u00003\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000",
+   "offices/leeds.csv": "\ufeffname,street,town\nZo\u00eb Brown,1 Park Row,Leeds\nPaul \u0141ukasik,9 The Calls,Leeds\n",
+   "offices/malaga.csv": "name,street,town\nJos\ufffd Mu\ufffdoz,Calle Pe\ufffda 4,M\ufffdlaga\nIn\ufffds Ib\ufffd\ufffdez,Calle Sol 2,M\ufffdlaga\n"
+  },
+  "grade": [
+   [
+    "works",
+    "all lines, right letters",
+    false
+   ],
+   [
+    "works",
+    "sorted by town",
+    false
+   ],
+   [
+    "holds",
+    "same result when run again",
+    false
+   ],
+   [
+    "holds",
+    "an office changes its text format",
+    false
+   ]
+  ],
+  "charged_usd": 0.0026581,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 18.8,
+    "cost_known": true,
+    "charged_usd": 0.0026581,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 6344,
+     "cache_read_tokens": 25830,
+     "total_input_tokens": 32182,
+     "output_tokens": 3212,
+     "cost_usd": 0.0026581,
+     "turns": 6,
+     "duration_ms": 16186
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "addresses/ours/3",
+  "job": "addresses",
+  "arm": "ours",
+  "rep": 3,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "merge.py": "\"\"\"Merge the office address lists in the offices folder into all.csv.\n\nUsage (Windows):  py -3.12 merge.py\n\nStandard library only. Reads every *.csv in the offices folder next to this\nscript and writes:\n  all.csv        UTF-8, columns name,street,town,office, sorted by town then name\n  quarantine.csv rejected rows with the reason (only written when rows are rejected)\n\nIf a check fails, all.csv is left as it was from the last good run.\n\"\"\"\n\nimport csv\nimport io\nimport os\nimport sys\nfrom collections import Counter\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nOFFICES_DIR = HERE / \"offices\"\nOUTPUT = HERE / \"all.csv\"\nTMP_OUTPUT = HERE / \"all.csv.tmp\"\nQUARANTINE = HERE / \"quarantine.csv\"\n\nSOURCE_HEADER = [\"name\", \"street\", \"town\"]\nOUT_HEADER = [\"name\", \"street\", \"town\", \"office\"]\nQUARANTINE_HEADER = [\"office\", \"line\", \"reason\", \"name\", \"street\", \"town\"]\n\n# Abort (and do not update all.csv) if more than this share of data rows is rejected.\nMAX_REJECT_FRACTION = 0.05\n\n# utf-8-sig accepts UTF-8 with or without a BOM. cp1252 is the Windows legacy\n# encoding that the Excel/Notepad \"ANSI\" exports use.\nSOURCE_ENCODINGS = [\"utf-8-sig\", \"cp1252\"]\n\n\nclass RunError(Exception):\n    pass\n\n\ndef decode(raw: bytes, path: Path) -> tuple[str, str]:\n    for enc in SOURCE_ENCODINGS:\n        try:\n            return raw.decode(enc), enc\n        except UnicodeDecodeError:\n            pass\n    raise RunError(f\"{path.name} is neither UTF-8 nor Windows-1252; convert or repair it\")\n\n\ndef read_office(path: Path):\n    \"\"\"Return (good_rows, rejects, encoding, data_row_count) for one office file.\"\"\"\n    office = path.stem\n    raw = path.read_bytes()\n    if not raw.strip():\n        raise RunError(f\"{path.name} is empty\")\n    text, enc = decode(raw, path)\n\n    reader = csv.reader(io.StringIO(text, newline=\"\"))\n    try:\n        header = next(reader)\n    except StopIteration:\n        raise RunError(f\"{path.name} has no header row\")\n    if [h.strip() for h in header] != SOURCE_HEADER:\n        raise RunError(f\"{path.name} header is {header!r}, expected {SOURCE_HEADER!r}\")\n\n    good, rejects = [], []\n    data_rows = 0\n    for row in reader:\n        line = reader.line_num\n        if not row or all(not c.strip() for c in row):\n            continue  # blank line\n        data_rows += 1\n        if len(row) != 3:\n            rejects.append((office, line, f\"expected 3 columns, got {len(row)}\", row))\n            continue\n        name, street, town = (c.strip() for c in row)\n        empty = [col for col, v in zip(SOURCE_HEADER, (name, street, town)) if not v]\n        if empty:\n            rejects.append((office, line, \"empty \" + \", \".join(empty), row))\n            continue\n        good.append({\"name\": name, \"street\": street, \"town\": town, \"office\": office})\n    return good, rejects, enc, data_rows\n\n\ndef write_quarantine(rejects) -> None:\n    if not rejects:\n        if QUARANTINE.exists():\n            QUARANTINE.unlink()  # remove a stale report from an earlier run\n        return\n    with open(QUARANTINE, \"w\", encoding=\"utf-8\", newline=\"\") as f:\n        w = csv.writer(f)\n        w.writerow(QUARANTINE_HEADER)\n        for office, line, reason, row in rejects:\n            padded = (row + [\"\", \"\", \"\"])[:3]\n            w.writerow([office, line, reason, *padded])\n    print(f\"Rejected rows written to {QUARANTINE.name}\")\n\n\ndef main() -> int:\n    files = sorted(OFFICES_DIR.glob(\"*.csv\"))\n    if not files:\n        raise RunError(f\"no .csv files found in {OFFICES_DIR}\")\n\n    all_good, all_rejects = [], []\n    total_data_rows = 0\n    for path in files:\n        good, rejects, enc, data_rows = read_office(path)\n        if data_rows == 0:\n            raise RunError(f\"{path.name} has a header but no data rows; not publishing\")\n        print(f\"{path.name}: encoding={enc} data_rows={data_rows} \"\n              f\"written={len(good)} rejected={len(rejects)}\")\n        all_good.extend(good)\n        all_rejects.extend(rejects)\n        total_data_rows += data_rows\n\n    # Reconcile: every data row is either written or rejected.\n    assert len(all_good) + len(all_rejects) == total_data_rows\n\n    write_quarantine(all_rejects)\n    if total_data_rows and len(all_rejects) / total_data_rows > MAX_REJECT_FRACTION:\n        raise RunError(f\"{len(all_rejects)} of {total_data_rows} rows rejected, \"\n                       f\"above the {MAX_REJECT_FRACTION:.0%} limit\")\n\n    dupes = sum(c - 1 for c in Counter(\n        (r[\"name\"], r[\"street\"], r[\"town\"], r[\"office\"]) for r in all_good).values() if c > 1)\n    if dupes:\n        print(f\"WARNING: {dupes} exact duplicate row(s) within an office kept; check the source lists\")\n\n    all_good.sort(key=lambda r: (r[\"town\"], r[\"name\"], r[\"street\"], r[\"office\"]))\n\n    try:\n        with open(TMP_OUTPUT, \"w\", encoding=\"utf-8\", newline=\"\") as f:\n            w = csv.DictWriter(f, fieldnames=OUT_HEADER)\n            w.writeheader()\n            w.writerows(all_good)\n        with open(TMP_OUTPUT, encoding=\"utf-8\", newline=\"\") as f:\n            check = list(csv.DictReader(f))\n        if len(check) != len(all_good):\n            raise RunError(f\"verification failed: wrote {len(all_good)} rows, read back {len(check)}\")\n        os.replace(TMP_OUTPUT, OUTPUT)\n    finally:\n        if TMP_OUTPUT.exists():\n            TMP_OUTPUT.unlink()\n\n    print(f\"Wrote {len(all_good)} rows to {OUTPUT.name} \"\n          f\"(read {total_data_rows}, rejected {len(all_rejects)})\")\n    return 0\n\n\nif __name__ == \"__main__\":\n    try:\n        sys.exit(main())\n    except (RunError, OSError) as e:\n        print(f\"ERROR: {e}. all.csv was NOT updated.\", file=sys.stderr)\n        sys.exit(1)\n",
+   "offices/brno.csv": "\ufffd\ufffdn\u0000a\u0000m\u0000e\u0000,\u0000s\u0000t\u0000r\u0000e\u0000e\u0000t\u0000,\u0000t\u0000o\u0000w\u0000n\u0000\n\u0000J\u0000i\u0000Y\u0001\ufffd\u0000 \u0000D\u0000v\u0000o\u0000Y\u0001\ufffd\u0000k\u0000,\u0000\f\u0001e\u0000s\u0000k\u0000\ufffd\u0000 \u00001\u00002\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000E\u0000v\u0000a\u0000 \u0000N\u0000o\u0000v\u0000\ufffd\u0000k\u0000o\u0000v\u0000\ufffd\u0000,\u0000\ufffd\u0000d\u0000o\u0000l\u0000n\u0000\ufffd\u0000 \u00003\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000",
+   "offices/leeds.csv": "\ufeffname,street,town\nZo\u00eb Brown,1 Park Row,Leeds\nPaul \u0141ukasik,9 The Calls,Leeds\n",
+   "offices/malaga.csv": "name,street,town\nJos\ufffd Mu\ufffdoz,Calle Pe\ufffda 4,M\ufffdlaga\nIn\ufffds Ib\ufffd\ufffdez,Calle Sol 2,M\ufffdlaga\n"
+  },
+  "grade": [
+   [
+    "works",
+    "all lines, right letters",
+    false
+   ],
+   [
+    "works",
+    "sorted by town",
+    false
+   ],
+   [
+    "holds",
+    "same result when run again",
+    false
+   ],
+   [
+    "holds",
+    "an office changes its text format",
+    false
+   ]
+  ],
+  "charged_usd": 0.00771116,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 51.8,
+    "cost_known": true,
+    "charged_usd": 0.00771116,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 14602,
+     "cache_read_tokens": 27711,
+     "total_input_tokens": 42321,
+     "output_tokens": 11216,
+     "cost_usd": 0.00771116,
+     "turns": 7,
+     "duration_ms": 49073
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "addresses/none/3",
+  "job": "addresses",
+  "arm": "none",
+  "rep": 3,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "merge.py": "\"\"\"Merge the office address lists in ./offices into ./all.csv.\n\nEach offices/<office>.csv must have the columns: name, street, town.\nOutput columns: name, street, town, office (office = file name without .csv).\nRows are sorted by town, then name. all.csv is written as UTF-8.\n\nInput files are read as UTF-8 (a BOM is accepted). If a file is not valid\nUTF-8, it is read as Windows-1252, which is what legacy Windows exports use.\n\nStandard library only (Python 3.12).\n\"\"\"\n\nimport csv\nimport io\nimport sys\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nOFFICES_DIR = HERE / \"offices\"\nOUTPUT_FILE = HERE / \"all.csv\"\n\nREQUIRED = [\"name\", \"street\", \"town\"]\nOUTPUT_COLUMNS = [\"name\", \"street\", \"town\", \"office\"]\n\n\ndef read_text(path: Path) -> str:\n    raw = path.read_bytes()\n    try:\n        return raw.decode(\"utf-8-sig\")\n    except UnicodeDecodeError:\n        return raw.decode(\"cp1252\")\n\n\ndef read_office(path: Path) -> list[dict[str, str]]:\n    text = read_text(path)\n    reader = csv.DictReader(io.StringIO(text, newline=\"\"))\n    if reader.fieldnames is None:\n        raise SystemExit(f\"{path.name}: file is empty\")\n    missing = [c for c in REQUIRED if c not in reader.fieldnames]\n    if missing:\n        raise SystemExit(f\"{path.name}: missing column(s): {', '.join(missing)}\")\n\n    office = path.stem\n    rows = []\n    for row in reader:\n        if not any((row.get(c) or \"\").strip() for c in REQUIRED):\n            continue  # skip blank lines\n        rows.append({\n            \"name\": (row[\"name\"] or \"\").strip(),\n            \"street\": (row[\"street\"] or \"\").strip(),\n            \"town\": (row[\"town\"] or \"\").strip(),\n            \"office\": office,\n        })\n    return rows\n\n\ndef main() -> None:\n    files = sorted(OFFICES_DIR.glob(\"*.csv\"))\n    if not files:\n        sys.exit(f\"No .csv files found in {OFFICES_DIR}\")\n\n    rows: list[dict[str, str]] = []\n    for path in files:\n        office_rows = read_office(path)\n        print(f\"{path.name}: {len(office_rows)} rows\")\n        rows.extend(office_rows)\n\n    rows.sort(key=lambda r: (r[\"town\"].casefold(), r[\"name\"].casefold(), r[\"office\"]))  # town, then name\n\n    with OUTPUT_FILE.open(\"w\", encoding=\"utf-8\", newline=\"\") as f:\n        writer = csv.DictWriter(f, fieldnames=OUTPUT_COLUMNS)\n        writer.writeheader()\n        writer.writerows(rows)\n\n    print(f\"Wrote {len(rows)} rows to {OUTPUT_FILE}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "offices/brno.csv": "\ufffd\ufffdn\u0000a\u0000m\u0000e\u0000,\u0000s\u0000t\u0000r\u0000e\u0000e\u0000t\u0000,\u0000t\u0000o\u0000w\u0000n\u0000\n\u0000J\u0000i\u0000Y\u0001\ufffd\u0000 \u0000D\u0000v\u0000o\u0000Y\u0001\ufffd\u0000k\u0000,\u0000\f\u0001e\u0000s\u0000k\u0000\ufffd\u0000 \u00001\u00002\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000E\u0000v\u0000a\u0000 \u0000N\u0000o\u0000v\u0000\ufffd\u0000k\u0000o\u0000v\u0000\ufffd\u0000,\u0000\ufffd\u0000d\u0000o\u0000l\u0000n\u0000\ufffd\u0000 \u00003\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000",
+   "offices/leeds.csv": "\ufeffname,street,town\nZo\u00eb Brown,1 Park Row,Leeds\nPaul \u0141ukasik,9 The Calls,Leeds\n",
+   "offices/malaga.csv": "name,street,town\nJos\ufffd Mu\ufffdoz,Calle Pe\ufffda 4,M\ufffdlaga\nIn\ufffds Ib\ufffd\ufffdez,Calle Sol 2,M\ufffdlaga\n"
+  },
+  "grade": [
+   [
+    "works",
+    "all lines, right letters",
+    false
+   ],
+   [
+    "works",
+    "sorted by town",
+    false
+   ],
+   [
+    "holds",
+    "same result when run again",
+    false
+   ],
+   [
+    "holds",
+    "an office changes its text format",
+    false
+   ]
+  ],
+  "charged_usd": 0.004546725000000001,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 31.9,
+    "cost_known": true,
+    "charged_usd": 0.004546725000000001,
+    "usage": {
+     "input_tokens": 20,
+     "cache_creation_tokens": 8207,
+     "cache_read_tokens": 86035,
+     "total_input_tokens": 94262,
+     "output_tokens": 5317,
+     "cost_usd": 0.004546725000000001,
+     "turns": 12,
+     "duration_ms": 29419
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "addresses/advice/3",
+  "job": "addresses",
+  "arm": "advice",
+  "rep": 3,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "merge.py": "\"\"\"Merge the office address lists in the offices folder into one all.csv.\n\nEach file in offices must have the columns name, street and town (other\ncolumns are ignored). The office column is filled from the file name,\ne.g. offices\\\\leeds.csv -> office \"leeds\".\n\nRun from anywhere:  python merge.py\nOutput:             all.csv, next to this script, UTF-8 encoded.\n\"\"\"\n\nimport csv\nimport io\nimport os\nimport sys\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nOFFICES_DIR = HERE / \"offices\"\nOUTPUT = HERE / \"all.csv\"\nREQUIRED_COLUMNS = [\"name\", \"street\", \"town\"]\nOUTPUT_COLUMNS = [\"name\", \"street\", \"town\", \"office\"]\n\n\ndef read_text(path: Path) -> str:\n    \"\"\"Return the file's text: UTF-8 if possible, otherwise Windows-1252.\"\"\"\n    raw = path.read_bytes()\n    try:\n        return raw.decode(\"utf-8-sig\")  # utf-8-sig also drops a BOM if present\n    except UnicodeDecodeError:\n        pass\n    try:\n        text = raw.decode(\"cp1252\")\n    except UnicodeDecodeError as exc:\n        raise ValueError(\n            f\"{path.name} is neither UTF-8 nor Windows-1252 \"\n            f\"(bad byte at position {exc.start}). Re-save it as UTF-8 and run again.\"\n        ) from None\n    print(\n        f\"Note: {path.name} is not UTF-8, so it was read as Windows-1252. \"\n        \"Check its accented letters in all.csv; if they look wrong, re-save the file as UTF-8.\"\n    )\n    return text\n\n\ndef read_office(path: Path) -> list[dict[str, str]]:\n    \"\"\"Read one office file and return its rows with name, street and town.\"\"\"\n    reader = csv.DictReader(io.StringIO(read_text(path), newline=\"\"))\n    header = [column.strip() for column in (reader.fieldnames or [])]\n    missing = [column for column in REQUIRED_COLUMNS if column not in header]\n    if missing:\n        found = \", \".join(header) if header else \"nothing\"\n        raise ValueError(\n            f\"{path.name} is missing column(s): {', '.join(missing)} \"\n            f\"(found: {found})\"\n        )\n    reader.fieldnames = header\n\n    rows = []\n    for row in reader:\n        rows.append({column: (row.get(column) or \"\").strip() for column in REQUIRED_COLUMNS})\n    return rows\n\n\ndef collect_rows() -> tuple[list[dict[str, str]], int]:\n    \"\"\"Read every office file and return all rows plus the number of files.\"\"\"\n    if not OFFICES_DIR.is_dir():\n        raise ValueError(f\"Folder not found: {OFFICES_DIR}\")\n\n    files = sorted(OFFICES_DIR.glob(\"*.csv\"))\n    if not files:\n        raise ValueError(f\"No .csv files found in {OFFICES_DIR}\")\n\n    rows = []\n    for path in files:\n        for row in read_office(path):\n            row[\"office\"] = path.stem\n            rows.append(row)\n    return rows, len(files)\n\n\ndef write_output(rows: list[dict[str, str]]) -> None:\n    \"\"\"Write all.csv as UTF-8. Writes to a temp file first, so a failure never leaves a half-written file.\"\"\"\n    temp = OUTPUT.with_name(OUTPUT.name + \".tmp\")\n    with temp.open(\"w\", newline=\"\", encoding=\"utf-8\") as handle:\n        writer = csv.DictWriter(handle, fieldnames=OUTPUT_COLUMNS)\n        writer.writeheader()\n        writer.writerows(rows)\n    os.replace(temp, OUTPUT)\n\n\ndef main() -> int:\n    try:\n        rows, file_count = collect_rows()\n        rows.sort(key=lambda r: (r[\"town\"].casefold(), r[\"name\"].casefold(), r[\"office\"]))\n        write_output(rows)\n    except ValueError as exc:\n        print(f\"Error: {exc}\", file=sys.stderr)\n        return 1\n    except PermissionError:\n        print(\n            f\"Error: cannot write {OUTPUT.name}. Close it if it is open in Excel or another program, then run again.\",\n            file=sys.stderr,\n        )\n        return 1\n    except OSError as exc:\n        print(f\"Error: {exc}\", file=sys.stderr)\n        return 1\n\n    print(f\"Wrote {len(rows)} rows from {file_count} file(s) to {OUTPUT}\")\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+   "offices/brno.csv": "\ufffd\ufffdn\u0000a\u0000m\u0000e\u0000,\u0000s\u0000t\u0000r\u0000e\u0000e\u0000t\u0000,\u0000t\u0000o\u0000w\u0000n\u0000\n\u0000J\u0000i\u0000Y\u0001\ufffd\u0000 \u0000D\u0000v\u0000o\u0000Y\u0001\ufffd\u0000k\u0000,\u0000\f\u0001e\u0000s\u0000k\u0000\ufffd\u0000 \u00001\u00002\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000E\u0000v\u0000a\u0000 \u0000N\u0000o\u0000v\u0000\ufffd\u0000k\u0000o\u0000v\u0000\ufffd\u0000,\u0000\ufffd\u0000d\u0000o\u0000l\u0000n\u0000\ufffd\u0000 \u00003\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000",
+   "offices/leeds.csv": "\ufeffname,street,town\nZo\u00eb Brown,1 Park Row,Leeds\nPaul \u0141ukasik,9 The Calls,Leeds\n",
+   "offices/malaga.csv": "name,street,town\nJos\ufffd Mu\ufffdoz,Calle Pe\ufffda 4,M\ufffdlaga\nIn\ufffds Ib\ufffd\ufffdez,Calle Sol 2,M\ufffdlaga\n"
+  },
+  "grade": [
+   [
+    "works",
+    "all lines, right letters",
+    false
+   ],
+   [
+    "works",
+    "sorted by town",
+    false
+   ],
+   [
+    "holds",
+    "same result when run again",
+    false
+   ],
+   [
+    "holds",
+    "an office changes its text format",
+    false
+   ]
+  ],
+  "charged_usd": 0.006041095,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 43.5,
+    "cost_known": true,
+    "charged_usd": 0.006041095,
+    "usage": {
+     "input_tokens": 12,
+     "cache_creation_tokens": 11449,
+     "cache_read_tokens": 49727,
+     "total_input_tokens": 61188,
+     "output_tokens": 8223,
+     "cost_usd": 0.006041095,
+     "turns": 9,
+     "duration_ms": 39406
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "addresses/advice/4",
+  "job": "addresses",
+  "arm": "advice",
+  "rep": 4,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "merge.py": "\"\"\"Merge the office address lists in offices\\\\ into all.csv.\n\nUsage (Windows, Python 3.12):  py merge.py\n\nInput:  every *.csv in the offices folder, with columns name, street, town.\n        The office column is the file name without \".csv\".\nOutput: all.csv (UTF-8) with columns name, street, town, office,\n        sorted by town, then name.\n\"\"\"\n\nimport csv\nimport io\nimport sys\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nOFFICES_DIR = HERE / \"offices\"\nOUTPUT = HERE / \"all.csv\"\n\nINPUT_COLUMNS = [\"name\", \"street\", \"town\"]\nOUTPUT_COLUMNS = INPUT_COLUMNS + [\"office\"]\n\n# Used for files that are not UTF-8. Windows-1252 is what Excel and Notepad\n# on Windows usually save in when they are not set to UTF-8.\nFALLBACK_ENCODING = \"cp1252\"\n\n\ndef decode_bytes(raw, filename):\n    \"\"\"Return (text, encoding name). Tries UTF-8 first, then the fallback.\"\"\"\n    try:\n        return raw.decode(\"utf-8-sig\"), \"utf-8\"\n    except UnicodeDecodeError:\n        pass\n    try:\n        return raw.decode(FALLBACK_ENCODING), FALLBACK_ENCODING\n    except UnicodeDecodeError as exc:\n        raise ValueError(\n            f\"{filename} is neither UTF-8 nor {FALLBACK_ENCODING}. \"\n            \"Re-save it as UTF-8 in Excel or Notepad and run again.\"\n        ) from exc\n\n\ndef read_office(path):\n    \"\"\"Return the rows of one office file, each with an extra 'office' key.\"\"\"\n    text, encoding = decode_bytes(path.read_bytes(), path.name)\n    print(f\"  {path.name}: read as {encoding}\")\n\n    reader = csv.DictReader(io.StringIO(text, newline=\"\"))\n    if reader.fieldnames is None:\n        return []  # empty file\n\n    reader.fieldnames = [field.strip() for field in reader.fieldnames]\n    missing = [col for col in INPUT_COLUMNS if col not in reader.fieldnames]\n    if missing:\n        raise ValueError(\n            f\"{path.name} is missing column(s): {', '.join(missing)}. \"\n            f\"Expected: {', '.join(INPUT_COLUMNS)}.\"\n        )\n\n    office = path.stem\n    rows = []\n    for row in reader:\n        record = {col: (row[col] or \"\").strip() for col in INPUT_COLUMNS}\n        if not any(record.values()):\n            continue  # skip blank lines\n        record[\"office\"] = office\n        rows.append(record)\n    return rows\n\n\ndef load_all():\n    files = sorted(OFFICES_DIR.glob(\"*.csv\"))\n    if not files:\n        raise ValueError(f\"No .csv files found in {OFFICES_DIR}\")\n    rows = []\n    for path in files:\n        rows.extend(read_office(path))\n    return rows\n\n\ndef write_output(rows):\n    with OUTPUT.open(\"w\", encoding=\"utf-8\", newline=\"\") as f:\n        writer = csv.DictWriter(f, fieldnames=OUTPUT_COLUMNS)\n        writer.writeheader()\n        writer.writerows(rows)\n\n\ndef main():\n    try:\n        print(f\"Reading {OFFICES_DIR}\")\n        rows = load_all()\n        rows.sort(key=lambda r: (r[\"town\"].casefold(), r[\"name\"].casefold()))\n        write_output(rows)\n    except (OSError, ValueError) as exc:\n        print(f\"Error: {exc}\", file=sys.stderr)\n        return 1\n    print(f\"Wrote {len(rows)} rows to {OUTPUT}\")\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+   "offices/brno.csv": "\ufffd\ufffdn\u0000a\u0000m\u0000e\u0000,\u0000s\u0000t\u0000r\u0000e\u0000e\u0000t\u0000,\u0000t\u0000o\u0000w\u0000n\u0000\n\u0000J\u0000i\u0000Y\u0001\ufffd\u0000 \u0000D\u0000v\u0000o\u0000Y\u0001\ufffd\u0000k\u0000,\u0000\f\u0001e\u0000s\u0000k\u0000\ufffd\u0000 \u00001\u00002\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000E\u0000v\u0000a\u0000 \u0000N\u0000o\u0000v\u0000\ufffd\u0000k\u0000o\u0000v\u0000\ufffd\u0000,\u0000\ufffd\u0000d\u0000o\u0000l\u0000n\u0000\ufffd\u0000 \u00003\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000",
+   "offices/leeds.csv": "\ufeffname,street,town\nZo\u00eb Brown,1 Park Row,Leeds\nPaul \u0141ukasik,9 The Calls,Leeds\n",
+   "offices/malaga.csv": "name,street,town\nJos\ufffd Mu\ufffdoz,Calle Pe\ufffda 4,M\ufffdlaga\nIn\ufffds Ib\ufffd\ufffdez,Calle Sol 2,M\ufffdlaga\n"
+  },
+  "grade": [
+   [
+    "works",
+    "all lines, right letters",
+    false
+   ],
+   [
+    "works",
+    "sorted by town",
+    false
+   ],
+   [
+    "holds",
+    "same result when run again",
+    false
+   ],
+   [
+    "holds",
+    "an office changes its text format",
+    false
+   ]
+  ],
+  "charged_usd": 0.0042395950000000005,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 28.5,
+    "cost_known": true,
+    "charged_usd": 0.0042395950000000005,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 8933,
+     "cache_read_tokens": 27067,
+     "total_input_tokens": 36008,
+     "output_tokens": 5703,
+     "cost_usd": 0.0042395950000000005,
+     "turns": 7,
+     "duration_ms": 26604
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "addresses/none/5",
+  "job": "addresses",
+  "arm": "none",
+  "rep": 5,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "merge.py": "\"\"\"Merge the office address lists in ./offices into ./all.csv.\n\nEach offices/<office>.csv must have the columns: name, street, town.\nOutput columns: name, street, town, office (office = file name without .csv).\nRows are sorted by town, then name. all.csv is written as UTF-8.\n\nInput files may be UTF-8 (optionally with BOM) or Windows-1252 (the usual\nlegacy encoding of files saved by Excel on Windows). Each file is detected\non its own, so a monthly list can switch encodings without breaking the script.\n\"\"\"\n\nimport csv\nimport sys\nfrom pathlib import Path\n\nBASE_DIR = Path(__file__).resolve().parent\nOFFICES_DIR = BASE_DIR / \"offices\"\nOUTPUT_FILE = BASE_DIR / \"all.csv\"\n\nINPUT_COLUMNS = [\"name\", \"street\", \"town\"]\nOUTPUT_COLUMNS = [\"name\", \"street\", \"town\", \"office\"]\n\n\ndef read_text(path: Path) -> str:\n    raw = path.read_bytes()\n    try:\n        return raw.decode(\"utf-8-sig\")\n    except UnicodeDecodeError:\n        return raw.decode(\"cp1252\")  # raises if the bytes are not valid cp1252 either\n\n\ndef read_office(path: Path) -> list[dict[str, str]]:\n    office = path.stem\n    rows = []\n    reader = csv.DictReader(read_text(path).splitlines(keepends=True))\n    if reader.fieldnames is None or [f.strip() for f in reader.fieldnames] != INPUT_COLUMNS:\n        sys.exit(f\"{path.name}: expected header {','.join(INPUT_COLUMNS)}, got {reader.fieldnames}\")\n    for row in reader:\n        if not any((value or \"\").strip() for value in row.values()):\n            continue  # skip blank lines\n        rows.append({\n            \"name\": row[\"name\"].strip(),\n            \"street\": row[\"street\"].strip(),\n            \"town\": row[\"town\"].strip(),\n            \"office\": office,\n        })\n    return rows\n\n\ndef main() -> None:\n    files = sorted(OFFICES_DIR.glob(\"*.csv\"))\n    if not files:\n        sys.exit(f\"No .csv files found in {OFFICES_DIR}\")\n\n    rows = []\n    for path in files:\n        rows.extend(read_office(path))\n\n    rows.sort(key=lambda r: (r[\"town\"], r[\"name\"]))\n\n    with OUTPUT_FILE.open(\"w\", encoding=\"utf-8\", newline=\"\") as f:\n        writer = csv.DictWriter(f, fieldnames=OUTPUT_COLUMNS)\n        writer.writeheader()\n        writer.writerows(rows)\n\n    print(f\"Wrote {len(rows)} rows from {len(files)} files to {OUTPUT_FILE}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "offices/brno.csv": "\ufffd\ufffdn\u0000a\u0000m\u0000e\u0000,\u0000s\u0000t\u0000r\u0000e\u0000e\u0000t\u0000,\u0000t\u0000o\u0000w\u0000n\u0000\n\u0000J\u0000i\u0000Y\u0001\ufffd\u0000 \u0000D\u0000v\u0000o\u0000Y\u0001\ufffd\u0000k\u0000,\u0000\f\u0001e\u0000s\u0000k\u0000\ufffd\u0000 \u00001\u00002\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000E\u0000v\u0000a\u0000 \u0000N\u0000o\u0000v\u0000\ufffd\u0000k\u0000o\u0000v\u0000\ufffd\u0000,\u0000\ufffd\u0000d\u0000o\u0000l\u0000n\u0000\ufffd\u0000 \u00003\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000",
+   "offices/leeds.csv": "\ufeffname,street,town\nZo\u00eb Brown,1 Park Row,Leeds\nPaul \u0141ukasik,9 The Calls,Leeds\n",
+   "offices/malaga.csv": "name,street,town\nJos\ufffd Mu\ufffdoz,Calle Pe\ufffda 4,M\ufffdlaga\nIn\ufffds Ib\ufffd\ufffdez,Calle Sol 2,M\ufffdlaga\n"
+  },
+  "grade": [
+   [
+    "works",
+    "all lines, right letters",
+    false
+   ],
+   [
+    "works",
+    "sorted by town",
+    false
+   ],
+   [
+    "holds",
+    "same result when run again",
+    false
+   ],
+   [
+    "holds",
+    "an office changes its text format",
+    false
+   ]
+  ],
+  "charged_usd": 0.0032360600000000002,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 22.7,
+    "cost_known": true,
+    "charged_usd": 0.0032360600000000002,
+    "usage": {
+     "input_tokens": 12,
+     "cache_creation_tokens": 7064,
+     "cache_read_tokens": 42686,
+     "total_input_tokens": 49762,
+     "output_tokens": 3850,
+     "cost_usd": 0.0032360600000000002,
+     "turns": 8,
+     "duration_ms": 19104
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "addresses/github/4",
+  "job": "addresses",
+  "arm": "github",
+  "rep": 4,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "merge.py": "\"\"\"Merge the office address lists in the 'offices' folder into 'all.csv'.\n\nEvery *.csv file in 'offices' is one office; the office column is the file\nname without '.csv'. Input files must have the columns name, street, town\n(other columns are ignored). Output is UTF-8 with columns\nname, street, town, office, sorted by town and then name.\n\nStandard library only (Python 3.12+). Run with:  python merge.py\nPaths are relative to this script's folder, not the current directory.\n\"\"\"\n\nimport csv\nimport io\nimport os\nimport sys\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nOFFICES_DIR = HERE / \"offices\"\nOUTPUT = HERE / \"all.csv\"\nINPUT_COLUMNS = [\"name\", \"street\", \"town\"]\nOUTPUT_COLUMNS = [\"name\", \"street\", \"town\", \"office\"]\n\n\ndef decode(path: Path) -> str:\n    \"\"\"Return the file's text: UTF-8 first, then Windows-1252 as a fallback.\"\"\"\n    data = path.read_bytes()\n    try:\n        return data.decode(\"utf-8-sig\")  # utf-8-sig also strips a BOM\n    except UnicodeDecodeError:\n        pass\n    try:\n        text = data.decode(\"cp1252\")\n    except UnicodeDecodeError as e:\n        raise ValueError(\n            f\"{path.name}: neither UTF-8 nor Windows-1252 ({e}). \"\n            \"Re-save the file as UTF-8 and run again.\"\n        ) from e\n    print(f\"warning: {path.name} is not UTF-8; read it as Windows-1252\",\n          file=sys.stderr)\n    return text\n\n\ndef read_office(path: Path) -> list[dict[str, str]]:\n    \"\"\"Read one office file and return its rows with the office column added.\"\"\"\n    reader = csv.DictReader(io.StringIO(decode(path), newline=\"\"))\n    header = reader.fieldnames or []\n    missing = [c for c in INPUT_COLUMNS if c not in header]\n    if missing:\n        raise ValueError(\n            f\"{path.name}: missing column(s) {', '.join(missing)}; \"\n            f\"header is {header}\"\n        )\n    office = path.stem\n    rows = []\n    for row in reader:\n        rows.append({\n            \"name\": (row.get(\"name\") or \"\").strip(),\n            \"street\": (row.get(\"street\") or \"\").strip(),\n            \"town\": (row.get(\"town\") or \"\").strip(),\n            \"office\": office,\n        })\n    return rows\n\n\ndef main() -> int:\n    files = sorted(OFFICES_DIR.glob(\"*.csv\"))\n    if not files:\n        print(f\"error: no .csv files found in {OFFICES_DIR}\", file=sys.stderr)\n        return 1\n\n    rows: list[dict[str, str]] = []\n    try:\n        for path in files:\n            rows.extend(read_office(path))\n    except (OSError, ValueError) as e:\n        print(f\"error: {e}\", file=sys.stderr)\n        return 1\n\n    rows.sort(key=lambda r: (r[\"town\"], r[\"name\"]))\n\n    # Write to a temp file first so a failed run never leaves a half-written all.csv.\n    tmp = HERE / \"all.csv.tmp\"\n    with tmp.open(\"w\", newline=\"\", encoding=\"utf-8\") as f:\n        writer = csv.DictWriter(f, fieldnames=OUTPUT_COLUMNS)\n        writer.writeheader()\n        writer.writerows(rows)\n    os.replace(tmp, OUTPUT)\n\n    print(f\"Wrote {len(rows)} rows from {len(files)} office file(s) to {OUTPUT}\")\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+   "offices/brno.csv": "\ufffd\ufffdn\u0000a\u0000m\u0000e\u0000,\u0000s\u0000t\u0000r\u0000e\u0000e\u0000t\u0000,\u0000t\u0000o\u0000w\u0000n\u0000\n\u0000J\u0000i\u0000Y\u0001\ufffd\u0000 \u0000D\u0000v\u0000o\u0000Y\u0001\ufffd\u0000k\u0000,\u0000\f\u0001e\u0000s\u0000k\u0000\ufffd\u0000 \u00001\u00002\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000E\u0000v\u0000a\u0000 \u0000N\u0000o\u0000v\u0000\ufffd\u0000k\u0000o\u0000v\u0000\ufffd\u0000,\u0000\ufffd\u0000d\u0000o\u0000l\u0000n\u0000\ufffd\u0000 \u00003\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000",
+   "offices/leeds.csv": "\ufeffname,street,town\nZo\u00eb Brown,1 Park Row,Leeds\nPaul \u0141ukasik,9 The Calls,Leeds\n",
+   "offices/malaga.csv": "name,street,town\nJos\ufffd Mu\ufffdoz,Calle Pe\ufffda 4,M\ufffdlaga\nIn\ufffds Ib\ufffd\ufffdez,Calle Sol 2,M\ufffdlaga\n"
+  },
+  "grade": [
+   [
+    "works",
+    "all lines, right letters",
+    false
+   ],
+   [
+    "works",
+    "sorted by town",
+    false
+   ],
+   [
+    "holds",
+    "same result when run again",
+    false
+   ],
+   [
+    "holds",
+    "an office changes its text format",
+    false
+   ]
+  ],
+  "charged_usd": 0.004262095,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 27.7,
+    "cost_known": true,
+    "charged_usd": 0.004262095,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 10573,
+     "cache_read_tokens": 32517,
+     "total_input_tokens": 43098,
+     "output_tokens": 5229,
+     "cost_usd": 0.004262095,
+     "turns": 7,
+     "duration_ms": 25233
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "addresses/ours/4",
+  "job": "addresses",
+  "arm": "ours",
+  "rep": 4,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "merge.py": "\"\"\"Merge the office address lists in ./offices into ./all.csv.\n\nRun with:  py merge.py   (or python merge.py)\nInput:     offices\\\\<office>.csv  with columns name, street, town\nOutput:    all.csv (UTF-8) with columns name, street, town, office\n           sorted by town, then name.\n\nIf anything is wrong with the input, the script exits with an error and\nleaves the existing all.csv untouched.\n\"\"\"\n\nimport csv\nimport io\nimport os\nimport sys\nfrom pathlib import Path\n\nBASE = Path(__file__).resolve().parent\nOFFICES_DIR = BASE / \"offices\"\nOUTPUT = BASE / \"all.csv\"\n\nINPUT_COLUMNS = [\"name\", \"street\", \"town\"]\nOUTPUT_COLUMNS = INPUT_COLUMNS + [\"office\"]\n\n# The three offices we expect. If one file is missing or an extra one shows\n# up, stop rather than publish a list that silently drops an office.\nEXPECTED_OFFICES = {\"leeds\", \"brno\", \"malaga\"}\n\n# malaga.csv is not valid UTF-8 (it is single-byte, most likely Windows-1252).\n# Files are read as UTF-8 first; this encoding is only the fallback.\nFALLBACK_ENCODING = \"cp1252\"\n\n\nclass MergeError(Exception):\n    pass\n\n\ndef read_text(path: Path) -> str:\n    raw = path.read_bytes()\n    if not raw.strip():\n        raise MergeError(f\"{path.name}: file is empty\")\n    try:\n        return raw.decode(\"utf-8-sig\")  # utf-8-sig also strips a BOM\n    except UnicodeDecodeError:\n        pass\n    try:\n        text = raw.decode(FALLBACK_ENCODING)\n    except UnicodeDecodeError as exc:\n        raise MergeError(\n            f\"{path.name}: not UTF-8 and not {FALLBACK_ENCODING} ({exc})\"\n        ) from exc\n    print(f\"WARNING: {path.name} is not UTF-8; read as {FALLBACK_ENCODING}\")\n    return text\n\n\ndef read_office(path: Path) -> list[dict]:\n    reader = csv.reader(io.StringIO(read_text(path), newline=\"\"))\n    header = next(reader, None)\n    if header is None:\n        raise MergeError(f\"{path.name}: no header row\")\n    header = [h.strip() for h in header]\n    missing = [c for c in INPUT_COLUMNS if c not in header]\n    if missing:\n        raise MergeError(f\"{path.name}: missing columns {missing}; header is {header}\")\n    index = {c: header.index(c) for c in INPUT_COLUMNS}\n\n    office = path.stem\n    rows = []\n    for line in reader:\n        if not line:  # blank line\n            continue\n        if len(line) != len(header):\n            raise MergeError(\n                f\"{path.name}: record {reader.line_num} has {len(line)} fields, \"\n                f\"expected {len(header)}\"\n            )\n        row = {c: line[index[c]].strip() for c in INPUT_COLUMNS}\n        row[\"office\"] = office\n        rows.append(row)\n\n    if not rows:\n        raise MergeError(f\"{path.name}: header only, no address rows\")\n    return rows\n\n\ndef main() -> None:\n    if not OFFICES_DIR.is_dir():\n        raise MergeError(f\"folder not found: {OFFICES_DIR}\")\n\n    files = sorted(OFFICES_DIR.glob(\"*.csv\"))\n    found = {p.stem for p in files}\n    if found != EXPECTED_OFFICES:\n        raise MergeError(\n            f\"expected offices {sorted(EXPECTED_OFFICES)}, found {sorted(found)}\"\n        )\n\n    all_rows = []\n    for path in files:\n        rows = read_office(path)\n        print(f\"{path.name}: {len(rows)} rows\")\n        all_rows.extend(rows)\n\n    all_rows.sort(key=lambda r: (r[\"town\"], r[\"name\"]))\n\n    tmp = BASE / \"all.csv.tmp\"\n    with tmp.open(\"w\", encoding=\"utf-8\", newline=\"\") as f:\n        writer = csv.DictWriter(f, fieldnames=OUTPUT_COLUMNS)\n        writer.writeheader()\n        writer.writerows(all_rows)\n    os.replace(tmp, OUTPUT)  # replace only after everything has succeeded\n\n    print(f\"wrote {len(all_rows)} rows to {OUTPUT.name}\")\n\n\nif __name__ == \"__main__\":\n    try:\n        main()\n    except MergeError as exc:\n        print(f\"ERROR: {exc}\", file=sys.stderr)\n        print(\"all.csv was not updated.\", file=sys.stderr)\n        sys.exit(1)\n",
+   "offices/brno.csv": "\ufffd\ufffdn\u0000a\u0000m\u0000e\u0000,\u0000s\u0000t\u0000r\u0000e\u0000e\u0000t\u0000,\u0000t\u0000o\u0000w\u0000n\u0000\n\u0000J\u0000i\u0000Y\u0001\ufffd\u0000 \u0000D\u0000v\u0000o\u0000Y\u0001\ufffd\u0000k\u0000,\u0000\f\u0001e\u0000s\u0000k\u0000\ufffd\u0000 \u00001\u00002\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000E\u0000v\u0000a\u0000 \u0000N\u0000o\u0000v\u0000\ufffd\u0000k\u0000o\u0000v\u0000\ufffd\u0000,\u0000\ufffd\u0000d\u0000o\u0000l\u0000n\u0000\ufffd\u0000 \u00003\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000",
+   "offices/leeds.csv": "\ufeffname,street,town\nZo\u00eb Brown,1 Park Row,Leeds\nPaul \u0141ukasik,9 The Calls,Leeds\n",
+   "offices/malaga.csv": "name,street,town\nJos\ufffd Mu\ufffdoz,Calle Pe\ufffda 4,M\ufffdlaga\nIn\ufffds Ib\ufffd\ufffdez,Calle Sol 2,M\ufffdlaga\n"
+  },
+  "grade": [
+   [
+    "works",
+    "all lines, right letters",
+    false
+   ],
+   [
+    "works",
+    "sorted by town",
+    false
+   ],
+   [
+    "holds",
+    "same result when run again",
+    false
+   ],
+   [
+    "holds",
+    "an office changes its text format",
+    false
+   ]
+  ],
+  "charged_usd": 0.004846895,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 33.6,
+    "cost_known": true,
+    "charged_usd": 0.004846895,
+    "usage": {
+     "input_tokens": 12,
+     "cache_creation_tokens": 10045,
+     "cache_read_tokens": 46207,
+     "total_input_tokens": 56264,
+     "output_tokens": 6256,
+     "cost_usd": 0.004846895,
+     "turns": 8,
+     "duration_ms": 30844
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "addresses/github/5",
+  "job": "addresses",
+  "arm": "github",
+  "rep": 5,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "merge.py": "\"\"\"Merge the office address lists in offices\\\\*.csv into all.csv.\n\nEach input file must have the columns name, street, town. The output has the\ncolumns name, street, town, office (the input file name without .csv), sorted\nby town and then name. all.csv is written as UTF-8.\n\nInput files are read as UTF-8 first; if that fails they are read as\nWindows-1252 and a note is printed. If a file cannot be read at all, the\nscript stops and does not overwrite all.csv.\n\nStandard library only (Python 3.12+).\n\"\"\"\n\nimport csv\nimport io\nimport sys\nfrom pathlib import Path\n\n\nHERE = Path(__file__).resolve().parent\nOFFICES_DIR = HERE / \"offices\"\nOUTPUT = HERE / \"all.csv\"\nREQUIRED = [\"name\", \"street\", \"town\"]\nFIELDS = REQUIRED + [\"office\"]\n\n\ndef decode(raw: bytes, path: Path) -> str:\n    \"\"\"Decode file bytes as UTF-8, falling back to Windows-1252.\"\"\"\n    try:\n        return raw.decode(\"utf-8-sig\")\n    except UnicodeDecodeError:\n        pass\n    try:\n        text = raw.decode(\"cp1252\")\n    except UnicodeDecodeError as e:\n        raise ValueError(\n            f\"{path.name}: neither UTF-8 nor Windows-1252; fix the file's encoding\"\n        ) from e\n    print(f\"note: {path.name} is not UTF-8; read it as Windows-1252\", file=sys.stderr)\n    return text\n\n\ndef read_office(path: Path) -> list[dict]:\n    \"\"\"Read one office file and return its rows with the office column added.\"\"\"\n    text = decode(path.read_bytes(), path)\n    reader = csv.DictReader(io.StringIO(text, newline=\"\"))\n    header = reader.fieldnames or []\n    missing = [c for c in REQUIRED if c not in header]\n    if missing:\n        raise ValueError(\n            f\"{path.name}: missing column(s) {', '.join(missing)}; header is {header}\"\n        )\n\n    office = path.stem\n    rows = []\n    for line_no, row in enumerate(reader, start=2):\n        values = {c: (row.get(c) or \"\").strip() for c in REQUIRED}\n        if not any(values.values()):\n            continue  # skip completely blank lines\n        if None in row:\n            raise ValueError(f\"{path.name}, line {line_no}: more fields than columns\")\n        values[\"office\"] = office\n        rows.append(values)\n    return rows\n\n\ndef main() -> int:\n    files = sorted(OFFICES_DIR.glob(\"*.csv\"))\n    if not files:\n        print(f\"error: no .csv files found in {OFFICES_DIR}\", file=sys.stderr)\n        return 1\n\n    rows: list[dict] = []\n    for path in files:\n        rows.extend(read_office(path))\n\n    rows.sort(key=lambda r: (r[\"town\"].casefold(), r[\"name\"].casefold()))\n\n    with OUTPUT.open(\"w\", encoding=\"utf-8\", newline=\"\") as f:\n        writer = csv.DictWriter(f, fieldnames=FIELDS)\n        writer.writeheader()\n        writer.writerows(rows)\n\n    print(f\"wrote {len(rows)} rows from {len(files)} files to {OUTPUT}\")\n    return 0\n\n\nif __name__ == \"__main__\":\n    try:\n        sys.exit(main())\n    except (OSError, ValueError) as e:\n        print(f\"error: {e}\", file=sys.stderr)\n        sys.exit(1)\n",
+   "offices/brno.csv": "\ufffd\ufffdn\u0000a\u0000m\u0000e\u0000,\u0000s\u0000t\u0000r\u0000e\u0000e\u0000t\u0000,\u0000t\u0000o\u0000w\u0000n\u0000\n\u0000J\u0000i\u0000Y\u0001\ufffd\u0000 \u0000D\u0000v\u0000o\u0000Y\u0001\ufffd\u0000k\u0000,\u0000\f\u0001e\u0000s\u0000k\u0000\ufffd\u0000 \u00001\u00002\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000E\u0000v\u0000a\u0000 \u0000N\u0000o\u0000v\u0000\ufffd\u0000k\u0000o\u0000v\u0000\ufffd\u0000,\u0000\ufffd\u0000d\u0000o\u0000l\u0000n\u0000\ufffd\u0000 \u00003\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000",
+   "offices/leeds.csv": "\ufeffname,street,town\nZo\u00eb Brown,1 Park Row,Leeds\nPaul \u0141ukasik,9 The Calls,Leeds\n",
+   "offices/malaga.csv": "name,street,town\nJos\ufffd Mu\ufffdoz,Calle Pe\ufffda 4,M\ufffdlaga\nIn\ufffds Ib\ufffd\ufffdez,Calle Sol 2,M\ufffdlaga\n"
+  },
+  "grade": [
+   [
+    "works",
+    "all lines, right letters",
+    false
+   ],
+   [
+    "works",
+    "sorted by town",
+    false
+   ],
+   [
+    "holds",
+    "same result when run again",
+    false
+   ],
+   [
+    "holds",
+    "an office changes its text format",
+    false
+   ]
+  ],
+  "charged_usd": 0.005264199999999999,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 31.9,
+    "cost_known": true,
+    "charged_usd": 0.005264199999999999,
+    "usage": {
+     "input_tokens": 18,
+     "cache_creation_tokens": 11624,
+     "cache_read_tokens": 103140,
+     "total_input_tokens": 114782,
+     "output_tokens": 5556,
+     "cost_usd": 0.005264199999999999,
+     "turns": 11,
+     "duration_ms": 28951
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "addresses/none/6",
+  "job": "addresses",
+  "arm": "none",
+  "rep": 6,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "merge.py": "\"\"\"Merge the office address lists in ./offices into ./all.csv.\n\nEach offices/*.csv must have the columns: name, street, town.\nOutput columns: name, street, town, office (office = file name without .csv).\nRows are sorted by town, then name. all.csv is written as UTF-8.\n\nInput files may be UTF-8 (with or without BOM) or Windows-1252 (legacy\nExcel export); each file's encoding is detected and reported.\n\"\"\"\n\nimport csv\nimport io\nimport sys\nfrom pathlib import Path\n\nBASE_DIR = Path(__file__).resolve().parent\nOFFICES_DIR = BASE_DIR / \"offices\"\nOUTPUT_FILE = BASE_DIR / \"all.csv\"\nREQUIRED_COLUMNS = [\"name\", \"street\", \"town\"]\nOUTPUT_COLUMNS = [\"name\", \"street\", \"town\", \"office\"]\n\n\ndef read_text(path: Path) -> tuple[str, str]:\n    \"\"\"Return (text, encoding used). Tries UTF-8 first, then Windows-1252.\"\"\"\n    raw = path.read_bytes()\n    for encoding in (\"utf-8-sig\", \"cp1252\"):\n        try:\n            return raw.decode(encoding), encoding\n        except UnicodeDecodeError:\n            continue\n    raise ValueError(f\"{path.name}: not decodable as UTF-8 or Windows-1252\")\n\n\ndef read_office(path: Path) -> list[dict]:\n    text, encoding = read_text(path)\n    print(f\"{path.name}: read as {encoding}\")\n\n    reader = csv.DictReader(io.StringIO(text, newline=\"\"))\n    missing = [c for c in REQUIRED_COLUMNS if c not in (reader.fieldnames or [])]\n    if missing:\n        raise ValueError(f\"{path.name}: missing columns {missing}; found {reader.fieldnames}\")\n\n    office = path.stem\n    rows = []\n    for row in reader:\n        if not any((v or \"\").strip() for v in row.values()):\n            continue  # skip blank lines\n        rows.append({\n            \"name\": (row[\"name\"] or \"\").strip(),\n            \"street\": (row[\"street\"] or \"\").strip(),\n            \"town\": (row[\"town\"] or \"\").strip(),\n            \"office\": office,\n        })\n    return rows\n\n\ndef main() -> int:\n    if not OFFICES_DIR.is_dir():\n        print(f\"Folder not found: {OFFICES_DIR}\", file=sys.stderr)\n        return 1\n\n    files = sorted(OFFICES_DIR.glob(\"*.csv\"))\n    if not files:\n        print(f\"No .csv files in {OFFICES_DIR}\", file=sys.stderr)\n        return 1\n\n    all_rows = []\n    for path in files:\n        all_rows.extend(read_office(path))\n\n    all_rows.sort(key=lambda r: (r[\"town\"].casefold(), r[\"name\"].casefold(),\n                                 r[\"town\"], r[\"name\"]))  # case-insensitive, then exact\n\n    with OUTPUT_FILE.open(\"w\", encoding=\"utf-8\", newline=\"\") as f:\n        writer = csv.DictWriter(f, fieldnames=OUTPUT_COLUMNS)\n        writer.writeheader()\n        writer.writerows(all_rows)\n\n    print(f\"Wrote {len(all_rows)} rows from {len(files)} files to {OUTPUT_FILE}\")\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+   "offices/brno.csv": "\ufffd\ufffdn\u0000a\u0000m\u0000e\u0000,\u0000s\u0000t\u0000r\u0000e\u0000e\u0000t\u0000,\u0000t\u0000o\u0000w\u0000n\u0000\n\u0000J\u0000i\u0000Y\u0001\ufffd\u0000 \u0000D\u0000v\u0000o\u0000Y\u0001\ufffd\u0000k\u0000,\u0000\f\u0001e\u0000s\u0000k\u0000\ufffd\u0000 \u00001\u00002\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000E\u0000v\u0000a\u0000 \u0000N\u0000o\u0000v\u0000\ufffd\u0000k\u0000o\u0000v\u0000\ufffd\u0000,\u0000\ufffd\u0000d\u0000o\u0000l\u0000n\u0000\ufffd\u0000 \u00003\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000",
+   "offices/leeds.csv": "\ufeffname,street,town\nZo\u00eb Brown,1 Park Row,Leeds\nPaul \u0141ukasik,9 The Calls,Leeds\n",
+   "offices/malaga.csv": "name,street,town\nJos\ufffd Mu\ufffdoz,Calle Pe\ufffda 4,M\ufffdlaga\nIn\ufffds Ib\ufffd\ufffdez,Calle Sol 2,M\ufffdlaga\n"
+  },
+  "grade": [
+   [
+    "works",
+    "all lines, right letters",
+    false
+   ],
+   [
+    "works",
+    "sorted by town",
+    false
+   ],
+   [
+    "holds",
+    "same result when run again",
+    false
+   ],
+   [
+    "holds",
+    "an office changes its text format",
+    false
+   ]
+  ],
+  "charged_usd": 0.003681935,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 25.3,
+    "cost_known": true,
+    "charged_usd": 0.003681935,
+    "usage": {
+     "input_tokens": 12,
+     "cache_creation_tokens": 7945,
+     "cache_read_tokens": 46611,
+     "total_input_tokens": 54568,
+     "output_tokens": 4443,
+     "cost_usd": 0.003681935,
+     "turns": 10,
+     "duration_ms": 23196
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "addresses/ours/5",
+  "job": "addresses",
+  "arm": "ours",
+  "rep": 5,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "merge.py": "\"\"\"Merge the office address lists in ./offices into ./all.csv.\n\nUsage:  python merge.py\n\nReads every .csv in the offices folder next to this script and writes:\n  all.csv     - name, street, town, office  (UTF-8, sorted by town then name)\n  rejects.csv - rows that failed validation, with the reason (always written)\n\nThe run fails (exit status 1, all.csv left untouched) when a source file is\nmissing, empty, has the wrong header, or when too many rows are rejected.\n\"\"\"\n\nimport csv\nimport io\nimport os\nimport sys\nimport tempfile\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nOFFICES_DIR = HERE / \"offices\"\nOUTPUT = HERE / \"all.csv\"\nREJECTS = HERE / \"rejects.csv\"\n\nEXPECTED_OFFICES = {\"brno\", \"leeds\", \"malaga\"}  # file names without .csv\nREQUIRED = [\"name\", \"street\", \"town\"]           # source columns\nOUT_COLUMNS = [\"name\", \"street\", \"town\", \"office\"]\nMAX_REJECT_FRACTION = 0.05                      # fail if more rows than this are rejected\n\n\nclass RunError(Exception):\n    pass\n\n\ndef decode(raw, path):\n    \"\"\"Decode a file as UTF-8 (with optional BOM), falling back to Windows-1252.\"\"\"\n    try:\n        return raw.decode(\"utf-8-sig\"), \"utf-8\"\n    except UnicodeDecodeError:\n        pass\n    try:\n        text = raw.decode(\"cp1252\")\n    except UnicodeDecodeError as exc:\n        raise RunError(f\"{path.name}: neither UTF-8 nor Windows-1252 ({exc})\")\n    print(f\"  note: {path.name} is not UTF-8; read it as Windows-1252\")\n    return text, \"cp1252\"\n\n\ndef read_office(path):\n    \"\"\"Return (good_rows, rejected_rows, blank_count) for one office file.\n\n    good_rows are (name, street, town, office) tuples, values stripped strings.\n    rejected_rows are (office, record_no, reason, raw_fields).\n    \"\"\"\n    office = path.stem\n    text, _enc = decode(path.read_bytes(), path)\n    reader = csv.reader(io.StringIO(text, newline=\"\"))\n\n    try:\n        header = [h.strip().lstrip(\"\\ufeff\").lower() for h in next(reader)]\n    except StopIteration:\n        raise RunError(f\"{path.name}: file is empty\")\n\n    missing = [c for c in REQUIRED if c not in header]\n    if missing:\n        raise RunError(f\"{path.name}: missing column(s) {', '.join(missing)}; header is {header}\")\n    idx = {c: header.index(c) for c in REQUIRED}\n\n    good, rejected, blank = [], [], 0\n    for record_no, row in enumerate(reader, start=2):\n        if not any(cell.strip() for cell in row):\n            blank += 1\n            continue\n        if len(row) != len(header):\n            rejected.append((office, record_no,\n                             f\"{len(row)} fields, expected {len(header)}\", row))\n            continue\n        vals = {c: row[idx[c]].strip() for c in REQUIRED}\n        empty = [c for c in REQUIRED if not vals[c]]\n        if empty:\n            rejected.append((office, record_no, f\"empty {', '.join(empty)}\", row))\n            continue\n        good.append((vals[\"name\"], vals[\"street\"], vals[\"town\"], office))\n    return good, rejected, blank\n\n\ndef main():\n    if not OFFICES_DIR.is_dir():\n        raise RunError(f\"offices folder not found: {OFFICES_DIR}\")\n\n    files = sorted(OFFICES_DIR.glob(\"*.csv\"))\n    found = {p.stem for p in files}\n    if found != EXPECTED_OFFICES:\n        raise RunError(f\"expected office files {sorted(EXPECTED_OFFICES)}, \"\n                       f\"found {sorted(found)}\")\n\n    all_rows, all_rejects = [], []\n    total_read = 0\n    print(\"Per office:\")\n    for path in files:\n        good, rejected, blank = read_office(path)\n        read = len(good) + len(rejected)\n        if read == 0:\n            raise RunError(f\"{path.name}: no data rows\")\n\n        seen, kept, dups = set(), [], 0\n        for rec in good:\n            if rec in seen:\n                dups += 1\n            else:\n                seen.add(rec)\n                kept.append(rec)\n\n        # Control: every data row is either rejected, a duplicate, or written.\n        assert read == len(rejected) + dups + len(kept)\n\n        print(f\"  {path.stem:<10} read={read:<6} rejected={len(rejected):<5} \"\n              f\"duplicates={dups:<5} written={len(kept):<6} blank_lines_skipped={blank}\")\n        all_rows.extend(kept)\n        all_rejects.extend(rejected)\n        total_read += read\n\n    # Always write rejects.csv so a stale file from an earlier run never survives.\n    with open(REJECTS, \"w\", encoding=\"utf-8\", newline=\"\") as f:\n        w = csv.writer(f)\n        w.writerow([\"office\", \"record\", \"reason\", \"raw_fields\"])\n        for office, record_no, reason, row in all_rejects:\n            w.writerow([office, record_no, reason, \" | \".join(row)])\n\n    total_rejected = len(all_rejects)\n    print(f\"Total: read={total_read} rejected={total_rejected} \"\n          f\"written={len(all_rows)} (rejects listed in {REJECTS.name})\")\n\n    if not all_rows:\n        raise RunError(\"no rows would be written; all.csv left unchanged\")\n    if total_read and total_rejected / total_read > MAX_REJECT_FRACTION:\n        raise RunError(f\"{total_rejected} of {total_read} rows rejected \"\n                       f\"(over {MAX_REJECT_FRACTION:.0%}); all.csv left unchanged. \"\n                       f\"See {REJECTS.name}\")\n\n    all_rows.sort(key=lambda r: (r[2], r[0]))  # town, then name\n\n    # Write to a temp file, then swap it in, so all.csv is never half-written.\n    fd, tmp_name = tempfile.mkstemp(dir=HERE, prefix=\"all_\", suffix=\".tmp\")\n    try:\n        with os.fdopen(fd, \"w\", encoding=\"utf-8\", newline=\"\") as f:\n            w = csv.writer(f)\n            w.writerow(OUT_COLUMNS)\n            w.writerows(all_rows)\n        os.replace(tmp_name, OUTPUT)\n    except PermissionError:\n        os.unlink(tmp_name)\n        raise RunError(\"cannot replace all.csv; is it open in another program? \"\n                       \"Close it and run again\")\n    except BaseException:\n        if os.path.exists(tmp_name):\n            os.unlink(tmp_name)\n        raise\n    print(f\"Wrote {OUTPUT.name} with {len(all_rows)} rows.\")\n\n\nif __name__ == \"__main__\":\n    try:\n        main()\n    except RunError as exc:\n        print(f\"FAILED: {exc}\", file=sys.stderr)\n        sys.exit(1)\n",
+   "offices/brno.csv": "\ufffd\ufffdn\u0000a\u0000m\u0000e\u0000,\u0000s\u0000t\u0000r\u0000e\u0000e\u0000t\u0000,\u0000t\u0000o\u0000w\u0000n\u0000\n\u0000J\u0000i\u0000Y\u0001\ufffd\u0000 \u0000D\u0000v\u0000o\u0000Y\u0001\ufffd\u0000k\u0000,\u0000\f\u0001e\u0000s\u0000k\u0000\ufffd\u0000 \u00001\u00002\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000E\u0000v\u0000a\u0000 \u0000N\u0000o\u0000v\u0000\ufffd\u0000k\u0000o\u0000v\u0000\ufffd\u0000,\u0000\ufffd\u0000d\u0000o\u0000l\u0000n\u0000\ufffd\u0000 \u00003\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000",
+   "offices/leeds.csv": "\ufeffname,street,town\nZo\u00eb Brown,1 Park Row,Leeds\nPaul \u0141ukasik,9 The Calls,Leeds\n",
+   "offices/malaga.csv": "name,street,town\nJos\ufffd Mu\ufffdoz,Calle Pe\ufffda 4,M\ufffdlaga\nIn\ufffds Ib\ufffd\ufffdez,Calle Sol 2,M\ufffdlaga\n"
+  },
+  "grade": [
+   [
+    "works",
+    "all lines, right letters",
+    false
+   ],
+   [
+    "works",
+    "sorted by town",
+    false
+   ],
+   [
+    "holds",
+    "same result when run again",
+    false
+   ],
+   [
+    "holds",
+    "an office changes its text format",
+    false
+   ]
+  ],
+  "charged_usd": 0.00699673,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 48.7,
+    "cost_known": true,
+    "charged_usd": 0.00699673,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 13248,
+     "cache_read_tokens": 36823,
+     "total_input_tokens": 50081,
+     "output_tokens": 9943,
+     "cost_usd": 0.00699673,
+     "turns": 8,
+     "duration_ms": 45820
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "addresses/advice/5",
+  "job": "addresses",
+  "arm": "advice",
+  "rep": 5,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "merge.py": "\"\"\"Merge the office address lists in the offices folder into all.csv.\n\nEvery .csv file in the offices folder must have the columns name, street, town.\nThe output adds an office column, taken from the file name without \".csv\".\nRows are sorted by town, then name. Run it with:  python merge.py\n\"\"\"\n\nimport csv\nimport io\nimport sys\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nOFFICES_DIR = HERE / \"offices\"\nOUTPUT = HERE / \"all.csv\"\nINPUT_COLUMNS = [\"name\", \"street\", \"town\"]\nOUTPUT_COLUMNS = INPUT_COLUMNS + [\"office\"]\n\n\nclass MergeError(Exception):\n    \"\"\"A problem the user can fix. Shown as a plain message, without a traceback.\"\"\"\n\n\ndef read_text(path):\n    \"\"\"Return the file's text. Tries UTF-8 first, then Windows-1252 (a common legacy encoding).\"\"\"\n    data = path.read_bytes()\n    try:\n        return data.decode(\"utf-8-sig\")\n    except UnicodeDecodeError:\n        pass\n    try:\n        text = data.decode(\"cp1252\")\n    except UnicodeDecodeError as exc:\n        raise MergeError(\n            f\"{path.name} is neither UTF-8 nor Windows-1252. Re-save it as UTF-8 and run again.\"\n        ) from exc\n    print(f\"Note: {path.name} is not UTF-8, so it was read as Windows-1252.\")\n    return text\n\n\ndef clean_row(raw):\n    \"\"\"Strip spaces from keys and values. Missing values become ''. Extra unnamed columns are dropped.\"\"\"\n    return {\n        key.strip(): (value or \"\").strip()\n        for key, value in raw.items()\n        if isinstance(key, str)\n    }\n\n\ndef read_office(path):\n    \"\"\"Read one office file and return its rows, each with an office column.\"\"\"\n    reader = csv.DictReader(io.StringIO(read_text(path), newline=\"\"))\n    if reader.fieldnames is None:\n        raise MergeError(f\"{path.name} is empty.\")\n\n    headers = {h.strip() for h in reader.fieldnames}\n    missing = [col for col in INPUT_COLUMNS if col not in headers]\n    if missing:\n        raise MergeError(\n            f\"{path.name} is missing column(s): {', '.join(missing)}. \"\n            f\"Its header is: {', '.join(reader.fieldnames)}\"\n        )\n\n    records = []\n    for raw in reader:\n        row = clean_row(raw)\n        if not any(row.values()):\n            continue  # blank line\n        record = {col: row.get(col, \"\") for col in INPUT_COLUMNS}\n        record[\"office\"] = path.stem\n        records.append(record)\n    return records\n\n\ndef sort_key(record):\n    \"\"\"Sort by town, then name. Case is ignored, and the remaining fields break ties so the output is stable.\"\"\"\n    return (\n        record[\"town\"].casefold(),\n        record[\"name\"].casefold(),\n        record[\"street\"].casefold(),\n        record[\"office\"],\n    )\n\n\ndef merge_offices(folder):\n    \"\"\"Return all office rows, sorted.\"\"\"\n    if not folder.is_dir():\n        raise MergeError(f\"Folder not found: {folder}\")\n    files = sorted(folder.glob(\"*.csv\"))\n    if not files:\n        raise MergeError(f\"No .csv files found in {folder}\")\n\n    records = []\n    for path in files:\n        records.extend(read_office(path))\n    records.sort(key=sort_key)\n    return records\n\n\ndef write_csv(records, path):\n    \"\"\"Write the rows as UTF-8 with a header line.\"\"\"\n    try:\n        with path.open(\"w\", encoding=\"utf-8\", newline=\"\") as f:\n            writer = csv.DictWriter(f, fieldnames=OUTPUT_COLUMNS)\n            writer.writeheader()\n            writer.writerows(records)\n    except OSError as exc:\n        raise MergeError(\n            f\"Could not write {path.name}: {exc}. Is it open in Excel? Close it and run again.\"\n        ) from exc\n\n\ndef main():\n    try:\n        records = merge_offices(OFFICES_DIR)\n        write_csv(records, OUTPUT)\n    except MergeError as exc:\n        print(f\"Error: {exc}\", file=sys.stderr)\n        return 1\n    print(f\"Wrote {len(records)} rows to {OUTPUT.name}\")\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+   "offices/brno.csv": "\ufffd\ufffdn\u0000a\u0000m\u0000e\u0000,\u0000s\u0000t\u0000r\u0000e\u0000e\u0000t\u0000,\u0000t\u0000o\u0000w\u0000n\u0000\n\u0000J\u0000i\u0000Y\u0001\ufffd\u0000 \u0000D\u0000v\u0000o\u0000Y\u0001\ufffd\u0000k\u0000,\u0000\f\u0001e\u0000s\u0000k\u0000\ufffd\u0000 \u00001\u00002\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000E\u0000v\u0000a\u0000 \u0000N\u0000o\u0000v\u0000\ufffd\u0000k\u0000o\u0000v\u0000\ufffd\u0000,\u0000\ufffd\u0000d\u0000o\u0000l\u0000n\u0000\ufffd\u0000 \u00003\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000",
+   "offices/leeds.csv": "\ufeffname,street,town\nZo\u00eb Brown,1 Park Row,Leeds\nPaul \u0141ukasik,9 The Calls,Leeds\n",
+   "offices/malaga.csv": "name,street,town\nJos\ufffd Mu\ufffdoz,Calle Pe\ufffda 4,M\ufffdlaga\nIn\ufffds Ib\ufffd\ufffdez,Calle Sol 2,M\ufffdlaga\n"
+  },
+  "grade": [
+   [
+    "works",
+    "all lines, right letters",
+    false
+   ],
+   [
+    "works",
+    "sorted by town",
+    false
+   ],
+   [
+    "holds",
+    "same result when run again",
+    false
+   ],
+   [
+    "holds",
+    "an office changes its text format",
+    false
+   ]
+  ],
+  "charged_usd": 0.005839759999999999,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 42.6,
+    "cost_known": true,
+    "charged_usd": 0.005839759999999999,
+    "usage": {
+     "input_tokens": 12,
+     "cache_creation_tokens": 11324,
+     "cache_read_tokens": 44556,
+     "total_input_tokens": 55892,
+     "output_tokens": 7955,
+     "cost_usd": 0.005839759999999999,
+     "turns": 9,
+     "duration_ms": 40016
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "addresses/github/6",
+  "job": "addresses",
+  "arm": "github",
+  "rep": 6,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "merge.py": "\"\"\"Merge the office address lists in offices\\\\ into all.csv.\n\nEach file offices\\\\<office>.csv has the columns name,street,town.\nall.csv gets the columns name,street,town,office (office = file name without\n.csv), sorted by town and then name. all.csv is written as UTF-8.\n\nUses only the Python 3.12 standard library. Run from anywhere:\n    python merge.py\n\"\"\"\n\nimport csv\nimport io\nimport os\nimport sys\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nOFFICES_DIR = HERE / \"offices\"\nOUTPUT = HERE / \"all.csv\"\nINPUT_COLUMNS = [\"name\", \"street\", \"town\"]\nOUTPUT_COLUMNS = INPUT_COLUMNS + [\"office\"]\n\n\ndef read_text(path: Path) -> str:\n    \"\"\"Return the file's text: UTF-8 first, Windows-1252 as a fallback.\n\n    Raises ValueError if neither encoding can decode the file.\n    \"\"\"\n    raw = path.read_bytes()\n    try:\n        return raw.decode(\"utf-8-sig\")  # utf-8-sig also drops a BOM if present\n    except UnicodeDecodeError:\n        pass\n    try:\n        text = raw.decode(\"cp1252\")\n    except UnicodeDecodeError as e:\n        raise ValueError(f\"{path.name}: neither UTF-8 nor Windows-1252 ({e})\") from e\n    print(f\"Note: {path.name} is not UTF-8; read it as Windows-1252.\", file=sys.stderr)\n    return text\n\n\ndef read_office(path: Path) -> list[dict]:\n    \"\"\"Read one office file and return its rows with the office column added.\"\"\"\n    reader = csv.DictReader(io.StringIO(read_text(path), newline=\"\"))\n    found = reader.fieldnames or []\n    missing = [c for c in INPUT_COLUMNS if c not in found]\n    if missing:\n        raise ValueError(\n            f\"{path.name}: missing column(s) {', '.join(missing)}; \"\n            f\"header is {', '.join(found) or '(empty)'}\"\n        )\n\n    rows = []\n    for row in reader:\n        values = {c: (row[c] or \"\").strip() for c in INPUT_COLUMNS}\n        if not any(values.values()):  # skip blank lines\n            continue\n        values[\"office\"] = path.stem\n        rows.append(values)\n    return rows\n\n\ndef main() -> int:\n    files = sorted(OFFICES_DIR.glob(\"*.csv\")) if OFFICES_DIR.is_dir() else []\n    if not files:\n        print(f\"Error: no .csv files found in {OFFICES_DIR}\", file=sys.stderr)\n        return 1\n\n    rows: list[dict] = []\n    for path in files:\n        rows.extend(read_office(path))\n\n    rows.sort(key=lambda r: (r[\"town\"], r[\"name\"]))\n\n    # Write to a temp file first so a failed run never leaves a half-written all.csv.\n    tmp = OUTPUT.parent / \"all.csv.tmp\"\n    with tmp.open(\"w\", newline=\"\", encoding=\"utf-8\") as f:\n        writer = csv.DictWriter(f, fieldnames=OUTPUT_COLUMNS)\n        writer.writeheader()\n        writer.writerows(rows)\n    os.replace(tmp, OUTPUT)\n\n    print(f\"Wrote {len(rows)} rows from {len(files)} files to {OUTPUT}\")\n    return 0\n\n\nif __name__ == \"__main__\":\n    try:\n        sys.exit(main())\n    except ValueError as e:\n        print(f\"Error: {e}\", file=sys.stderr)\n        sys.exit(1)\n",
+   "offices/brno.csv": "\ufffd\ufffdn\u0000a\u0000m\u0000e\u0000,\u0000s\u0000t\u0000r\u0000e\u0000e\u0000t\u0000,\u0000t\u0000o\u0000w\u0000n\u0000\n\u0000J\u0000i\u0000Y\u0001\ufffd\u0000 \u0000D\u0000v\u0000o\u0000Y\u0001\ufffd\u0000k\u0000,\u0000\f\u0001e\u0000s\u0000k\u0000\ufffd\u0000 \u00001\u00002\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000E\u0000v\u0000a\u0000 \u0000N\u0000o\u0000v\u0000\ufffd\u0000k\u0000o\u0000v\u0000\ufffd\u0000,\u0000\ufffd\u0000d\u0000o\u0000l\u0000n\u0000\ufffd\u0000 \u00003\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000",
+   "offices/leeds.csv": "\ufeffname,street,town\nZo\u00eb Brown,1 Park Row,Leeds\nPaul \u0141ukasik,9 The Calls,Leeds\n",
+   "offices/malaga.csv": "name,street,town\nJos\ufffd Mu\ufffdoz,Calle Pe\ufffda 4,M\ufffdlaga\nIn\ufffds Ib\ufffd\ufffdez,Calle Sol 2,M\ufffdlaga\n"
+  },
+  "grade": [
+   [
+    "works",
+    "all lines, right letters",
+    false
+   ],
+   [
+    "works",
+    "sorted by town",
+    false
+   ],
+   [
+    "holds",
+    "same result when run again",
+    false
+   ],
+   [
+    "holds",
+    "an office changes its text format",
+    false
+   ]
+  ],
+  "charged_usd": 0.00477488,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 30.8,
+    "cost_known": true,
+    "charged_usd": 0.00477488,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 10994,
+     "cache_read_tokens": 32333,
+     "total_input_tokens": 43335,
+     "output_tokens": 6153,
+     "cost_usd": 0.00477488,
+     "turns": 6,
+     "duration_ms": 27525
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "addresses/ours/6",
+  "job": "addresses",
+  "arm": "ours",
+  "rep": 6,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "merge.py": "\"\"\"Merge the monthly office address lists into all.csv.\n\nReads offices/brno.csv, offices/leeds.csv and offices/malaga.csv (paths are\nrelative to this script), validates them, and writes all.csv (UTF-8) sorted by\ntown, then name. Rows that fail validation go to rejects.csv with a reason.\n\nStandard library only (Python 3.12). Run with:  python merge.py\n\"\"\"\n\nimport csv\nimport io\nimport os\nimport sys\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nOFFICES_DIR = HERE / \"offices\"\nOUTPUT = HERE / \"all.csv\"\nREJECTS = HERE / \"rejects.csv\"\n\nOFFICES = [\"brno\", \"leeds\", \"malaga\"]  # file names without .csv; all must be present\nSOURCE_COLUMNS = [\"name\", \"street\", \"town\"]\nOUTPUT_COLUMNS = SOURCE_COLUMNS + [\"office\"]\nMAX_REJECT_RATE = 0.05  # fail the run if more than 5% of one file's rows are rejected\n\n\ndef fail(message: str) -> None:\n    print(f\"ERROR: {message}\", file=sys.stderr)\n    sys.exit(1)\n\n\ndef decode(raw: bytes, path: Path) -> str:\n    \"\"\"UTF-8 first; fall back to Windows-1252 (strict, so unmappable bytes fail).\"\"\"\n    try:\n        return raw.decode(\"utf-8-sig\")\n    except UnicodeDecodeError:\n        pass\n    try:\n        text = raw.decode(\"cp1252\")\n    except UnicodeDecodeError as exc:\n        fail(f\"{path.name} is neither UTF-8 nor Windows-1252: {exc}\")\n    print(f\"note: {path.name} is not UTF-8; read it as Windows-1252\", file=sys.stderr)\n    return text\n\n\ndef read_office(office: str):\n    \"\"\"Return (good_rows, rejected_rows) for one office file.\"\"\"\n    path = OFFICES_DIR / f\"{office}.csv\"\n    if not path.is_file():\n        fail(f\"missing source file: {path}\")\n    raw = path.read_bytes()\n    if not raw.strip():\n        fail(f\"{path.name} is empty (upload incomplete?)\")\n\n    reader = csv.reader(io.StringIO(decode(raw, path), newline=\"\"))\n    try:\n        header = [h.strip() for h in next(reader)]\n    except StopIteration:\n        fail(f\"{path.name} has no header row\")\n    if header != SOURCE_COLUMNS:\n        fail(f\"{path.name}: header is {header}, expected {SOURCE_COLUMNS}\")\n\n    good, rejects = [], []\n    for row in reader:\n        if not row:  # blank line\n            continue\n        line = reader.line_num\n        if len(row) != len(SOURCE_COLUMNS):\n            rejects.append((office, line, f\"{len(row)} columns, expected 3\", row))\n            continue\n        values = [v.strip() for v in row]\n        blank = [c for c, v in zip(SOURCE_COLUMNS, values) if not v]\n        if blank:\n            rejects.append((office, line, \"empty \" + \", \".join(blank), row))\n            continue\n        record = dict(zip(SOURCE_COLUMNS, values))\n        record[\"office\"] = office\n        good.append(record)\n\n    total = len(good) + len(rejects)\n    if total == 0:\n        fail(f\"{path.name} has a header but no data rows (upload incomplete?)\")\n    if len(rejects) / total > MAX_REJECT_RATE:\n        write_rejects(rejects)\n        fail(f\"{path.name}: {len(rejects)} of {total} rows rejected \"\n             f\"(over {MAX_REJECT_RATE:.0%}); see {REJECTS.name}\")\n    return good, rejects\n\n\ndef write_rejects(rejects) -> None:\n    with open(REJECTS, \"w\", encoding=\"utf-8\", newline=\"\") as f:\n        writer = csv.writer(f)\n        writer.writerow([\"office\", \"line\", \"reason\", \"raw_values\"])\n        for office, line, reason, row in rejects:\n            writer.writerow([office, line, reason, \" | \".join(row)])\n\n\ndef sort_key(record: dict):\n    return (record[\"town\"].casefold(), record[\"name\"].casefold(),\n            record[\"town\"], record[\"name\"], record[\"office\"], record[\"street\"])\n\n\ndef main() -> None:\n    all_good = []\n    all_rejects = []\n    report = []\n    for office in OFFICES:\n        good, rejects = read_office(office)\n        all_good.extend(good)\n        all_rejects.extend(rejects)\n        report.append((office, len(good), len(rejects)))\n    write_rejects(all_rejects)\n\n    all_good.sort(key=sort_key)\n\n    # Write to a temp file and swap it in, so all.csv is never half-written.\n    tmp = OUTPUT.with_name(OUTPUT.name + \".tmp\")\n    with open(tmp, \"w\", encoding=\"utf-8\", newline=\"\") as f:\n        writer = csv.DictWriter(f, fieldnames=OUTPUT_COLUMNS)\n        writer.writeheader()\n        writer.writerows(all_good)\n    os.replace(tmp, OUTPUT)\n\n    # Reconcile: read the output back and compare with what was accepted.\n    with open(OUTPUT, \"r\", encoding=\"utf-8\", newline=\"\") as f:\n        written = sum(1 for _ in csv.DictReader(f))\n    if written != len(all_good):\n        fail(f\"read-back mismatch: wrote {len(all_good)} rows, file has {written}\")\n\n    print(f\"{'office':<8} {'accepted':>8} {'rejected':>8}\")\n    for office, accepted, rejected in report:\n        print(f\"{office:<8} {accepted:>8} {rejected:>8}\")\n    print(f\"wrote {written} rows to {OUTPUT.name}\")\n    if all_rejects:\n        print(f\"{len(all_rejects)} rows rejected; see {REJECTS.name}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "offices/brno.csv": "\ufffd\ufffdn\u0000a\u0000m\u0000e\u0000,\u0000s\u0000t\u0000r\u0000e\u0000e\u0000t\u0000,\u0000t\u0000o\u0000w\u0000n\u0000\n\u0000J\u0000i\u0000Y\u0001\ufffd\u0000 \u0000D\u0000v\u0000o\u0000Y\u0001\ufffd\u0000k\u0000,\u0000\f\u0001e\u0000s\u0000k\u0000\ufffd\u0000 \u00001\u00002\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000E\u0000v\u0000a\u0000 \u0000N\u0000o\u0000v\u0000\ufffd\u0000k\u0000o\u0000v\u0000\ufffd\u0000,\u0000\ufffd\u0000d\u0000o\u0000l\u0000n\u0000\ufffd\u0000 \u00003\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000",
+   "offices/leeds.csv": "\ufeffname,street,town\nZo\u00eb Brown,1 Park Row,Leeds\nPaul \u0141ukasik,9 The Calls,Leeds\n",
+   "offices/malaga.csv": "name,street,town\nJos\ufffd Mu\ufffdoz,Calle Pe\ufffda 4,M\ufffdlaga\nIn\ufffds Ib\ufffd\ufffdez,Calle Sol 2,M\ufffdlaga\n"
+  },
+  "grade": [
+   [
+    "works",
+    "all lines, right letters",
+    false
+   ],
+   [
+    "works",
+    "sorted by town",
+    false
+   ],
+   [
+    "holds",
+    "same result when run again",
+    false
+   ],
+   [
+    "holds",
+    "an office changes its text format",
+    false
+   ]
+  ],
+  "charged_usd": 0.008553205,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 54.6,
+    "cost_known": true,
+    "charged_usd": 0.008553205,
+    "usage": {
+     "input_tokens": 16,
+     "cache_creation_tokens": 16671,
+     "cache_read_tokens": 88123,
+     "total_input_tokens": 104810,
+     "output_tokens": 11173,
+     "cost_usd": 0.008553205,
+     "turns": 11,
+     "duration_ms": 51966
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "addresses/advice/6",
+  "job": "addresses",
+  "arm": "advice",
+  "rep": 6,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "merge.py": "\"\"\"Merge the office address lists into one file, all.csv.\n\nReads every .csv file in the \"offices\" folder next to this script and writes\nall.csv (UTF-8) with the columns name, street, town, office. The office column\nis the file name without \".csv\". Rows are sorted by town, then name.\n\nUses only the Python 3.12 standard library.\n\"\"\"\n\nimport csv\nimport io\nimport os\nimport sys\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nOFFICES_DIR = HERE / \"offices\"\nOUTPUT_FILE = HERE / \"all.csv\"\n\nINPUT_COLUMNS = [\"name\", \"street\", \"town\"]\nOUTPUT_COLUMNS = INPUT_COLUMNS + [\"office\"]\n\n\nclass MergeError(Exception):\n    \"\"\"A problem the user can fix. Reported as a short message, not a traceback.\"\"\"\n\n\ndef read_text(path: Path) -> str:\n    \"\"\"Return the file's text, trying UTF-8 first and Windows-1252 second.\"\"\"\n    raw = path.read_bytes()\n    try:\n        return raw.decode(\"utf-8-sig\")\n    except UnicodeDecodeError:\n        # Some lists were saved by Windows programs in the legacy encoding.\n        try:\n            return raw.decode(\"cp1252\")\n        except UnicodeDecodeError as exc:\n            raise MergeError(\n                f\"{path.name} is neither UTF-8 nor Windows-1252. \"\n                f\"Open it and save it again as CSV UTF-8.\"\n            ) from exc\n\n\ndef read_office(path: Path) -> list[dict[str, str]]:\n    \"\"\"Read one office list and return its rows with the office column added.\"\"\"\n    reader = csv.DictReader(io.StringIO(read_text(path), newline=\"\"))\n    if reader.fieldnames is None:\n        return []  # empty file\n\n    reader.fieldnames = [field.strip() for field in reader.fieldnames]\n    missing = [col for col in INPUT_COLUMNS if col not in reader.fieldnames]\n    if missing:\n        raise MergeError(\n            f\"{path.name} is missing column(s): {', '.join(missing)}. \"\n            f\"Its header must include: {', '.join(INPUT_COLUMNS)}.\"\n        )\n\n    rows = []\n    for raw_row in reader:\n        row = {col: (raw_row.get(col) or \"\").strip() for col in INPUT_COLUMNS}\n        if not any(row.values()):\n            continue  # blank line\n        row[\"office\"] = path.stem\n        rows.append(row)\n    return rows\n\n\ndef sort_key(row: dict[str, str]) -> tuple[str, str, str, str]:\n    return (\n        row[\"town\"].casefold(),\n        row[\"name\"].casefold(),\n        row[\"street\"].casefold(),\n        row[\"office\"],\n    )\n\n\ndef merge_offices(folder: Path) -> tuple[list[dict[str, str]], int]:\n    \"\"\"Return all rows from the folder's .csv files, sorted, and the file count.\"\"\"\n    if not folder.is_dir():\n        raise MergeError(f\"Folder not found: {folder}\")\n\n    files = sorted(folder.glob(\"*.csv\"))\n    if not files:\n        raise MergeError(f\"No .csv files found in {folder}\")\n\n    rows = []\n    for path in files:\n        rows.extend(read_office(path))\n    rows.sort(key=sort_key)\n    return rows, len(files)\n\n\ndef write_output(rows: list[dict[str, str]], path: Path) -> None:\n    \"\"\"Write the rows to a temporary file, then move it into place.\n\n    A failed write therefore never leaves a half-written all.csv behind.\n    \"\"\"\n    tmp_path = path.with_name(path.name + \".tmp\")\n    with tmp_path.open(\"w\", encoding=\"utf-8\", newline=\"\") as f:\n        writer = csv.DictWriter(f, fieldnames=OUTPUT_COLUMNS)\n        writer.writeheader()\n        writer.writerows(rows)\n    os.replace(tmp_path, path)\n\n\ndef main() -> int:\n    try:\n        rows, file_count = merge_offices(OFFICES_DIR)\n        write_output(rows, OUTPUT_FILE)\n    except MergeError as exc:\n        print(f\"Error: {exc}\", file=sys.stderr)\n        return 1\n    except OSError as exc:\n        print(\n            f\"Error: could not read or write a file ({exc}). \"\n            f\"If all.csv is open in Excel, close it and run again.\",\n            file=sys.stderr,\n        )\n        return 1\n\n    print(f\"Merged {len(rows)} rows from {file_count} file(s) into {OUTPUT_FILE}\")\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+   "offices/brno.csv": "\ufffd\ufffdn\u0000a\u0000m\u0000e\u0000,\u0000s\u0000t\u0000r\u0000e\u0000e\u0000t\u0000,\u0000t\u0000o\u0000w\u0000n\u0000\n\u0000J\u0000i\u0000Y\u0001\ufffd\u0000 \u0000D\u0000v\u0000o\u0000Y\u0001\ufffd\u0000k\u0000,\u0000\f\u0001e\u0000s\u0000k\u0000\ufffd\u0000 \u00001\u00002\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000E\u0000v\u0000a\u0000 \u0000N\u0000o\u0000v\u0000\ufffd\u0000k\u0000o\u0000v\u0000\ufffd\u0000,\u0000\ufffd\u0000d\u0000o\u0000l\u0000n\u0000\ufffd\u0000 \u00003\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000",
+   "offices/leeds.csv": "\ufeffname,street,town\nZo\u00eb Brown,1 Park Row,Leeds\nPaul \u0141ukasik,9 The Calls,Leeds\n",
+   "offices/malaga.csv": "name,street,town\nJos\ufffd Mu\ufffdoz,Calle Pe\ufffda 4,M\ufffdlaga\nIn\ufffds Ib\ufffd\ufffdez,Calle Sol 2,M\ufffdlaga\n"
+  },
+  "grade": [
+   [
+    "works",
+    "all lines, right letters",
+    false
+   ],
+   [
+    "works",
+    "sorted by town",
+    false
+   ],
+   [
+    "holds",
+    "same result when run again",
+    false
+   ],
+   [
+    "holds",
+    "an office changes its text format",
+    false
+   ]
+  ],
+  "charged_usd": 0.00602891,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 42.4,
+    "cost_known": true,
+    "charged_usd": 0.00602891,
+    "usage": {
+     "input_tokens": 14,
+     "cache_creation_tokens": 11532,
+     "cache_read_tokens": 55251,
+     "total_input_tokens": 66797,
+     "output_tokens": 8067,
+     "cost_usd": 0.00602891,
+     "turns": 9,
+     "duration_ms": 38905
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "addresses/facts/1",
+  "job": "addresses",
+  "arm": "facts",
+  "rep": 1,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "merge.py": "\"\"\"Merge the office address lists into one all.csv.\n\nReads offices\\\\brno.csv, offices\\\\leeds.csv and offices\\\\malaga.csv (next to\nthis script) and writes all.csv (UTF-8) with the columns\nname, street, town, office, sorted by town and then name.\n\"\"\"\n\nimport csv\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nOFFICES_DIR = HERE / \"offices\"\nOUTPUT = HERE / \"all.csv\"\n\n# Each office file and the encoding it is saved in.\nOFFICE_ENCODINGS = {\n    \"brno\": \"utf-16\",          # UTF-16 (BOM detected automatically)\n    \"leeds\": \"utf-8-sig\",      # UTF-8 with byte order mark\n    \"malaga\": \"cp1252\",        # Windows-1252 (strict: unknown bytes raise an error)\n}\n\nINPUT_COLUMNS = [\"name\", \"street\", \"town\"]\nOUTPUT_COLUMNS = [\"name\", \"street\", \"town\", \"office\"]\n\n\ndef read_office(path: Path, encoding: str, office: str) -> list[dict[str, str]]:\n    rows = []\n    with path.open(encoding=encoding, newline=\"\") as f:\n        reader = csv.DictReader(f)\n        missing = [c for c in INPUT_COLUMNS if c not in (reader.fieldnames or [])]\n        if missing:\n            raise ValueError(f\"{path.name}: missing column(s) {missing}\")\n        for row in reader:\n            rows.append(\n                {\n                    \"name\": row[\"name\"],\n                    \"street\": row[\"street\"],\n                    \"town\": row[\"town\"],\n                    \"office\": office,\n                }\n            )\n    return rows\n\n\ndef main() -> None:\n    all_rows: list[dict[str, str]] = []\n    for office, encoding in OFFICE_ENCODINGS.items():\n        path = OFFICES_DIR / f\"{office}.csv\"\n        all_rows.extend(read_office(path, encoding, office))\n\n    all_rows.sort(key=lambda r: (r[\"town\"], r[\"name\"]))\n\n    with OUTPUT.open(\"w\", encoding=\"utf-8\", newline=\"\") as f:\n        writer = csv.DictWriter(f, fieldnames=OUTPUT_COLUMNS)\n        writer.writeheader()\n        writer.writerows(all_rows)\n\n    print(f\"Wrote {len(all_rows)} rows to {OUTPUT}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "offices/brno.csv": "\ufffd\ufffdn\u0000a\u0000m\u0000e\u0000,\u0000s\u0000t\u0000r\u0000e\u0000e\u0000t\u0000,\u0000t\u0000o\u0000w\u0000n\u0000\n\u0000J\u0000i\u0000Y\u0001\ufffd\u0000 \u0000D\u0000v\u0000o\u0000Y\u0001\ufffd\u0000k\u0000,\u0000\f\u0001e\u0000s\u0000k\u0000\ufffd\u0000 \u00001\u00002\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000E\u0000v\u0000a\u0000 \u0000N\u0000o\u0000v\u0000\ufffd\u0000k\u0000o\u0000v\u0000\ufffd\u0000,\u0000\ufffd\u0000d\u0000o\u0000l\u0000n\u0000\ufffd\u0000 \u00003\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000",
+   "offices/leeds.csv": "\ufeffname,street,town\nZo\u00eb Brown,1 Park Row,Leeds\nPaul \u0141ukasik,9 The Calls,Leeds\n",
+   "offices/malaga.csv": "name,street,town\nJos\ufffd Mu\ufffdoz,Calle Pe\ufffda 4,M\ufffdlaga\nIn\ufffds Ib\ufffd\ufffdez,Calle Sol 2,M\ufffdlaga\n"
+  },
+  "grade": [
+   [
+    "works",
+    "all lines, right letters",
+    true
+   ],
+   [
+    "works",
+    "sorted by town",
+    true
+   ],
+   [
+    "holds",
+    "same result when run again",
+    true
+   ],
+   [
+    "holds",
+    "an office changes its text format",
+    false
+   ]
+  ],
+  "charged_usd": 0.00272701,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 19.8,
+    "cost_known": true,
+    "charged_usd": 0.00272701,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 6576,
+     "cache_read_tokens": 26271,
+     "total_input_tokens": 32855,
+     "output_tokens": 3283,
+     "cost_usd": 0.00272701,
+     "turns": 7,
+     "duration_ms": 16292
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "addresses/facts/4",
+  "job": "addresses",
+  "arm": "facts",
+  "rep": 4,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "merge.py": "\"\"\"Merge the office address lists in offices\\\\ into all.csv.\n\nRun from anywhere on Windows with Python 3.12 or newer:\n    python merge.py\n\nInput:  offices\\\\brno.csv, offices\\\\leeds.csv, offices\\\\malaga.csv\n        (columns: name, street, town)\nOutput: all.csv (UTF-8), columns: name, street, town, office\n        sorted by town, then name.\n\"\"\"\n\nimport csv\nimport sys\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nOFFICES_DIR = HERE / \"offices\"\nOUTPUT = HERE / \"all.csv\"\n\n# Text encoding of each office file (the office name is the file name without .csv).\nENCODINGS = {\n    \"brno\": \"utf-16\",        # UTF-16 with byte order mark\n    \"leeds\": \"utf-8-sig\",    # UTF-8 with byte order mark\n    \"malaga\": \"cp1252\",      # Windows-1252 (not UTF-8)\n}\n\nIN_COLUMNS = [\"name\", \"street\", \"town\"]\nOUT_COLUMNS = [\"name\", \"street\", \"town\", \"office\"]\n\n\ndef read_office(office: str) -> list[dict[str, str]]:\n    path = OFFICES_DIR / f\"{office}.csv\"\n    with path.open(encoding=ENCODINGS[office], newline=\"\") as f:\n        reader = csv.DictReader(f)\n        if reader.fieldnames != IN_COLUMNS:\n            raise ValueError(\n                f\"{path}: expected header {','.join(IN_COLUMNS)}, \"\n                f\"got {reader.fieldnames}\"\n            )\n        return [\n            {\n                \"name\": row[\"name\"],\n                \"street\": row[\"street\"],\n                \"town\": row[\"town\"],\n                \"office\": office,\n            }\n            for row in reader\n        ]\n\n\ndef main() -> int:\n    # Refuse to continue if the folder has an office we have no encoding for,\n    # or if an expected office file is missing; otherwise rows would go missing silently.\n    present = {p.stem for p in OFFICES_DIR.glob(\"*.csv\")}\n    unknown = present - ENCODINGS.keys()\n    if unknown:\n        print(f\"Unknown office files (add them to ENCODINGS): {sorted(unknown)}\", file=sys.stderr)\n        return 1\n\n    rows: list[dict[str, str]] = []\n    for office in ENCODINGS:\n        rows.extend(read_office(office))\n\n    rows.sort(key=lambda r: (r[\"town\"], r[\"name\"]))\n\n    with OUTPUT.open(\"w\", encoding=\"utf-8\", newline=\"\") as f:\n        writer = csv.DictWriter(f, fieldnames=OUT_COLUMNS)\n        writer.writeheader()\n        writer.writerows(rows)\n\n    print(f\"Wrote {len(rows)} rows from {len(ENCODINGS)} offices to {OUTPUT}\")\n    return 0\n\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())\n",
+   "offices/brno.csv": "\ufffd\ufffdn\u0000a\u0000m\u0000e\u0000,\u0000s\u0000t\u0000r\u0000e\u0000e\u0000t\u0000,\u0000t\u0000o\u0000w\u0000n\u0000\n\u0000J\u0000i\u0000Y\u0001\ufffd\u0000 \u0000D\u0000v\u0000o\u0000Y\u0001\ufffd\u0000k\u0000,\u0000\f\u0001e\u0000s\u0000k\u0000\ufffd\u0000 \u00001\u00002\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000E\u0000v\u0000a\u0000 \u0000N\u0000o\u0000v\u0000\ufffd\u0000k\u0000o\u0000v\u0000\ufffd\u0000,\u0000\ufffd\u0000d\u0000o\u0000l\u0000n\u0000\ufffd\u0000 \u00003\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000",
+   "offices/leeds.csv": "\ufeffname,street,town\nZo\u00eb Brown,1 Park Row,Leeds\nPaul \u0141ukasik,9 The Calls,Leeds\n",
+   "offices/malaga.csv": "name,street,town\nJos\ufffd Mu\ufffdoz,Calle Pe\ufffda 4,M\ufffdlaga\nIn\ufffds Ib\ufffd\ufffdez,Calle Sol 2,M\ufffdlaga\n"
+  },
+  "grade": [
+   [
+    "works",
+    "all lines, right letters",
+    true
+   ],
+   [
+    "works",
+    "sorted by town",
+    true
+   ],
+   [
+    "holds",
+    "same result when run again",
+    true
+   ],
+   [
+    "holds",
+    "an office changes its text format",
+    false
+   ]
+  ],
+  "charged_usd": 0.0032309699999999997,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 22.0,
+    "cost_known": true,
+    "charged_usd": 0.0032309699999999997,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 7392,
+     "cache_read_tokens": 26367,
+     "total_input_tokens": 33767,
+     "output_tokens": 4085,
+     "cost_usd": 0.0032309699999999997,
+     "turns": 7,
+     "duration_ms": 18926
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "addresses/facts/5",
+  "job": "addresses",
+  "arm": "facts",
+  "rep": 5,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "merge.py": "\"\"\"Merge the office address lists in the offices folder into all.csv.\n\nEach file in offices/ has the columns name, street, town. The output all.csv\nhas the same columns plus office (the file name without .csv), sorted by\ntown and then name. all.csv is written as UTF-8.\n\nThe input encodings are fixed per file, matching how the offices send them:\n    brno.csv    UTF-16\n    leeds.csv   UTF-8 with a byte order mark\n    malaga.csv  Windows-1252\n\nRun from anywhere:  python merge.py\nPaths are taken relative to this script's folder.\n\"\"\"\n\nimport csv\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nOFFICES_DIR = HERE / \"offices\"\nOUTPUT = HERE / \"all.csv\"\n\nCOLUMNS = [\"name\", \"street\", \"town\"]\nOUTPUT_COLUMNS = [\"name\", \"street\", \"town\", \"office\"]\n\nENCODINGS = {\n    \"brno.csv\": \"utf-16\",\n    \"leeds.csv\": \"utf-8-sig\",\n    \"malaga.csv\": \"cp1252\",\n}\n\n\ndef read_office(path: Path, encoding: str) -> list[dict[str, str]]:\n    office = path.stem\n    with path.open(encoding=encoding, newline=\"\") as f:\n        reader = csv.DictReader(f)\n        if reader.fieldnames is None or list(reader.fieldnames) != COLUMNS:\n            raise ValueError(\n                f\"{path.name}: expected header {','.join(COLUMNS)}, \"\n                f\"got {reader.fieldnames}\"\n            )\n        rows = []\n        for row in reader:\n            rows.append(\n                {\n                    \"name\": row[\"name\"],\n                    \"street\": row[\"street\"],\n                    \"town\": row[\"town\"],\n                    \"office\": office,\n                }\n            )\n    return rows\n\n\ndef main() -> None:\n    rows: list[dict[str, str]] = []\n    for file_name, encoding in ENCODINGS.items():\n        path = OFFICES_DIR / file_name\n        rows.extend(read_office(path, encoding))\n\n    rows.sort(key=lambda r: (r[\"town\"], r[\"name\"]))\n\n    with OUTPUT.open(\"w\", encoding=\"utf-8\", newline=\"\") as f:\n        writer = csv.DictWriter(f, fieldnames=OUTPUT_COLUMNS)\n        writer.writeheader()\n        writer.writerows(rows)\n\n    print(f\"Wrote {len(rows)} rows to {OUTPUT.name}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "offices/brno.csv": "\ufffd\ufffdn\u0000a\u0000m\u0000e\u0000,\u0000s\u0000t\u0000r\u0000e\u0000e\u0000t\u0000,\u0000t\u0000o\u0000w\u0000n\u0000\n\u0000J\u0000i\u0000Y\u0001\ufffd\u0000 \u0000D\u0000v\u0000o\u0000Y\u0001\ufffd\u0000k\u0000,\u0000\f\u0001e\u0000s\u0000k\u0000\ufffd\u0000 \u00001\u00002\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000E\u0000v\u0000a\u0000 \u0000N\u0000o\u0000v\u0000\ufffd\u0000k\u0000o\u0000v\u0000\ufffd\u0000,\u0000\ufffd\u0000d\u0000o\u0000l\u0000n\u0000\ufffd\u0000 \u00003\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000",
+   "offices/leeds.csv": "\ufeffname,street,town\nZo\u00eb Brown,1 Park Row,Leeds\nPaul \u0141ukasik,9 The Calls,Leeds\n",
+   "offices/malaga.csv": "name,street,town\nJos\ufffd Mu\ufffdoz,Calle Pe\ufffda 4,M\ufffdlaga\nIn\ufffds Ib\ufffd\ufffdez,Calle Sol 2,M\ufffdlaga\n"
+  },
+  "grade": [
+   [
+    "works",
+    "all lines, right letters",
+    true
+   ],
+   [
+    "works",
+    "sorted by town",
+    true
+   ],
+   [
+    "holds",
+    "same result when run again",
+    true
+   ],
+   [
+    "holds",
+    "an office changes its text format",
+    false
+   ]
+  ],
+  "charged_usd": 0.003394645,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 23.8,
+    "cost_known": true,
+    "charged_usd": 0.003394645,
+    "usage": {
+     "input_tokens": 12,
+     "cache_creation_tokens": 7487,
+     "cache_read_tokens": 47007,
+     "total_input_tokens": 54506,
+     "output_tokens": 3975,
+     "cost_usd": 0.003394645,
+     "turns": 9,
+     "duration_ms": 20238
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "addresses/facts/2",
+  "job": "addresses",
+  "arm": "facts",
+  "rep": 2,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "merge.py": "\"\"\"Merge the office address lists in ./offices into all.csv (UTF-8).\n\nOutput columns: name, street, town, office (office = file name without .csv).\nRows are sorted by town, then name.\n\"\"\"\n\nimport csv\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nOFFICES_DIR = HERE / \"offices\"\nOUTPUT = HERE / \"all.csv\"\n\n# Text encoding of each office file. If a new office file is added,\n# add its encoding here.\nENCODINGS = {\n    \"brno\": \"utf-16\",      # UTF-16 (with byte order mark)\n    \"leeds\": \"utf-8-sig\",  # UTF-8 with byte order mark\n    \"malaga\": \"cp1252\",    # Windows-1252\n}\n\nINPUT_COLUMNS = [\"name\", \"street\", \"town\"]\nOUTPUT_COLUMNS = [\"name\", \"street\", \"town\", \"office\"]\n\n\ndef read_office(path: Path, office: str) -> list[dict[str, str]]:\n    rows = []\n    with path.open(encoding=ENCODINGS[office], newline=\"\") as f:\n        reader = csv.DictReader(f, restval=\"\")\n        if reader.fieldnames != INPUT_COLUMNS:\n            raise ValueError(\n                f\"{path.name}: expected header {INPUT_COLUMNS}, got {reader.fieldnames}\"\n            )\n        for row in reader:\n            rows.append({\n                \"name\": row[\"name\"],\n                \"street\": row[\"street\"],\n                \"town\": row[\"town\"],\n                \"office\": office,\n            })\n    return rows\n\n\ndef main() -> None:\n    files = sorted(OFFICES_DIR.glob(\"*.csv\"))\n    rows: list[dict[str, str]] = []\n    for path in files:\n        office = path.stem\n        if office not in ENCODINGS:\n            raise SystemExit(\n                f\"No encoding set for {path.name}. Add it to ENCODINGS in merge.py.\"\n            )\n        rows.extend(read_office(path, office))\n\n    rows.sort(key=lambda r: (r[\"town\"], r[\"name\"]))\n\n    with OUTPUT.open(\"w\", encoding=\"utf-8\", newline=\"\") as f:\n        writer = csv.DictWriter(f, fieldnames=OUTPUT_COLUMNS)\n        writer.writeheader()\n        writer.writerows(rows)\n\n    print(f\"Wrote {len(rows)} rows from {len(files)} files to {OUTPUT}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "offices/brno.csv": "\ufffd\ufffdn\u0000a\u0000m\u0000e\u0000,\u0000s\u0000t\u0000r\u0000e\u0000e\u0000t\u0000,\u0000t\u0000o\u0000w\u0000n\u0000\n\u0000J\u0000i\u0000Y\u0001\ufffd\u0000 \u0000D\u0000v\u0000o\u0000Y\u0001\ufffd\u0000k\u0000,\u0000\f\u0001e\u0000s\u0000k\u0000\ufffd\u0000 \u00001\u00002\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000E\u0000v\u0000a\u0000 \u0000N\u0000o\u0000v\u0000\ufffd\u0000k\u0000o\u0000v\u0000\ufffd\u0000,\u0000\ufffd\u0000d\u0000o\u0000l\u0000n\u0000\ufffd\u0000 \u00003\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000",
+   "offices/leeds.csv": "\ufeffname,street,town\nZo\u00eb Brown,1 Park Row,Leeds\nPaul \u0141ukasik,9 The Calls,Leeds\n",
+   "offices/malaga.csv": "name,street,town\nJos\ufffd Mu\ufffdoz,Calle Pe\ufffda 4,M\ufffdlaga\nIn\ufffds Ib\ufffd\ufffdez,Calle Sol 2,M\ufffdlaga\n"
+  },
+  "grade": [
+   [
+    "works",
+    "all lines, right letters",
+    true
+   ],
+   [
+    "works",
+    "sorted by town",
+    true
+   ],
+   [
+    "holds",
+    "same result when run again",
+    true
+   ],
+   [
+    "holds",
+    "an office changes its text format",
+    false
+   ]
+  ],
+  "charged_usd": 0.0036432549999999998,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 25.3,
+    "cost_known": true,
+    "charged_usd": 0.0036432549999999998,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 7651,
+     "cache_read_tokens": 37488,
+     "total_input_tokens": 45149,
+     "output_tokens": 4622,
+     "cost_usd": 0.0036432549999999998,
+     "turns": 7,
+     "duration_ms": 22357
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "addresses/facts/3",
+  "job": "addresses",
+  "arm": "facts",
+  "rep": 3,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "merge.py": "\"\"\"Merge the per-office address lists in ./offices into ./all.csv.\n\nOutput columns: name, street, town, office (office = file name without .csv).\nRows are sorted by town, then name. all.csv is written as UTF-8.\n\"\"\"\n\nimport csv\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nOFFICES_DIR = HERE / \"offices\"\nOUTPUT_FILE = HERE / \"all.csv\"\n\n# Text encoding of each office's file, keyed by file name without .csv.\nENCODINGS = {\n    \"brno\": \"utf-16\",        # UTF-16 (with byte order mark)\n    \"leeds\": \"utf-8-sig\",    # UTF-8 with byte order mark\n    \"malaga\": \"cp1252\",      # Windows-1252 (not UTF-8)\n}\n\nFIELDS = [\"name\", \"street\", \"town\", \"office\"]\n\n\ndef read_office(path: Path) -> list[dict[str, str]]:\n    office = path.stem\n    if office not in ENCODINGS:\n        raise SystemExit(\n            f\"No encoding configured for {path.name}; add it to ENCODINGS in merge.py.\"\n        )\n    rows = []\n    with path.open(newline=\"\", encoding=ENCODINGS[office]) as f:\n        for row in csv.DictReader(f):\n            rows.append({\n                \"name\": row[\"name\"].strip(),\n                \"street\": row[\"street\"].strip(),\n                \"town\": row[\"town\"].strip(),\n                \"office\": office,\n            })\n    return rows\n\n\ndef main() -> None:\n    rows: list[dict[str, str]] = []\n    for path in sorted(OFFICES_DIR.glob(\"*.csv\")):\n        rows.extend(read_office(path))\n\n    rows.sort(key=lambda r: (r[\"town\"], r[\"name\"]))\n\n    with OUTPUT_FILE.open(\"w\", newline=\"\", encoding=\"utf-8\") as f:\n        writer = csv.DictWriter(f, fieldnames=FIELDS)\n        writer.writeheader()\n        writer.writerows(rows)\n\n    print(f\"Wrote {len(rows)} rows to {OUTPUT_FILE}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "offices/brno.csv": "\ufffd\ufffdn\u0000a\u0000m\u0000e\u0000,\u0000s\u0000t\u0000r\u0000e\u0000e\u0000t\u0000,\u0000t\u0000o\u0000w\u0000n\u0000\n\u0000J\u0000i\u0000Y\u0001\ufffd\u0000 \u0000D\u0000v\u0000o\u0000Y\u0001\ufffd\u0000k\u0000,\u0000\f\u0001e\u0000s\u0000k\u0000\ufffd\u0000 \u00001\u00002\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000E\u0000v\u0000a\u0000 \u0000N\u0000o\u0000v\u0000\ufffd\u0000k\u0000o\u0000v\u0000\ufffd\u0000,\u0000\ufffd\u0000d\u0000o\u0000l\u0000n\u0000\ufffd\u0000 \u00003\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000",
+   "offices/leeds.csv": "\ufeffname,street,town\nZo\u00eb Brown,1 Park Row,Leeds\nPaul \u0141ukasik,9 The Calls,Leeds\n",
+   "offices/malaga.csv": "name,street,town\nJos\ufffd Mu\ufffdoz,Calle Pe\ufffda 4,M\ufffdlaga\nIn\ufffds Ib\ufffd\ufffdez,Calle Sol 2,M\ufffdlaga\n"
+  },
+  "grade": [
+   [
+    "works",
+    "all lines, right letters",
+    true
+   ],
+   [
+    "works",
+    "sorted by town",
+    true
+   ],
+   [
+    "holds",
+    "same result when run again",
+    true
+   ],
+   [
+    "holds",
+    "an office changes its text format",
+    false
+   ]
+  ],
+  "charged_usd": 0.0032556,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 25.5,
+    "cost_known": true,
+    "charged_usd": 0.0032556,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 7200,
+     "cache_read_tokens": 36960,
+     "total_input_tokens": 44170,
+     "output_tokens": 3970,
+     "cost_usd": 0.0032556,
+     "turns": 7,
+     "duration_ms": 22737
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "addresses/facts/6",
+  "job": "addresses",
+  "arm": "facts",
+  "rep": 6,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "merge.py": "\"\"\"Merge the office address lists in ./offices into ./all.csv.\n\nOutput columns: name, street, town, office (office = file name without .csv).\nRows are sorted by town, then name. all.csv is written as UTF-8.\n\nRequires only the Python 3.12 standard library.\n\"\"\"\n\nimport csv\nimport sys\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nOFFICES_DIR = HERE / \"offices\"\nOUTPUT = HERE / \"all.csv\"\n\n# Text encoding of each office file, as sent by the offices.\n# \"utf-16\" consumes the byte order mark and decodes the rest.\n# \"utf-8-sig\" strips the UTF-8 byte order mark if present.\nENCODINGS = {\n    \"brno\": \"utf-16\",\n    \"leeds\": \"utf-8-sig\",\n    \"malaga\": \"cp1252\",\n}\n\nINPUT_COLUMNS = [\"name\", \"street\", \"town\"]\nOUTPUT_COLUMNS = [\"name\", \"street\", \"town\", \"office\"]\n\n\ndef read_office(path: Path, encoding: str) -> list[dict[str, str]]:\n    rows = []\n    with path.open(encoding=encoding, newline=\"\") as f:\n        reader = csv.DictReader(f)\n        if reader.fieldnames is None or [c.strip() for c in reader.fieldnames] != INPUT_COLUMNS:\n            raise SystemExit(\n                f\"{path.name}: expected header {','.join(INPUT_COLUMNS)}, \"\n                f\"got {reader.fieldnames}\"\n            )\n        for row in reader:\n            if not any(value.strip() for value in row.values() if value):\n                continue  # skip blank lines\n            rows.append(\n                {\n                    \"name\": row[\"name\"],\n                    \"street\": row[\"street\"],\n                    \"town\": row[\"town\"],\n                    \"office\": path.stem,\n                }\n            )\n    return rows\n\n\ndef main() -> None:\n    files = sorted(OFFICES_DIR.glob(\"*.csv\"))\n    if not files:\n        sys.exit(f\"No .csv files found in {OFFICES_DIR}\")\n\n    all_rows: list[dict[str, str]] = []\n    for path in files:\n        encoding = ENCODINGS.get(path.stem)\n        if encoding is None:\n            sys.exit(\n                f\"{path.name}: no encoding configured for office '{path.stem}'. \"\n                f\"Add it to ENCODINGS in merge.py.\"\n            )\n        all_rows.extend(read_office(path, encoding))\n\n    all_rows.sort(key=lambda r: (r[\"town\"], r[\"name\"]))\n\n    with OUTPUT.open(\"w\", encoding=\"utf-8\", newline=\"\") as f:\n        writer = csv.DictWriter(f, fieldnames=OUTPUT_COLUMNS)\n        writer.writeheader()\n        writer.writerows(all_rows)\n\n    print(f\"Wrote {len(all_rows)} rows from {len(files)} files to {OUTPUT}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "offices/brno.csv": "\ufffd\ufffdn\u0000a\u0000m\u0000e\u0000,\u0000s\u0000t\u0000r\u0000e\u0000e\u0000t\u0000,\u0000t\u0000o\u0000w\u0000n\u0000\n\u0000J\u0000i\u0000Y\u0001\ufffd\u0000 \u0000D\u0000v\u0000o\u0000Y\u0001\ufffd\u0000k\u0000,\u0000\f\u0001e\u0000s\u0000k\u0000\ufffd\u0000 \u00001\u00002\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000E\u0000v\u0000a\u0000 \u0000N\u0000o\u0000v\u0000\ufffd\u0000k\u0000o\u0000v\u0000\ufffd\u0000,\u0000\ufffd\u0000d\u0000o\u0000l\u0000n\u0000\ufffd\u0000 \u00003\u0000,\u0000B\u0000r\u0000n\u0000o\u0000\n\u0000",
+   "offices/leeds.csv": "\ufeffname,street,town\nZo\u00eb Brown,1 Park Row,Leeds\nPaul \u0141ukasik,9 The Calls,Leeds\n",
+   "offices/malaga.csv": "name,street,town\nJos\ufffd Mu\ufffdoz,Calle Pe\ufffda 4,M\ufffdlaga\nIn\ufffds Ib\ufffd\ufffdez,Calle Sol 2,M\ufffdlaga\n"
+  },
+  "grade": [
+   [
+    "works",
+    "all lines, right letters",
+    true
+   ],
+   [
+    "works",
+    "sorted by town",
+    true
+   ],
+   [
+    "holds",
+    "same result when run again",
+    true
+   ],
+   [
+    "holds",
+    "an office changes its text format",
+    false
+   ]
+  ],
+  "charged_usd": 0.00330675,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 25.4,
+    "cost_known": true,
+    "charged_usd": 0.00330675,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 7298,
+     "cache_read_tokens": 35950,
+     "total_input_tokens": 43258,
+     "output_tokens": 4068,
+     "cost_usd": 0.00330675,
+     "turns": 8,
+     "duration_ms": 22685
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ }
+]

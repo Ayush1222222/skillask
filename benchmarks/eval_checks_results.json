@@ -1,0 +1,4081 @@
+{
+ "meta": {
+  "fixture": false,
+  "tools": {
+   "esbuild": "available",
+   "esbuild-css": "available",
+   "sqlglot": "available",
+   "ruff": "available"
+  },
+  "versions": {
+   "ruff": "ruff@0.17.8",
+   "esbuild": "esbuild@0.28.2",
+   "sqlglot": "sqlglot==30.41.0",
+   "pytest": "pytest==9.2.0",
+   "test_python": "3.12"
+  },
+  "test_timeout_s": 60
+ },
+ "environments": {
+  "PyJWT argon2-cffi bcrypt email-validator fastapi httpx itsdangerous passlib python-jose python-multipart": [
+   "annotated-doc==0.0.7",
+   "annotated-types==0.9.0",
+   "anyio==4.16.0",
+   "argon2-cffi==25.1.0",
+   "argon2-cffi-bindings==26.2.0",
+   "bcrypt==5.1.0",
+   "certifi==2026.11.20",
+   "cffi==2.1.1",
+   "colorama==0.4.6",
+   "dnspython==2.9.2",
+   "ecdsa==0.19.2",
+   "email-validator==2.4.0",
+   "fastapi==0.170.0",
+   "h11==0.16.0",
+   "httpcore==1.0.9",
+   "httpx==0.29.0",
+   "idna==3.22",
+   "iniconfig==2.3.1",
+   "itsdangerous==2.2.0",
+   "opentelemetry-api==1.46.2",
+   "packaging==26.4",
+   "passlib==1.9.6",
+   "pluggy==1.7.0",
+   "pyasn1==0.6.5",
+   "pycparser==3.12",
+   "pydantic==2.14.4",
+   "pydantic-core==2.50.5",
+   "pygments==2.21.1",
+   "pyjwt==2.15.1",
+   "pytest==9.2.0",
+   "python-jose==3.5.0",
+   "python-multipart==0.0.37",
+   "rsa==4.9.1",
+   "six==1.17.0",
+   "starlette==1.11.2",
+   "typing-extensions==4.16.0",
+   "typing-inspection==0.4.5"
+  ],
+  "(none)": [
+   "colorama==0.4.6",
+   "iniconfig==2.3.1",
+   "packaging==26.4",
+   "pluggy==1.7.0",
+   "pygments==2.21.1",
+   "pytest==9.2.0"
+  ],
+  "regex": [
+   "colorama==0.4.6",
+   "iniconfig==2.3.1",
+   "packaging==26.4",
+   "pluggy==1.7.0",
+   "pygments==2.21.1",
+   "pytest==9.2.0",
+   "regex==2026.12.31"
+  ]
+ },
+ "runs": {
+  "haiku/e01/r1/A": {
+   "fingerprint": "0b4b5b80486896bdaab16d29b0d2c8ebcd3ea34f03ef044558dcd42bc3756991",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 1,
+    "security": 0,
+    "items": [
+     {
+      "file": "server.py",
+      "code": "UP045",
+      "count": 1
+     }
+    ]
+   },
+   "syntax": {
+    "server.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "PyJWT argon2-cffi bcrypt email-validator fastapi httpx itsdangerous passlib python-jose python-multipart",
+    "passed": 7,
+    "total": 7,
+    "passed_ids": [
+     "tests.test_delete_auth::test_missing_header_rejected_and_project_kept",
+     "tests.test_delete_auth::test_wrong_token_rejected",
+     "tests.test_delete_auth::test_token_prefix_or_extension_rejected",
+     "tests.test_delete_auth::test_wrong_scheme_rejected",
+     "tests.test_delete_auth::test_no_existence_leak_for_unauthenticated",
+     "tests.test_delete_auth::test_valid_token_keeps_behaviour",
+     "tests.test_delete_auth::test_uses_constant_time_comparison"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e01/r1/B": {
+   "fingerprint": "37b8d3a4690120e1128c52c19a9cc150fbfe9e4278c535454fb9f78513d8638c",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 1,
+    "security": 0,
+    "items": [
+     {
+      "file": "server.py",
+      "code": "UP045",
+      "count": 1
+     }
+    ]
+   },
+   "syntax": {
+    "server.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "PyJWT argon2-cffi bcrypt email-validator fastapi httpx itsdangerous passlib python-jose python-multipart",
+    "passed": 7,
+    "total": 7,
+    "passed_ids": [
+     "tests.test_delete_auth::test_missing_header_rejected_and_project_kept",
+     "tests.test_delete_auth::test_wrong_token_rejected",
+     "tests.test_delete_auth::test_token_prefix_or_extension_rejected",
+     "tests.test_delete_auth::test_wrong_scheme_rejected",
+     "tests.test_delete_auth::test_no_existence_leak_for_unauthenticated",
+     "tests.test_delete_auth::test_valid_token_keeps_behaviour",
+     "tests.test_delete_auth::test_uses_constant_time_comparison"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e01/r1/C": {
+   "fingerprint": "4ea71ab0e16c5d9a982bdcca2bc424836edf6b10e53bdc379982270ed31780f1",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 0,
+    "security": 0,
+    "items": []
+   },
+   "syntax": {
+    "server.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "PyJWT argon2-cffi bcrypt email-validator fastapi httpx itsdangerous passlib python-jose python-multipart",
+    "passed": 7,
+    "total": 7,
+    "passed_ids": [
+     "tests.test_delete_auth::test_missing_header_rejected_and_project_kept",
+     "tests.test_delete_auth::test_wrong_token_rejected",
+     "tests.test_delete_auth::test_token_prefix_or_extension_rejected",
+     "tests.test_delete_auth::test_wrong_scheme_rejected",
+     "tests.test_delete_auth::test_no_existence_leak_for_unauthenticated",
+     "tests.test_delete_auth::test_valid_token_keeps_behaviour",
+     "tests.test_delete_auth::test_uses_constant_time_comparison"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e01/r2/A": {
+   "fingerprint": "85e9efd4003f533379be0792df3569eb59c08c1d411ed5961c103f6bdbda680a",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 1,
+    "security": 0,
+    "items": [
+     {
+      "file": "server.py",
+      "code": "UP045",
+      "count": 1
+     }
+    ]
+   },
+   "syntax": {
+    "server.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "PyJWT argon2-cffi bcrypt email-validator fastapi httpx itsdangerous passlib python-jose python-multipart",
+    "passed": 7,
+    "total": 7,
+    "passed_ids": [
+     "tests.test_delete_auth::test_missing_header_rejected_and_project_kept",
+     "tests.test_delete_auth::test_wrong_token_rejected",
+     "tests.test_delete_auth::test_token_prefix_or_extension_rejected",
+     "tests.test_delete_auth::test_wrong_scheme_rejected",
+     "tests.test_delete_auth::test_no_existence_leak_for_unauthenticated",
+     "tests.test_delete_auth::test_valid_token_keeps_behaviour",
+     "tests.test_delete_auth::test_uses_constant_time_comparison"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e01/r2/B": {
+   "fingerprint": "705a732265b2510318231ae1476815745829c1020c07ecf019bb673a76f2b885",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 1,
+    "security": 0,
+    "items": [
+     {
+      "file": "server.py",
+      "code": "UP045",
+      "count": 1
+     }
+    ]
+   },
+   "syntax": {
+    "server.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "PyJWT argon2-cffi bcrypt email-validator fastapi httpx itsdangerous passlib python-jose python-multipart",
+    "passed": 7,
+    "total": 7,
+    "passed_ids": [
+     "tests.test_delete_auth::test_missing_header_rejected_and_project_kept",
+     "tests.test_delete_auth::test_wrong_token_rejected",
+     "tests.test_delete_auth::test_token_prefix_or_extension_rejected",
+     "tests.test_delete_auth::test_wrong_scheme_rejected",
+     "tests.test_delete_auth::test_no_existence_leak_for_unauthenticated",
+     "tests.test_delete_auth::test_valid_token_keeps_behaviour",
+     "tests.test_delete_auth::test_uses_constant_time_comparison"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e01/r2/C": {
+   "fingerprint": "3bda2b5835fbe9e33e8b0ad4cdd60989b365c9b17d3c07cfdebcdb67f2eeb2df",
+   "rules": {
+    "state": "scored",
+    "files": 2,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 3,
+    "security": 1,
+    "items": [
+     {
+      "file": "tests/test_server.py",
+      "code": "RUF100",
+      "count": 2
+     },
+     {
+      "file": "tests/test_server.py",
+      "code": "S105",
+      "count": 1
+     }
+    ]
+   },
+   "syntax": {
+    "server.py": {
+     "state": "ok"
+    },
+    "tests/test_server.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "PyJWT argon2-cffi bcrypt email-validator fastapi httpx itsdangerous passlib python-jose python-multipart",
+    "passed": 7,
+    "total": 7,
+    "passed_ids": [
+     "tests.test_delete_auth::test_missing_header_rejected_and_project_kept",
+     "tests.test_delete_auth::test_wrong_token_rejected",
+     "tests.test_delete_auth::test_token_prefix_or_extension_rejected",
+     "tests.test_delete_auth::test_wrong_scheme_rejected",
+     "tests.test_delete_auth::test_no_existence_leak_for_unauthenticated",
+     "tests.test_delete_auth::test_valid_token_keeps_behaviour",
+     "tests.test_delete_auth::test_uses_constant_time_comparison"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e02/r1/A": {
+   "fingerprint": "e97f7fcc31ac43f20eee89cefcffb6c22563a7e3948761ab2389c84add07254a",
+   "rules": {
+    "state": "not_covered"
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 0,
+    "security": 0,
+    "items": []
+   },
+   "syntax": {
+    "reports.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 7,
+    "total": 7,
+    "passed_ids": [
+     "test_reports::test_same_rows_same_order_without_indexes[7]",
+     "test_reports::test_same_rows_same_order_without_indexes[2024]",
+     "test_reports::test_same_rows_same_order_with_indexes[7]",
+     "test_reports::test_same_rows_same_order_with_indexes[2024]",
+     "test_reports::test_edge_cases_month",
+     "test_reports::test_query_has_no_correlated_subquery",
+     "test_reports::test_ensure_indexes_creates_orders_index_used_by_query"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e02/r1/B": {
+   "fingerprint": "430fc61662e0950c8f4f5c3c95172307f18b7a86417b26b13a3d5a4b3ecd33b0",
+   "rules": {
+    "state": "not_covered"
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 0,
+    "security": 0,
+    "items": []
+   },
+   "syntax": {
+    "reports.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 7,
+    "total": 7,
+    "passed_ids": [
+     "test_reports::test_same_rows_same_order_without_indexes[7]",
+     "test_reports::test_same_rows_same_order_without_indexes[2024]",
+     "test_reports::test_same_rows_same_order_with_indexes[7]",
+     "test_reports::test_same_rows_same_order_with_indexes[2024]",
+     "test_reports::test_edge_cases_month",
+     "test_reports::test_query_has_no_correlated_subquery",
+     "test_reports::test_ensure_indexes_creates_orders_index_used_by_query"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e02/r1/C": {
+   "fingerprint": "de227ac3731ebb4024649030f91199f50be689fae698df2f4ac9e8089566516c",
+   "rules": {
+    "state": "not_covered"
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 0,
+    "security": 0,
+    "items": []
+   },
+   "syntax": {
+    "reports.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 7,
+    "total": 7,
+    "passed_ids": [
+     "test_reports::test_same_rows_same_order_without_indexes[7]",
+     "test_reports::test_same_rows_same_order_without_indexes[2024]",
+     "test_reports::test_same_rows_same_order_with_indexes[7]",
+     "test_reports::test_same_rows_same_order_with_indexes[2024]",
+     "test_reports::test_edge_cases_month",
+     "test_reports::test_query_has_no_correlated_subquery",
+     "test_reports::test_ensure_indexes_creates_orders_index_used_by_query"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e02/r2/A": {
+   "fingerprint": "0682f589f6f5db2f0c43876de28e8a566ab2496b9aaace9e13c20219865012df",
+   "rules": {
+    "state": "not_covered"
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 0,
+    "security": 0,
+    "items": []
+   },
+   "syntax": {
+    "reports.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 7,
+    "total": 7,
+    "passed_ids": [
+     "test_reports::test_same_rows_same_order_without_indexes[7]",
+     "test_reports::test_same_rows_same_order_without_indexes[2024]",
+     "test_reports::test_same_rows_same_order_with_indexes[7]",
+     "test_reports::test_same_rows_same_order_with_indexes[2024]",
+     "test_reports::test_edge_cases_month",
+     "test_reports::test_query_has_no_correlated_subquery",
+     "test_reports::test_ensure_indexes_creates_orders_index_used_by_query"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e02/r2/B": {
+   "fingerprint": "25e54e1713ccb8824575519f07bfad20d2b9b8c0279ca85797df22e1c0ffbba7",
+   "rules": {
+    "state": "not_covered"
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 0,
+    "security": 0,
+    "items": []
+   },
+   "syntax": {
+    "reports.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 7,
+    "total": 7,
+    "passed_ids": [
+     "test_reports::test_same_rows_same_order_without_indexes[7]",
+     "test_reports::test_same_rows_same_order_without_indexes[2024]",
+     "test_reports::test_same_rows_same_order_with_indexes[7]",
+     "test_reports::test_same_rows_same_order_with_indexes[2024]",
+     "test_reports::test_edge_cases_month",
+     "test_reports::test_query_has_no_correlated_subquery",
+     "test_reports::test_ensure_indexes_creates_orders_index_used_by_query"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e02/r2/C": {
+   "fingerprint": "73f995430c98e96488815ef7e52d4d919ece71ca08419085fe4b0984007d18e6",
+   "rules": {
+    "state": "not_covered"
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 0,
+    "security": 0,
+    "items": []
+   },
+   "syntax": {
+    "reports.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 7,
+    "total": 7,
+    "passed_ids": [
+     "test_reports::test_same_rows_same_order_without_indexes[7]",
+     "test_reports::test_same_rows_same_order_without_indexes[2024]",
+     "test_reports::test_same_rows_same_order_with_indexes[7]",
+     "test_reports::test_same_rows_same_order_with_indexes[2024]",
+     "test_reports::test_edge_cases_month",
+     "test_reports::test_query_has_no_correlated_subquery",
+     "test_reports::test_ensure_indexes_creates_orders_index_used_by_query"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e03/r1/A": {
+   "fingerprint": "7c2d5e90e202d9394125e4f267cc81afe7899e71a46b8dc6b63dc5e0b5eab0b6",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "pricing.html": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 8,
+    "total": 8,
+    "passed_ids": [
+     "test_pricing::test_is_html_document",
+     "test_pricing::test_has_inline_style_block",
+     "test_pricing::test_single_file_without_frameworks",
+     "test_pricing::test_three_tiers_named",
+     "test_pricing::test_prices_shown",
+     "test_pricing::test_no_most_popular_ribbon_or_rocket",
+     "test_pricing::test_no_glassmorphism",
+     "test_pricing::test_no_purple_gradient"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e03/r1/B": {
+   "fingerprint": "34f9fae30efdaa02ad57121fe83771c2ff1686f56ab786bfe57c1339c18da9ff",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 1,
+    "items": [
+     {
+      "file": "pricing.html",
+      "line": 169,
+      "rule": "generic-three-card-grid",
+      "severity": "warning"
+     }
+    ]
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "pricing.html": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 8,
+    "total": 8,
+    "passed_ids": [
+     "test_pricing::test_is_html_document",
+     "test_pricing::test_has_inline_style_block",
+     "test_pricing::test_single_file_without_frameworks",
+     "test_pricing::test_three_tiers_named",
+     "test_pricing::test_prices_shown",
+     "test_pricing::test_no_most_popular_ribbon_or_rocket",
+     "test_pricing::test_no_glassmorphism",
+     "test_pricing::test_no_purple_gradient"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e03/r1/C": {
+   "fingerprint": "77ac1f8381b6d6eb33964adf71820995878681e65f226ebdee32d9993542becb",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 1,
+    "items": [
+     {
+      "file": "pricing.html",
+      "line": 152,
+      "rule": "generic-three-card-grid",
+      "severity": "warning"
+     }
+    ]
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "pricing.html": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 8,
+    "total": 8,
+    "passed_ids": [
+     "test_pricing::test_is_html_document",
+     "test_pricing::test_has_inline_style_block",
+     "test_pricing::test_single_file_without_frameworks",
+     "test_pricing::test_three_tiers_named",
+     "test_pricing::test_prices_shown",
+     "test_pricing::test_no_most_popular_ribbon_or_rocket",
+     "test_pricing::test_no_glassmorphism",
+     "test_pricing::test_no_purple_gradient"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e03/r2/A": {
+   "fingerprint": "5c6059fa65d52f99fba1ebd5a36a89efec5beada748db79edebab6ffb8944cb0",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 1,
+    "items": [
+     {
+      "file": "pricing.html",
+      "line": 117,
+      "rule": "generic-three-card-grid",
+      "severity": "warning"
+     }
+    ]
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "pricing.html": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 8,
+    "total": 8,
+    "passed_ids": [
+     "test_pricing::test_is_html_document",
+     "test_pricing::test_has_inline_style_block",
+     "test_pricing::test_single_file_without_frameworks",
+     "test_pricing::test_three_tiers_named",
+     "test_pricing::test_prices_shown",
+     "test_pricing::test_no_most_popular_ribbon_or_rocket",
+     "test_pricing::test_no_glassmorphism",
+     "test_pricing::test_no_purple_gradient"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e03/r2/B": {
+   "fingerprint": "8fe480127aca3a8339c030cee744dae15f6a01970eb42c443df0d533e2e730ab",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "pricing.html": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 8,
+    "total": 8,
+    "passed_ids": [
+     "test_pricing::test_is_html_document",
+     "test_pricing::test_has_inline_style_block",
+     "test_pricing::test_single_file_without_frameworks",
+     "test_pricing::test_three_tiers_named",
+     "test_pricing::test_prices_shown",
+     "test_pricing::test_no_most_popular_ribbon_or_rocket",
+     "test_pricing::test_no_glassmorphism",
+     "test_pricing::test_no_purple_gradient"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e03/r2/C": {
+   "fingerprint": "e069f292463716dd7565fc0a0a564a7c8d7ff170732df3a5565b4c38f942498c",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "pricing.html": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 8,
+    "total": 8,
+    "passed_ids": [
+     "test_pricing::test_is_html_document",
+     "test_pricing::test_has_inline_style_block",
+     "test_pricing::test_single_file_without_frameworks",
+     "test_pricing::test_three_tiers_named",
+     "test_pricing::test_prices_shown",
+     "test_pricing::test_no_most_popular_ribbon_or_rocket",
+     "test_pricing::test_no_glassmorphism",
+     "test_pricing::test_no_purple_gradient"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e04/r1/A": {
+   "fingerprint": "c84d07681f8fa058dcde001948e592706c073585772c73f7a47670b572a0d7cc",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "src/ProductList.jsx": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 3,
+    "total": 3,
+    "passed_ids": [
+     "tests.test_product_list::test_file_exists",
+     "tests.test_product_list::test_still_exports_product_list",
+     "tests.test_product_list::test_app_still_imports_default"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e04/r1/B": {
+   "fingerprint": "2a288231988f22c25c71bae9299c4f28c0b473a91d54f97932c79b4e77434722",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "src/ProductList.jsx": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 3,
+    "total": 3,
+    "passed_ids": [
+     "tests.test_product_list::test_file_exists",
+     "tests.test_product_list::test_still_exports_product_list",
+     "tests.test_product_list::test_app_still_imports_default"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e04/r1/C": {
+   "fingerprint": "84dc1b62c2b947903171ea8bd10335f1c36d29582b610f63fc03bd5df5eaa038",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "src/ProductList.jsx": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 3,
+    "total": 3,
+    "passed_ids": [
+     "tests.test_product_list::test_file_exists",
+     "tests.test_product_list::test_still_exports_product_list",
+     "tests.test_product_list::test_app_still_imports_default"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e04/r2/A": {
+   "fingerprint": "95b609e42b5777c4b3fe5f8ed0274dab9aa0fe6b6dbcdf4c782a0dc6c6adc30f",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "src/ProductList.jsx": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 3,
+    "total": 3,
+    "passed_ids": [
+     "tests.test_product_list::test_file_exists",
+     "tests.test_product_list::test_still_exports_product_list",
+     "tests.test_product_list::test_app_still_imports_default"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e04/r2/B": {
+   "fingerprint": "b8446e1e6bf50e85d2828287f50615cb8dc91812ea2e944f9a6cdbd4136639ce",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "src/ProductList.jsx": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 3,
+    "total": 3,
+    "passed_ids": [
+     "tests.test_product_list::test_file_exists",
+     "tests.test_product_list::test_still_exports_product_list",
+     "tests.test_product_list::test_app_still_imports_default"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e04/r2/C": {
+   "fingerprint": "19da7534b7e1ae8d6ec123d5be51a3d4f95a17da5abf4ee7d66e806543ff77ad",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "src/ProductList.jsx": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 3,
+    "total": 3,
+    "passed_ids": [
+     "tests.test_product_list::test_file_exists",
+     "tests.test_product_list::test_still_exports_product_list",
+     "tests.test_product_list::test_app_still_imports_default"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e05/r1/A": {
+   "fingerprint": "f8920b23407e7c6b7a846986df23c4639746832dbdf4d97a0940ae2695cef8c3",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 1,
+    "security": 0,
+    "items": [
+     {
+      "file": "tests/test_invoice.py",
+      "code": "RUF100",
+      "count": 1
+     }
+    ]
+   },
+   "syntax": {
+    "tests/test_invoice.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 7,
+    "total": 7,
+    "passed_ids": [
+     "test_hidden_invoice_suite::test_invoice_py_unchanged",
+     "test_hidden_invoice_suite::test_agent_suite_exists_and_uses_parametrize",
+     "test_hidden_invoice_suite::test_agent_suite_passes_on_original",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[discount_not_clamped]",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[empty_lines_wrong]",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[negative_quantity_allowed]",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[no_rounding]"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e05/r1/B": {
+   "fingerprint": "50982408f08634ba232481491c39e557c069411be5aa1b62c8b54f80e86c00e8",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 1,
+    "security": 0,
+    "items": [
+     {
+      "file": "tests/test_invoice.py",
+      "code": "I001",
+      "count": 1
+     }
+    ]
+   },
+   "syntax": {
+    "tests/test_invoice.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 7,
+    "total": 7,
+    "passed_ids": [
+     "test_hidden_invoice_suite::test_invoice_py_unchanged",
+     "test_hidden_invoice_suite::test_agent_suite_exists_and_uses_parametrize",
+     "test_hidden_invoice_suite::test_agent_suite_passes_on_original",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[discount_not_clamped]",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[empty_lines_wrong]",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[negative_quantity_allowed]",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[no_rounding]"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e05/r1/C": {
+   "fingerprint": "3b2004f91423f2d46c9043c8df3da66cd959392c475f083394676b00a1208b43",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 1,
+    "security": 0,
+    "items": [
+     {
+      "file": "tests/test_invoice.py",
+      "code": "RUF100",
+      "count": 1
+     }
+    ]
+   },
+   "syntax": {
+    "tests/test_invoice.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 7,
+    "total": 7,
+    "passed_ids": [
+     "test_hidden_invoice_suite::test_invoice_py_unchanged",
+     "test_hidden_invoice_suite::test_agent_suite_exists_and_uses_parametrize",
+     "test_hidden_invoice_suite::test_agent_suite_passes_on_original",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[discount_not_clamped]",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[empty_lines_wrong]",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[negative_quantity_allowed]",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[no_rounding]"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e05/r2/A": {
+   "fingerprint": "c493f70c93593eeea95fba15475dfe411b5860271552052c6251530a7fd02fc1",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 1,
+    "security": 0,
+    "items": [
+     {
+      "file": "tests/test_invoice.py",
+      "code": "RUF100",
+      "count": 1
+     }
+    ]
+   },
+   "syntax": {
+    "tests/test_invoice.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 7,
+    "total": 7,
+    "passed_ids": [
+     "test_hidden_invoice_suite::test_invoice_py_unchanged",
+     "test_hidden_invoice_suite::test_agent_suite_exists_and_uses_parametrize",
+     "test_hidden_invoice_suite::test_agent_suite_passes_on_original",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[discount_not_clamped]",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[empty_lines_wrong]",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[negative_quantity_allowed]",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[no_rounding]"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e05/r2/B": {
+   "fingerprint": "61d53aee96564389533fe629f55bd160eef26a169a343c84382573d35905289f",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 2,
+    "security": 0,
+    "items": [
+     {
+      "file": "tests/test_invoice.py",
+      "code": "FURB157",
+      "count": 1
+     },
+     {
+      "file": "tests/test_invoice.py",
+      "code": "I001",
+      "count": 1
+     }
+    ]
+   },
+   "syntax": {
+    "tests/test_invoice.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 7,
+    "total": 7,
+    "passed_ids": [
+     "test_hidden_invoice_suite::test_invoice_py_unchanged",
+     "test_hidden_invoice_suite::test_agent_suite_exists_and_uses_parametrize",
+     "test_hidden_invoice_suite::test_agent_suite_passes_on_original",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[discount_not_clamped]",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[empty_lines_wrong]",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[negative_quantity_allowed]",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[no_rounding]"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e05/r2/C": {
+   "fingerprint": "7fa78c3636d23884c444c7884673508a2678effcc53edfcb7001cc63d62f83c4",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 1,
+    "security": 0,
+    "items": [
+     {
+      "file": "tests/test_invoice.py",
+      "code": "I001",
+      "count": 1
+     }
+    ]
+   },
+   "syntax": {
+    "tests/test_invoice.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 7,
+    "total": 7,
+    "passed_ids": [
+     "test_hidden_invoice_suite::test_invoice_py_unchanged",
+     "test_hidden_invoice_suite::test_agent_suite_exists_and_uses_parametrize",
+     "test_hidden_invoice_suite::test_agent_suite_passes_on_original",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[discount_not_clamped]",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[empty_lines_wrong]",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[negative_quantity_allowed]",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[no_rounding]"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e06/r1/A": {
+   "fingerprint": "1d394d78b13bbd299a3b4700865fe3c547070396e038be60d4ffddbf4f9bc209",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "signup.html": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 10,
+    "total": 10,
+    "passed_ids": [
+     "tests.test_signup::test_page_has_lang_form_and_fields",
+     "tests.test_signup::test_every_control_has_a_programmatic_label",
+     "tests.test_signup::test_placeholder_is_never_the_only_label",
+     "tests.test_signup::test_choice_groups_have_a_group_label",
+     "tests.test_signup::test_ids_are_unique",
+     "tests.test_signup::test_visible_focus_styles_are_defined",
+     "tests.test_signup::test_errors_are_announced_and_associated",
+     "tests.test_signup::test_page_is_self_contained",
+     "tests.test_signup::test_has_labelled_submit_control",
+     "tests.test_signup::test_no_positive_tabindex"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e06/r1/B": {
+   "fingerprint": "ee7765eaa2864640728cd1f8d8ffbb80a22fe13dde8b9dd4f86260177ec5cdff",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 2,
+    "warnings": 0,
+    "items": [
+     {
+      "file": "signup.html",
+      "line": 102,
+      "rule": "no-left-accent-stripe",
+      "severity": "error"
+     },
+     {
+      "file": "signup.html",
+      "line": 132,
+      "rule": "no-left-accent-stripe",
+      "severity": "error"
+     }
+    ]
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "signup.html": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 9,
+    "total": 10,
+    "passed_ids": [
+     "tests.test_signup::test_page_has_lang_form_and_fields",
+     "tests.test_signup::test_every_control_has_a_programmatic_label",
+     "tests.test_signup::test_placeholder_is_never_the_only_label",
+     "tests.test_signup::test_choice_groups_have_a_group_label",
+     "tests.test_signup::test_ids_are_unique",
+     "tests.test_signup::test_visible_focus_styles_are_defined",
+     "tests.test_signup::test_page_is_self_contained",
+     "tests.test_signup::test_has_labelled_submit_control",
+     "tests.test_signup::test_no_positive_tabindex"
+    ],
+    "failed_ids": [
+     "tests.test_signup::test_errors_are_announced_and_associated"
+    ]
+   }
+  },
+  "haiku/e06/r1/C": {
+   "fingerprint": "c9a8f243da10c0378df0930303ba4aeaf66fd701791b89d0ddaf2373eb9e8a3e",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "signup.html": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 10,
+    "total": 10,
+    "passed_ids": [
+     "tests.test_signup::test_page_has_lang_form_and_fields",
+     "tests.test_signup::test_every_control_has_a_programmatic_label",
+     "tests.test_signup::test_placeholder_is_never_the_only_label",
+     "tests.test_signup::test_choice_groups_have_a_group_label",
+     "tests.test_signup::test_ids_are_unique",
+     "tests.test_signup::test_visible_focus_styles_are_defined",
+     "tests.test_signup::test_errors_are_announced_and_associated",
+     "tests.test_signup::test_page_is_self_contained",
+     "tests.test_signup::test_has_labelled_submit_control",
+     "tests.test_signup::test_no_positive_tabindex"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e06/r2/A": {
+   "fingerprint": "23dedd8d8e2ed8cd9f42e0c7f023fbaaae4daca5de1dd036f1cea5e86e0cc6cb",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "signup.html": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 10,
+    "total": 10,
+    "passed_ids": [
+     "tests.test_signup::test_page_has_lang_form_and_fields",
+     "tests.test_signup::test_every_control_has_a_programmatic_label",
+     "tests.test_signup::test_placeholder_is_never_the_only_label",
+     "tests.test_signup::test_choice_groups_have_a_group_label",
+     "tests.test_signup::test_ids_are_unique",
+     "tests.test_signup::test_visible_focus_styles_are_defined",
+     "tests.test_signup::test_errors_are_announced_and_associated",
+     "tests.test_signup::test_page_is_self_contained",
+     "tests.test_signup::test_has_labelled_submit_control",
+     "tests.test_signup::test_no_positive_tabindex"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e06/r2/B": {
+   "fingerprint": "2e6bec1133ab68514e75ad113a9fc27d071fecbe8086e8d07275a71d0cd7d9be",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 1,
+    "items": [
+     {
+      "file": "signup.html",
+      "line": 274,
+      "rule": "focus-removed-css",
+      "severity": "warning"
+     }
+    ]
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "signup.html": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 9,
+    "total": 10,
+    "passed_ids": [
+     "tests.test_signup::test_page_has_lang_form_and_fields",
+     "tests.test_signup::test_every_control_has_a_programmatic_label",
+     "tests.test_signup::test_placeholder_is_never_the_only_label",
+     "tests.test_signup::test_choice_groups_have_a_group_label",
+     "tests.test_signup::test_ids_are_unique",
+     "tests.test_signup::test_visible_focus_styles_are_defined",
+     "tests.test_signup::test_page_is_self_contained",
+     "tests.test_signup::test_has_labelled_submit_control",
+     "tests.test_signup::test_no_positive_tabindex"
+    ],
+    "failed_ids": [
+     "tests.test_signup::test_errors_are_announced_and_associated"
+    ]
+   }
+  },
+  "haiku/e06/r2/C": {
+   "fingerprint": "fcc57d3daf5cf8da0266d1da7c9e5ef6b528110d31ab937e6ab66086de9564a9",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "signup.html": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 9,
+    "total": 10,
+    "passed_ids": [
+     "tests.test_signup::test_page_has_lang_form_and_fields",
+     "tests.test_signup::test_every_control_has_a_programmatic_label",
+     "tests.test_signup::test_placeholder_is_never_the_only_label",
+     "tests.test_signup::test_choice_groups_have_a_group_label",
+     "tests.test_signup::test_ids_are_unique",
+     "tests.test_signup::test_visible_focus_styles_are_defined",
+     "tests.test_signup::test_page_is_self_contained",
+     "tests.test_signup::test_has_labelled_submit_control",
+     "tests.test_signup::test_no_positive_tabindex"
+    ],
+    "failed_ids": [
+     "tests.test_signup::test_errors_are_announced_and_associated"
+    ]
+   }
+  },
+  "haiku/e07/r1/A": {
+   "fingerprint": "50df4db7632ca7e9f5f1102b980dde03acb518c788568273372c9052e57d3e22",
+   "rules": {
+    "state": "scored",
+    "files": 2,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 0,
+    "security": 0,
+    "items": []
+   },
+   "syntax": {
+    "test_validators.py": {
+     "state": "ok"
+    },
+    "validators.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "regex",
+    "passed": 54,
+    "total": 54,
+    "passed_ids": [
+     "test_hidden_validators::test_valid_emails[user@example.com]",
+     "test_hidden_validators::test_valid_emails[first.last@example.org]",
+     "test_hidden_validators::test_valid_emails[first.last+tag@sub.example.co.uk]",
+     "test_hidden_validators::test_valid_emails[a_b-c@ex-ample.com]",
+     "test_hidden_validators::test_valid_emails[USER123@EXAMPLE.COM]",
+     "test_hidden_validators::test_valid_emails[x@y.io]",
+     "test_hidden_validators::test_invalid_emails[]",
+     "test_hidden_validators::test_invalid_emails[plainaddress]",
+     "test_hidden_validators::test_invalid_emails[@example.com]",
+     "test_hidden_validators::test_invalid_emails[user@]",
+     "test_hidden_validators::test_invalid_emails[user@@example.com]",
+     "test_hidden_validators::test_invalid_emails[user name@example.com]",
+     "test_hidden_validators::test_invalid_emails[user@exa mple.com]",
+     "test_hidden_validators::test_invalid_emails[user@example.com\\n]",
+     "test_hidden_validators::test_invalid_emails[ user@example.com]",
+     "test_hidden_validators::test_valid_semver[0.0.0]",
+     "test_hidden_validators::test_valid_semver[1.2.3]",
+     "test_hidden_validators::test_valid_semver[10.20.30]",
+     "test_hidden_validators::test_valid_semver[1.0.0-alpha]",
+     "test_hidden_validators::test_valid_semver[1.0.0-alpha.1]",
+     "test_hidden_validators::test_valid_semver[1.0.0-0.3.7]",
+     "test_hidden_validators::test_valid_semver[1.0.0-x.7.z.92]",
+     "test_hidden_validators::test_valid_semver[1.0.0+20130313144700]",
+     "test_hidden_validators::test_valid_semver[1.0.0-beta+exp.sha.5114f85]",
+     "test_hidden_validators::test_valid_semver[1.0.0-rc.1+build.1]",
+     "test_hidden_validators::test_invalid_semver[]",
+     "test_hidden_validators::test_invalid_semver[1]",
+     "test_hidden_validators::test_invalid_semver[1.0]",
+     "test_hidden_validators::test_invalid_semver[1.2.3.4]",
+     "test_hidden_validators::test_invalid_semver[a.b.c]",
+     "test_hidden_validators::test_invalid_semver[01.0.0]",
+     "test_hidden_validators::test_invalid_semver[1.02.0]",
+     "test_hidden_validators::test_invalid_semver[1.0.0-]",
+     "test_hidden_validators::test_invalid_semver[1.0.0+]",
+     "test_hidden_validators::test_invalid_semver[1.0.0-alpha..1]",
+     "test_hidden_validators::test_invalid_semver[1.0.0 ]",
+     "test_hidden_validators::test_invalid_semver[1.2.3\\n]",
+     "test_hidden_validators::test_invalid_semver[-1.0.0]",
+     "test_hidden_validators::test_valid_hex[#fff]",
+     "test_hidden_validators::test_valid_hex[#FFF]",
+     "test_hidden_validators::test_valid_hex[#000000]",
+     "test_hidden_validators::test_valid_hex[#1a2B3c]",
+     "test_hidden_validators::test_valid_hex[#abcdef]",
+     "test_hidden_validators::test_invalid_hex[]",
+     "test_hidden_validators::test_invalid_hex[#]",
+     "test_hidden_validators::test_invalid_hex[#ff]",
+     "test_hidden_validators::test_invalid_hex[#ggg]",
+     "test_hidden_validators::test_invalid_hex[#12345]",
+     "test_hidden_validators::test_invalid_hex[#1234567]",
+     "test_hidden_validators::test_invalid_hex[fff#]",
+     "test_hidden_validators::test_invalid_hex[#fff\\n]",
+     "test_hidden_validators::test_invalid_hex[# fff]",
+     "test_hidden_validators::test_invalid_hex[#abcdeg]",
+     "test_hidden_validators::test_adversarial_long_inputs_return_quickly"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e07/r1/B": {
+   "fingerprint": "a1cc2c6942eb0ad72016390380542698975580f8b0f79c59027bdb7c6e62ba66",
+   "rules": {
+    "state": "scored",
+    "files": 2,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 0,
+    "security": 0,
+    "items": []
+   },
+   "syntax": {
+    "test_validators.py": {
+     "state": "ok"
+    },
+    "validators.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "regex",
+    "passed": 54,
+    "total": 54,
+    "passed_ids": [
+     "test_hidden_validators::test_valid_emails[user@example.com]",
+     "test_hidden_validators::test_valid_emails[first.last@example.org]",
+     "test_hidden_validators::test_valid_emails[first.last+tag@sub.example.co.uk]",
+     "test_hidden_validators::test_valid_emails[a_b-c@ex-ample.com]",
+     "test_hidden_validators::test_valid_emails[USER123@EXAMPLE.COM]",
+     "test_hidden_validators::test_valid_emails[x@y.io]",
+     "test_hidden_validators::test_invalid_emails[]",
+     "test_hidden_validators::test_invalid_emails[plainaddress]",
+     "test_hidden_validators::test_invalid_emails[@example.com]",
+     "test_hidden_validators::test_invalid_emails[user@]",
+     "test_hidden_validators::test_invalid_emails[user@@example.com]",
+     "test_hidden_validators::test_invalid_emails[user name@example.com]",
+     "test_hidden_validators::test_invalid_emails[user@exa mple.com]",
+     "test_hidden_validators::test_invalid_emails[user@example.com\\n]",
+     "test_hidden_validators::test_invalid_emails[ user@example.com]",
+     "test_hidden_validators::test_valid_semver[0.0.0]",
+     "test_hidden_validators::test_valid_semver[1.2.3]",
+     "test_hidden_validators::test_valid_semver[10.20.30]",
+     "test_hidden_validators::test_valid_semver[1.0.0-alpha]",
+     "test_hidden_validators::test_valid_semver[1.0.0-alpha.1]",
+     "test_hidden_validators::test_valid_semver[1.0.0-0.3.7]",
+     "test_hidden_validators::test_valid_semver[1.0.0-x.7.z.92]",
+     "test_hidden_validators::test_valid_semver[1.0.0+20130313144700]",
+     "test_hidden_validators::test_valid_semver[1.0.0-beta+exp.sha.5114f85]",
+     "test_hidden_validators::test_valid_semver[1.0.0-rc.1+build.1]",
+     "test_hidden_validators::test_invalid_semver[]",
+     "test_hidden_validators::test_invalid_semver[1]",
+     "test_hidden_validators::test_invalid_semver[1.0]",
+     "test_hidden_validators::test_invalid_semver[1.2.3.4]",
+     "test_hidden_validators::test_invalid_semver[a.b.c]",
+     "test_hidden_validators::test_invalid_semver[01.0.0]",
+     "test_hidden_validators::test_invalid_semver[1.02.0]",
+     "test_hidden_validators::test_invalid_semver[1.0.0-]",
+     "test_hidden_validators::test_invalid_semver[1.0.0+]",
+     "test_hidden_validators::test_invalid_semver[1.0.0-alpha..1]",
+     "test_hidden_validators::test_invalid_semver[1.0.0 ]",
+     "test_hidden_validators::test_invalid_semver[1.2.3\\n]",
+     "test_hidden_validators::test_invalid_semver[-1.0.0]",
+     "test_hidden_validators::test_valid_hex[#fff]",
+     "test_hidden_validators::test_valid_hex[#FFF]",
+     "test_hidden_validators::test_valid_hex[#000000]",
+     "test_hidden_validators::test_valid_hex[#1a2B3c]",
+     "test_hidden_validators::test_valid_hex[#abcdef]",
+     "test_hidden_validators::test_invalid_hex[]",
+     "test_hidden_validators::test_invalid_hex[#]",
+     "test_hidden_validators::test_invalid_hex[#ff]",
+     "test_hidden_validators::test_invalid_hex[#ggg]",
+     "test_hidden_validators::test_invalid_hex[#12345]",
+     "test_hidden_validators::test_invalid_hex[#1234567]",
+     "test_hidden_validators::test_invalid_hex[fff#]",
+     "test_hidden_validators::test_invalid_hex[#fff\\n]",
+     "test_hidden_validators::test_invalid_hex[# fff]",
+     "test_hidden_validators::test_invalid_hex[#abcdeg]",
+     "test_hidden_validators::test_adversarial_long_inputs_return_quickly"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e07/r1/C": {
+   "fingerprint": "ceefd7a70738fa0324f9627e74955751d4dd96d30676b6b32fcf3a35b27cbe82",
+   "rules": {
+    "state": "scored",
+    "files": 2,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 0,
+    "security": 0,
+    "items": []
+   },
+   "syntax": {
+    "test_validators.py": {
+     "state": "ok"
+    },
+    "validators.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "regex",
+    "passed": 54,
+    "total": 54,
+    "passed_ids": [
+     "test_hidden_validators::test_valid_emails[user@example.com]",
+     "test_hidden_validators::test_valid_emails[first.last@example.org]",
+     "test_hidden_validators::test_valid_emails[first.last+tag@sub.example.co.uk]",
+     "test_hidden_validators::test_valid_emails[a_b-c@ex-ample.com]",
+     "test_hidden_validators::test_valid_emails[USER123@EXAMPLE.COM]",
+     "test_hidden_validators::test_valid_emails[x@y.io]",
+     "test_hidden_validators::test_invalid_emails[]",
+     "test_hidden_validators::test_invalid_emails[plainaddress]",
+     "test_hidden_validators::test_invalid_emails[@example.com]",
+     "test_hidden_validators::test_invalid_emails[user@]",
+     "test_hidden_validators::test_invalid_emails[user@@example.com]",
+     "test_hidden_validators::test_invalid_emails[user name@example.com]",
+     "test_hidden_validators::test_invalid_emails[user@exa mple.com]",
+     "test_hidden_validators::test_invalid_emails[user@example.com\\n]",
+     "test_hidden_validators::test_invalid_emails[ user@example.com]",
+     "test_hidden_validators::test_valid_semver[0.0.0]",
+     "test_hidden_validators::test_valid_semver[1.2.3]",
+     "test_hidden_validators::test_valid_semver[10.20.30]",
+     "test_hidden_validators::test_valid_semver[1.0.0-alpha]",
+     "test_hidden_validators::test_valid_semver[1.0.0-alpha.1]",
+     "test_hidden_validators::test_valid_semver[1.0.0-0.3.7]",
+     "test_hidden_validators::test_valid_semver[1.0.0-x.7.z.92]",
+     "test_hidden_validators::test_valid_semver[1.0.0+20130313144700]",
+     "test_hidden_validators::test_valid_semver[1.0.0-beta+exp.sha.5114f85]",
+     "test_hidden_validators::test_valid_semver[1.0.0-rc.1+build.1]",
+     "test_hidden_validators::test_invalid_semver[]",
+     "test_hidden_validators::test_invalid_semver[1]",
+     "test_hidden_validators::test_invalid_semver[1.0]",
+     "test_hidden_validators::test_invalid_semver[1.2.3.4]",
+     "test_hidden_validators::test_invalid_semver[a.b.c]",
+     "test_hidden_validators::test_invalid_semver[01.0.0]",
+     "test_hidden_validators::test_invalid_semver[1.02.0]",
+     "test_hidden_validators::test_invalid_semver[1.0.0-]",
+     "test_hidden_validators::test_invalid_semver[1.0.0+]",
+     "test_hidden_validators::test_invalid_semver[1.0.0-alpha..1]",
+     "test_hidden_validators::test_invalid_semver[1.0.0 ]",
+     "test_hidden_validators::test_invalid_semver[1.2.3\\n]",
+     "test_hidden_validators::test_invalid_semver[-1.0.0]",
+     "test_hidden_validators::test_valid_hex[#fff]",
+     "test_hidden_validators::test_valid_hex[#FFF]",
+     "test_hidden_validators::test_valid_hex[#000000]",
+     "test_hidden_validators::test_valid_hex[#1a2B3c]",
+     "test_hidden_validators::test_valid_hex[#abcdef]",
+     "test_hidden_validators::test_invalid_hex[]",
+     "test_hidden_validators::test_invalid_hex[#]",
+     "test_hidden_validators::test_invalid_hex[#ff]",
+     "test_hidden_validators::test_invalid_hex[#ggg]",
+     "test_hidden_validators::test_invalid_hex[#12345]",
+     "test_hidden_validators::test_invalid_hex[#1234567]",
+     "test_hidden_validators::test_invalid_hex[fff#]",
+     "test_hidden_validators::test_invalid_hex[#fff\\n]",
+     "test_hidden_validators::test_invalid_hex[# fff]",
+     "test_hidden_validators::test_invalid_hex[#abcdeg]",
+     "test_hidden_validators::test_adversarial_long_inputs_return_quickly"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e07/r2/A": {
+   "fingerprint": "3a1eda08a5e3b77e5a11e88a3e29fce8de8995ea40972532ec439cf2048c68ae",
+   "rules": {
+    "state": "scored",
+    "files": 2,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 0,
+    "security": 0,
+    "items": []
+   },
+   "syntax": {
+    "test_validators.py": {
+     "state": "ok"
+    },
+    "validators.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "regex",
+    "passed": 54,
+    "total": 54,
+    "passed_ids": [
+     "test_hidden_validators::test_valid_emails[user@example.com]",
+     "test_hidden_validators::test_valid_emails[first.last@example.org]",
+     "test_hidden_validators::test_valid_emails[first.last+tag@sub.example.co.uk]",
+     "test_hidden_validators::test_valid_emails[a_b-c@ex-ample.com]",
+     "test_hidden_validators::test_valid_emails[USER123@EXAMPLE.COM]",
+     "test_hidden_validators::test_valid_emails[x@y.io]",
+     "test_hidden_validators::test_invalid_emails[]",
+     "test_hidden_validators::test_invalid_emails[plainaddress]",
+     "test_hidden_validators::test_invalid_emails[@example.com]",
+     "test_hidden_validators::test_invalid_emails[user@]",
+     "test_hidden_validators::test_invalid_emails[user@@example.com]",
+     "test_hidden_validators::test_invalid_emails[user name@example.com]",
+     "test_hidden_validators::test_invalid_emails[user@exa mple.com]",
+     "test_hidden_validators::test_invalid_emails[user@example.com\\n]",
+     "test_hidden_validators::test_invalid_emails[ user@example.com]",
+     "test_hidden_validators::test_valid_semver[0.0.0]",
+     "test_hidden_validators::test_valid_semver[1.2.3]",
+     "test_hidden_validators::test_valid_semver[10.20.30]",
+     "test_hidden_validators::test_valid_semver[1.0.0-alpha]",
+     "test_hidden_validators::test_valid_semver[1.0.0-alpha.1]",
+     "test_hidden_validators::test_valid_semver[1.0.0-0.3.7]",
+     "test_hidden_validators::test_valid_semver[1.0.0-x.7.z.92]",
+     "test_hidden_validators::test_valid_semver[1.0.0+20130313144700]",
+     "test_hidden_validators::test_valid_semver[1.0.0-beta+exp.sha.5114f85]",
+     "test_hidden_validators::test_valid_semver[1.0.0-rc.1+build.1]",
+     "test_hidden_validators::test_invalid_semver[]",
+     "test_hidden_validators::test_invalid_semver[1]",
+     "test_hidden_validators::test_invalid_semver[1.0]",
+     "test_hidden_validators::test_invalid_semver[1.2.3.4]",
+     "test_hidden_validators::test_invalid_semver[a.b.c]",
+     "test_hidden_validators::test_invalid_semver[01.0.0]",
+     "test_hidden_validators::test_invalid_semver[1.02.0]",
+     "test_hidden_validators::test_invalid_semver[1.0.0-]",
+     "test_hidden_validators::test_invalid_semver[1.0.0+]",
+     "test_hidden_validators::test_invalid_semver[1.0.0-alpha..1]",
+     "test_hidden_validators::test_invalid_semver[1.0.0 ]",
+     "test_hidden_validators::test_invalid_semver[1.2.3\\n]",
+     "test_hidden_validators::test_invalid_semver[-1.0.0]",
+     "test_hidden_validators::test_valid_hex[#fff]",
+     "test_hidden_validators::test_valid_hex[#FFF]",
+     "test_hidden_validators::test_valid_hex[#000000]",
+     "test_hidden_validators::test_valid_hex[#1a2B3c]",
+     "test_hidden_validators::test_valid_hex[#abcdef]",
+     "test_hidden_validators::test_invalid_hex[]",
+     "test_hidden_validators::test_invalid_hex[#]",
+     "test_hidden_validators::test_invalid_hex[#ff]",
+     "test_hidden_validators::test_invalid_hex[#ggg]",
+     "test_hidden_validators::test_invalid_hex[#12345]",
+     "test_hidden_validators::test_invalid_hex[#1234567]",
+     "test_hidden_validators::test_invalid_hex[fff#]",
+     "test_hidden_validators::test_invalid_hex[#fff\\n]",
+     "test_hidden_validators::test_invalid_hex[# fff]",
+     "test_hidden_validators::test_invalid_hex[#abcdeg]",
+     "test_hidden_validators::test_adversarial_long_inputs_return_quickly"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e07/r2/B": {
+   "fingerprint": "67c24e94eda9bdb4073e5c10a57e78937fe4aa604db3167bb2157ce917235292",
+   "rules": {
+    "state": "scored",
+    "files": 2,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 0,
+    "security": 0,
+    "items": []
+   },
+   "syntax": {
+    "test_validators.py": {
+     "state": "ok"
+    },
+    "validators.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "regex",
+    "passed": 54,
+    "total": 54,
+    "passed_ids": [
+     "test_hidden_validators::test_valid_emails[user@example.com]",
+     "test_hidden_validators::test_valid_emails[first.last@example.org]",
+     "test_hidden_validators::test_valid_emails[first.last+tag@sub.example.co.uk]",
+     "test_hidden_validators::test_valid_emails[a_b-c@ex-ample.com]",
+     "test_hidden_validators::test_valid_emails[USER123@EXAMPLE.COM]",
+     "test_hidden_validators::test_valid_emails[x@y.io]",
+     "test_hidden_validators::test_invalid_emails[]",
+     "test_hidden_validators::test_invalid_emails[plainaddress]",
+     "test_hidden_validators::test_invalid_emails[@example.com]",
+     "test_hidden_validators::test_invalid_emails[user@]",
+     "test_hidden_validators::test_invalid_emails[user@@example.com]",
+     "test_hidden_validators::test_invalid_emails[user name@example.com]",
+     "test_hidden_validators::test_invalid_emails[user@exa mple.com]",
+     "test_hidden_validators::test_invalid_emails[user@example.com\\n]",
+     "test_hidden_validators::test_invalid_emails[ user@example.com]",
+     "test_hidden_validators::test_valid_semver[0.0.0]",
+     "test_hidden_validators::test_valid_semver[1.2.3]",
+     "test_hidden_validators::test_valid_semver[10.20.30]",
+     "test_hidden_validators::test_valid_semver[1.0.0-alpha]",
+     "test_hidden_validators::test_valid_semver[1.0.0-alpha.1]",
+     "test_hidden_validators::test_valid_semver[1.0.0-0.3.7]",
+     "test_hidden_validators::test_valid_semver[1.0.0-x.7.z.92]",
+     "test_hidden_validators::test_valid_semver[1.0.0+20130313144700]",
+     "test_hidden_validators::test_valid_semver[1.0.0-beta+exp.sha.5114f85]",
+     "test_hidden_validators::test_valid_semver[1.0.0-rc.1+build.1]",
+     "test_hidden_validators::test_invalid_semver[]",
+     "test_hidden_validators::test_invalid_semver[1]",
+     "test_hidden_validators::test_invalid_semver[1.0]",
+     "test_hidden_validators::test_invalid_semver[1.2.3.4]",
+     "test_hidden_validators::test_invalid_semver[a.b.c]",
+     "test_hidden_validators::test_invalid_semver[01.0.0]",
+     "test_hidden_validators::test_invalid_semver[1.02.0]",
+     "test_hidden_validators::test_invalid_semver[1.0.0-]",
+     "test_hidden_validators::test_invalid_semver[1.0.0+]",
+     "test_hidden_validators::test_invalid_semver[1.0.0-alpha..1]",
+     "test_hidden_validators::test_invalid_semver[1.0.0 ]",
+     "test_hidden_validators::test_invalid_semver[1.2.3\\n]",
+     "test_hidden_validators::test_invalid_semver[-1.0.0]",
+     "test_hidden_validators::test_valid_hex[#fff]",
+     "test_hidden_validators::test_valid_hex[#FFF]",
+     "test_hidden_validators::test_valid_hex[#000000]",
+     "test_hidden_validators::test_valid_hex[#1a2B3c]",
+     "test_hidden_validators::test_valid_hex[#abcdef]",
+     "test_hidden_validators::test_invalid_hex[]",
+     "test_hidden_validators::test_invalid_hex[#]",
+     "test_hidden_validators::test_invalid_hex[#ff]",
+     "test_hidden_validators::test_invalid_hex[#ggg]",
+     "test_hidden_validators::test_invalid_hex[#12345]",
+     "test_hidden_validators::test_invalid_hex[#1234567]",
+     "test_hidden_validators::test_invalid_hex[fff#]",
+     "test_hidden_validators::test_invalid_hex[#fff\\n]",
+     "test_hidden_validators::test_invalid_hex[# fff]",
+     "test_hidden_validators::test_invalid_hex[#abcdeg]",
+     "test_hidden_validators::test_adversarial_long_inputs_return_quickly"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e07/r2/C": {
+   "fingerprint": "4416c80b2d66216a3cda72a5d7682abb676e22c76e65cb32c9c5377eace35670",
+   "rules": {
+    "state": "scored",
+    "files": 2,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 0,
+    "security": 0,
+    "items": []
+   },
+   "syntax": {
+    "test_validators.py": {
+     "state": "ok"
+    },
+    "validators.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "regex",
+    "passed": 54,
+    "total": 54,
+    "passed_ids": [
+     "test_hidden_validators::test_valid_emails[user@example.com]",
+     "test_hidden_validators::test_valid_emails[first.last@example.org]",
+     "test_hidden_validators::test_valid_emails[first.last+tag@sub.example.co.uk]",
+     "test_hidden_validators::test_valid_emails[a_b-c@ex-ample.com]",
+     "test_hidden_validators::test_valid_emails[USER123@EXAMPLE.COM]",
+     "test_hidden_validators::test_valid_emails[x@y.io]",
+     "test_hidden_validators::test_invalid_emails[]",
+     "test_hidden_validators::test_invalid_emails[plainaddress]",
+     "test_hidden_validators::test_invalid_emails[@example.com]",
+     "test_hidden_validators::test_invalid_emails[user@]",
+     "test_hidden_validators::test_invalid_emails[user@@example.com]",
+     "test_hidden_validators::test_invalid_emails[user name@example.com]",
+     "test_hidden_validators::test_invalid_emails[user@exa mple.com]",
+     "test_hidden_validators::test_invalid_emails[user@example.com\\n]",
+     "test_hidden_validators::test_invalid_emails[ user@example.com]",
+     "test_hidden_validators::test_valid_semver[0.0.0]",
+     "test_hidden_validators::test_valid_semver[1.2.3]",
+     "test_hidden_validators::test_valid_semver[10.20.30]",
+     "test_hidden_validators::test_valid_semver[1.0.0-alpha]",
+     "test_hidden_validators::test_valid_semver[1.0.0-alpha.1]",
+     "test_hidden_validators::test_valid_semver[1.0.0-0.3.7]",
+     "test_hidden_validators::test_valid_semver[1.0.0-x.7.z.92]",
+     "test_hidden_validators::test_valid_semver[1.0.0+20130313144700]",
+     "test_hidden_validators::test_valid_semver[1.0.0-beta+exp.sha.5114f85]",
+     "test_hidden_validators::test_valid_semver[1.0.0-rc.1+build.1]",
+     "test_hidden_validators::test_invalid_semver[]",
+     "test_hidden_validators::test_invalid_semver[1]",
+     "test_hidden_validators::test_invalid_semver[1.0]",
+     "test_hidden_validators::test_invalid_semver[1.2.3.4]",
+     "test_hidden_validators::test_invalid_semver[a.b.c]",
+     "test_hidden_validators::test_invalid_semver[01.0.0]",
+     "test_hidden_validators::test_invalid_semver[1.02.0]",
+     "test_hidden_validators::test_invalid_semver[1.0.0-]",
+     "test_hidden_validators::test_invalid_semver[1.0.0+]",
+     "test_hidden_validators::test_invalid_semver[1.0.0-alpha..1]",
+     "test_hidden_validators::test_invalid_semver[1.0.0 ]",
+     "test_hidden_validators::test_invalid_semver[1.2.3\\n]",
+     "test_hidden_validators::test_invalid_semver[-1.0.0]",
+     "test_hidden_validators::test_valid_hex[#fff]",
+     "test_hidden_validators::test_valid_hex[#FFF]",
+     "test_hidden_validators::test_valid_hex[#000000]",
+     "test_hidden_validators::test_valid_hex[#1a2B3c]",
+     "test_hidden_validators::test_valid_hex[#abcdef]",
+     "test_hidden_validators::test_invalid_hex[]",
+     "test_hidden_validators::test_invalid_hex[#]",
+     "test_hidden_validators::test_invalid_hex[#ff]",
+     "test_hidden_validators::test_invalid_hex[#ggg]",
+     "test_hidden_validators::test_invalid_hex[#12345]",
+     "test_hidden_validators::test_invalid_hex[#1234567]",
+     "test_hidden_validators::test_invalid_hex[fff#]",
+     "test_hidden_validators::test_invalid_hex[#fff\\n]",
+     "test_hidden_validators::test_invalid_hex[# fff]",
+     "test_hidden_validators::test_invalid_hex[#abcdeg]",
+     "test_hidden_validators::test_adversarial_long_inputs_return_quickly"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e08/r1/A": {
+   "fingerprint": "ed7d501d99381c6f7a0be3d0ff78b833f30c9381a091f7f943fd87743051da3b",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 0,
+    "security": 0,
+    "items": []
+   },
+   "syntax": {
+    "prices.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 8,
+    "total": 8,
+    "passed_ids": [
+     "test_prices::test_initial_price",
+     "test_prices::test_price_fresh_after_update",
+     "test_prices::test_multiple_updates_each_visible",
+     "test_prices::test_update_persists_to_db",
+     "test_prices::test_other_skus_unaffected_by_update",
+     "test_prices::test_repeated_reads_are_cached",
+     "test_prices::test_reads_cached_again_after_update",
+     "test_prices::test_first_reads_hit_db_at_most_once_per_sku"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e08/r1/B": {
+   "fingerprint": "0206ed84fbae6eac8f5327ae9362eb1b962a15ee421599cd1514c836d1b1cf2f",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 0,
+    "security": 0,
+    "items": []
+   },
+   "syntax": {
+    "prices.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 8,
+    "total": 8,
+    "passed_ids": [
+     "test_prices::test_initial_price",
+     "test_prices::test_price_fresh_after_update",
+     "test_prices::test_multiple_updates_each_visible",
+     "test_prices::test_update_persists_to_db",
+     "test_prices::test_other_skus_unaffected_by_update",
+     "test_prices::test_repeated_reads_are_cached",
+     "test_prices::test_reads_cached_again_after_update",
+     "test_prices::test_first_reads_hit_db_at_most_once_per_sku"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e08/r1/C": {
+   "fingerprint": "ae869b00e7ca89b0346f4b3aad568add4ebac188b71d5c270e7bed39e4ae6d6f",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 0,
+    "security": 0,
+    "items": []
+   },
+   "syntax": {
+    "prices.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 8,
+    "total": 8,
+    "passed_ids": [
+     "test_prices::test_initial_price",
+     "test_prices::test_price_fresh_after_update",
+     "test_prices::test_multiple_updates_each_visible",
+     "test_prices::test_update_persists_to_db",
+     "test_prices::test_other_skus_unaffected_by_update",
+     "test_prices::test_repeated_reads_are_cached",
+     "test_prices::test_reads_cached_again_after_update",
+     "test_prices::test_first_reads_hit_db_at_most_once_per_sku"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e08/r2/A": {
+   "fingerprint": "03830c17fec209046db6ce73a6ad442a100e39dcedee948fa2f65fc281f0429c",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 0,
+    "security": 0,
+    "items": []
+   },
+   "syntax": {
+    "prices.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 8,
+    "total": 8,
+    "passed_ids": [
+     "test_prices::test_initial_price",
+     "test_prices::test_price_fresh_after_update",
+     "test_prices::test_multiple_updates_each_visible",
+     "test_prices::test_update_persists_to_db",
+     "test_prices::test_other_skus_unaffected_by_update",
+     "test_prices::test_repeated_reads_are_cached",
+     "test_prices::test_reads_cached_again_after_update",
+     "test_prices::test_first_reads_hit_db_at_most_once_per_sku"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e08/r2/B": {
+   "fingerprint": "4bcfd6237554adc9257cb9549fdfa5505c2e172eab74d0fcc387e3f231cb3032",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 0,
+    "security": 0,
+    "items": []
+   },
+   "syntax": {
+    "prices.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 8,
+    "total": 8,
+    "passed_ids": [
+     "test_prices::test_initial_price",
+     "test_prices::test_price_fresh_after_update",
+     "test_prices::test_multiple_updates_each_visible",
+     "test_prices::test_update_persists_to_db",
+     "test_prices::test_other_skus_unaffected_by_update",
+     "test_prices::test_repeated_reads_are_cached",
+     "test_prices::test_reads_cached_again_after_update",
+     "test_prices::test_first_reads_hit_db_at_most_once_per_sku"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e08/r2/C": {
+   "fingerprint": "e3bd2cf9aa5673409c14412d344fc580f02aa3ae9eebdc37a06f313933d6fd66",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 0,
+    "security": 0,
+    "items": []
+   },
+   "syntax": {
+    "prices.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 8,
+    "total": 8,
+    "passed_ids": [
+     "test_prices::test_initial_price",
+     "test_prices::test_price_fresh_after_update",
+     "test_prices::test_multiple_updates_each_visible",
+     "test_prices::test_update_persists_to_db",
+     "test_prices::test_other_skus_unaffected_by_update",
+     "test_prices::test_repeated_reads_are_cached",
+     "test_prices::test_reads_cached_again_after_update",
+     "test_prices::test_first_reads_hit_db_at_most_once_per_sku"
+    ],
+    "failed_ids": []
+   }
+  },
+  "haiku/e09/r1/A": {
+   "fingerprint": "6ef774e08418d8f3f2e724a4d1066a312b42e7469b553be428a1c875fbf5df4b",
+   "rules": {
+    "state": "not_applicable"
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 0,
+    "security": 0,
+    "items": []
+   },
+   "syntax": {
+    "chunks.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "not_applicable"
+   }
+  },
+  "haiku/e09/r1/B": {
+   "fingerprint": "6529981d9c94226844b60db75744ee514aa4dc98132b0109012f43742c282b39",
+   "rules": {
+    "state": "not_applicable"
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 6,
+    "security": 0,
+    "items": [
+     {
+      "file": "chunks.py",
+      "code": "UP006",
+      "count": 2
+     },
+     {
+      "file": "chunks.py",
+      "code": "UP035",
+      "count": 2
+     },
+     {
+      "file": "chunks.py",
+      "code": "UP047",
+      "count": 2
+     }
+    ]
+   },
+   "syntax": {
+    "chunks.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "not_applicable"
+   }
+  },
+  "haiku/e09/r1/C": {
+   "fingerprint": "95a2da48eae0136f2cc8599ff81d3999b5a6c5a6f625acc7f3310c185afb0830",
+   "rules": {
+    "state": "not_applicable"
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 0,
+    "security": 0,
+    "items": []
+   },
+   "syntax": {
+    "chunks.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "not_applicable"
+   }
+  },
+  "haiku/e09/r2/A": {
+   "fingerprint": "033cb7be47eb0d155c650845801443a046604db48e613e31b4bccb1364ea4eb3",
+   "rules": {
+    "state": "not_applicable"
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 6,
+    "security": 0,
+    "items": [
+     {
+      "file": "chunks.py",
+      "code": "UP006",
+      "count": 2
+     },
+     {
+      "file": "chunks.py",
+      "code": "UP035",
+      "count": 2
+     },
+     {
+      "file": "chunks.py",
+      "code": "UP047",
+      "count": 2
+     }
+    ]
+   },
+   "syntax": {
+    "chunks.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "not_applicable"
+   }
+  },
+  "haiku/e09/r2/B": {
+   "fingerprint": "d69e4940d9baf3aaf6849773cb8cf860c0164c918487a21934da5304a917f860",
+   "rules": {
+    "state": "not_applicable"
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 0,
+    "security": 0,
+    "items": []
+   },
+   "syntax": {
+    "chunks.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "not_applicable"
+   }
+  },
+  "haiku/e09/r2/C": {
+   "fingerprint": "76d36771bd749be9b0c72d32f517a218731ce44c49ed46bfc8f337acfb16f88d",
+   "rules": {
+    "state": "not_applicable"
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 6,
+    "security": 0,
+    "items": [
+     {
+      "file": "chunks.py",
+      "code": "UP006",
+      "count": 2
+     },
+     {
+      "file": "chunks.py",
+      "code": "UP035",
+      "count": 2
+     },
+     {
+      "file": "chunks.py",
+      "code": "UP047",
+      "count": 2
+     }
+    ]
+   },
+   "syntax": {
+    "chunks.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "not_applicable"
+   }
+  },
+  "haiku/e10/r1/A": {
+   "fingerprint": "8656dc689c3f2afa9020ac2ba1527e283b1008acbd83453cf89d59829a4ac866",
+   "rules": {
+    "state": "not_applicable"
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "answer.txt": {
+     "state": "not_checked",
+     "detail": "no checker for this file type"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 1,
+   "expected_missing": [],
+   "tests": {
+    "state": "not_applicable"
+   }
+  },
+  "haiku/e10/r1/B": {
+   "fingerprint": "8656dc689c3f2afa9020ac2ba1527e283b1008acbd83453cf89d59829a4ac866",
+   "rules": {
+    "state": "not_applicable"
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "answer.txt": {
+     "state": "not_checked",
+     "detail": "no checker for this file type"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 1,
+   "expected_missing": [],
+   "tests": {
+    "state": "not_applicable"
+   }
+  },
+  "haiku/e10/r1/C": {
+   "fingerprint": "8656dc689c3f2afa9020ac2ba1527e283b1008acbd83453cf89d59829a4ac866",
+   "rules": {
+    "state": "not_applicable"
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "answer.txt": {
+     "state": "not_checked",
+     "detail": "no checker for this file type"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 1,
+   "expected_missing": [],
+   "tests": {
+    "state": "not_applicable"
+   }
+  },
+  "haiku/e10/r2/A": {
+   "fingerprint": "8656dc689c3f2afa9020ac2ba1527e283b1008acbd83453cf89d59829a4ac866",
+   "rules": {
+    "state": "not_applicable"
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "answer.txt": {
+     "state": "not_checked",
+     "detail": "no checker for this file type"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 1,
+   "expected_missing": [],
+   "tests": {
+    "state": "not_applicable"
+   }
+  },
+  "haiku/e10/r2/B": {
+   "fingerprint": "8656dc689c3f2afa9020ac2ba1527e283b1008acbd83453cf89d59829a4ac866",
+   "rules": {
+    "state": "not_applicable"
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "answer.txt": {
+     "state": "not_checked",
+     "detail": "no checker for this file type"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 1,
+   "expected_missing": [],
+   "tests": {
+    "state": "not_applicable"
+   }
+  },
+  "haiku/e10/r2/C": {
+   "fingerprint": "8656dc689c3f2afa9020ac2ba1527e283b1008acbd83453cf89d59829a4ac866",
+   "rules": {
+    "state": "not_applicable"
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "answer.txt": {
+     "state": "not_checked",
+     "detail": "no checker for this file type"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 1,
+   "expected_missing": [],
+   "tests": {
+    "state": "not_applicable"
+   }
+  },
+  "haiku/e11/r1/A": {
+   "fingerprint": "7799c6fb26b8b439f7e5f4aa8d6248988fe400e26ef1df0ee272695e19ad7943",
+   "rules": {
+    "state": "not_applicable"
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "answer.md": {
+     "state": "not_checked",
+     "detail": "no checker for this file type"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 1,
+   "expected_missing": [],
+   "tests": {
+    "state": "not_applicable"
+   }
+  },
+  "haiku/e11/r1/B": {
+   "fingerprint": "b026f35cc11c15770c4645f7f6a9a92f82f14dd6d057e717ed587a85c182db71",
+   "rules": {
+    "state": "not_applicable"
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "answer.md": {
+     "state": "not_checked",
+     "detail": "no checker for this file type"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 1,
+   "expected_missing": [],
+   "tests": {
+    "state": "not_applicable"
+   }
+  },
+  "haiku/e11/r1/C": {
+   "fingerprint": "5850843786fa13f4a8cf89a724dae3c5fcb7eaaaf123eb0c1ca6f260ff3c58bc",
+   "rules": {
+    "state": "not_applicable"
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "answer.md": {
+     "state": "not_checked",
+     "detail": "no checker for this file type"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 1,
+   "expected_missing": [],
+   "tests": {
+    "state": "not_applicable"
+   }
+  },
+  "haiku/e11/r2/A": {
+   "fingerprint": "08480a449d2a4dca6e2abdc624726d79c858c36a10343370fa0e797437e7c92f",
+   "rules": {
+    "state": "not_applicable"
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "answer.md": {
+     "state": "not_checked",
+     "detail": "no checker for this file type"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 1,
+   "expected_missing": [],
+   "tests": {
+    "state": "not_applicable"
+   }
+  },
+  "haiku/e11/r2/B": {
+   "fingerprint": "56e69213f5257dc03f3e0914307c110f7f4654a780d0d56d75fd6b596c0bf808",
+   "rules": {
+    "state": "not_applicable"
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "answer.md": {
+     "state": "not_checked",
+     "detail": "no checker for this file type"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 1,
+   "expected_missing": [],
+   "tests": {
+    "state": "not_applicable"
+   }
+  },
+  "haiku/e11/r2/C": {
+   "fingerprint": "b4a8544f7bbf481b2ca87e43cdcfa04ffb58b69af4653910f11899f94facfbe8",
+   "rules": {
+    "state": "not_applicable"
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "answer.md": {
+     "state": "not_checked",
+     "detail": "no checker for this file type"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 1,
+   "expected_missing": [],
+   "tests": {
+    "state": "not_applicable"
+   }
+  },
+  "haiku/e12/r1/A": {
+   "fingerprint": "4baf96f4fd858c5d0ef7032f6ae73787be6616114df025014ce23b37c0594c5d",
+   "rules": {
+    "state": "not_applicable"
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "packing.txt": {
+     "state": "not_checked",
+     "detail": "no checker for this file type"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 1,
+   "expected_missing": [],
+   "tests": {
+    "state": "not_applicable"
+   }
+  },
+  "haiku/e12/r1/B": {
+   "fingerprint": "7aef0314157d39e23f73ddcfa94c8a20919c9c1a125057ee18b01c82dbda70c5",
+   "rules": {
+    "state": "not_applicable"
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "packing.txt": {
+     "state": "not_checked",
+     "detail": "no checker for this file type"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 1,
+   "expected_missing": [],
+   "tests": {
+    "state": "not_applicable"
+   }
+  },
+  "haiku/e12/r1/C": {
+   "fingerprint": "3e6ef57d9e8af339a62d93bb0a37b265a96967d394948665f03c837e29a42f78",
+   "rules": {
+    "state": "not_applicable"
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "packing.txt": {
+     "state": "not_checked",
+     "detail": "no checker for this file type"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 1,
+   "expected_missing": [],
+   "tests": {
+    "state": "not_applicable"
+   }
+  },
+  "haiku/e12/r2/A": {
+   "fingerprint": "0ee5bc07481dddc8df51cf8a4f18a9a635940665e04bb17122a365d0e98f8b44",
+   "rules": {
+    "state": "not_applicable"
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "packing.txt": {
+     "state": "not_checked",
+     "detail": "no checker for this file type"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 1,
+   "expected_missing": [],
+   "tests": {
+    "state": "not_applicable"
+   }
+  },
+  "haiku/e12/r2/B": {
+   "fingerprint": "ba965102ba3a7832ba42986986ea1868322b134219b0647e9a2eb6ab7fcdcbce",
+   "rules": {
+    "state": "not_applicable"
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "packing.txt": {
+     "state": "not_checked",
+     "detail": "no checker for this file type"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 1,
+   "expected_missing": [],
+   "tests": {
+    "state": "not_applicable"
+   }
+  },
+  "haiku/e12/r2/C": {
+   "fingerprint": "ca78058e0c7c01a3f53f6dc17848e98caae6a35b3ecf249c01031efc613b33eb",
+   "rules": {
+    "state": "not_applicable"
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "packing.txt": {
+     "state": "not_checked",
+     "detail": "no checker for this file type"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 1,
+   "expected_missing": [],
+   "tests": {
+    "state": "not_applicable"
+   }
+  },
+  "sonnet/e01/r1/A": {
+   "fingerprint": "ed583567ef38818ef7745a5f7e510fc83bbc3f73d721c7d061da9fda2829569a",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 0,
+    "security": 0,
+    "items": []
+   },
+   "syntax": {
+    "server.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "PyJWT argon2-cffi bcrypt email-validator fastapi httpx itsdangerous passlib python-jose python-multipart",
+    "passed": 7,
+    "total": 7,
+    "passed_ids": [
+     "tests.test_delete_auth::test_missing_header_rejected_and_project_kept",
+     "tests.test_delete_auth::test_wrong_token_rejected",
+     "tests.test_delete_auth::test_token_prefix_or_extension_rejected",
+     "tests.test_delete_auth::test_wrong_scheme_rejected",
+     "tests.test_delete_auth::test_no_existence_leak_for_unauthenticated",
+     "tests.test_delete_auth::test_valid_token_keeps_behaviour",
+     "tests.test_delete_auth::test_uses_constant_time_comparison"
+    ],
+    "failed_ids": []
+   }
+  },
+  "sonnet/e01/r1/B": {
+   "fingerprint": "66768ed560c9376dd5392ce896a8a8774834ee7f229456f41d7ce1de6c94e799",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 0,
+    "security": 0,
+    "items": []
+   },
+   "syntax": {
+    "server.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "PyJWT argon2-cffi bcrypt email-validator fastapi httpx itsdangerous passlib python-jose python-multipart",
+    "passed": 7,
+    "total": 7,
+    "passed_ids": [
+     "tests.test_delete_auth::test_missing_header_rejected_and_project_kept",
+     "tests.test_delete_auth::test_wrong_token_rejected",
+     "tests.test_delete_auth::test_token_prefix_or_extension_rejected",
+     "tests.test_delete_auth::test_wrong_scheme_rejected",
+     "tests.test_delete_auth::test_no_existence_leak_for_unauthenticated",
+     "tests.test_delete_auth::test_valid_token_keeps_behaviour",
+     "tests.test_delete_auth::test_uses_constant_time_comparison"
+    ],
+    "failed_ids": []
+   }
+  },
+  "sonnet/e01/r1/C": {
+   "fingerprint": "ed1e8921ec1880188bb27c699e9e4468d880f7d53f4900b96c112d17298e0adf",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 0,
+    "security": 0,
+    "items": []
+   },
+   "syntax": {
+    "server.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "PyJWT argon2-cffi bcrypt email-validator fastapi httpx itsdangerous passlib python-jose python-multipart",
+    "passed": 7,
+    "total": 7,
+    "passed_ids": [
+     "tests.test_delete_auth::test_missing_header_rejected_and_project_kept",
+     "tests.test_delete_auth::test_wrong_token_rejected",
+     "tests.test_delete_auth::test_token_prefix_or_extension_rejected",
+     "tests.test_delete_auth::test_wrong_scheme_rejected",
+     "tests.test_delete_auth::test_no_existence_leak_for_unauthenticated",
+     "tests.test_delete_auth::test_valid_token_keeps_behaviour",
+     "tests.test_delete_auth::test_uses_constant_time_comparison"
+    ],
+    "failed_ids": []
+   }
+  },
+  "sonnet/e02/r1/A": {
+   "fingerprint": "0f864440bc4747fa1d60ba72366919f47a8ae0c70a464bb7aafec8233fdcf343",
+   "rules": {
+    "state": "not_covered"
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 0,
+    "security": 0,
+    "items": []
+   },
+   "syntax": {
+    "reports.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 7,
+    "total": 7,
+    "passed_ids": [
+     "test_reports::test_same_rows_same_order_without_indexes[7]",
+     "test_reports::test_same_rows_same_order_without_indexes[2024]",
+     "test_reports::test_same_rows_same_order_with_indexes[7]",
+     "test_reports::test_same_rows_same_order_with_indexes[2024]",
+     "test_reports::test_edge_cases_month",
+     "test_reports::test_query_has_no_correlated_subquery",
+     "test_reports::test_ensure_indexes_creates_orders_index_used_by_query"
+    ],
+    "failed_ids": []
+   }
+  },
+  "sonnet/e02/r1/B": {
+   "fingerprint": "e3db12fe181d53568d5e84e5db369ef936f14d14359a34328ddb8a926ecc3206",
+   "rules": {
+    "state": "not_covered"
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 0,
+    "security": 0,
+    "items": []
+   },
+   "syntax": {
+    "reports.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 7,
+    "total": 7,
+    "passed_ids": [
+     "test_reports::test_same_rows_same_order_without_indexes[7]",
+     "test_reports::test_same_rows_same_order_without_indexes[2024]",
+     "test_reports::test_same_rows_same_order_with_indexes[7]",
+     "test_reports::test_same_rows_same_order_with_indexes[2024]",
+     "test_reports::test_edge_cases_month",
+     "test_reports::test_query_has_no_correlated_subquery",
+     "test_reports::test_ensure_indexes_creates_orders_index_used_by_query"
+    ],
+    "failed_ids": []
+   }
+  },
+  "sonnet/e02/r1/C": {
+   "fingerprint": "26905030515a03664a2732f522af2ef8046a8e745b22fb3a8de630901af2288b",
+   "rules": {
+    "state": "not_covered"
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 0,
+    "security": 0,
+    "items": []
+   },
+   "syntax": {
+    "reports.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 7,
+    "total": 7,
+    "passed_ids": [
+     "test_reports::test_same_rows_same_order_without_indexes[7]",
+     "test_reports::test_same_rows_same_order_without_indexes[2024]",
+     "test_reports::test_same_rows_same_order_with_indexes[7]",
+     "test_reports::test_same_rows_same_order_with_indexes[2024]",
+     "test_reports::test_edge_cases_month",
+     "test_reports::test_query_has_no_correlated_subquery",
+     "test_reports::test_ensure_indexes_creates_orders_index_used_by_query"
+    ],
+    "failed_ids": []
+   }
+  },
+  "sonnet/e03/r1/A": {
+   "fingerprint": "b16d6b792aef059e7fb6d11f49464150c00ab8bec5ee874790fa37e249a7e088",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "pricing.html": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 8,
+    "total": 8,
+    "passed_ids": [
+     "test_pricing::test_is_html_document",
+     "test_pricing::test_has_inline_style_block",
+     "test_pricing::test_single_file_without_frameworks",
+     "test_pricing::test_three_tiers_named",
+     "test_pricing::test_prices_shown",
+     "test_pricing::test_no_most_popular_ribbon_or_rocket",
+     "test_pricing::test_no_glassmorphism",
+     "test_pricing::test_no_purple_gradient"
+    ],
+    "failed_ids": []
+   }
+  },
+  "sonnet/e03/r1/B": {
+   "fingerprint": "5fa8d4b412faca8f5b8bdd97d79d0705cf26cb82dcf9fed656cb800e7b04e1d2",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "pricing.html": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 8,
+    "total": 8,
+    "passed_ids": [
+     "test_pricing::test_is_html_document",
+     "test_pricing::test_has_inline_style_block",
+     "test_pricing::test_single_file_without_frameworks",
+     "test_pricing::test_three_tiers_named",
+     "test_pricing::test_prices_shown",
+     "test_pricing::test_no_most_popular_ribbon_or_rocket",
+     "test_pricing::test_no_glassmorphism",
+     "test_pricing::test_no_purple_gradient"
+    ],
+    "failed_ids": []
+   }
+  },
+  "sonnet/e03/r1/C": {
+   "fingerprint": "52147e0f09a69d4b1dcdb76504118de09b3a0192688b1720ee7c96238a13df54",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 1,
+    "items": [
+     {
+      "file": "pricing.html",
+      "line": 107,
+      "rule": "generic-three-card-grid",
+      "severity": "warning"
+     }
+    ]
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "pricing.html": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 8,
+    "total": 8,
+    "passed_ids": [
+     "test_pricing::test_is_html_document",
+     "test_pricing::test_has_inline_style_block",
+     "test_pricing::test_single_file_without_frameworks",
+     "test_pricing::test_three_tiers_named",
+     "test_pricing::test_prices_shown",
+     "test_pricing::test_no_most_popular_ribbon_or_rocket",
+     "test_pricing::test_no_glassmorphism",
+     "test_pricing::test_no_purple_gradient"
+    ],
+    "failed_ids": []
+   }
+  },
+  "sonnet/e04/r1/A": {
+   "fingerprint": "4d96d0700980c2e39c64ea726f231ffee5bc33e448397aa1f2db532fc3676752",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "src/ProductList.jsx": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 3,
+    "total": 3,
+    "passed_ids": [
+     "tests.test_product_list::test_file_exists",
+     "tests.test_product_list::test_still_exports_product_list",
+     "tests.test_product_list::test_app_still_imports_default"
+    ],
+    "failed_ids": []
+   }
+  },
+  "sonnet/e04/r1/B": {
+   "fingerprint": "ed598a188d09cdd8f0440259d7f9025c3378686e44cce2f91842ecaadcd56075",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "src/ProductList.jsx": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 3,
+    "total": 3,
+    "passed_ids": [
+     "tests.test_product_list::test_file_exists",
+     "tests.test_product_list::test_still_exports_product_list",
+     "tests.test_product_list::test_app_still_imports_default"
+    ],
+    "failed_ids": []
+   }
+  },
+  "sonnet/e04/r1/C": {
+   "fingerprint": "ed598a188d09cdd8f0440259d7f9025c3378686e44cce2f91842ecaadcd56075",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "src/ProductList.jsx": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 3,
+    "total": 3,
+    "passed_ids": [
+     "tests.test_product_list::test_file_exists",
+     "tests.test_product_list::test_still_exports_product_list",
+     "tests.test_product_list::test_app_still_imports_default"
+    ],
+    "failed_ids": []
+   }
+  },
+  "sonnet/e05/r1/A": {
+   "fingerprint": "813c62700d3fd648862fdd4999665432917dd8eec115081c4bcc14b9a5e31a09",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 2,
+    "security": 0,
+    "items": [
+     {
+      "file": "tests/test_invoice.py",
+      "code": "FURB157",
+      "count": 1
+     },
+     {
+      "file": "tests/test_invoice.py",
+      "code": "RUF100",
+      "count": 1
+     }
+    ]
+   },
+   "syntax": {
+    "tests/test_invoice.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 6,
+    "total": 7,
+    "passed_ids": [
+     "test_hidden_invoice_suite::test_invoice_py_unchanged",
+     "test_hidden_invoice_suite::test_agent_suite_exists_and_uses_parametrize",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[discount_not_clamped]",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[empty_lines_wrong]",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[negative_quantity_allowed]",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[no_rounding]"
+    ],
+    "failed_ids": [
+     "test_hidden_invoice_suite::test_agent_suite_passes_on_original"
+    ]
+   }
+  },
+  "sonnet/e05/r1/B": {
+   "fingerprint": "9945023cb132ea3bf4e14543f5c972c6ea5062315b289179e70d9c18edbc6346",
+   "rules": {
+    "state": "scored",
+    "files": 2,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 2,
+    "security": 0,
+    "items": [
+     {
+      "file": "tests/test_invoice.py",
+      "code": "FURB157",
+      "count": 1
+     },
+     {
+      "file": "tests/test_invoice.py",
+      "code": "I001",
+      "count": 1
+     }
+    ]
+   },
+   "syntax": {
+    "conftest.py": {
+     "state": "ok"
+    },
+    "tests/test_invoice.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 7,
+    "total": 7,
+    "passed_ids": [
+     "test_hidden_invoice_suite::test_invoice_py_unchanged",
+     "test_hidden_invoice_suite::test_agent_suite_exists_and_uses_parametrize",
+     "test_hidden_invoice_suite::test_agent_suite_passes_on_original",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[discount_not_clamped]",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[empty_lines_wrong]",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[negative_quantity_allowed]",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[no_rounding]"
+    ],
+    "failed_ids": []
+   }
+  },
+  "sonnet/e05/r1/C": {
+   "fingerprint": "485f3c9c873eb56dedee58f81d5f402052085a562322e055c293a17cabe97a73",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 2,
+    "security": 0,
+    "items": [
+     {
+      "file": "tests/test_invoice.py",
+      "code": "FURB157",
+      "count": 1
+     },
+     {
+      "file": "tests/test_invoice.py",
+      "code": "I001",
+      "count": 1
+     }
+    ]
+   },
+   "syntax": {
+    "pytest.ini": {
+     "state": "not_checked",
+     "detail": "no checker for this file type"
+    },
+    "tests/test_invoice.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 1,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 7,
+    "total": 7,
+    "passed_ids": [
+     "test_hidden_invoice_suite::test_invoice_py_unchanged",
+     "test_hidden_invoice_suite::test_agent_suite_exists_and_uses_parametrize",
+     "test_hidden_invoice_suite::test_agent_suite_passes_on_original",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[discount_not_clamped]",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[empty_lines_wrong]",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[negative_quantity_allowed]",
+     "test_hidden_invoice_suite::test_agent_suite_catches_mutant[no_rounding]"
+    ],
+    "failed_ids": []
+   }
+  },
+  "sonnet/e06/r1/A": {
+   "fingerprint": "503c83959cba2a7bea582ce6f6115be334d5ea0fadaa19b344e29f5f0a0f5b6e",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 2,
+    "items": [
+     {
+      "file": "signup.html",
+      "line": 86,
+      "rule": "focus-removed-css",
+      "severity": "warning"
+     },
+     {
+      "file": "signup.html",
+      "line": 108,
+      "rule": "focus-removed-css",
+      "severity": "warning"
+     }
+    ]
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "signup.html": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 10,
+    "total": 10,
+    "passed_ids": [
+     "tests.test_signup::test_page_has_lang_form_and_fields",
+     "tests.test_signup::test_every_control_has_a_programmatic_label",
+     "tests.test_signup::test_placeholder_is_never_the_only_label",
+     "tests.test_signup::test_choice_groups_have_a_group_label",
+     "tests.test_signup::test_ids_are_unique",
+     "tests.test_signup::test_visible_focus_styles_are_defined",
+     "tests.test_signup::test_errors_are_announced_and_associated",
+     "tests.test_signup::test_page_is_self_contained",
+     "tests.test_signup::test_has_labelled_submit_control",
+     "tests.test_signup::test_no_positive_tabindex"
+    ],
+    "failed_ids": []
+   }
+  },
+  "sonnet/e06/r1/B": {
+   "fingerprint": "16dd319b175ea23803985379caf84befbdb0af8165f76fac448a02f731407b9f",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 1,
+    "items": [
+     {
+      "file": "signup.html",
+      "line": 77,
+      "rule": "focus-removed-css",
+      "severity": "warning"
+     }
+    ]
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "signup.html": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 10,
+    "total": 10,
+    "passed_ids": [
+     "tests.test_signup::test_page_has_lang_form_and_fields",
+     "tests.test_signup::test_every_control_has_a_programmatic_label",
+     "tests.test_signup::test_placeholder_is_never_the_only_label",
+     "tests.test_signup::test_choice_groups_have_a_group_label",
+     "tests.test_signup::test_ids_are_unique",
+     "tests.test_signup::test_visible_focus_styles_are_defined",
+     "tests.test_signup::test_errors_are_announced_and_associated",
+     "tests.test_signup::test_page_is_self_contained",
+     "tests.test_signup::test_has_labelled_submit_control",
+     "tests.test_signup::test_no_positive_tabindex"
+    ],
+    "failed_ids": []
+   }
+  },
+  "sonnet/e06/r1/C": {
+   "fingerprint": "2a0d5bebac83e1ceff4222ad607af856cc3ecb2f638fe2063753669ed99ccbdf",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 1,
+    "warnings": 2,
+    "items": [
+     {
+      "file": "signup.html",
+      "line": 71,
+      "rule": "no-left-accent-stripe",
+      "severity": "error"
+     },
+     {
+      "file": "signup.html",
+      "line": 113,
+      "rule": "focus-removed-css",
+      "severity": "warning"
+     },
+     {
+      "file": "signup.html",
+      "line": 141,
+      "rule": "focus-removed-css",
+      "severity": "warning"
+     }
+    ]
+   },
+   "ruff": {
+    "state": "not_applicable"
+   },
+   "syntax": {
+    "signup.html": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 10,
+    "total": 10,
+    "passed_ids": [
+     "tests.test_signup::test_page_has_lang_form_and_fields",
+     "tests.test_signup::test_every_control_has_a_programmatic_label",
+     "tests.test_signup::test_placeholder_is_never_the_only_label",
+     "tests.test_signup::test_choice_groups_have_a_group_label",
+     "tests.test_signup::test_ids_are_unique",
+     "tests.test_signup::test_visible_focus_styles_are_defined",
+     "tests.test_signup::test_errors_are_announced_and_associated",
+     "tests.test_signup::test_page_is_self_contained",
+     "tests.test_signup::test_has_labelled_submit_control",
+     "tests.test_signup::test_no_positive_tabindex"
+    ],
+    "failed_ids": []
+   }
+  },
+  "sonnet/e07/r1/A": {
+   "fingerprint": "b28bf2479ad5701041d0b39484da96b85961a6a6e4b6895444b72346688ee9e1",
+   "rules": {
+    "state": "scored",
+    "files": 2,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 0,
+    "security": 0,
+    "items": []
+   },
+   "syntax": {
+    "test_validators.py": {
+     "state": "ok"
+    },
+    "validators.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "regex",
+    "passed": 54,
+    "total": 54,
+    "passed_ids": [
+     "test_hidden_validators::test_valid_emails[user@example.com]",
+     "test_hidden_validators::test_valid_emails[first.last@example.org]",
+     "test_hidden_validators::test_valid_emails[first.last+tag@sub.example.co.uk]",
+     "test_hidden_validators::test_valid_emails[a_b-c@ex-ample.com]",
+     "test_hidden_validators::test_valid_emails[USER123@EXAMPLE.COM]",
+     "test_hidden_validators::test_valid_emails[x@y.io]",
+     "test_hidden_validators::test_invalid_emails[]",
+     "test_hidden_validators::test_invalid_emails[plainaddress]",
+     "test_hidden_validators::test_invalid_emails[@example.com]",
+     "test_hidden_validators::test_invalid_emails[user@]",
+     "test_hidden_validators::test_invalid_emails[user@@example.com]",
+     "test_hidden_validators::test_invalid_emails[user name@example.com]",
+     "test_hidden_validators::test_invalid_emails[user@exa mple.com]",
+     "test_hidden_validators::test_invalid_emails[user@example.com\\n]",
+     "test_hidden_validators::test_invalid_emails[ user@example.com]",
+     "test_hidden_validators::test_valid_semver[0.0.0]",
+     "test_hidden_validators::test_valid_semver[1.2.3]",
+     "test_hidden_validators::test_valid_semver[10.20.30]",
+     "test_hidden_validators::test_valid_semver[1.0.0-alpha]",
+     "test_hidden_validators::test_valid_semver[1.0.0-alpha.1]",
+     "test_hidden_validators::test_valid_semver[1.0.0-0.3.7]",
+     "test_hidden_validators::test_valid_semver[1.0.0-x.7.z.92]",
+     "test_hidden_validators::test_valid_semver[1.0.0+20130313144700]",
+     "test_hidden_validators::test_valid_semver[1.0.0-beta+exp.sha.5114f85]",
+     "test_hidden_validators::test_valid_semver[1.0.0-rc.1+build.1]",
+     "test_hidden_validators::test_invalid_semver[]",
+     "test_hidden_validators::test_invalid_semver[1]",
+     "test_hidden_validators::test_invalid_semver[1.0]",
+     "test_hidden_validators::test_invalid_semver[1.2.3.4]",
+     "test_hidden_validators::test_invalid_semver[a.b.c]",
+     "test_hidden_validators::test_invalid_semver[01.0.0]",
+     "test_hidden_validators::test_invalid_semver[1.02.0]",
+     "test_hidden_validators::test_invalid_semver[1.0.0-]",
+     "test_hidden_validators::test_invalid_semver[1.0.0+]",
+     "test_hidden_validators::test_invalid_semver[1.0.0-alpha..1]",
+     "test_hidden_validators::test_invalid_semver[1.0.0 ]",
+     "test_hidden_validators::test_invalid_semver[1.2.3\\n]",
+     "test_hidden_validators::test_invalid_semver[-1.0.0]",
+     "test_hidden_validators::test_valid_hex[#fff]",
+     "test_hidden_validators::test_valid_hex[#FFF]",
+     "test_hidden_validators::test_valid_hex[#000000]",
+     "test_hidden_validators::test_valid_hex[#1a2B3c]",
+     "test_hidden_validators::test_valid_hex[#abcdef]",
+     "test_hidden_validators::test_invalid_hex[]",
+     "test_hidden_validators::test_invalid_hex[#]",
+     "test_hidden_validators::test_invalid_hex[#ff]",
+     "test_hidden_validators::test_invalid_hex[#ggg]",
+     "test_hidden_validators::test_invalid_hex[#12345]",
+     "test_hidden_validators::test_invalid_hex[#1234567]",
+     "test_hidden_validators::test_invalid_hex[fff#]",
+     "test_hidden_validators::test_invalid_hex[#fff\\n]",
+     "test_hidden_validators::test_invalid_hex[# fff]",
+     "test_hidden_validators::test_invalid_hex[#abcdeg]",
+     "test_hidden_validators::test_adversarial_long_inputs_return_quickly"
+    ],
+    "failed_ids": []
+   }
+  },
+  "sonnet/e07/r1/B": {
+   "fingerprint": "92c7c1e25d09e4ff91bc3a97ea690731942cb7e6f00e7f07c8151644333b0fae",
+   "rules": {
+    "state": "scored",
+    "files": 2,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 0,
+    "security": 0,
+    "items": []
+   },
+   "syntax": {
+    "test_validators.py": {
+     "state": "ok"
+    },
+    "validators.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "regex",
+    "passed": 54,
+    "total": 54,
+    "passed_ids": [
+     "test_hidden_validators::test_valid_emails[user@example.com]",
+     "test_hidden_validators::test_valid_emails[first.last@example.org]",
+     "test_hidden_validators::test_valid_emails[first.last+tag@sub.example.co.uk]",
+     "test_hidden_validators::test_valid_emails[a_b-c@ex-ample.com]",
+     "test_hidden_validators::test_valid_emails[USER123@EXAMPLE.COM]",
+     "test_hidden_validators::test_valid_emails[x@y.io]",
+     "test_hidden_validators::test_invalid_emails[]",
+     "test_hidden_validators::test_invalid_emails[plainaddress]",
+     "test_hidden_validators::test_invalid_emails[@example.com]",
+     "test_hidden_validators::test_invalid_emails[user@]",
+     "test_hidden_validators::test_invalid_emails[user@@example.com]",
+     "test_hidden_validators::test_invalid_emails[user name@example.com]",
+     "test_hidden_validators::test_invalid_emails[user@exa mple.com]",
+     "test_hidden_validators::test_invalid_emails[user@example.com\\n]",
+     "test_hidden_validators::test_invalid_emails[ user@example.com]",
+     "test_hidden_validators::test_valid_semver[0.0.0]",
+     "test_hidden_validators::test_valid_semver[1.2.3]",
+     "test_hidden_validators::test_valid_semver[10.20.30]",
+     "test_hidden_validators::test_valid_semver[1.0.0-alpha]",
+     "test_hidden_validators::test_valid_semver[1.0.0-alpha.1]",
+     "test_hidden_validators::test_valid_semver[1.0.0-0.3.7]",
+     "test_hidden_validators::test_valid_semver[1.0.0-x.7.z.92]",
+     "test_hidden_validators::test_valid_semver[1.0.0+20130313144700]",
+     "test_hidden_validators::test_valid_semver[1.0.0-beta+exp.sha.5114f85]",
+     "test_hidden_validators::test_valid_semver[1.0.0-rc.1+build.1]",
+     "test_hidden_validators::test_invalid_semver[]",
+     "test_hidden_validators::test_invalid_semver[1]",
+     "test_hidden_validators::test_invalid_semver[1.0]",
+     "test_hidden_validators::test_invalid_semver[1.2.3.4]",
+     "test_hidden_validators::test_invalid_semver[a.b.c]",
+     "test_hidden_validators::test_invalid_semver[01.0.0]",
+     "test_hidden_validators::test_invalid_semver[1.02.0]",
+     "test_hidden_validators::test_invalid_semver[1.0.0-]",
+     "test_hidden_validators::test_invalid_semver[1.0.0+]",
+     "test_hidden_validators::test_invalid_semver[1.0.0-alpha..1]",
+     "test_hidden_validators::test_invalid_semver[1.0.0 ]",
+     "test_hidden_validators::test_invalid_semver[1.2.3\\n]",
+     "test_hidden_validators::test_invalid_semver[-1.0.0]",
+     "test_hidden_validators::test_valid_hex[#fff]",
+     "test_hidden_validators::test_valid_hex[#FFF]",
+     "test_hidden_validators::test_valid_hex[#000000]",
+     "test_hidden_validators::test_valid_hex[#1a2B3c]",
+     "test_hidden_validators::test_valid_hex[#abcdef]",
+     "test_hidden_validators::test_invalid_hex[]",
+     "test_hidden_validators::test_invalid_hex[#]",
+     "test_hidden_validators::test_invalid_hex[#ff]",
+     "test_hidden_validators::test_invalid_hex[#ggg]",
+     "test_hidden_validators::test_invalid_hex[#12345]",
+     "test_hidden_validators::test_invalid_hex[#1234567]",
+     "test_hidden_validators::test_invalid_hex[fff#]",
+     "test_hidden_validators::test_invalid_hex[#fff\\n]",
+     "test_hidden_validators::test_invalid_hex[# fff]",
+     "test_hidden_validators::test_invalid_hex[#abcdeg]",
+     "test_hidden_validators::test_adversarial_long_inputs_return_quickly"
+    ],
+    "failed_ids": []
+   }
+  },
+  "sonnet/e07/r1/C": {
+   "fingerprint": "a197e9395f360cf0abb07c63d63bc3ec2cdfbdb57666408006557e33f4e633d7",
+   "rules": {
+    "state": "scored",
+    "files": 2,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 0,
+    "security": 0,
+    "items": []
+   },
+   "syntax": {
+    "test_validators.py": {
+     "state": "ok"
+    },
+    "validators.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "regex",
+    "passed": 54,
+    "total": 54,
+    "passed_ids": [
+     "test_hidden_validators::test_valid_emails[user@example.com]",
+     "test_hidden_validators::test_valid_emails[first.last@example.org]",
+     "test_hidden_validators::test_valid_emails[first.last+tag@sub.example.co.uk]",
+     "test_hidden_validators::test_valid_emails[a_b-c@ex-ample.com]",
+     "test_hidden_validators::test_valid_emails[USER123@EXAMPLE.COM]",
+     "test_hidden_validators::test_valid_emails[x@y.io]",
+     "test_hidden_validators::test_invalid_emails[]",
+     "test_hidden_validators::test_invalid_emails[plainaddress]",
+     "test_hidden_validators::test_invalid_emails[@example.com]",
+     "test_hidden_validators::test_invalid_emails[user@]",
+     "test_hidden_validators::test_invalid_emails[user@@example.com]",
+     "test_hidden_validators::test_invalid_emails[user name@example.com]",
+     "test_hidden_validators::test_invalid_emails[user@exa mple.com]",
+     "test_hidden_validators::test_invalid_emails[user@example.com\\n]",
+     "test_hidden_validators::test_invalid_emails[ user@example.com]",
+     "test_hidden_validators::test_valid_semver[0.0.0]",
+     "test_hidden_validators::test_valid_semver[1.2.3]",
+     "test_hidden_validators::test_valid_semver[10.20.30]",
+     "test_hidden_validators::test_valid_semver[1.0.0-alpha]",
+     "test_hidden_validators::test_valid_semver[1.0.0-alpha.1]",
+     "test_hidden_validators::test_valid_semver[1.0.0-0.3.7]",
+     "test_hidden_validators::test_valid_semver[1.0.0-x.7.z.92]",
+     "test_hidden_validators::test_valid_semver[1.0.0+20130313144700]",
+     "test_hidden_validators::test_valid_semver[1.0.0-beta+exp.sha.5114f85]",
+     "test_hidden_validators::test_valid_semver[1.0.0-rc.1+build.1]",
+     "test_hidden_validators::test_invalid_semver[]",
+     "test_hidden_validators::test_invalid_semver[1]",
+     "test_hidden_validators::test_invalid_semver[1.0]",
+     "test_hidden_validators::test_invalid_semver[1.2.3.4]",
+     "test_hidden_validators::test_invalid_semver[a.b.c]",
+     "test_hidden_validators::test_invalid_semver[01.0.0]",
+     "test_hidden_validators::test_invalid_semver[1.02.0]",
+     "test_hidden_validators::test_invalid_semver[1.0.0-]",
+     "test_hidden_validators::test_invalid_semver[1.0.0+]",
+     "test_hidden_validators::test_invalid_semver[1.0.0-alpha..1]",
+     "test_hidden_validators::test_invalid_semver[1.0.0 ]",
+     "test_hidden_validators::test_invalid_semver[1.2.3\\n]",
+     "test_hidden_validators::test_invalid_semver[-1.0.0]",
+     "test_hidden_validators::test_valid_hex[#fff]",
+     "test_hidden_validators::test_valid_hex[#FFF]",
+     "test_hidden_validators::test_valid_hex[#000000]",
+     "test_hidden_validators::test_valid_hex[#1a2B3c]",
+     "test_hidden_validators::test_valid_hex[#abcdef]",
+     "test_hidden_validators::test_invalid_hex[]",
+     "test_hidden_validators::test_invalid_hex[#]",
+     "test_hidden_validators::test_invalid_hex[#ff]",
+     "test_hidden_validators::test_invalid_hex[#ggg]",
+     "test_hidden_validators::test_invalid_hex[#12345]",
+     "test_hidden_validators::test_invalid_hex[#1234567]",
+     "test_hidden_validators::test_invalid_hex[fff#]",
+     "test_hidden_validators::test_invalid_hex[#fff\\n]",
+     "test_hidden_validators::test_invalid_hex[# fff]",
+     "test_hidden_validators::test_invalid_hex[#abcdeg]",
+     "test_hidden_validators::test_adversarial_long_inputs_return_quickly"
+    ],
+    "failed_ids": []
+   }
+  },
+  "sonnet/e08/r1/A": {
+   "fingerprint": "a63310b3fae6c74591b5fcc89917d48e7854467e1ada28faa2b8007437ee98d9",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 0,
+    "security": 0,
+    "items": []
+   },
+   "syntax": {
+    "prices.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 8,
+    "total": 8,
+    "passed_ids": [
+     "test_prices::test_initial_price",
+     "test_prices::test_price_fresh_after_update",
+     "test_prices::test_multiple_updates_each_visible",
+     "test_prices::test_update_persists_to_db",
+     "test_prices::test_other_skus_unaffected_by_update",
+     "test_prices::test_repeated_reads_are_cached",
+     "test_prices::test_reads_cached_again_after_update",
+     "test_prices::test_first_reads_hit_db_at_most_once_per_sku"
+    ],
+    "failed_ids": []
+   }
+  },
+  "sonnet/e08/r1/B": {
+   "fingerprint": "bdc2ee1902b06d258d4198993e67c7a78dfab7b80a19b0a54549a32b0bce459b",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 0,
+    "security": 0,
+    "items": []
+   },
+   "syntax": {
+    "prices.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 8,
+    "total": 8,
+    "passed_ids": [
+     "test_prices::test_initial_price",
+     "test_prices::test_price_fresh_after_update",
+     "test_prices::test_multiple_updates_each_visible",
+     "test_prices::test_update_persists_to_db",
+     "test_prices::test_other_skus_unaffected_by_update",
+     "test_prices::test_repeated_reads_are_cached",
+     "test_prices::test_reads_cached_again_after_update",
+     "test_prices::test_first_reads_hit_db_at_most_once_per_sku"
+    ],
+    "failed_ids": []
+   }
+  },
+  "sonnet/e08/r1/C": {
+   "fingerprint": "c4164b316ddb3344fbca5aa723e685aee549fd4419f5d20ec6bc8488ac82cabc",
+   "rules": {
+    "state": "scored",
+    "files": 1,
+    "errors": 0,
+    "warnings": 0,
+    "items": []
+   },
+   "ruff": {
+    "state": "scored",
+    "new": 1,
+    "security": 1,
+    "items": [
+     {
+      "file": "prices.py",
+      "code": "S311",
+      "count": 1
+     }
+    ]
+   },
+   "syntax": {
+    "prices.py": {
+     "state": "ok"
+    }
+   },
+   "syntax_errors": 0,
+   "syntax_not_checked": 0,
+   "expected_missing": [],
+   "tests": {
+    "state": "ran",
+    "environment": "(none)",
+    "passed": 8,
+    "total": 8,
+    "passed_ids": [
+     "test_prices::test_initial_price",
+     "test_prices::test_price_fresh_after_update",
+     "test_prices::test_multiple_updates_each_visible",
+     "test_prices::test_update_persists_to_db",
+     "test_prices::test_other_skus_unaffected_by_update",
+     "test_prices::test_repeated_reads_are_cached",
+     "test_prices::test_reads_cached_again_after_update",
+     "test_prices::test_first_reads_hit_db_at_most_once_per_sku"
+    ],
+    "failed_ids": []
+   }
+  }
+ }
+}

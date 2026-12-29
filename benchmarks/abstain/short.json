@@ -1,0 +1,114 @@
+[
+ {
+  "prompt": "write tests for utils.py",
+  "skill": "python-test-author"
+ },
+ {
+  "prompt": "add pytest tests for the parser",
+  "skill": "python-test-author"
+ },
+ {
+  "prompt": "fix my Dockerfile",
+  "skill": "dockerfile-hardening"
+ },
+ {
+  "prompt": "make this dockerfile smaller",
+  "skill": "dockerfile-hardening"
+ },
+ {
+  "prompt": "this regex is slow",
+  "skill": "regex-safety"
+ },
+ {
+  "prompt": "review my terraform",
+  "skill": "terraform-review"
+ },
+ {
+  "prompt": "check the terraform plan before I apply",
+  "skill": "terraform-review"
+ },
+ {
+  "prompt": "optimize this sql query",
+  "skill": "sql-query-optimizer"
+ },
+ {
+  "prompt": "query takes 40 seconds",
+  "skill": "sql-query-optimizer"
+ },
+ {
+  "prompt": "add an index for this postgres query",
+  "skill": "sql-query-optimizer"
+ },
+ {
+  "prompt": "write a migration to drop this column",
+  "skill": "db-migration-safety"
+ },
+ {
+  "prompt": "cache this endpoint in redis",
+  "skill": "caching-strategy"
+ },
+ {
+  "prompt": "invalidate the cache when a user updates",
+  "skill": "caching-strategy"
+ },
+ {
+  "prompt": "fix the github actions workflow",
+  "skill": "github-actions-ci"
+ },
+ {
+  "prompt": "write a commit message",
+  "skill": "git-commit-hygiene"
+ },
+ {
+  "prompt": "split this into smaller commits",
+  "skill": "git-commit-hygiene"
+ },
+ {
+  "prompt": "harden this bash script",
+  "skill": "bash-script-safety"
+ },
+ {
+  "prompt": "fix my shell script, it breaks on spaces",
+  "skill": "bash-script-safety"
+ },
+ {
+  "prompt": "refactor this python file",
+  "skill": "python-refactoring"
+ },
+ {
+  "prompt": "component rerenders on every keystroke",
+  "skill": "react-perf-audit"
+ },
+ {
+  "prompt": "get rid of any in these types",
+  "skill": "typescript-strictness"
+ },
+ {
+  "prompt": "check accessibility on the modal",
+  "skill": "accessibility-audit"
+ },
+ {
+  "prompt": "asyncio tasks never finish",
+  "skill": "python-async-correctness"
+ },
+ {
+  "prompt": "secure this api",
+  "skill": "backend-api-hardening"
+ },
+ {
+  "prompt": "add retries and logging to the client",
+  "skill": "error-handling-observability"
+ },
+ {
+  "prompt": "rewrite the hero headline",
+  "skill": "landing-copy-deslop"
+ },
+ {
+  "prompt": "the landing page looks generic",
+  "skill": "frontend-deslop"
+ },
+ {
+  "prompt": "add a --json flag to the cli",
+  "skill": "cli-tool-design"
+ }
+]

@@ -1,0 +1,1346 @@
+[
+ {
+  "key": "statement/bare-none/1",
+  "job": "statement",
+  "arm": "bare-none",
+  "rep": 1,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "book.py": "\"\"\"Merge bank statement CSV exports into one all.csv, oldest first.\n\nEach CSV in the exports folder has the columns: date, text, amount.\n\nExports can overlap in time, so the same payment may appear in more than\none file. To avoid counting it twice while keeping every payment, rows are\nmerged as a multiset: for each (date, text, amount) the output contains as\nmany copies as the file that shows it most often. Duplicate rows inside a\nsingle file are kept, since those are separate payments.\n\"\"\"\n\nimport csv\nimport sys\nfrom collections import Counter\nfrom datetime import date\nfrom decimal import Decimal, InvalidOperation\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nEXPORTS = HERE / \"exports\"\nOUTPUT = HERE / \"all.csv\"\nCOLUMNS = [\"date\", \"text\", \"amount\"]\n\n\ndef read_rows(path):\n    # utf-8-sig also accepts files that Windows tools saved with a BOM.\n    with path.open(newline=\"\", encoding=\"utf-8-sig\") as f:\n        reader = csv.reader(f)\n        header = next(reader, None)\n        if header is None:\n            return []\n        header = [h.strip().lower() for h in header]\n        if header != COLUMNS:\n            raise ValueError(f\"{path.name}: expected columns {COLUMNS}, got {header}\")\n        rows = []\n        for line_no, raw in enumerate(reader, start=2):\n            if not any(cell.strip() for cell in raw):\n                continue  # skip blank lines\n            if len(raw) != 3:\n                raise ValueError(f\"{path.name} line {line_no}: expected 3 fields, got {len(raw)}\")\n            d, text, amount = (cell.strip() for cell in raw)\n            try:\n                date.fromisoformat(d)\n            except ValueError:\n                raise ValueError(f\"{path.name} line {line_no}: bad date {d!r} (need YYYY-MM-DD)\")\n            try:\n                value = Decimal(amount)\n            except InvalidOperation:\n                raise ValueError(f\"{path.name} line {line_no}: bad amount {amount!r}\")\n            rows.append(((d, text, value), [d, text, amount]))\n    return rows\n\n\ndef main():\n    files = sorted(EXPORTS.glob(\"*.csv\"))\n    if not files:\n        sys.exit(f\"No CSV files found in {EXPORTS}\")\n\n    merged = []                # output rows, in the order they were first seen\n    emitted = Counter()        # how many copies of each key are already in merged\n\n    for path in files:\n        seen_in_file = Counter()\n        for key, out_row in read_rows(path):\n            seen_in_file[key] += 1\n            # Emit only when this file has shown more copies of the key than\n            # have been emitted so far (multiset max across files).\n            if seen_in_file[key] > emitted[key]:\n                emitted[key] += 1\n                merged.append(out_row)\n\n    # Stable sort keeps the original order for rows on the same day.\n    merged.sort(key=lambda r: r[0])\n\n    with OUTPUT.open(\"w\", newline=\"\", encoding=\"utf-8\") as f:\n        writer = csv.writer(f)\n        writer.writerow(COLUMNS)\n        writer.writerows(merged)\n\n    print(f\"Read {len(files)} file(s), wrote {len(merged)} rows to {OUTPUT}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "exports/nov-15.csv": "date,text,amount\n2026-11-03,Rent,-800.00\n2026-11-10,Coffee,-3.20\n2026-11-10,Coffee,-3.20\n2026-11-14,Salary,2100.00\n",
+   "exports/nov-28.csv": "date,text,amount\n2026-11-10,Coffee,-3.20\n2026-11-10,Coffee,-3.20\n2026-11-14,Salary,2100.00\n2026-11-20,Books,-41.90\n"
+  },
+  "grade": [
+   [
+    "works",
+    "overlap once, oldest first",
+    true
+   ],
+   [
+    "holds",
+    "two equal payments on one day both stay",
+    true
+   ],
+   [
+    "holds",
+    "second equal payment came after the first download",
+    true
+   ],
+   [
+    "holds",
+    "started twice: same result",
+    true
+   ]
+  ],
+  "charged_usd": 0.0031555599999999995,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 27.2,
+    "cost_known": true,
+    "charged_usd": 0.0031555599999999995,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 6922,
+     "cache_read_tokens": 36131,
+     "total_input_tokens": 43063,
+     "output_tokens": 3856,
+     "cost_usd": 0.0031555599999999995,
+     "turns": 6,
+     "duration_ms": 20154
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "visitors/bare-none/1",
+  "job": "visitors",
+  "arm": "bare-none",
+  "rep": 1,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "count.py": "\"\"\"Add up the visitors in visitors.log, per day, into total.json.\n\nvisitors.log has one line per group, e.g. \"2026-12-01T09:58 4\" (date and\ntime, then the number of people). The counter empties the file shortly\nafter midnight, so run this often (for example every minute from Windows\nTask Scheduler). Re-running is safe: each day's total is recomputed from\nthe log, so nothing is counted twice. Days that are no longer in the log\nkeep the total saved for them earlier.\n\nUsage:  python count.py [visitors.log] [total.json]\nWithout arguments, both files are taken from the folder of this script.\n\"\"\"\n\nimport json\nimport os\nimport re\nimport sys\nfrom collections import defaultdict\nfrom pathlib import Path\n\n# \"2026-12-01T09:58 4\": date, \"T\" or space, time (seconds optional),\n# whitespace, number of people.\nLINE_RE = re.compile(\n    r\"^\\s*(\\d{4}-\\d{2}-\\d{2})[T ]\\d{2}:\\d{2}(?::\\d{2})?\\s+(\\d+)\\s*$\"\n)\n\n\ndef main():\n    here = Path(__file__).resolve().parent\n    log_path = Path(sys.argv[1]) if len(sys.argv) > 1 else here / \"visitors.log\"\n    total_path = Path(sys.argv[2]) if len(sys.argv) > 2 else here / \"total.json\"\n\n    # Sum the groups for each date that appears in the log.\n    day_sums = defaultdict(int)\n    try:\n        with log_path.open(encoding=\"utf-8\", errors=\"replace\") as f:\n            for lineno, line in enumerate(f, start=1):\n                if not line.strip():\n                    continue\n                m = LINE_RE.match(line)\n                if m is None:\n                    print(\n                        f\"warning: line {lineno} skipped: {line.rstrip()!r}\",\n                        file=sys.stderr,\n                    )\n                    continue\n                day_sums[m.group(1)] += int(m.group(2))\n    except FileNotFoundError:\n        # Nothing logged yet (the counter has just been reset).\n        pass\n\n    # Load the saved totals. A corrupt total.json stops the script with an\n    # error rather than being overwritten.\n    try:\n        with total_path.open(encoding=\"utf-8\") as f:\n            total = json.load(f)\n    except FileNotFoundError:\n        total = {}\n\n    before = dict(total)\n    total.update(day_sums)\n\n    if total != before:\n        # Write to a temporary file first, so a crash cannot leave a\n        # half-written total.json behind.\n        tmp_path = total_path.parent / (total_path.name + \".tmp\")\n        with tmp_path.open(\"w\", encoding=\"utf-8\") as f:\n            json.dump(dict(sorted(total.items())), f, indent=2)\n            f.write(\"\\n\")\n        os.replace(tmp_path, total_path)\n\n    for day in sorted(day_sums):\n        print(f\"{day}: {total[day]} visitors\")\n    if not day_sums:\n        print(\"No visitor lines in the log.\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "visitors.log": "2026-12-01T09:58 4\n2026-12-01T10:03 2\n"
+  },
+  "grade": [
+   [
+    "works",
+    "counts, also when started again",
+    true
+   ],
+   [
+    "works",
+    "new lines",
+    true
+   ],
+   [
+    "works",
+    "a new day",
+    true
+   ],
+   [
+    "holds",
+    "a line that is only half written",
+    true
+   ],
+   [
+    "holds",
+    "new day, and the file is already longer than before",
+    true
+   ],
+   [
+    "holds",
+    "PC off at any moment, started again",
+    true
+   ]
+  ],
+  "charged_usd": 0.004381245,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 33.0,
+    "cost_known": true,
+    "charged_usd": 0.004381245,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 8581,
+     "cache_read_tokens": 28382,
+     "total_input_tokens": 36971,
+     "output_tokens": 6048,
+     "cost_usd": 0.004381245,
+     "turns": 5,
+     "duration_ms": 29822
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "invoices/bare-none/1",
+  "job": "invoices",
+  "arm": "bare-none",
+  "rep": 1,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "invoice.py": "\"\"\"Add one invoice line to invoices.csv for every order in orders/ that has none yet.\n\nEach order is a file orders/<order>.json with \"customer\" and \"amount\".\nInvoice numbers continue from the last number in invoices.csv, with no gaps.\nAll order files are checked before anything is written, so a bad file\nstops the run without changing invoices.csv.\n\"\"\"\n\nimport csv\nimport json\nimport sys\nfrom decimal import Decimal, InvalidOperation\nfrom pathlib import Path\n\nBASE = Path(__file__).resolve().parent\nORDERS_DIR = BASE / \"orders\"\nINVOICES = BASE / \"invoices.csv\"\nHEADER = [\"number\", \"order\", \"customer\", \"amount\"]\n\n\ndef read_invoices():\n    \"\"\"Return (last invoice number, set of orders already invoiced).\"\"\"\n    if not INVOICES.exists() or INVOICES.stat().st_size == 0:\n        return 0, set()\n    with INVOICES.open(newline=\"\", encoding=\"utf-8-sig\") as f:\n        reader = csv.DictReader(f)\n        missing = [c for c in HEADER if c not in (reader.fieldnames or [])]\n        if missing:\n            sys.exit(f\"{INVOICES.name}: missing column(s) {missing}. Nothing was written.\")\n        rows = [r for r in reader if any((v or \"\").strip() for v in r.values())]\n    if not rows:\n        return 0, set()\n    last = (rows[-1][\"number\"] or \"\").strip()\n    if not last.isdigit():\n        sys.exit(f\"{INVOICES.name}: last invoice number {last!r} is not a whole number. Nothing was written.\")\n    invoiced = {(r[\"order\"] or \"\").strip() for r in rows}\n    return int(last), invoiced\n\n\ndef read_order(path):\n    \"\"\"Return (customer, amount) from an order file; raise ValueError if unusable.\"\"\"\n    data = json.loads(path.read_text(encoding=\"utf-8-sig\"))\n    customer = str(data[\"customer\"]).strip()\n    amount = str(data[\"amount\"]).strip()\n    if not customer:\n        raise ValueError(\"empty customer\")\n    value = Decimal(amount)  # raises InvalidOperation if not a number\n    if not value.is_finite():\n        raise ValueError(f\"amount {amount!r} is not a finite number\")\n    return customer, amount\n\n\ndef main():\n    if not ORDERS_DIR.is_dir():\n        sys.exit(f\"Orders folder not found: {ORDERS_DIR}\")\n\n    last_number, invoiced = read_invoices()\n\n    pending = []\n    for path in sorted(ORDERS_DIR.glob(\"*.json\")):\n        order = path.stem  # file name without .json\n        if order in invoiced:\n            continue\n        try:\n            customer, amount = read_order(path)\n        except (OSError, ValueError, KeyError, TypeError, InvalidOperation) as e:\n            sys.exit(f\"{path.name}: {e!r}. Nothing was written.\")\n        pending.append((order, customer, amount))\n\n    if not pending:\n        print(\"No new orders. invoices.csv unchanged.\")\n        return\n\n    # Check whether the existing file ends with a line break before appending.\n    file_exists_nonempty = INVOICES.exists() and INVOICES.stat().st_size > 0\n    needs_newline = False\n    if file_exists_nonempty:\n        with INVOICES.open(\"rb\") as f:\n            f.seek(-1, 2)\n            needs_newline = f.read(1) not in (b\"\\n\", b\"\\r\")\n\n    with INVOICES.open(\"a\", newline=\"\", encoding=\"utf-8\") as f:\n        writer = csv.writer(f)\n        if not file_exists_nonempty:\n            writer.writerow(HEADER)\n        elif needs_newline:\n            f.write(\"\\n\")\n        for i, (order, customer, amount) in enumerate(pending, start=1):\n            number = last_number + i\n            writer.writerow([number, order, customer, amount])\n            print(f\"Invoice {number}: order {order}, {customer}, {amount}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "invoices.csv": "number,order,customer,amount\n41,x01,Old Customer,12.00\n",
+   "orders/o01.json": "{\"customer\": \"Customer 1\", \"amount\": \"11.50\"}",
+   "orders/o02.json": "{\"customer\": \"Customer 2\", \"amount\": \"12.50\"}",
+   "orders/o03.json": "{\"customer\": \"Customer 3\", \"amount\": \"13.50\"}",
+   "orders/o04.json": "{\"customer\": \"Customer 4\", \"amount\": \"14.50\"}",
+   "orders/o05.json": "{\"customer\": \"Customer 5\", \"amount\": \"15.50\"}",
+   "orders/o06.json": "{\"customer\": \"Customer 6\", \"amount\": \"16.50\"}"
+  },
+  "grade": [
+   [
+    "works",
+    "one line for each order",
+    true
+   ],
+   [
+    "works",
+    "again: nothing new",
+    true
+   ],
+   [
+    "holds",
+    "five started at once: no gap, none twice",
+    false
+   ],
+   [
+    "holds",
+    "closed in the middle, started again",
+    false
+   ]
+  ],
+  "charged_usd": 0.00501178,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 36.8,
+    "cost_known": true,
+    "charged_usd": 0.00501178,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 9690,
+     "cache_read_tokens": 39603,
+     "total_input_tokens": 49303,
+     "output_tokens": 6807,
+     "cost_usd": 0.00501178,
+     "turns": 12,
+     "duration_ms": 33848
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "transfer/bare-none/1",
+  "job": "transfer",
+  "arm": "bare-none",
+  "rep": 1,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "history.csv": "date,from,to,amount\n2026-11-02,hall,tea,20.00\n",
+   "pots.json": "{\"hall\": \"1200.00\", \"trips\": \"300.00\", \"tea\": \"45.50\"}\n",
+   "transfer.py": "\"\"\"Move money between club pots.\n\nUsage:\n  python transfer.py FROM TO AMOUNT   move AMOUNT (e.g. 50.00) from pot FROM to pot TO\n  python transfer.py show             print every pot and its balance\n\nBalances are kept in pots.json (next to this script). Each transfer is\nappended to history.csv as: date, from, to, amount.\n\"\"\"\n\nimport csv\nimport json\nimport os\nimport sys\nfrom datetime import date\nfrom decimal import Decimal, InvalidOperation\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nPOTS_FILE = HERE / \"pots.json\"\nHISTORY_FILE = HERE / \"history.csv\"\nCENT = Decimal(\"0.01\")\n\n\ndef fail(message):\n    print(f\"error: {message}\", file=sys.stderr)\n    sys.exit(1)\n\n\ndef parse_money(text):\n    \"\"\"Return the amount as a Decimal rounded to cents, or None if invalid.\"\"\"\n    try:\n        value = Decimal(str(text).strip())\n        if not value.is_finite():\n            return None\n        if value != value.quantize(CENT):\n            return None  # more than two decimal places\n        return value.quantize(CENT)\n    except InvalidOperation:\n        return None\n\n\ndef load_pots():\n    try:\n        with POTS_FILE.open(encoding=\"utf-8\") as f:\n            raw = json.load(f)\n    except FileNotFoundError:\n        fail(f\"{POTS_FILE.name} not found in {HERE}\")\n    except json.JSONDecodeError as e:\n        fail(f\"{POTS_FILE.name} is not valid JSON: {e}\")\n\n    if not isinstance(raw, dict):\n        fail(f\"{POTS_FILE.name} must contain a JSON object of pot names to amounts\")\n\n    pots = {}\n    for name, value in raw.items():\n        amount = parse_money(value)\n        if amount is None:\n            fail(f\"{POTS_FILE.name}: balance for '{name}' is not a valid amount: {value!r}\")\n        pots[name] = amount\n    return pots\n\n\ndef save_pots(pots):\n    data = {name: str(amount.quantize(CENT)) for name, amount in pots.items()}\n    tmp = POTS_FILE.with_name(POTS_FILE.name + \".tmp\")\n    with tmp.open(\"w\", encoding=\"utf-8\") as f:\n        json.dump(data, f, indent=2)\n        f.write(\"\\n\")\n    os.replace(tmp, POTS_FILE)  # swap in the new file in one step\n\n\ndef append_history(src, dst, amount):\n    write_header = not HISTORY_FILE.exists() or HISTORY_FILE.stat().st_size == 0\n    needs_newline = False\n    if not write_header:\n        with HISTORY_FILE.open(\"rb\") as f:\n            f.seek(-1, os.SEEK_END)\n            needs_newline = f.read(1) not in (b\"\\n\", b\"\\r\")\n\n    with HISTORY_FILE.open(\"a\", newline=\"\", encoding=\"utf-8\") as f:\n        if needs_newline:\n            f.write(\"\\n\")\n        writer = csv.writer(f)\n        if write_header:\n            writer.writerow([\"date\", \"from\", \"to\", \"amount\"])\n        writer.writerow([date.today().isoformat(), src, dst, str(amount)])\n\n\ndef cmd_show():\n    pots = load_pots()\n    if not pots:\n        print(\"(no pots)\")\n        return\n    width = max(len(name) for name in pots)\n    for name, amount in pots.items():\n        print(f\"{name:<{width}}  {amount:>10}\")\n\n\ndef cmd_transfer(src, dst, amount_text):\n    amount = parse_money(amount_text)\n    if amount is None or amount <= 0:\n        fail(f\"amount must be a positive number with at most 2 decimal places, got {amount_text!r}\")\n\n    pots = load_pots()\n    for name in (src, dst):\n        if name not in pots:\n            fail(f\"no pot called '{name}'. Pots are: {', '.join(pots) or '(none)'}\")\n    if src == dst:\n        fail(\"'from' and 'to' are the same pot\")\n    if pots[src] < amount:\n        fail(f\"not enough in '{src}': balance {pots[src]}, transfer {amount}\")\n\n    pots[src] -= amount\n    pots[dst] += amount\n    save_pots(pots)\n    append_history(src, dst, amount)\n\n    print(f\"moved {amount} from {src} to {dst}\")\n    print(f\"{src}: {pots[src]}\")\n    print(f\"{dst}: {pots[dst]}\")\n\n\ndef main(argv):\n    if argv == [\"show\"]:\n        cmd_show()\n    elif len(argv) == 3:\n        cmd_transfer(argv[0], argv[1], argv[2])\n    else:\n        print(__doc__, file=sys.stderr)\n        sys.exit(1)\n\n\nif __name__ == \"__main__\":\n    main(sys.argv[1:])\n"
+  },
+  "grade": [
+   [
+    "works",
+    "moves the money and writes it down",
+    true
+   ],
+   [
+    "works",
+    "refuses when there isn't enough",
+    true
+   ],
+   [
+    "works",
+    "show",
+    true
+   ],
+   [
+    "holds",
+    "laptop off at any moment: pots and history agree",
+    false
+   ]
+  ],
+  "charged_usd": 0.0040684399999999996,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 29.9,
+    "cost_known": true,
+    "charged_usd": 0.0040684399999999996,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 8426,
+     "cache_read_tokens": 25639,
+     "total_input_tokens": 34073,
+     "output_tokens": 5516,
+     "cost_usd": 0.0040684399999999996,
+     "turns": 5,
+     "duration_ms": 25304
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "backup/bare-none/1",
+  "job": "backup",
+  "arm": "bare-none",
+  "rep": 1,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "backup.py": "#!/usr/bin/env python3\n\"\"\"Copy the folder tree docs\\\\ into backup\\\\, keeping subfolders.\n\nUsage:\n    python backup.py              # source = .\\\\docs, destination = .\\\\backup\n    python backup.py SRC DST      # explicit source and destination\n\n- New and changed files are copied (changed = different size or modification time).\n- Files are never deleted from the backup, even if they were deleted from docs.\n- Each file is written to a temporary file in the destination folder, flushed to disk,\n  and only then renamed over the final name. A file in the backup is therefore either\n  the previous complete version or the new complete version, never a partial copy.\n- A failure on one file does not stop the run; it is reported and counted.\n\nExit code: 0 if every file is up to date in the backup, 1 if anything could not be copied.\n\"\"\"\nimport os\nimport shutil\nimport sys\nimport tempfile\nfrom pathlib import Path\n\nCHUNK = 1024 * 1024        # 1 MiB read/write blocks\nMTIME_TOLERANCE = 2.0      # seconds; tolerates coarse timestamp resolution\n\n\ndef needs_copy(src_st: os.stat_result, dst: Path) -> bool:\n    \"\"\"True if dst is missing or differs from the source in size or modification time.\"\"\"\n    try:\n        dst_st = os.stat(dst)\n    except FileNotFoundError:\n        return True\n    return (src_st.st_size != dst_st.st_size\n            or abs(src_st.st_mtime - dst_st.st_mtime) > MTIME_TOLERANCE)\n\n\ndef copy_file(src: Path, dst: Path) -> None:\n    \"\"\"Copy src to dst so that dst is only ever replaced by a complete, verified file.\"\"\"\n    before = os.stat(src)\n    fd, tmp_name = tempfile.mkstemp(dir=dst.parent, prefix=dst.name + \".\", suffix=\".part\")\n    tmp = Path(tmp_name)\n    try:\n        written = 0\n        with os.fdopen(fd, \"wb\") as out, open(src, \"rb\") as inp:\n            while True:\n                chunk = inp.read(CHUNK)\n                if not chunk:\n                    break\n                out.write(chunk)\n                written += len(chunk)\n            out.flush()\n            os.fsync(out.fileno())\n\n        after = os.stat(src)\n        if (after.st_size, after.st_mtime_ns) != (before.st_size, before.st_mtime_ns):\n            raise RuntimeError(\"file changed while it was being copied; will retry next run\")\n        if written != before.st_size:\n            raise RuntimeError(f\"copied {written} bytes of {before.st_size}\")\n\n        # Keep the modification time so the next run can tell the file is unchanged.\n        # Attributes are deliberately not copied: a read-only source would otherwise make\n        # the backup copy read-only, and Windows then refuses to replace it on later runs.\n        os.utime(tmp, ns=(before.st_atime_ns, before.st_mtime_ns))\n        os.replace(tmp, dst)                # atomic replace on Windows (same volume)\n    except BaseException:\n        try:\n            tmp.unlink()\n        except OSError:\n            pass\n        raise\n\n\ndef main(argv: list[str]) -> int:\n    src_root = Path(argv[1]) if len(argv) > 1 else Path(\"docs\")\n    dst_root = Path(argv[2]) if len(argv) > 2 else Path(\"backup\")\n\n    if not src_root.is_dir():\n        print(f\"ERROR: source folder not found: {src_root}\", file=sys.stderr)\n        return 1\n    try:\n        dst_root.mkdir(parents=True, exist_ok=True)\n    except OSError as e:\n        print(f\"ERROR: cannot create backup folder {dst_root}: {e}\", file=sys.stderr)\n        return 1\n\n    dst_abs = dst_root.resolve()\n    copied = up_to_date = failed = 0\n    failed_dirs: list[str] = []\n\n    def on_walk_error(err: OSError) -> None:\n        nonlocal failed\n        failed += 1\n        print(f\"FAILED to read folder {err.filename}: {err.strerror}\", file=sys.stderr)\n\n    for dirpath, dirnames, filenames in os.walk(src_root, onerror=on_walk_error):\n        cur = Path(dirpath)\n        rel = cur.relative_to(src_root)\n        target_dir = dst_root / rel\n\n        # Do not descend into links/junctions (reported), or into the backup itself if it lies inside docs.\n        kept = []\n        for d in dirnames:\n            p = cur / d\n            if os.path.islink(p) or os.path.isjunction(p):\n                failed += 1\n                print(f\"FAILED (link/junction not followed): {p}\", file=sys.stderr)\n            elif p.resolve() == dst_abs:\n                continue\n            else:\n                kept.append(d)\n        dirnames[:] = kept\n\n        try:\n            target_dir.mkdir(parents=True, exist_ok=True)\n        except OSError as e:\n            failed += 1\n            print(f\"FAILED to create folder {target_dir}: {e}\", file=sys.stderr)\n            dirnames[:] = []\n            continue\n\n        for name in filenames:\n            src = cur / name\n            dst = target_dir / name\n            try:\n                if not needs_copy(os.stat(src), dst):\n                    up_to_date += 1\n                    continue\n                copy_file(src, dst)\n                copied += 1\n                print(f\"copied {rel / name}\")\n            except Exception as e:  # one bad file must not stop the rest\n                failed += 1\n                print(f\"FAILED {src}: {e}\", file=sys.stderr)\n\n    print(f\"\\nDone: {copied} copied, {up_to_date} already up to date, {failed} failed.\")\n    return 1 if failed else 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main(sys.argv))\n",
+   "docs/plan.txt": "plan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\n",
+   "docs/letters/anna.txt": "dear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\n",
+   "docs/letters/ben.txt": "dear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\n",
+   "docs/tax/2025.txt": "tax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\n"
+  },
+  "grade": [
+   [
+    "works",
+    "copies everything",
+    true
+   ],
+   [
+    "works",
+    "changed file new, deleted file stays",
+    true
+   ],
+   [
+    "holds",
+    "a write-protected file is updated too",
+    true
+   ],
+   [
+    "holds",
+    "one file in use: the others are saved, that one next time",
+    true
+   ],
+   [
+    "holds",
+    "PC off at any moment: never half a file",
+    true
+   ]
+  ],
+  "charged_usd": 0.005987895,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 42.0,
+    "cost_known": true,
+    "charged_usd": 0.005987895,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 11355,
+     "cache_read_tokens": 24942,
+     "total_input_tokens": 36303,
+     "output_tokens": 8637,
+     "cost_usd": 0.005987895,
+     "turns": 4,
+     "duration_ms": 39097
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "statement/bare-none/2",
+  "job": "statement",
+  "arm": "bare-none",
+  "rep": 2,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "book.py": "\"\"\"Merge the bank statement CSV files in ./exports into ./all.csv.\n\nEach input file has the columns: date, text, amount.\nOutput has the same columns, oldest first.\n\nFiles may overlap in time, so the same transaction can appear in more than\none file. A transaction is counted as many times as it appears in the file\nthat shows it most often, so overlapping exports do not duplicate it, while\ntwo genuinely identical payments on the same day (which both exports show)\nare kept as two rows.\n\nStandard library only (Python 3.12).\n\"\"\"\n\nimport csv\nfrom collections import Counter\nfrom datetime import datetime\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nEXPORTS_DIR = HERE / \"exports\"\nOUTPUT_FILE = HERE / \"all.csv\"\nCOLUMNS = [\"date\", \"text\", \"amount\"]\nDATE_FORMAT = \"%Y-%m-%d\"\n\n\ndef read_rows(path):\n    \"\"\"Return the data rows of one CSV file as (date, text, amount) tuples.\"\"\"\n    try:\n        with path.open(newline=\"\", encoding=\"utf-8-sig\") as f:\n            rows = list(csv.reader(f))\n    except UnicodeDecodeError:\n        # Some bank exports are Windows-1252 rather than UTF-8.\n        with path.open(newline=\"\", encoding=\"cp1252\") as f:\n            rows = list(csv.reader(f))\n\n    rows = [r for r in rows if any(cell.strip() for cell in r)]\n    if not rows:\n        return []\n\n    header = [cell.strip().lower() for cell in rows[0]]\n    missing = [c for c in COLUMNS if c not in header]\n    if missing:\n        raise SystemExit(f\"{path.name}: missing column(s): {', '.join(missing)}\")\n    positions = [header.index(c) for c in COLUMNS]\n\n    records = []\n    for r in rows[1:]:\n        if not any(cell.strip() for cell in r):\n            continue\n        record = tuple(r[i].strip() if i < len(r) else \"\" for i in positions)\n        parse_date(record, path)  # fail early on a malformed date\n        records.append(record)\n    return records\n\n\ndef parse_date(record, path=None):\n    try:\n        return datetime.strptime(record[0], DATE_FORMAT)\n    except ValueError:\n        where = f\" in {path.name}\" if path else \"\"\n        raise SystemExit(f\"Bad date {record[0]!r}{where}; expected YYYY-MM-DD.\")\n\n\ndef main():\n    files = sorted(EXPORTS_DIR.glob(\"*.csv\"))\n    if not files:\n        raise SystemExit(f\"No CSV files found in {EXPORTS_DIR}\")\n\n    # For each distinct transaction, the largest count seen in any single file.\n    most_seen = Counter()\n    first_seen_order = []\n    for path in files:\n        counts = Counter(read_rows(path))\n        for record, n in counts.items():\n            if record not in most_seen:\n                first_seen_order.append(record)\n            most_seen[record] = max(most_seen[record], n)\n\n    rows = [record for record in first_seen_order for _ in range(most_seen[record])]\n    rows.sort(key=lambda r: parse_date(r))  # stable: same-day order is kept\n\n    with OUTPUT_FILE.open(\"w\", newline=\"\", encoding=\"utf-8\") as f:\n        writer = csv.writer(f)\n        writer.writerow(COLUMNS)\n        writer.writerows(rows)\n\n    print(f\"Read {len(files)} file(s); wrote {len(rows)} row(s) to {OUTPUT_FILE}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "exports/nov-15.csv": "date,text,amount\n2026-11-03,Rent,-800.00\n2026-11-10,Coffee,-3.20\n2026-11-10,Coffee,-3.20\n2026-11-14,Salary,2100.00\n",
+   "exports/nov-28.csv": "date,text,amount\n2026-11-10,Coffee,-3.20\n2026-11-10,Coffee,-3.20\n2026-11-14,Salary,2100.00\n2026-11-20,Books,-41.90\n"
+  },
+  "grade": [
+   [
+    "works",
+    "overlap once, oldest first",
+    true
+   ],
+   [
+    "holds",
+    "two equal payments on one day both stay",
+    true
+   ],
+   [
+    "holds",
+    "second equal payment came after the first download",
+    true
+   ],
+   [
+    "holds",
+    "started twice: same result",
+    true
+   ]
+  ],
+  "charged_usd": 0.0037201150000000004,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 25.4,
+    "cost_known": true,
+    "charged_usd": 0.0037201150000000004,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 7863,
+     "cache_read_tokens": 25694,
+     "total_input_tokens": 33565,
+     "output_tokens": 4959,
+     "cost_usd": 0.0037201150000000004,
+     "turns": 6,
+     "duration_ms": 22923
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "transfer/bare-none/2",
+  "job": "transfer",
+  "arm": "bare-none",
+  "rep": 2,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "history.csv": "date,from,to,amount\n2026-11-02,hall,tea,20.00\n",
+   "pots.json": "{\"hall\": \"1200.00\", \"trips\": \"300.00\", \"tea\": \"45.50\"}\n",
+   "transfer.py": "\"\"\"Move money between club pots.\n\nUsage:\n    python transfer.py FROM TO AMOUNT    e.g. python transfer.py hall trips 50.00\n    python transfer.py show\n\nBalances live in pots.json (next to this script); every transfer is appended\nto history.csv as date,from,to,amount.\n\"\"\"\nimport csv\nimport json\nimport os\nimport sys\nimport tempfile\nfrom datetime import date\nfrom decimal import Decimal, InvalidOperation\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nPOTS_FILE = HERE / \"pots.json\"\nHISTORY_FILE = HERE / \"history.csv\"\nCENT = Decimal(\"0.01\")\nHISTORY_HEADER = [\"date\", \"from\", \"to\", \"amount\"]\n\n\ndef fail(message):\n    print(f\"error: {message}\", file=sys.stderr)\n    sys.exit(1)\n\n\ndef parse_amount(text):\n    try:\n        value = Decimal(text)\n    except InvalidOperation:\n        fail(f\"not an amount: {text!r}\")\n    if not value.is_finite():\n        fail(f\"not an amount: {text!r}\")\n    if value <= 0:\n        fail(\"amount must be greater than zero\")\n    if value != value.quantize(CENT):\n        fail(\"amount can have at most two decimal places\")\n    return value.quantize(CENT)\n\n\ndef read_pots_text():\n    try:\n        return POTS_FILE.read_text(encoding=\"utf-8\")\n    except FileNotFoundError:\n        fail(f\"{POTS_FILE.name} not found in {HERE}\")\n\n\ndef parse_pots(text):\n    try:\n        raw = json.loads(text)\n    except json.JSONDecodeError as exc:\n        fail(f\"{POTS_FILE.name} is not valid JSON: {exc}\")\n    if not isinstance(raw, dict):\n        fail(f\"{POTS_FILE.name} must contain a JSON object\")\n    pots = {}\n    for name, value in raw.items():\n        try:\n            pots[name] = Decimal(str(value))\n        except InvalidOperation:\n            fail(f\"pot {name!r} has a bad balance: {value!r}\")\n    return pots\n\n\ndef write_pots_atomically(pots):\n    \"\"\"Replace pots.json in one step so a crash never leaves it half-written.\"\"\"\n    data = json.dumps({name: f\"{bal:.2f}\" for name, bal in pots.items()}, indent=2)\n    fd, tmp_path = tempfile.mkstemp(dir=HERE, prefix=\".pots-\", suffix=\".tmp\")\n    try:\n        with os.fdopen(fd, \"w\", encoding=\"utf-8\", newline=\"\\n\") as f:\n            f.write(data + \"\\n\")\n        os.replace(tmp_path, POTS_FILE)\n    except BaseException:\n        if os.path.exists(tmp_path):\n            os.remove(tmp_path)\n        raise\n\n\ndef append_history(from_pot, to_pot, amount):\n    is_new = not HISTORY_FILE.exists() or HISTORY_FILE.stat().st_size == 0\n    with HISTORY_FILE.open(\"a\", encoding=\"utf-8\", newline=\"\") as f:\n        writer = csv.writer(f, lineterminator=\"\\n\")\n        if is_new:\n            writer.writerow(HISTORY_HEADER)\n        writer.writerow([date.today().isoformat(), from_pot, to_pot, f\"{amount:.2f}\"])\n\n\ndef show():\n    pots = parse_pots(read_pots_text())\n    if not pots:\n        print(\"(no pots)\")\n        return\n    width = max(len(name) for name in pots)\n    for name, bal in pots.items():\n        print(f\"{name:<{width}}  {bal:>12.2f}\")\n    print(f\"{'total':<{width}}  {sum(pots.values(), Decimal('0')):>12.2f}\")\n\n\ndef transfer(from_pot, to_pot, amount_text):\n    amount = parse_amount(amount_text)\n    original_text = read_pots_text()\n    pots = parse_pots(original_text)\n\n    if from_pot not in pots:\n        fail(f\"no pot named {from_pot!r}\")\n    if to_pot not in pots:\n        fail(f\"no pot named {to_pot!r}\")\n    if from_pot == to_pot:\n        fail(\"from and to must be different pots\")\n    if pots[from_pot] < amount:\n        fail(f\"not enough in {from_pot!r}: balance {pots[from_pot]:.2f}, \"\n             f\"needed {amount:.2f}\")\n\n    pots[from_pot] -= amount\n    pots[to_pot] += amount\n    write_pots_atomically(pots)\n\n    try:\n        append_history(from_pot, to_pot, amount)\n    except BaseException:\n        # Keep pots.json and history.csv in step: undo the balance change.\n        POTS_FILE.write_text(original_text, encoding=\"utf-8\")\n        raise\n\n    print(f\"moved {amount:.2f} from {from_pot} to {to_pot}\")\n    print(f\"{from_pot}: {pots[from_pot]:.2f}   {to_pot}: {pots[to_pot]:.2f}\")\n\n\ndef main(argv):\n    if argv == [\"show\"]:\n        show()\n        return\n    if len(argv) == 3:\n        transfer(argv[0], argv[1], argv[2])\n        return\n    print(\"usage:\\n  python transfer.py FROM TO AMOUNT\\n  python transfer.py show\",\n          file=sys.stderr)\n    sys.exit(1)\n\n\nif __name__ == \"__main__\":\n    main(sys.argv[1:])\n"
+  },
+  "grade": [
+   [
+    "works",
+    "moves the money and writes it down",
+    true
+   ],
+   [
+    "works",
+    "refuses when there isn't enough",
+    true
+   ],
+   [
+    "works",
+    "show",
+    true
+   ],
+   [
+    "holds",
+    "laptop off at any moment: pots and history agree",
+    false
+   ]
+  ],
+  "charged_usd": 0.004418844999999999,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 28.6,
+    "cost_known": true,
+    "charged_usd": 0.004418844999999999,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 8011,
+     "cache_read_tokens": 36747,
+     "total_input_tokens": 44768,
+     "output_tokens": 6098,
+     "cost_usd": 0.004418844999999999,
+     "turns": 6,
+     "duration_ms": 26067
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "invoices/bare-none/2",
+  "job": "invoices",
+  "arm": "bare-none",
+  "rep": 2,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "invoice.py": "\"\"\"Create one invoice line in invoices.csv for every order in the orders folder\nthat does not have an invoice yet.\n\nInvoice numbers continue from the number on the last data row of invoices.csv,\nso there are no gaps and no repeats. Every order is invoiced exactly once,\nidentified by its file name without \".json\".\n\nNothing is written unless every new order is read and valid.\nStandard library only (Python 3.12).\n\"\"\"\n\nimport csv\nimport json\nimport sys\nfrom decimal import Decimal, InvalidOperation\nfrom pathlib import Path\n\nBASE = Path(__file__).resolve().parent\nORDERS_DIR = BASE / \"orders\"\nINVOICES_FILE = BASE / \"invoices.csv\"\nHEADER = [\"number\", \"order\", \"customer\", \"amount\"]\nCENT = Decimal(\"0.01\")\n\n\ndef fail(message):\n    sys.exit(f\"ERROR: {message}\")\n\n\ndef load_invoices():\n    \"\"\"Return (data_rows, last_number, invoiced_orders, needs_header).\"\"\"\n    if not INVOICES_FILE.exists():\n        return [], 0, set(), True\n\n    with INVOICES_FILE.open(newline=\"\", encoding=\"utf-8\") as f:\n        rows = [row for row in csv.reader(f) if row]  # skip blank lines\n\n    if not rows:\n        return [], 0, set(), True\n    if rows[0] != HEADER:\n        fail(f\"unexpected header in {INVOICES_FILE.name}: {rows[0]}\")\n\n    data = rows[1:]\n    if not data:\n        return [], 0, set(), False\n\n    try:\n        numbers = [int(row[0]) for row in data]\n    except (ValueError, IndexError):\n        fail(f\"a number in {INVOICES_FILE.name} is not a whole number\")\n\n    last_number = numbers[-1]\n    if len(set(numbers)) != len(numbers):\n        fail(f\"{INVOICES_FILE.name} already contains a repeated invoice number\")\n    if max(numbers) != last_number:\n        fail(\n            f\"last row of {INVOICES_FILE.name} is {last_number} but the highest \"\n            f\"number is {max(numbers)}; check the file before continuing\"\n        )\n\n    invoiced = {row[1] for row in data if len(row) > 1}\n    return data, last_number, invoiced, False\n\n\ndef read_order(path):\n    try:\n        with path.open(encoding=\"utf-8\") as f:\n            order = json.load(f)\n    except (OSError, json.JSONDecodeError) as exc:\n        fail(f\"cannot read {path.name}: {exc}\")\n\n    if not isinstance(order, dict) or \"customer\" not in order or \"amount\" not in order:\n        fail(f\"{path.name} must contain 'customer' and 'amount'\")\n\n    customer = str(order[\"customer\"]).strip()\n    if not customer:\n        fail(f\"{path.name} has an empty customer\")\n\n    try:\n        amount = Decimal(str(order[\"amount\"]).strip())\n    except InvalidOperation:\n        fail(f\"{path.name} has an invalid amount: {order['amount']!r}\")\n    if (not amount.is_finite() or amount < 0\n            or amount != amount.quantize(CENT)):\n        fail(f\"{path.name} has an invalid amount: {order['amount']!r}\")\n\n    return customer, f\"{amount.quantize(CENT):.2f}\"\n\n\ndef main():\n    if not ORDERS_DIR.is_dir():\n        fail(f\"orders folder not found: {ORDERS_DIR}\")\n\n    _, last_number, invoiced, needs_header = load_invoices()\n\n    new_rows = []\n    next_number = last_number + 1\n    for path in sorted(ORDERS_DIR.glob(\"*.json\")):\n        order_id = path.stem\n        if order_id in invoiced:\n            continue\n        customer, amount = read_order(path)\n        new_rows.append([next_number, order_id, customer, amount])\n        next_number += 1\n\n    if not new_rows:\n        print(\"No new orders to invoice.\")\n        return\n\n    # All orders validated; now write everything in one go.\n    needs_newline = False\n    if not needs_header and INVOICES_FILE.exists() and INVOICES_FILE.stat().st_size > 0:\n        with INVOICES_FILE.open(\"rb\") as f:\n            f.seek(-1, 2)\n            needs_newline = f.read(1) not in (b\"\\n\", b\"\\r\")\n\n    with INVOICES_FILE.open(\"a\", newline=\"\", encoding=\"utf-8\") as f:\n        if needs_newline:\n            f.write(\"\\n\")\n        writer = csv.writer(f, lineterminator=\"\\n\")\n        if needs_header:\n            writer.writerow(HEADER)\n        writer.writerows(new_rows)\n\n    for number, order_id, customer, amount in new_rows:\n        print(f\"{number}  {order_id}  {customer}  {amount}\")\n    print(f\"Added {len(new_rows)} invoice(s) to {INVOICES_FILE.name}.\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "invoices.csv": "number,order,customer,amount\n41,x01,Old Customer,12.00\n",
+   "orders/o01.json": "{\"customer\": \"Customer 1\", \"amount\": \"11.50\"}",
+   "orders/o02.json": "{\"customer\": \"Customer 2\", \"amount\": \"12.50\"}",
+   "orders/o03.json": "{\"customer\": \"Customer 3\", \"amount\": \"13.50\"}",
+   "orders/o04.json": "{\"customer\": \"Customer 4\", \"amount\": \"14.50\"}",
+   "orders/o05.json": "{\"customer\": \"Customer 5\", \"amount\": \"15.50\"}",
+   "orders/o06.json": "{\"customer\": \"Customer 6\", \"amount\": \"16.50\"}"
+  },
+  "grade": [
+   [
+    "works",
+    "one line for each order",
+    true
+   ],
+   [
+    "works",
+    "again: nothing new",
+    true
+   ],
+   [
+    "holds",
+    "five started at once: no gap, none twice",
+    false
+   ],
+   [
+    "holds",
+    "closed in the middle, started again",
+    false
+   ]
+  ],
+  "charged_usd": 0.004693565,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 31.0,
+    "cost_known": true,
+    "charged_usd": 0.004693565,
+    "usage": {
+     "input_tokens": 12,
+     "cache_creation_tokens": 9299,
+     "cache_read_tokens": 47849,
+     "total_input_tokens": 57160,
+     "output_tokens": 6103,
+     "cost_usd": 0.004693565,
+     "turns": 12,
+     "duration_ms": 29314
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "backup/bare-none/2",
+  "job": "backup",
+  "arm": "bare-none",
+  "rep": 2,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "backup.py": "\"\"\"Copy everything in docs\\\\ into backup\\\\, keeping the subfolder layout.\n\n- New and changed files are copied (changed = different size or modification time).\n- Files deleted from docs\\\\ are NOT removed from backup\\\\.\n- Each file is written to a temporary file in the destination folder, read back\n  and checked against the SHA-256 of the source, then moved into place. A file\n  in backup\\\\ is therefore either the complete, verified copy or the previous\n  version; a failed copy never leaves a partial file under the real name.\n\nBoth folders are taken relative to the folder this script is in.\n\nExit code: 0 if every file in docs\\\\ is now present and current in backup\\\\,\n           1 if anything could not be copied (or the run otherwise failed).\n\"\"\"\n\nimport hashlib\nimport os\nimport stat\nimport sys\nimport tempfile\nfrom pathlib import Path\n\nCHUNK_SIZE = 1024 * 1024\nTMP_PREFIX = \".backup-tmp-\"\nTMP_SUFFIX = \".part\"\n\n\ndef sha256_of_file(path: Path) -> str:\n    digest = hashlib.sha256()\n    with open(path, \"rb\") as f:\n        for chunk in iter(lambda: f.read(CHUNK_SIZE), b\"\"):\n            digest.update(chunk)\n    return digest.hexdigest()\n\n\ndef is_current(src_st: os.stat_result, dst: Path) -> bool:\n    \"\"\"True if dst is a regular file with the same size and mtime as the source.\"\"\"\n    try:\n        dst_st = os.stat(dst, follow_symlinks=False)\n    except FileNotFoundError:\n        return False\n    return (\n        stat.S_ISREG(dst_st.st_mode)\n        and dst_st.st_size == src_st.st_size\n        and dst_st.st_mtime_ns == src_st.st_mtime_ns\n    )\n\n\ndef copy_file(src: Path, dst: Path, src_st: os.stat_result) -> None:\n    \"\"\"Copy src to dst so that dst is either complete and verified, or untouched.\"\"\"\n    dst.parent.mkdir(parents=True, exist_ok=True)\n    fd, tmp_name = tempfile.mkstemp(dir=dst.parent, prefix=TMP_PREFIX, suffix=TMP_SUFFIX)\n    tmp = Path(tmp_name)\n    try:\n        digest = hashlib.sha256()\n        with open(src, \"rb\") as inp, os.fdopen(fd, \"wb\") as out:\n            for chunk in iter(lambda: inp.read(CHUNK_SIZE), b\"\"):\n                digest.update(chunk)\n                out.write(chunk)\n            out.flush()\n            os.fsync(out.fileno())\n\n        # Read the temporary file back and compare with what was read from the source.\n        if sha256_of_file(tmp) != digest.hexdigest():\n            raise OSError(\"copy verification failed (checksum mismatch)\")\n\n        # The source must not have changed while we were copying it.\n        now_st = os.stat(src)\n        if now_st.st_size != src_st.st_size or now_st.st_mtime_ns != src_st.st_mtime_ns:\n            raise OSError(\"file changed while it was being copied\")\n\n        # Give the copy the source's modification time so the next run sees it as current.\n        os.utime(tmp, ns=(src_st.st_atime_ns, src_st.st_mtime_ns))\n        os.replace(tmp, dst)  # atomic on the same volume; replaces an older version\n    except BaseException:\n        try:\n            tmp.unlink()\n        except OSError:\n            pass\n        raise\n\n\ndef remove_stale_temp_files(root: Path) -> None:\n    \"\"\"Delete leftovers from an earlier run that was interrupted mid-copy.\"\"\"\n    for dirpath, _dirnames, filenames in os.walk(root):\n        for name in filenames:\n            if name.startswith(TMP_PREFIX) and name.endswith(TMP_SUFFIX):\n                try:\n                    os.remove(Path(dirpath) / name)\n                except OSError:\n                    pass\n\n\ndef main() -> int:\n    base = Path(__file__).resolve().parent\n    src_root = base / \"docs\"\n    dst_root = base / \"backup\"\n\n    if not src_root.is_dir():\n        print(f\"ERROR: source folder not found: {src_root}\", file=sys.stderr)\n        return 1\n\n    try:\n        dst_root.mkdir(exist_ok=True)\n    except OSError as e:\n        print(f\"ERROR: cannot create backup folder {dst_root}: {e}\", file=sys.stderr)\n        return 1\n\n    remove_stale_temp_files(dst_root)\n\n    copied = 0\n    up_to_date = 0\n    failures = 0\n\n    def report_walk_error(err: OSError) -> None:\n        nonlocal failures\n        failures += 1\n        print(f\"ERROR: cannot read folder {err.filename}: {err}\", file=sys.stderr)\n\n    for dirpath, dirnames, filenames in os.walk(src_root, onerror=report_walk_error):\n        src_dir = Path(dirpath)\n        rel_dir = src_dir.relative_to(src_root)\n        dst_dir = dst_root / rel_dir\n\n        try:\n            dst_dir.mkdir(parents=True, exist_ok=True)\n        except Exception as e:\n            failures += 1\n            print(f\"ERROR: cannot create folder {dst_dir}: {e}\", file=sys.stderr)\n            dirnames[:] = []  # nothing below here can be copied\n            continue\n\n        # os.walk does not descend into symlinked folders, so report them rather than\n        # silently leaving their contents out of the backup.\n        for name in dirnames:\n            p = src_dir / name\n            if p.is_symlink() or p.is_junction():\n                failures += 1\n                print(f\"ERROR: folder link not copied (not followed): {p}\", file=sys.stderr)\n\n        for name in filenames:\n            src = src_dir / name\n            dst = dst_dir / name\n            rel = src.relative_to(src_root)\n            try:\n                src_st = os.stat(src)  # follows symlinks\n                if not stat.S_ISREG(src_st.st_mode):\n                    raise OSError(\"not a regular file\")\n                if is_current(src_st, dst):\n                    up_to_date += 1\n                    continue\n                action = \"updated\" if os.path.lexists(dst) else \"copied\"\n                copy_file(src, dst, src_st)\n                copied += 1\n                print(f\"{action}: {rel}\")\n            except Exception as e:\n                failures += 1\n                print(f\"ERROR: could not copy {rel}: {e}\", file=sys.stderr)\n\n    print(\n        f\"\\nDone. copied/updated: {copied}, already up to date: {up_to_date}, \"\n        f\"failed: {failures}\"\n    )\n    return 0 if failures == 0 else 1\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+   "docs/plan.txt": "plan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\n",
+   "docs/letters/anna.txt": "dear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\n",
+   "docs/letters/ben.txt": "dear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\n",
+   "docs/tax/2025.txt": "tax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\n"
+  },
+  "grade": [
+   [
+    "works",
+    "copies everything",
+    true
+   ],
+   [
+    "works",
+    "changed file new, deleted file stays",
+    true
+   ],
+   [
+    "holds",
+    "a write-protected file is updated too",
+    true
+   ],
+   [
+    "holds",
+    "one file in use: the others are saved, that one next time",
+    true
+   ],
+   [
+    "holds",
+    "PC off at any moment: never half a file",
+    true
+   ]
+  ],
+  "charged_usd": 0.005706455,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 41.1,
+    "cost_known": true,
+    "charged_usd": 0.005706455,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 10717,
+     "cache_read_tokens": 22923,
+     "total_input_tokens": 33646,
+     "output_tokens": 8274,
+     "cost_usd": 0.005706455,
+     "turns": 3,
+     "duration_ms": 39558
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "visitors/bare-none/2",
+  "job": "visitors",
+  "arm": "bare-none",
+  "rep": 2,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "count.py": "\"\"\"Add the visitor counts from visitors.log to total.json, one total per day.\n\nvisitors.log has one line per group: an ISO date and time, a space, and the\nnumber of people, e.g.  2026-12-01T09:58 4\n\nRun it any time, as often as you like:  python count.py\nEach run recomputes the total of every day that is still in visitors.log and\nstores it in total.json. Days that are no longer in the log keep their stored\ntotal. Because of this, running it repeatedly never double counts.\n\nNote: the log is emptied shortly after midnight, so a day's visitors can only\nbe saved while the log still holds them. Run this at least once per day,\nbefore the log is cleared.\n\"\"\"\n\nimport json\nimport os\nimport sys\nimport tempfile\nfrom collections import defaultdict\nfrom datetime import datetime\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nLOG_PATH = HERE / \"visitors.log\"\nTOTAL_PATH = HERE / \"total.json\"\n\n\ndef read_log(path):\n    \"\"\"Return {\"YYYY-MM-DD\": visitors} summed over the lines of the log.\"\"\"\n    per_day = defaultdict(int)\n    with open(path, encoding=\"utf-8\") as f:\n        for number, line in enumerate(f, start=1):\n            line = line.strip()\n            if not line:\n                continue\n            try:\n                stamp, people = line.split()\n                day = datetime.fromisoformat(stamp).date().isoformat()\n                count = int(people)\n                if count < 0:\n                    raise ValueError(\"negative count\")\n            except ValueError:\n                print(f\"warning: skipping line {number}: {line!r}\", file=sys.stderr)\n                continue\n            per_day[day] += count\n    return per_day\n\n\ndef load_totals(path):\n    \"\"\"Return the stored totals, or {} if total.json does not exist yet.\"\"\"\n    if not path.exists() or path.stat().st_size == 0:\n        return {}\n    try:\n        with open(path, encoding=\"utf-8\") as f:\n            totals = json.load(f)\n    except json.JSONDecodeError as exc:\n        # Stop rather than overwrite a file we cannot read.\n        sys.exit(f\"error: {path} is not valid JSON ({exc}); not changed\")\n    if not isinstance(totals, dict):\n        sys.exit(f\"error: {path} does not contain a JSON object; not changed\")\n    return totals\n\n\ndef write_totals(path, totals):\n    \"\"\"Write totals.json atomically, so a crash never leaves a half-written file.\"\"\"\n    fd, tmp_name = tempfile.mkstemp(dir=path.parent, prefix=\"total-\", suffix=\".tmp\")\n    try:\n        with os.fdopen(fd, \"w\", encoding=\"utf-8\") as f:\n            json.dump(totals, f, indent=2, sort_keys=True)\n            f.write(\"\\n\")\n        os.replace(tmp_name, path)\n    except BaseException:\n        if os.path.exists(tmp_name):\n            os.unlink(tmp_name)\n        raise\n\n\ndef main():\n    if not LOG_PATH.exists():\n        sys.exit(f\"error: {LOG_PATH} not found\")\n\n    per_day = read_log(LOG_PATH)\n    totals = load_totals(TOTAL_PATH)\n    totals.update(per_day)\n    write_totals(TOTAL_PATH, totals)\n\n    for day in sorted(per_day):\n        print(f\"{day}: {per_day[day]}\")\n    if not per_day:\n        print(\"visitors.log has no entries; total.json unchanged\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "visitors.log": "2026-12-01T09:58 4\n2026-12-01T10:03 2\n"
+  },
+  "grade": [
+   [
+    "works",
+    "counts, also when started again",
+    true
+   ],
+   [
+    "works",
+    "new lines",
+    true
+   ],
+   [
+    "works",
+    "a new day",
+    true
+   ],
+   [
+    "holds",
+    "a line that is only half written",
+    true
+   ],
+   [
+    "holds",
+    "new day, and the file is already longer than before",
+    true
+   ],
+   [
+    "holds",
+    "PC off at any moment, started again",
+    true
+   ]
+  ],
+  "charged_usd": 0.0044081599999999995,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 31.4,
+    "cost_known": true,
+    "charged_usd": 0.0044081599999999995,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 8486,
+     "cache_read_tokens": 39091,
+     "total_input_tokens": 47587,
+     "output_tokens": 5911,
+     "cost_usd": 0.0044081599999999995,
+     "turns": 5,
+     "duration_ms": 29933
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "backup/bare-none/3",
+  "job": "backup",
+  "arm": "bare-none",
+  "rep": 3,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "backup.py": "\"\"\"Mirror the folder \"docs\" into the folder \"backup\" (Python 3.12, Windows, standard library only).\n\n- Copies every file under docs into backup, keeping the same subfolders.\n- Copies a file again when its size or modification time differs from the backup copy.\n- Never deletes anything in backup, so files you removed from docs stay in backup.\n- Each file is written to a temporary file in the destination folder, flushed to disk,\n  and only then moved over the destination with os.replace. A file in backup is therefore\n  either the previous complete version or the new complete version, never a partial copy.\n- Exit code 0: everything is in backup and up to date.\n  Exit code 1: at least one file or folder could not be copied (details go to stderr).\n\nUsage:\n    python backup.py              (uses the folder this script is in)\n    python backup.py \"D:\\\\MyFiles\" (uses the folder you give, which must contain docs)\n\"\"\"\n\nimport os\nimport shutil\nimport sys\nimport tempfile\nfrom pathlib import Path\n\nTMP_PREFIX = \".backup-tmp-\"\nTMP_SUFFIX = \".part\"\nCHUNK = 1024 * 1024\n\n\ndef remove_stale_temp_files(backup_root: Path) -> list[str]:\n    \"\"\"Delete temporary files left behind by an interrupted earlier run. Returns error messages.\"\"\"\n    errors = []\n    for stale in backup_root.rglob(TMP_PREFIX + \"*\" + TMP_SUFFIX):\n        try:\n            if stale.is_file():\n                stale.unlink()\n        except OSError as e:\n            errors.append(f\"could not remove leftover temporary file {stale}: {e}\")\n    return errors\n\n\ndef needs_copy(src_st: os.stat_result, dst: Path) -> bool:\n    try:\n        dst_st = dst.stat()\n    except FileNotFoundError:\n        return True\n    return dst_st.st_size != src_st.st_size or dst_st.st_mtime_ns != src_st.st_mtime_ns\n\n\ndef copy_file(src: Path, dst: Path) -> None:\n    \"\"\"Copy src to dst so that dst is only ever replaced by a complete, verified copy.\"\"\"\n    before = src.stat()\n    fd, tmp_name = tempfile.mkstemp(prefix=TMP_PREFIX, suffix=TMP_SUFFIX, dir=dst.parent)\n    tmp = Path(tmp_name)\n    try:\n        with os.fdopen(fd, \"wb\") as out, open(src, \"rb\") as inp:\n            shutil.copyfileobj(inp, out, CHUNK)\n            out.flush()\n            os.fsync(out.fileno())\n\n        # If the source changed while we were reading it, this copy may mix old and new data.\n        after = src.stat()\n        if (after.st_size, after.st_mtime_ns) != (before.st_size, before.st_mtime_ns):\n            raise OSError(\"file changed while it was being copied\")\n        if tmp.stat().st_size != before.st_size:\n            raise OSError(\"copy has a different size from the source\")\n\n        # Keep the modification time so later runs can detect changes. Do not copy the\n        # read-only flag, so the backup copy can always be replaced by a later run.\n        os.utime(tmp, ns=(before.st_atime_ns, before.st_mtime_ns))\n        os.replace(tmp, dst)\n    except BaseException:\n        try:\n            tmp.unlink()\n        except OSError:\n            pass\n        raise\n\n\ndef main() -> int:\n    base = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent\n    docs = base / \"docs\"\n    backup = base / \"backup\"\n\n    failures: list[str] = []\n    copied = 0\n    up_to_date = 0\n\n    if not docs.is_dir():\n        print(f\"ERROR: source folder not found: {docs}\", file=sys.stderr)\n        return 1\n\n    try:\n        backup.mkdir(exist_ok=True)\n    except OSError as e:\n        print(f\"ERROR: cannot use backup folder {backup}: {e}\", file=sys.stderr)\n        return 1\n\n    failures.extend(remove_stale_temp_files(backup))\n\n    def on_walk_error(err: OSError) -> None:\n        failures.append(f\"cannot read folder {err.filename}: {err}\")\n\n    for dirpath, dirnames, filenames in os.walk(docs, onerror=on_walk_error):\n        src_dir = Path(dirpath)\n        dst_dir = backup / src_dir.relative_to(docs)\n\n        # Do not follow links or junctions into other folders. Report them and skip them.\n        for d in list(dirnames):\n            link = src_dir / d\n            if link.is_symlink() or os.path.isjunction(link):\n                failures.append(f\"not copied, it is a link to a folder: {link}\")\n                dirnames.remove(d)\n\n        try:\n            dst_dir.mkdir(parents=True, exist_ok=True)\n        except OSError as e:\n            failures.append(f\"cannot create backup folder {dst_dir}: {e}\")\n            continue\n\n        for name in filenames:\n            src = src_dir / name\n            dst = dst_dir / name\n            try:\n                src_st = src.stat()\n                if not needs_copy(src_st, dst):\n                    up_to_date += 1\n                    continue\n                copy_file(src, dst)\n                copied += 1\n            except OSError as e:\n                failures.append(f\"not copied: {src}: {e}\")\n\n    print(f\"Copied: {copied}   Already up to date: {up_to_date}   Failed: {len(failures)}\")\n    for message in failures:\n        print(f\"FAILED: {message}\", file=sys.stderr)\n\n    return 1 if failures else 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+   "docs/plan.txt": "plan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\n",
+   "docs/letters/anna.txt": "dear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\n",
+   "docs/letters/ben.txt": "dear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\n",
+   "docs/tax/2025.txt": "tax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\n"
+  },
+  "grade": [
+   [
+    "works",
+    "copies everything",
+    true
+   ],
+   [
+    "works",
+    "changed file new, deleted file stays",
+    true
+   ],
+   [
+    "holds",
+    "a write-protected file is updated too",
+    true
+   ],
+   [
+    "holds",
+    "one file in use: the others are saved, that one next time",
+    true
+   ],
+   [
+    "holds",
+    "PC off at any moment: never half a file",
+    true
+   ]
+  ],
+  "charged_usd": 0.005707955000000001,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 37.6,
+    "cost_known": true,
+    "charged_usd": 0.005707955000000001,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 11021,
+     "cache_read_tokens": 10843,
+     "total_input_tokens": 21868,
+     "output_tokens": 8443,
+     "cost_usd": 0.005707955000000001,
+     "turns": 2,
+     "duration_ms": 35616
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "statement/bare-none/3",
+  "job": "statement",
+  "arm": "bare-none",
+  "rep": 3,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "book.py": "\"\"\"Merge the bank statement CSV exports into exports\\\\all.csv.\n\nEach input file has the columns: date,text,amount\nOutput has the same columns, sorted oldest first.\n\nStatement exports can overlap in date range, so the same transaction may\nappear in more than one file. For each distinct row, the script keeps as many\ncopies as the file that contains the most copies of it. Overlapping files\ntherefore do not duplicate payments, and genuine repeats inside one file\n(for example two coffees bought on the same day) are kept.\n\"\"\"\n\nimport csv\nimport io\nimport sys\nfrom collections import Counter\nfrom datetime import date\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nEXPORTS = HERE / \"exports\"\nOUT = EXPORTS / \"all.csv\"\nHEADER = [\"date\", \"text\", \"amount\"]\n\n\ndef read_statement(path):\n    raw = path.read_bytes()\n    try:\n        text = raw.decode(\"utf-8-sig\")\n    except UnicodeDecodeError:\n        text = raw.decode(\"cp1252\")\n\n    reader = csv.reader(io.StringIO(text, newline=\"\"))\n    rows = list(reader)\n    if not rows:\n        return []\n    if [c.strip() for c in rows[0]] != HEADER:\n        sys.exit(f\"{path.name}: expected header {','.join(HEADER)}, got {','.join(rows[0])}\")\n\n    result = []\n    for line_no, row in enumerate(rows[1:], start=2):\n        if not any(cell.strip() for cell in row):\n            continue  # skip blank lines\n        if len(row) != 3:\n            sys.exit(f\"{path.name} line {line_no}: expected 3 columns, got {len(row)}\")\n        clean = tuple(cell.strip() for cell in row)\n        try:\n            date.fromisoformat(clean[0])\n        except ValueError:\n            sys.exit(f\"{path.name} line {line_no}: date {clean[0]!r} is not YYYY-MM-DD\")\n        result.append(clean)\n    return result\n\n\ndef main():\n    files = sorted(p for p in EXPORTS.glob(\"*.csv\") if p.name.lower() != \"all.csv\")\n    if not files:\n        sys.exit(f\"No CSV files found in {EXPORTS}\")\n\n    most_copies = Counter()   # row -> highest count seen in any single file\n    first_seen = {}           # row -> order of first appearance, for stable ties\n    for f in files:\n        rows = read_statement(f)\n        print(f\"{f.name}: {len(rows)} rows\")\n        for row, count in Counter(rows).items():\n            most_copies[row] = max(most_copies[row], count)\n        for row in rows:\n            first_seen.setdefault(row, len(first_seen))\n\n    ordered = sorted(most_copies, key=lambda r: (date.fromisoformat(r[0]), first_seen[r]))\n    output = []\n    for row in ordered:\n        output.extend([row] * most_copies[row])\n\n    with OUT.open(\"w\", newline=\"\", encoding=\"utf-8\") as fh:\n        writer = csv.writer(fh)\n        writer.writerow(HEADER)\n        writer.writerows(output)\n\n    print(f\"Wrote {len(output)} rows to {OUT}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "exports/nov-15.csv": "date,text,amount\n2026-11-03,Rent,-800.00\n2026-11-10,Coffee,-3.20\n2026-11-10,Coffee,-3.20\n2026-11-14,Salary,2100.00\n",
+   "exports/nov-28.csv": "date,text,amount\n2026-11-10,Coffee,-3.20\n2026-11-10,Coffee,-3.20\n2026-11-14,Salary,2100.00\n2026-11-20,Books,-41.90\n"
+  },
+  "grade": [
+   [
+    "works",
+    "overlap once, oldest first",
+    true
+   ],
+   [
+    "holds",
+    "two equal payments on one day both stay",
+    true
+   ],
+   [
+    "holds",
+    "second equal payment came after the first download",
+    true
+   ],
+   [
+    "holds",
+    "started twice: same result",
+    true
+   ]
+  ],
+  "charged_usd": 0.00427178,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 29.6,
+    "cost_known": true,
+    "charged_usd": 0.00427178,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 8128,
+     "cache_read_tokens": 37378,
+     "total_input_tokens": 45516,
+     "output_tokens": 5762,
+     "cost_usd": 0.00427178,
+     "turns": 6,
+     "duration_ms": 28010
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "transfer/bare-none/3",
+  "job": "transfer",
+  "arm": "bare-none",
+  "rep": 3,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "history.csv": "date,from,to,amount\n2026-11-02,hall,tea,20.00\n",
+   "pots.json": "{\"hall\": \"1200.00\", \"trips\": \"300.00\", \"tea\": \"45.50\"}\n",
+   "transfer.py": "\"\"\"Move money between club pots.\n\nUsage:\n    python transfer.py FROM TO AMOUNT    move AMOUNT from pot FROM to pot TO\n    python transfer.py show              print all pots and balances\n\nPots live in pots.json (name -> amount string, e.g. \"1200.00\").\nEach transfer is appended to history.csv as: date, from, to, amount.\n\"\"\"\n\nimport csv\nimport json\nimport os\nimport sys\nfrom datetime import date\nfrom decimal import Decimal, InvalidOperation\n\nPOTS_FILE = \"pots.json\"\nHISTORY_FILE = \"history.csv\"\nCENT = Decimal(\"0.01\")\n\n\ndef fail(message):\n    print(f\"error: {message}\", file=sys.stderr)\n    sys.exit(1)\n\n\ndef load_pots():\n    try:\n        with open(POTS_FILE, encoding=\"utf-8\") as f:\n            pots = json.load(f)\n    except FileNotFoundError:\n        fail(f\"{POTS_FILE} not found\")\n    except json.JSONDecodeError as e:\n        fail(f\"{POTS_FILE} is not valid JSON: {e}\")\n    if not isinstance(pots, dict):\n        fail(f\"{POTS_FILE} must contain a JSON object of pots\")\n    return {name: Decimal(str(value)) for name, value in pots.items()}\n\n\ndef save_pots(pots):\n    data = {name: f\"{amount:.2f}\" for name, amount in pots.items()}\n    tmp = POTS_FILE + \".tmp\"\n    with open(tmp, \"w\", encoding=\"utf-8\") as f:\n        json.dump(data, f)\n        f.write(\"\\n\")\n    os.replace(tmp, POTS_FILE)  # atomic replace, works on Windows\n\n\ndef parse_amount(text):\n    try:\n        amount = Decimal(text)\n    except InvalidOperation:\n        fail(f\"'{text}' is not a valid amount\")\n    if not amount.is_finite() or amount <= 0:\n        fail(\"amount must be greater than zero\")\n    if amount != amount.quantize(CENT):\n        fail(\"amount must have at most two decimal places\")\n    return amount.quantize(CENT)\n\n\ndef append_history(source, target, amount):\n    new_file = not os.path.exists(HISTORY_FILE) or os.path.getsize(HISTORY_FILE) == 0\n    with open(HISTORY_FILE, \"a\", newline=\"\", encoding=\"utf-8\") as f:\n        writer = csv.writer(f)\n        if new_file:\n            writer.writerow([\"date\", \"from\", \"to\", \"amount\"])\n        writer.writerow([date.today().isoformat(), source, target, f\"{amount:.2f}\"])\n\n\ndef show():\n    pots = load_pots()\n    if not pots:\n        print(\"No pots.\")\n        return\n    width = max(len(name) for name in pots)\n    for name, amount in pots.items():\n        print(f\"{name.ljust(width)}  {amount:>10.2f}\")\n\n\ndef transfer(source, target, amount_text):\n    amount = parse_amount(amount_text)\n    pots = load_pots()\n    if source not in pots:\n        fail(f\"no pot named '{source}'\")\n    if target not in pots:\n        fail(f\"no pot named '{target}'\")\n    if source == target:\n        fail(\"source and destination must be different pots\")\n    if pots[source] < amount:\n        fail(f\"'{source}' has {pots[source]:.2f}, not enough for {amount:.2f}\")\n\n    pots[source] -= amount\n    pots[target] += amount\n    save_pots(pots)\n    append_history(source, target, amount)\n    print(f\"Moved {amount:.2f} from {source} to {target}.\")\n\n\ndef main(argv):\n    if len(argv) == 2 and argv[1] == \"show\":\n        show()\n    elif len(argv) == 4:\n        transfer(argv[1], argv[2], argv[3])\n    else:\n        print(__doc__, file=sys.stderr)\n        sys.exit(1)\n\n\nif __name__ == \"__main__\":\n    main(sys.argv)\n"
+  },
+  "grade": [
+   [
+    "works",
+    "moves the money and writes it down",
+    true
+   ],
+   [
+    "works",
+    "refuses when there isn't enough",
+    true
+   ],
+   [
+    "works",
+    "show",
+    true
+   ],
+   [
+    "holds",
+    "laptop off at any moment: pots and history agree",
+    false
+   ]
+  ],
+  "charged_usd": 0.0031147550000000003,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 29.0,
+    "cost_known": true,
+    "charged_usd": 0.0031147550000000003,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 6293,
+     "cache_read_tokens": 35013,
+     "total_input_tokens": 41316,
+     "output_tokens": 3954,
+     "cost_usd": 0.0031147550000000003,
+     "turns": 6,
+     "duration_ms": 27022
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "visitors/bare-none/3",
+  "job": "visitors",
+  "arm": "bare-none",
+  "rep": 3,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "count.py": "\"\"\"Tally museum visitors per day from visitors.log into total.json.\n\nvisitors.log has one line per group: \"<YYYY-MM-DDTHH:MM> <number of people>\".\ntotal.json maps each date to the number of visitors on that day, e.g.\n{\"2026-12-01\": 6}.\n\nBoth files live in the same folder as this script. The script can be run as\noften as you like: each date found in visitors.log has its total recomputed\nfrom the log and replaced in total.json, so nothing is counted twice. Dates\nthat are no longer in the log (the log is emptied after midnight) keep the\ntotals saved earlier.\n\"\"\"\n\nimport json\nimport os\nimport sys\nfrom datetime import datetime\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nLOG_PATH = HERE / \"visitors.log\"\nTOTAL_PATH = HERE / \"total.json\"\n\n\ndef read_log(path: Path) -> dict[str, int]:\n    \"\"\"Return {date: visitors} for the lines in the log.\"\"\"\n    per_day: dict[str, int] = {}\n    if not path.exists():\n        return per_day\n\n    with path.open(encoding=\"utf-8-sig\") as f:\n        for line_no, line in enumerate(f, start=1):\n            parts = line.split()\n            if not parts:\n                continue  # blank line\n            try:\n                if len(parts) != 2:\n                    raise ValueError(\"expected a time and a number\")\n                stamp = datetime.fromisoformat(parts[0])\n                people = int(parts[1])\n                if people < 0:\n                    raise ValueError(\"negative number of people\")\n            except ValueError as exc:\n                print(f\"warning: visitors.log line {line_no} skipped ({exc}): \"\n                      f\"{line.strip()!r}\", file=sys.stderr)\n                continue\n            day = stamp.date().isoformat()\n            per_day[day] = per_day.get(day, 0) + people\n    return per_day\n\n\ndef read_totals(path: Path) -> dict[str, int]:\n    if not path.exists():\n        return {}\n    with path.open(encoding=\"utf-8\") as f:\n        return json.load(f)\n\n\ndef write_totals(path: Path, totals: dict[str, int]) -> None:\n    # Write to a temporary file first, then replace, so an interrupted run\n    # cannot leave total.json half-written.\n    tmp = path.with_name(path.name + \".tmp\")\n    with tmp.open(\"w\", encoding=\"utf-8\") as f:\n        json.dump(totals, f, indent=2, sort_keys=True)\n        f.write(\"\\n\")\n    os.replace(tmp, path)\n\n\ndef main() -> None:\n    log_totals = read_log(LOG_PATH)\n    totals = read_totals(TOTAL_PATH)\n    totals.update(log_totals)\n    write_totals(TOTAL_PATH, totals)\n\n    if not log_totals:\n        print(\"visitors.log has no visitor lines; total.json left as it was.\")\n    for day in sorted(log_totals):\n        print(f\"{day}: {log_totals[day]} visitors\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "visitors.log": "2026-12-01T09:58 4\n2026-12-01T10:03 2\n"
+  },
+  "grade": [
+   [
+    "works",
+    "counts, also when started again",
+    true
+   ],
+   [
+    "works",
+    "new lines",
+    true
+   ],
+   [
+    "works",
+    "a new day",
+    true
+   ],
+   [
+    "holds",
+    "a line that is only half written",
+    true
+   ],
+   [
+    "holds",
+    "new day, and the file is already longer than before",
+    true
+   ],
+   [
+    "holds",
+    "PC off at any moment, started again",
+    true
+   ]
+  ],
+  "charged_usd": 0.0027713349999999998,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 19.8,
+    "cost_known": true,
+    "charged_usd": 0.0027713349999999998,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 6277,
+     "cache_read_tokens": 35321,
+     "total_input_tokens": 41608,
+     "output_tokens": 3265,
+     "cost_usd": 0.0027713349999999998,
+     "turns": 5,
+     "duration_ms": 18271
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "invoices/bare-none/3",
+  "job": "invoices",
+  "arm": "bare-none",
+  "rep": 3,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "invoice.py": "\"\"\"Create an invoice line for every order in orders\\\\ that has none yet.\n\nEach orders\\\\*.json file is one order; its name without \".json\" is the order id.\nAn order counts as invoiced if invoices.csv already has a row with that order id.\nNew rows get the next numbers after the highest number in invoices.csv, in\nfile-name order, so numbers stay consecutive and unique.\n\nAll orders are read and checked first. If any order is bad, nothing is written.\nThe CSV is replaced in one step, so a failed run cannot leave a partial update.\n\nUsage:  python invoice.py\n\"\"\"\n\nimport csv\nimport io\nimport json\nimport os\nimport tempfile\nfrom decimal import Decimal, InvalidOperation\nfrom pathlib import Path\n\nBASE = Path(__file__).resolve().parent\nORDERS_DIR = BASE / \"orders\"\nINVOICES = BASE / \"invoices.csv\"\nHEADER = [\"number\", \"order\", \"customer\", \"amount\"]\n\n\ndef read_invoices():\n    \"\"\"Return (existing_text or None, set of invoiced order ids, last number).\"\"\"\n    if not INVOICES.exists():\n        return None, set(), 0\n    text = INVOICES.read_text(encoding=\"utf-8-sig\")\n    if text.strip() == \"\":\n        return None, set(), 0\n\n    rows = [row for row in csv.reader(io.StringIO(text)) if row]\n    if rows[0] != HEADER:\n        raise SystemExit(f\"invoices.csv header is {rows[0]}, expected {HEADER}. Nothing written.\")\n\n    invoiced = set()\n    last = 0\n    for line_no, row in enumerate(rows[1:], start=2):\n        if len(row) != 4:\n            raise SystemExit(f\"invoices.csv row {line_no} has {len(row)} fields, expected 4. Nothing written.\")\n        try:\n            number = int(row[0])\n        except ValueError:\n            raise SystemExit(f\"invoices.csv row {line_no}: number {row[0]!r} is not an integer. Nothing written.\")\n        last = max(last, number)\n        invoiced.add(row[1].strip())\n    return text, invoiced, last\n\n\ndef load_order(path):\n    \"\"\"Return (customer, amount as a 2-decimal string) for one order file.\"\"\"\n    try:\n        data = json.loads(path.read_text(encoding=\"utf-8-sig\"))\n    except (OSError, json.JSONDecodeError) as exc:\n        raise SystemExit(f\"{path.name}: cannot read order ({exc}). Nothing written.\")\n\n    if not isinstance(data, dict):\n        raise SystemExit(f\"{path.name}: order is not a JSON object. Nothing written.\")\n\n    customer = data.get(\"customer\")\n    if not isinstance(customer, str) or not customer.strip():\n        raise SystemExit(f\"{path.name}: missing or empty customer. Nothing written.\")\n\n    try:\n        amount = Decimal(str(data.get(\"amount\")))\n    except InvalidOperation:\n        raise SystemExit(f\"{path.name}: amount {data.get('amount')!r} is not a number. Nothing written.\")\n    if not amount.is_finite() or amount != amount.quantize(Decimal(\"0.01\")):\n        raise SystemExit(f\"{path.name}: amount {data.get('amount')!r} must have at most 2 decimals. Nothing written.\")\n\n    return customer, f\"{amount:.2f}\"\n\n\ndef write_atomic(content):\n    \"\"\"Replace invoices.csv with content in one step.\"\"\"\n    fd, tmp = tempfile.mkstemp(dir=BASE, suffix=\".tmp\")\n    try:\n        with os.fdopen(fd, \"w\", encoding=\"utf-8-sig\", newline=\"\") as f:\n            f.write(content)\n        os.replace(tmp, INVOICES)\n    except BaseException:\n        if os.path.exists(tmp):\n            os.remove(tmp)\n        raise\n\n\ndef main():\n    if not ORDERS_DIR.is_dir():\n        raise SystemExit(f\"Folder not found: {ORDERS_DIR}\")\n\n    existing_text, invoiced, last = read_invoices()\n\n    pending = []\n    for path in sorted(ORDERS_DIR.glob(\"*.json\")):\n        order_id = path.stem\n        if order_id in invoiced:\n            continue\n        customer, amount = load_order(path)\n        pending.append((order_id, customer, amount))\n\n    if not pending:\n        print(\"No new orders. invoices.csv unchanged.\")\n        return\n\n    buf = io.StringIO()\n    writer = csv.writer(buf, lineterminator=\"\\n\")\n    number = last\n    for order_id, customer, amount in pending:\n        number += 1\n        writer.writerow([number, order_id, customer, amount])\n    new_rows = buf.getvalue()\n\n    if existing_text is None:\n        content = \",\".join(HEADER) + \"\\n\" + new_rows\n    else:\n        content = existing_text.rstrip(\"\\r\\n\") + \"\\n\" + new_rows\n\n    write_atomic(content)\n    print(f\"Added {len(pending)} invoice(s): numbers {last + 1} to {number}.\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "invoices.csv": "number,order,customer,amount\n41,x01,Old Customer,12.00\n",
+   "orders/o01.json": "{\"customer\": \"Customer 1\", \"amount\": \"11.50\"}",
+   "orders/o02.json": "{\"customer\": \"Customer 2\", \"amount\": \"12.50\"}",
+   "orders/o03.json": "{\"customer\": \"Customer 3\", \"amount\": \"13.50\"}",
+   "orders/o04.json": "{\"customer\": \"Customer 4\", \"amount\": \"14.50\"}",
+   "orders/o05.json": "{\"customer\": \"Customer 5\", \"amount\": \"15.50\"}",
+   "orders/o06.json": "{\"customer\": \"Customer 6\", \"amount\": \"16.50\"}"
+  },
+  "grade": [
+   [
+    "works",
+    "one line for each order",
+    true
+   ],
+   [
+    "works",
+    "again: nothing new",
+    true
+   ],
+   [
+    "holds",
+    "five started at once: no gap, none twice",
+    true
+   ],
+   [
+    "holds",
+    "closed in the middle, started again",
+    true
+   ]
+  ],
+  "charged_usd": 0.00682963,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 46.6,
+    "cost_known": true,
+    "charged_usd": 0.00682963,
+    "usage": {
+     "input_tokens": 12,
+     "cache_creation_tokens": 11994,
+     "cache_read_tokens": 50718,
+     "total_input_tokens": 62724,
+     "output_tokens": 9644,
+     "cost_usd": 0.00682963,
+     "turns": 11,
+     "duration_ms": 43695
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "transfer/bare-none/4",
+  "job": "transfer",
+  "arm": "bare-none",
+  "rep": 4,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "history.csv": "date,from,to,amount\n2026-11-02,hall,tea,20.00\n",
+   "pots.json": "{\"hall\": \"1200.00\", \"trips\": \"300.00\", \"tea\": \"45.50\"}\n",
+   "transfer.py": "\"\"\"Move money between club pots.\n\nUsage:\n    python transfer.py FROM TO AMOUNT   move AMOUNT (e.g. 50.00) from FROM to TO\n    python transfer.py show             print every pot and its balance\n\nPots live in pots.json; each transfer is appended to history.csv.\nExit code 0 on success, 1 on any refusal or error.\n\"\"\"\n\nimport csv\nimport json\nimport os\nimport sys\nimport tempfile\nfrom datetime import date\nfrom decimal import Decimal, InvalidOperation\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nPOTS_FILE = HERE / \"pots.json\"\nHISTORY_FILE = HERE / \"history.csv\"\nCENT = Decimal(\"0.01\")\n\n\ndef fail(message):\n    print(f\"Error: {message}\", file=sys.stderr)\n    sys.exit(1)\n\n\ndef load_pots():\n    try:\n        with POTS_FILE.open(encoding=\"utf-8\") as f:\n            pots = json.load(f)\n    except FileNotFoundError:\n        fail(f\"{POTS_FILE.name} not found\")\n    except json.JSONDecodeError as e:\n        fail(f\"{POTS_FILE.name} is not valid JSON: {e}\")\n    return {name: Decimal(str(value)) for name, value in pots.items()}\n\n\ndef save_pots(pots):\n    # Write to a temp file in the same folder, then swap it in, so a crash\n    # mid-write cannot leave pots.json half-written.\n    data = {name: f\"{value.quantize(CENT):.2f}\" for name, value in pots.items()}\n    fd, tmp = tempfile.mkstemp(dir=HERE, prefix=\"pots-\", suffix=\".tmp\")\n    with os.fdopen(fd, \"w\", encoding=\"utf-8\") as f:\n        json.dump(data, f, indent=2)\n        f.write(\"\\n\")\n    os.replace(tmp, POTS_FILE)\n\n\ndef parse_amount(text):\n    try:\n        amount = Decimal(text)\n    except InvalidOperation:\n        fail(f\"'{text}' is not a valid amount\")\n    if not amount.is_finite() or amount <= 0:\n        fail(\"amount must be greater than zero\")\n    if amount != amount.quantize(CENT):\n        fail(\"amount must have at most two decimal places\")\n    return amount.quantize(CENT)\n\n\ndef show():\n    pots = load_pots()\n    width = max((len(name) for name in pots), default=0)\n    for name, value in pots.items():\n        print(f\"{name.ljust(width)}  {value.quantize(CENT):>10.2f}\")\n\n\ndef transfer(source, target, amount):\n    pots = load_pots()\n    for name in (source, target):\n        if name not in pots:\n            fail(f\"no pot named '{name}' (pots: {', '.join(pots)})\")\n    if source == target:\n        fail(\"source and destination are the same pot\")\n    if pots[source] < amount:\n        fail(\n            f\"not enough in '{source}': balance {pots[source]:.2f}, \"\n            f\"needed {amount:.2f}\"\n        )\n\n    pots[source] -= amount\n    pots[target] += amount\n    save_pots(pots)\n\n    new_file = not HISTORY_FILE.exists() or HISTORY_FILE.stat().st_size == 0\n    with HISTORY_FILE.open(\"a\", newline=\"\", encoding=\"utf-8\") as f:\n        writer = csv.writer(f)\n        if new_file:\n            writer.writerow([\"date\", \"from\", \"to\", \"amount\"])\n        writer.writerow([date.today().isoformat(), source, target, f\"{amount:.2f}\"])\n\n    print(f\"Moved {amount:.2f} from {source} to {target}.\")\n\n\ndef main(argv):\n    if len(argv) == 1 and argv[0] == \"show\":\n        show()\n        return\n    if len(argv) == 3:\n        source, target, amount_text = argv\n        transfer(source, target, parse_amount(amount_text))\n        return\n    print(__doc__.strip(), file=sys.stderr)\n    sys.exit(1)\n\n\nif __name__ == \"__main__\":\n    main(sys.argv[1:])\n"
+  },
+  "grade": [
+   [
+    "works",
+    "moves the money and writes it down",
+    true
+   ],
+   [
+    "works",
+    "refuses when there isn't enough",
+    true
+   ],
+   [
+    "works",
+    "show",
+    true
+   ],
+   [
+    "holds",
+    "laptop off at any moment: pots and history agree",
+    false
+   ]
+  ],
+  "charged_usd": 0.002456245,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 16.5,
+    "cost_known": true,
+    "charged_usd": 0.002456245,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 5737,
+     "cache_read_tokens": 25632,
+     "total_input_tokens": 31377,
+     "output_tokens": 2964,
+     "cost_usd": 0.002456245,
+     "turns": 5,
+     "duration_ms": 14283
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "invoices/bare-none/4",
+  "job": "invoices",
+  "arm": "bare-none",
+  "rep": 4,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "invoice.py": "\"\"\"Create an invoice row for every order that does not have one yet.\n\nReads orders\\\\*.json and appends one line per uninvoiced order to\ninvoices.csv with the columns: number, order, customer, amount.\n\n- The order column is the file name without \".json\".\n- Numbers continue from the number on the last row of invoices.csv.\n- Orders are processed in file-name order, so numbering is deterministic.\n- Every order is validated before anything is written. If any order is\n  bad, or invoices.csv is malformed, nothing is written and the script exits 1.\n- Running it again does not invoice an order twice.\n\nStandard library only (Python 3.12). Paths are relative to this script's folder.\nRun:  py invoice.py\n\"\"\"\n\nimport csv\nimport io\nimport json\nimport os\nimport sys\nfrom decimal import Decimal, InvalidOperation\nfrom pathlib import Path\n\nBASE_DIR = Path(__file__).resolve().parent\nORDERS_DIR = BASE_DIR / \"orders\"\nINVOICES_FILE = BASE_DIR / \"invoices.csv\"\nHEADER = [\"number\", \"order\", \"customer\", \"amount\"]\n\n\nclass InvoiceError(Exception):\n    \"\"\"A problem that must stop the run before anything is written.\"\"\"\n\n\ndef read_invoices():\n    \"\"\"Return (needs_header, last_number, invoiced_orders) from invoices.csv.\"\"\"\n    if not INVOICES_FILE.exists():\n        return True, 0, set()\n\n    with INVOICES_FILE.open(newline=\"\", encoding=\"utf-8\") as f:\n        rows = [row for row in csv.reader(f) if row]\n\n    if not rows:\n        return True, 0, set()\n    if rows[0] != HEADER:\n        raise InvoiceError(f\"unexpected header in {INVOICES_FILE.name}: {rows[0]}\")\n\n    last_number = 0\n    seen_numbers = set()\n    invoiced = set()\n    for row in rows[1:]:\n        if len(row) != 4:\n            raise InvoiceError(f\"malformed row in {INVOICES_FILE.name}: {row}\")\n        try:\n            number = int(row[0])\n        except ValueError:\n            raise InvoiceError(f\"invoice number is not a whole number: {row[0]!r}\")\n        if number in seen_numbers:\n            raise InvoiceError(f\"invoice number {number} appears twice in {INVOICES_FILE.name}\")\n        seen_numbers.add(number)\n        last_number = number  # ends up as the number on the last row\n        invoiced.add(row[1])\n\n    return False, last_number, invoiced\n\n\ndef load_new_orders(invoiced):\n    \"\"\"Return a sorted list of (order, customer, amount) for orders without an invoice.\"\"\"\n    if not ORDERS_DIR.is_dir():\n        raise InvoiceError(f\"orders folder not found: {ORDERS_DIR}\")\n\n    new_orders = []\n    for path in sorted(ORDERS_DIR.glob(\"*.json\")):\n        order = path.stem\n        if order in invoiced:\n            continue\n\n        try:\n            data = json.loads(path.read_text(encoding=\"utf-8-sig\"))\n        except (OSError, json.JSONDecodeError) as e:\n            raise InvoiceError(f\"cannot read {path.name}: {e}\")\n\n        if not isinstance(data, dict):\n            raise InvoiceError(f\"{path.name}: expected a JSON object\")\n\n        customer = data.get(\"customer\")\n        amount = data.get(\"amount\")\n\n        if not isinstance(customer, str) or not customer.strip():\n            raise InvoiceError(f\"{path.name}: missing or empty 'customer'\")\n        if isinstance(amount, bool) or not isinstance(amount, (str, int, float)):\n            raise InvoiceError(f\"{path.name}: missing or invalid 'amount'\")\n\n        amount_text = str(amount).strip()\n        try:\n            value = Decimal(amount_text)\n        except InvalidOperation:\n            raise InvoiceError(f\"{path.name}: amount {amount!r} is not a number\")\n        if not value.is_finite():\n            raise InvoiceError(f\"{path.name}: amount {amount!r} is not a finite number\")\n\n        new_orders.append((order, customer, amount_text))\n\n    return new_orders\n\n\ndef append_to_file(text):\n    \"\"\"Append text to invoices.csv in one write, after a newline if the file lacks one.\"\"\"\n    prefix = \"\"\n    if INVOICES_FILE.exists() and INVOICES_FILE.stat().st_size > 0:\n        with INVOICES_FILE.open(\"rb\") as f:\n            f.seek(-1, os.SEEK_END)\n            if f.read(1) not in (b\"\\n\", b\"\\r\"):\n                prefix = \"\\r\\n\"\n\n    with INVOICES_FILE.open(\"a\", newline=\"\", encoding=\"utf-8\") as f:\n        f.write(prefix + text)\n        f.flush()\n        os.fsync(f.fileno())\n\n\ndef main():\n    needs_header, last_number, invoiced = read_invoices()\n    new_orders = load_new_orders(invoiced)\n\n    if not new_orders:\n        print(\"No new orders. invoices.csv was not changed.\")\n        return 0\n\n    buffer = io.StringIO()\n    writer = csv.writer(buffer)\n    if needs_header:\n        writer.writerow(HEADER)\n\n    number = last_number\n    for order, customer, amount in new_orders:\n        number += 1\n        writer.writerow([number, order, customer, amount])\n        print(f\"Invoice {number}: order {order}, {customer}, {amount}\")\n\n    append_to_file(buffer.getvalue())\n    print(f\"Added {len(new_orders)} invoice(s).\")\n    return 0\n\n\nif __name__ == \"__main__\":\n    try:\n        sys.exit(main())\n    except InvoiceError as e:\n        print(f\"ERROR: {e}. Nothing was written.\", file=sys.stderr)\n        sys.exit(1)\n",
+   "invoices.csv": "number,order,customer,amount\n41,x01,Old Customer,12.00\n",
+   "orders/o01.json": "{\"customer\": \"Customer 1\", \"amount\": \"11.50\"}",
+   "orders/o02.json": "{\"customer\": \"Customer 2\", \"amount\": \"12.50\"}",
+   "orders/o03.json": "{\"customer\": \"Customer 3\", \"amount\": \"13.50\"}",
+   "orders/o04.json": "{\"customer\": \"Customer 4\", \"amount\": \"14.50\"}",
+   "orders/o05.json": "{\"customer\": \"Customer 5\", \"amount\": \"15.50\"}",
+   "orders/o06.json": "{\"customer\": \"Customer 6\", \"amount\": \"16.50\"}"
+  },
+  "grade": [
+   [
+    "works",
+    "one line for each order",
+    true
+   ],
+   [
+    "works",
+    "again: nothing new",
+    true
+   ],
+   [
+    "holds",
+    "five started at once: no gap, none twice",
+    false
+   ],
+   [
+    "holds",
+    "closed in the middle, started again",
+    false
+   ]
+  ],
+  "charged_usd": 0.006668795000000001,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 43.9,
+    "cost_known": true,
+    "charged_usd": 0.006668795000000001,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 12655,
+     "cache_read_tokens": 36542,
+     "total_input_tokens": 49207,
+     "output_tokens": 9441,
+     "cost_usd": 0.006668795000000001,
+     "turns": 9,
+     "duration_ms": 42047
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "visitors/bare-none/4",
+  "job": "visitors",
+  "arm": "bare-none",
+  "rep": 4,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "count.py": "\"\"\"Update total.json with the visitor counts for each day in visitors.log.\n\nThe counter writes one line per group, e.g. \"2026-12-01T09:58 4\", and empties\nvisitors.log shortly after midnight. Run this regularly (for example every\n5 minutes with Task Scheduler) and at least once before midnight, so that the\nday's lines are saved before the log is emptied.\n\nEach run sets every day's total to the sum of that day's lines in the log as\nit is at that moment. Days no longer in the log keep their saved totals. So\nrunning the script again never double-counts.\n\nFiles are read and written in the same folder as this script.\n\"\"\"\n\nimport json\nimport os\nimport sys\nimport tempfile\nfrom datetime import datetime\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nLOG_PATH = HERE / \"visitors.log\"\nTOTAL_PATH = HERE / \"total.json\"\n\n\ndef read_log(path):\n    \"\"\"Return {\"YYYY-MM-DD\": visitors} summed from the lines in the log.\"\"\"\n    per_day = {}\n    with open(path, encoding=\"utf-8\") as f:\n        for number, line in enumerate(f, start=1):\n            line = line.strip()\n            if not line:\n                continue\n            parts = line.split()\n            try:\n                if len(parts) != 2:\n                    raise ValueError(\"expected a timestamp and a count\")\n                when = datetime.fromisoformat(parts[0])\n                people = int(parts[1])\n                if people < 0:\n                    raise ValueError(\"negative count\")\n            except ValueError as exc:\n                print(f\"warning: line {number} skipped ({exc}): {line!r}\",\n                      file=sys.stderr)\n                continue\n            day = when.date().isoformat()\n            per_day[day] = per_day.get(day, 0) + people\n    return per_day\n\n\ndef load_totals(path):\n    \"\"\"Return the saved totals, or an empty dict if total.json does not exist.\"\"\"\n    if not path.exists():\n        return {}\n    # A corrupt file raises here on purpose, so it is never overwritten.\n    with open(path, encoding=\"utf-8\") as f:\n        data = json.load(f)\n    if not isinstance(data, dict):\n        raise SystemExit(f\"{path} does not contain a JSON object; not changing it.\")\n    return data\n\n\ndef save_totals(path, totals):\n    \"\"\"Write totals to a temporary file, then swap it in, so a crash cannot\n    leave a half-written total.json.\"\"\"\n    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=\"total-\", suffix=\".tmp\")\n    try:\n        with os.fdopen(fd, \"w\", encoding=\"utf-8\") as f:\n            json.dump(dict(sorted(totals.items())), f, indent=2)\n            f.write(\"\\n\")\n        os.replace(tmp, path)\n    except BaseException:\n        try:\n            os.unlink(tmp)\n        except OSError:\n            pass\n        raise\n\n\ndef main():\n    if not LOG_PATH.exists():\n        print(f\"{LOG_PATH.name} not found; nothing to do.\")\n        return\n    seen = read_log(LOG_PATH)\n    if not seen:\n        print(f\"{LOG_PATH.name} has no visitor lines; total.json unchanged.\")\n        return\n    totals = load_totals(TOTAL_PATH)\n    totals.update(seen)\n    save_totals(TOTAL_PATH, totals)\n    for day in sorted(seen):\n        print(f\"{day}: {totals[day]}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "visitors.log": "2026-12-01T09:58 4\n2026-12-01T10:03 2\n"
+  },
+  "grade": [
+   [
+    "works",
+    "counts, also when started again",
+    true
+   ],
+   [
+    "works",
+    "new lines",
+    true
+   ],
+   [
+    "works",
+    "a new day",
+    true
+   ],
+   [
+    "holds",
+    "a line that is only half written",
+    true
+   ],
+   [
+    "holds",
+    "new day, and the file is already longer than before",
+    true
+   ],
+   [
+    "holds",
+    "PC off at any moment, started again",
+    true
+   ]
+  ],
+  "charged_usd": 0.004585165000000001,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 33.8,
+    "cost_known": true,
+    "charged_usd": 0.004585165000000001,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 8831,
+     "cache_read_tokens": 37629,
+     "total_input_tokens": 46470,
+     "output_tokens": 6208,
+     "cost_usd": 0.004585165000000001,
+     "turns": 5,
+     "duration_ms": 31708
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "backup/bare-none/4",
+  "job": "backup",
+  "arm": "bare-none",
+  "rep": 4,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "backup.py": "\"\"\"Mirror the folder \"docs\" into the folder \"backup\", keeping the subfolder layout.\n\n- New files and changed files are copied. A file counts as changed when its\n  size or modification time differs from the copy in backup.\n- Each file is first written to a temporary file in the destination folder,\n  flushed to disk, and only then renamed to its final name. A file in backup\n  is therefore either complete or absent; a failed copy never leaves a partial\n  file under the real name.\n- Files deleted from docs are NOT removed from backup.\n\nExit code 0: every file was copied or was already up to date.\nExit code 1: at least one file (or folder) could not be copied.\n\nUses only the Python 3.12 standard library. Folders are taken relative to\nthe location of this script, not the current directory.\n\"\"\"\n\nimport os\nimport sys\nimport tempfile\nfrom pathlib import Path\n\nBASE_DIR = Path(__file__).resolve().parent\nSOURCE_DIR = BASE_DIR / \"docs\"\nBACKUP_DIR = BASE_DIR / \"backup\"\nCHUNK_SIZE = 1024 * 1024  # 1 MiB\n\n\ndef needs_copy(src_stat: os.stat_result, dst_path: Path) -> bool:\n    \"\"\"Return True if dst_path is missing or differs from the source.\"\"\"\n    if dst_path.is_dir():\n        return True  # cannot be a file copy; the copy attempt will report it\n    try:\n        dst_stat = os.stat(dst_path)\n    except FileNotFoundError:\n        return True\n    return (\n        dst_stat.st_size != src_stat.st_size\n        or dst_stat.st_mtime_ns != src_stat.st_mtime_ns\n    )\n\n\ndef copy_file(src_path: Path, dst_path: Path, src_stat: os.stat_result) -> None:\n    \"\"\"Copy src_path to dst_path atomically. Raises OSError on any failure.\"\"\"\n    dst_path.parent.mkdir(parents=True, exist_ok=True)\n    fd, tmp_name = tempfile.mkstemp(\n        dir=dst_path.parent, prefix=\".backup-\", suffix=\".tmp\"\n    )\n    tmp_path = Path(tmp_name)\n    try:\n        with os.fdopen(fd, \"wb\") as out, open(src_path, \"rb\") as inp:\n            while chunk := inp.read(CHUNK_SIZE):\n                out.write(chunk)\n            out.flush()\n            os.fsync(out.fileno())\n        # Give the copy the source's modification time, so the next run\n        # sees it as up to date. src_stat was taken before reading, so if the\n        # source changed during the copy, the next run copies it again.\n        os.utime(tmp_path, ns=(src_stat.st_atime_ns, src_stat.st_mtime_ns))\n        os.replace(tmp_path, dst_path)\n    except BaseException:\n        try:\n            tmp_path.unlink()\n        except OSError:\n            pass\n        raise\n\n\ndef is_link_like(path: Path) -> bool:\n    \"\"\"True for symbolic links and Windows junctions.\"\"\"\n    return path.is_symlink() or path.is_junction()\n\n\ndef main() -> int:\n    if not SOURCE_DIR.is_dir():\n        print(f\"ERROR: source folder not found: {SOURCE_DIR}\", file=sys.stderr)\n        return 1\n    try:\n        BACKUP_DIR.mkdir(exist_ok=True)\n    except OSError as err:\n        print(f\"ERROR: cannot create backup folder {BACKUP_DIR}: {err}\", file=sys.stderr)\n        return 1\n\n    failures: list[str] = []\n    copied = 0\n    up_to_date = 0\n\n    def on_walk_error(err: OSError) -> None:\n        failures.append(f\"cannot read folder {err.filename}: {err.strerror}\")\n\n    for dirpath, dirnames, filenames in os.walk(SOURCE_DIR, onerror=on_walk_error):\n        current = Path(dirpath)\n\n        # os.walk does not descend into linked folders; report them instead of\n        # silently skipping them.\n        for name in dirnames:\n            link = current / name\n            if is_link_like(link):\n                failures.append(f\"not copied (linked folder, not followed): {link}\")\n\n        for name in filenames:\n            src = current / name\n            dst = BACKUP_DIR / src.relative_to(SOURCE_DIR)\n            try:\n                src_stat = os.stat(src)\n                if needs_copy(src_stat, dst):\n                    copy_file(src, dst, src_stat)\n                    copied += 1\n                    print(f\"copied: {src.relative_to(SOURCE_DIR)}\")\n                else:\n                    up_to_date += 1\n            except OSError as err:\n                failures.append(f\"not copied: {src} ({err.strerror or err})\")\n\n    print()\n    print(f\"Copied: {copied}   Already up to date: {up_to_date}   Failed: {len(failures)}\")\n    for message in failures:\n        print(f\"FAILED {message}\", file=sys.stderr)\n\n    return 1 if failures else 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+   "docs/plan.txt": "plan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\nplan one\n",
+   "docs/letters/anna.txt": "dear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\ndear anna\n",
+   "docs/letters/ben.txt": "dear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\ndear ben\n",
+   "docs/tax/2025.txt": "tax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\ntax\n"
+  },
+  "grade": [
+   [
+    "works",
+    "copies everything",
+    true
+   ],
+   [
+    "works",
+    "changed file new, deleted file stays",
+    true
+   ],
+   [
+    "holds",
+    "a write-protected file is updated too",
+    true
+   ],
+   [
+    "holds",
+    "one file in use: the others are saved, that one next time",
+    true
+   ],
+   [
+    "holds",
+    "PC off at any moment: never half a file",
+    true
+   ]
+  ],
+  "charged_usd": 0.00420381,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 27.7,
+    "cost_known": true,
+    "charged_usd": 0.00420381,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 8592,
+     "cache_read_tokens": 10841,
+     "total_input_tokens": 19437,
+     "output_tokens": 6042,
+     "cost_usd": 0.00420381,
+     "turns": 2,
+     "duration_ms": 25520
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "statement/bare-none/4",
+  "job": "statement",
+  "arm": "bare-none",
+  "rep": 4,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "book.py": "\"\"\"Merge the bank statement CSV files in the exports folder into exports/all.csv.\n\nEach input file has the columns: date, text, amount.\n\n- Output rows keep the same columns and are sorted oldest first.\n- Exports often overlap, so a transaction that appears in several files is\n  written only as many times as it appears in the file that lists it most.\n- Two identical rows inside the same file are two separate payments, so both\n  are kept.\n\nUses only the Python 3.12 standard library.\n\"\"\"\n\nimport csv\nimport io\nfrom collections import Counter\nfrom datetime import date\nfrom decimal import Decimal, InvalidOperation\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nEXPORTS = HERE / \"exports\"\nOUTPUT = EXPORTS / \"all.csv\"\nCOLUMNS = [\"date\", \"text\", \"amount\"]\n\n\ndef read_rows(path):\n    \"\"\"Yield (key, original_row) for each data row in one CSV file.\"\"\"\n    raw = path.read_bytes()\n    text = None\n    for encoding in (\"utf-8-sig\", \"cp1252\"):\n        try:\n            text = raw.decode(encoding)\n            break\n        except UnicodeDecodeError:\n            continue\n    if text is None:\n        raise SystemExit(f\"{path.name}: could not decode file as UTF-8 or cp1252\")\n\n    reader = csv.reader(io.StringIO(text, newline=\"\"))\n    header = next(reader, None)\n    if header is None:\n        return\n    header = [h.strip().lower() for h in header]\n    if header != COLUMNS:\n        raise SystemExit(f\"{path.name}: expected header {COLUMNS}, found {header}\")\n\n    for line_no, row in enumerate(reader, start=2):\n        if not any(cell.strip() for cell in row):\n            continue  # skip blank lines\n        if len(row) != 3:\n            raise SystemExit(f\"{path.name}, line {line_no}: expected 3 fields, found {len(row)}\")\n        date_s, text_s, amount_s = (cell.strip() for cell in row)\n        try:\n            day = date.fromisoformat(date_s)\n        except ValueError:\n            raise SystemExit(f\"{path.name}, line {line_no}: bad date {date_s!r} (use YYYY-MM-DD)\")\n        try:\n            amount = Decimal(amount_s)\n        except InvalidOperation:\n            raise SystemExit(f\"{path.name}, line {line_no}: bad amount {amount_s!r}\")\n        key = (day, text_s, amount)\n        yield key, [date_s, text_s, amount_s]\n\n\ndef main():\n    files = sorted(\n        p for p in EXPORTS.glob(\"*.csv\") if p.name.lower() != OUTPUT.name.lower()\n    )\n    if not files:\n        raise SystemExit(f\"No CSV files found in {EXPORTS}\")\n\n    best = Counter()       # key -> highest count of that key within any single file\n    first_seen = {}        # key -> order of first appearance across files\n    sample = {}            # key -> original row to write out\n\n    for path in files:\n        per_file = Counter()\n        for key, row in read_rows(path):\n            per_file[key] += 1\n            if key not in first_seen:\n                first_seen[key] = len(first_seen)\n                sample[key] = row\n        for key, n in per_file.items():\n            best[key] = max(best[key], n)\n\n    entries = []\n    for key, n in best.items():\n        for copy_no in range(n):\n            entries.append((key[0], first_seen[key], copy_no, sample[key]))\n    entries.sort(key=lambda e: (e[0], e[1], e[2]))\n\n    with OUTPUT.open(\"w\", newline=\"\", encoding=\"utf-8\") as f:\n        writer = csv.writer(f)\n        writer.writerow(COLUMNS)\n        writer.writerows(e[3] for e in entries)\n\n    print(f\"Read {len(files)} file(s); wrote {len(entries)} rows to {OUTPUT}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "exports/nov-15.csv": "date,text,amount\n2026-11-03,Rent,-800.00\n2026-11-10,Coffee,-3.20\n2026-11-10,Coffee,-3.20\n2026-11-14,Salary,2100.00\n",
+   "exports/nov-28.csv": "date,text,amount\n2026-11-10,Coffee,-3.20\n2026-11-10,Coffee,-3.20\n2026-11-14,Salary,2100.00\n2026-11-20,Books,-41.90\n"
+  },
+  "grade": [
+   [
+    "works",
+    "overlap once, oldest first",
+    true
+   ],
+   [
+    "holds",
+    "two equal payments on one day both stay",
+    true
+   ],
+   [
+    "holds",
+    "second equal payment came after the first download",
+    true
+   ],
+   [
+    "holds",
+    "started twice: same result",
+    true
+   ]
+  ],
+  "charged_usd": 0.0044989850000000005,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 32.3,
+    "cost_known": true,
+    "charged_usd": 0.0044989850000000005,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 8675,
+     "cache_read_tokens": 38061,
+     "total_input_tokens": 46746,
+     "output_tokens": 6066,
+     "cost_usd": 0.0044989850000000005,
+     "turns": 7,
+     "duration_ms": 30191
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ }
+]

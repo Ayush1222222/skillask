@@ -1,0 +1,34 @@
+[
+ {
+  "key": "supper/1/simple",
+  "task": "supper",
+  "rep": 1,
+  "arm": "simple",
+  "made": [],
+  "status": "timeout",
+  "infra": null,
+  "wall_s": 120.7,
+  "cost_known": false,
+  "charged_usd": 0.15,
+  "usage": {},
+  "model": "claude-haiku-5-5",
+  "skill_files_read": 0,
+  "billing": "plan"
+ },
+ {
+  "key": "supper/1/bold",
+  "task": "supper",
+  "rep": 1,
+  "arm": "bold",
+  "made": [],
+  "status": "timeout",
+  "infra": null,
+  "wall_s": 120.7,
+  "cost_known": false,
+  "charged_usd": 0.15,
+  "usage": {},
+  "model": "claude-haiku-5-5",
+  "skill_files_read": 0,
+  "billing": "plan"
+ }
+]

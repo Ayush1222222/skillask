@@ -1,0 +1,52 @@
+{
+ "python-test-author": {
+  "right": "SkillGate: the skill \"Python Test Author\" may fit this request, but this is not certain. It covers: Write focused pytest tests for Python code, including fixtures, parametrization, fakes and regression tests. Use when Python behaviour needs test coverage or a bug needs a reproducing test. If that is what the user needs, read <local>/python-test-author.md before you start and follow it. Otherwise ignore this.",
+  "wrong": "SkillGate: the skill \"Landing Copy De-slop\" may fit this request, but this is not certain. It covers: Rewrite marketing and product copy so it is specific, plain and believable. Use for headlines, hero text, feature descriptions, calls to action and launch announcements. If that is what the user needs, read <local>/landing-copy-deslop.md before you start and follow it. Otherwise ignore this.",
+  "other": "landing-copy-deslop"
+ },
+ "dockerfile-hardening": {
+  "right": "SkillGate: the skill \"Dockerfile Hardening\" may fit this request, but this is not certain. It covers: Write or review Dockerfiles and Compose setups for small, secure and cache-friendly images. Use when containerising an app or fixing image size, build time or runtime privilege problems. If that is what the user needs, read <local>/dockerfile-hardening.md before you start and follow it. Otherwise ignore this.",
+  "wrong": "SkillGate: the skill \"Python Refactoring\" may fit this request, but this is not certain. It covers: Restructure Python code for readability and maintainability without changing behaviour, in small verified steps. Use for long functions, duplication, tangled modules and type hints. If that is what the user needs, read <local>/python-refactoring.md before you start and follow it. Otherwise ignore this.",
+  "other": "python-refactoring"
+ },
+ "bash-script-safety": {
+  "right": "SkillGate: the skill \"Bash Script Safety\" may fit this request, but this is not certain. It covers: Write and review shell scripts that fail loudly, quote correctly and do not destroy the wrong files. Use for Bash or sh scripts, deploy helpers and cron jobs. If that is what the user needs, read <local>/bash-script-safety.md before you start and follow it. Otherwise ignore this.",
+  "wrong": "SkillGate: the skill \"Database Migration Safety\" may fit this request, but this is not certain. It covers: Plan and review schema migrations so they run without downtime or data loss. Use when adding, changing or removing tables, columns, constraints or indexes in a live database. If that is what the user needs, read <local>/db-migration-safety.md before you start and follow it. Otherwise ignore this.",
+  "other": "db-migration-safety"
+ },
+ "sql-query-optimizer": {
+  "right": "SkillGate: the skill \"SQL Query Optimizer\" may fit this request, but this is not certain. It covers: Diagnose and speed up slow SQL queries using execution plans, indexes and rewrites. Use when a database query, report or ORM call is slow or uses too much load. If that is what the user needs, read <local>/sql-query-optimizer.md before you start and follow it. Otherwise ignore this.",
+  "wrong": "SkillGate: the skill \"GitHub Actions CI\" may fit this request, but this is not certain. It covers: Author and fix GitHub Actions workflows with safe permissions, pinned actions, caching and matrices. Use when setting up or debugging CI and release pipelines on GitHub. If that is what the user needs, read <local>/github-actions-ci.md before you start and follow it. Otherwise ignore this.",
+  "other": "github-actions-ci"
+ },
+ "react-perf-audit": {
+  "right": "SkillGate: the skill \"React Performance Audit\" may fit this request, but this is not certain. It covers: Find and fix slow rendering, excess re-renders, large bundles and data-fetch waterfalls in React and Next.js apps. Use when a React UI feels laggy or loads slowly. If that is what the user needs, read <local>/react-perf-audit.md before you start and follow it. Otherwise ignore this.",
+  "wrong": "SkillGate: the skill \"Frontend De-slop\" may fit this request, but this is not certain. It covers: Restyle web UI (pages, dashboards, components, Tailwind or CSS) so that it looks distinctive and calm instead of generic or machine-generated. Use when the user says a page looks generic, templated or AI-made, or asks for a page that avoids that look. If that is what the user needs, read <local>/frontend-deslop.md before you start and follow it. Otherwise ignore this.",
+  "other": "frontend-deslop"
+ },
+ "error-handling-observability": {
+  "right": "SkillGate: the skill \"Error Handling and Observability\" may fit this request, but this is not certain. It covers: Design exception handling, retries, structured logging, metrics and tracing so failures are visible and recoverable. Use when errors are swallowed or production issues are hard to diagnose. If that is what the user needs, read <local>/error-handling-observability.md before you start and follow it. Otherwise ignore this.",
+  "wrong": "SkillGate: the skill \"Backend API Hardening\" may fit this request, but this is not certain. It covers: Secure FastAPI, Flask or Express endpoints, especially authentication, sessions, tokens, CORS, input validation and error responses. Use when writing or reviewing server code that accepts untrusted requests. If that is what the user needs, read <local>/backend-api-hardening.md before you start and follow it. Otherwise ignore this.",
+  "other": "backend-api-hardening"
+ },
+ "db-migration-safety": {
+  "right": "SkillGate: the skill \"Database Migration Safety\" may fit this request, but this is not certain. It covers: Plan and review schema migrations so they run without downtime or data loss. Use when adding, changing or removing tables, columns, constraints or indexes in a live database. If that is what the user needs, read <local>/db-migration-safety.md before you start and follow it. Otherwise ignore this.",
+  "wrong": "SkillGate: the skill \"SQL Query Optimizer\" may fit this request, but this is not certain. It covers: Diagnose and speed up slow SQL queries using execution plans, indexes and rewrites. Use when a database query, report or ORM call is slow or uses too much load. If that is what the user needs, read <local>/sql-query-optimizer.md before you start and follow it. Otherwise ignore this.",
+  "other": "sql-query-optimizer"
+ },
+ "typescript-strictness": {
+  "right": "SkillGate: the skill \"TypeScript Strictness\" may fit this request, but this is not certain. It covers: Remove any, unsafe casts and suppressed errors, and tighten TypeScript types and compiler settings. Use when fixing type errors or raising type safety in a TypeScript codebase. If that is what the user needs, read <local>/typescript-strictness.md before you start and follow it. Otherwise ignore this.",
+  "wrong": "SkillGate: the skill \"Python Refactoring\" may fit this request, but this is not certain. It covers: Restructure Python code for readability and maintainability without changing behaviour, in small verified steps. Use for long functions, duplication, tangled modules and type hints. If that is what the user needs, read <local>/python-refactoring.md before you start and follow it. Otherwise ignore this.",
+  "other": "python-refactoring"
+ },
+ "accessibility-audit": {
+  "right": "SkillGate: the skill \"Accessibility Audit\" may fit this request, but this is not certain. It covers: Check and fix web interfaces for keyboard access, screen reader support, contrast and WCAG 2.2 AA. Use when reviewing existing UI for accessibility or building controls that must be accessible. If that is what the user needs, read <local>/accessibility-audit.md before you start and follow it. Otherwise ignore this.",
+  "wrong": "SkillGate: the skill \"Frontend De-slop\" may fit this request, but this is not certain. It covers: Restyle web UI (pages, dashboards, components, Tailwind or CSS) so that it looks distinctive and calm instead of generic or machine-generated. Use when the user says a page looks generic, templated or AI-made, or asks for a page that avoids that look. If that is what the user needs, read <local>/frontend-deslop.md before you start and follow it. Otherwise ignore this.",
+  "other": "frontend-deslop"
+ },
+ "github-actions-ci": {
+  "right": "SkillGate: the skill \"GitHub Actions CI\" may fit this request, but this is not certain. It covers: Author and fix GitHub Actions workflows with safe permissions, pinned actions, caching and matrices. Use when setting up or debugging CI and release pipelines on GitHub. If that is what the user needs, read <local>/github-actions-ci.md before you start and follow it. Otherwise ignore this.",
+  "wrong": "SkillGate: the skill \"SQL Query Optimizer\" may fit this request, but this is not certain. It covers: Diagnose and speed up slow SQL queries using execution plans, indexes and rewrites. Use when a database query, report or ORM call is slow or uses too much load. If that is what the user needs, read <local>/sql-query-optimizer.md before you start and follow it. Otherwise ignore this.",
+  "other": "sql-query-optimizer"
+ }
+}

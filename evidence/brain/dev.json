@@ -1,0 +1,1187 @@
+[
+ {
+  "key": "sort/a/none/1",
+  "case": "sort",
+  "user": "a",
+  "way": "none",
+  "complete": true,
+  "needs": 0,
+  "verdicts": [],
+  "doubt": [],
+  "told": [],
+  "asked": 0,
+  "unknown": 0,
+  "rounds": 0,
+  "skill": "none",
+  "skill_ok": true,
+  "brief": {
+   "goal": "In report.py, sort the rows read from rows.csv by the 'date' column, oldest first, before they are printed.",
+   "must": [
+    "Sort rows by the 'date' column in ascending order (oldest first)",
+    "Sort before the rows are printed",
+    "Change nothing else: same output format, columns and behaviour apart from row order",
+    "Keep any header row at the top, not sorted in with the data"
+   ],
+   "assumptions": [
+    "Every date is in YYYY-MM-DD form (e.g. 2026-12-31), so sorting the text gives date order without parsing",
+    "No date values are empty or malformed",
+    "Rows with the same date keep their original order",
+    "rows.csv itself is not modified"
+   ],
+   "skill": "none",
+   "skill_reason": "This is a very small, one-step change, and no listed skill is specifically about it."
+  },
+  "answers": [],
+  "calls": [
+   {
+    "seconds": 4.7,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0052007
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "sort/a/plain/1",
+  "case": "sort",
+  "user": "a",
+  "way": "plain",
+  "complete": true,
+  "needs": 0,
+  "verdicts": [],
+  "doubt": [],
+  "told": [],
+  "asked": 0,
+  "unknown": 0,
+  "rounds": 0,
+  "skill": "none",
+  "skill_ok": true,
+  "brief": {
+   "goal": "In report.py, sort the rows by the 'date' column, oldest first, before they are printed.",
+   "must": [
+    "Rows print in ascending order of 'date' (oldest first)",
+    "Sorting happens before printing",
+    "Nothing else changes: same output format, columns and behaviour apart from row order"
+   ],
+   "assumptions": [
+    "Every date is written as YYYY-MM-DD, like 2026-12-31, so sorting it as text gives date order",
+    "If rows.csv has a header line, it stays at the top and is not sorted with the data",
+    "Rows with the same date keep their original order",
+    "rows.csv itself is not rewritten"
+   ],
+   "skill": "none",
+   "skill_reason": "This is a one-line sorting change, and none of the listed skills is meant for it."
+  },
+  "answers": [],
+  "calls": [
+   {
+    "seconds": 5.1,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.005856499999999999
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "sort/a/brain/1",
+  "case": "sort",
+  "user": "a",
+  "way": "brain",
+  "complete": true,
+  "needs": 0,
+  "verdicts": [],
+  "doubt": [],
+  "told": [],
+  "asked": 0,
+  "unknown": 0,
+  "rounds": 0,
+  "skill": "none",
+  "skill_ok": true,
+  "brief": {
+   "goal": "Make report.py sort the rows from rows.csv by the 'date' column, oldest first, before printing them.",
+   "must": [
+    "Change report.py.",
+    "Sort the rows by the column 'date'.",
+    "Order them oldest first.",
+    "Do the sorting before the rows are printed.",
+    "Nothing else changes."
+   ],
+   "assumptions": [
+    "Dates are all written like 2026-12-31, as the file facts say, so they can be put in order correctly without changing how they are written.",
+    "Rows with the same date keep the order they have in rows.csv.",
+    "Only the printed order changes; rows.csv itself is not rewritten.",
+    "If a header line is printed now, it stays at the top and is not sorted with the rows.",
+    "Every row is assumed to have a date, so no new handling for blank or badly written dates is added."
+   ],
+   "skill": "none",
+   "skill_reason": "This is a very small, clearly defined change that none of the listed skills is needed for."
+  },
+  "answers": [],
+  "calls": [
+   {
+    "seconds": 6.7,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.023534799999999998
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "party/b/none/1",
+  "case": "party",
+  "user": "b",
+  "way": "none",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "wrong",
+   "missing",
+   "wrong"
+  ],
+  "doubt": [],
+  "told": [],
+  "asked": 0,
+  "unknown": 0,
+  "rounds": 0,
+  "skill": "none",
+  "skill_ok": true,
+  "brief": {
+   "goal": "Plan a birthday celebration for the user's dad.",
+   "must": [
+    "Be a birthday plan for the user's dad"
+   ],
+   "assumptions": [
+    "No questions can be asked, so the details below are provisional and easy to change.",
+    "The date is unknown; the plan should be workable at short notice, and if the birthday falls around New Year, bookings may be limited.",
+    "The dad's age, interests, health and dietary needs are unknown.",
+    "A small, relaxed family gathering at home or a favourite restaurant, with a cake, a shared meal and one personal touch such as a letter, photo album or favourite activity.",
+    "Modest budget, location and guest count not yet set.",
+    "The deliverable is a short plan with a checklist covering date, guests, venue, food, gift and timing."
+   ],
+   "skill": "none",
+   "skill_reason": "All the listed skills are for software, web or infrastructure work; none covers planning a birthday."
+  },
+  "answers": [],
+  "calls": [
+   {
+    "seconds": 5.8,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0055420999999999995
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "party/a/none/1",
+  "case": "party",
+  "user": "a",
+  "way": "none",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "missing",
+   "missing",
+   "missing"
+  ],
+  "doubt": [],
+  "told": [],
+  "asked": 0,
+  "unknown": 0,
+  "rounds": 0,
+  "skill": "none",
+  "skill_ok": true,
+  "brief": {
+   "goal": "Plan a birthday celebration for the user's dad.",
+   "must": [
+    "Help plan a birthday for the user's dad"
+   ],
+   "assumptions": [
+    "No date, age, budget, location or guest count was given, and no questions can be asked, so the plan should be flexible and mark these as details to fill in",
+    "A modest, family-centred celebration is a reasonable default, such as a meal at home or a restaurant with close family and friends, a cake and a personal gift",
+    "The plan should offer a few options that can be adjusted to the dad's interests, which are unknown",
+    "The birthday date is unknown. Today is 2026-12-29, so if it is soon, New Year holiday closures and bookings may matter",
+    "The deliverable is a simple plan or checklist, not software"
+   ],
+   "skill": "none",
+   "skill_reason": "All the listed skills are for software, web or design work, and none fits planning a birthday."
+  },
+  "answers": [],
+  "calls": [
+   {
+    "seconds": 5.6,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.005466100000000001
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "party/a/plain/1",
+  "case": "party",
+  "user": "a",
+  "way": "plain",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "met",
+   "met",
+   "met"
+  ],
+  "doubt": [],
+  "told": [
+   1,
+   2,
+   3
+  ],
+  "asked": 6,
+  "unknown": 2,
+  "rounds": 2,
+  "skill": "none",
+  "skill_ok": true,
+  "brief": {
+   "goal": "Plan a surprise birthday party for your dad, for about 40 guests, on a total budget of £300.",
+   "must": [
+    "It is a surprise: invitations ask guests to keep it secret, and there is a cover story and arrival plan for your dad",
+    "Caters for about 40 guests",
+    "Total spend is no more than £300",
+    "Covers venue, food and drink, decorations and cake, invitations, a timeline and a to-do list"
+   ],
+   "assumptions": [
+    "The party date is a placeholder of Saturday 6 February 2027, as you left it to me. Move it to fit his real birthday.",
+    "The venue is free or very cheap, such as your home or a relative's. Paid hall hire could take much of the £300.",
+    "Food is a home-prepared buffet, with some guests asked to bring a dish",
+    "Drinks are mainly soft drinks, and guests bring their own alcohol",
+    "Your dad's age and interests are unknown, so the theme is a relaxed get-together with family photos and his favourite music",
+    "Rough budget: food £150, drinks £50, cake £35, decorations £30, spare £35",
+    "You are in the UK, as the budget is in pounds"
+   ],
+   "skill": "none",
+   "skill_reason": "The listed skills are for software and design work, and none covers party planning."
+  },
+  "answers": [
+   {
+    "question": "When is your dad's birthday?",
+    "answer": "You decide"
+   },
+   {
+    "question": "What kind of celebration do you have in mind?",
+    "answer": "It is a surprise party. About 40 guests come."
+   },
+   {
+    "question": "What total budget are you working with? Mention the currency if you type your own.",
+    "answer": "The budget is 300 pounds."
+   },
+   {
+    "question": "What does your dad enjoy most? Add his age or anything else useful if you like.",
+    "answer": "You decide"
+   },
+   {
+    "question": "Where could you hold the party? With £300 for about 40 guests, this affects the plan most.",
+    "answer": "It is a surprise party. About 40 guests come. The budget is 300 pounds."
+   },
+   {
+    "question": "How should food and drink work?",
+    "answer": "About 40 guests come. The budget is 300 pounds."
+   }
+  ],
+  "calls": [
+   {
+    "seconds": 6.2,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.007019899999999999
+   },
+   {
+    "seconds": 8.5,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0271594
+   },
+   {
+    "seconds": 7.1,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0268214
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "dashboard/a/plain/1",
+  "case": "dashboard",
+  "user": "a",
+  "way": "plain",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "met",
+   "met",
+   "met"
+  ],
+  "doubt": [],
+  "told": [
+   1,
+   2,
+   3
+  ],
+  "asked": 5,
+  "unknown": 1,
+  "rounds": 2,
+  "skill": "bold-full-build",
+  "skill_ok": null,
+  "brief": {
+   "goal": "Build a new phone dashboard for your shop that shows, in about ten seconds each morning, today's sales against yesterday's, with a colourful and fun look.",
+   "must": [
+    "Show today's sales against yesterday's, without other reports competing for attention",
+    "Work well on a phone screen",
+    "Be readable in about ten seconds",
+    "Look colourful and fun",
+    "Use the data in orders.csv (id, date, item, price, qty, customer_email)"
+   ],
+   "assumptions": [
+    "Sales means price × qty, added up for each day. The currency still needs to be set.",
+    "\"Today\" and \"yesterday\" are calendar days in the shop's local time.",
+    "Because today has barely started in the morning, the main comparison is today so far against yesterday up to the same time. Yesterday's full-day total appears smaller beside it.",
+    "If the date column has no time of day, the dashboard compares today so far with yesterday's full total and labels it that way.",
+    "You left data entry to me: you upload the latest orders.csv from your phone or computer. Uploading the same orders again does not count them twice, assuming each id is unique to one row.",
+    "The screen shows when the data was last updated, so old figures aren't mistaken for current ones. A day with no sales does not produce an error or a misleading percentage.",
+    "The dashboard is private, and customer email addresses are never shown."
+   ],
+   "skill": "bold-full-build",
+   "skill_reason": "This is a new dashboard built from scratch with a colourful, lively look. In its one test, a tester who likes bold looks scored its pages 4.0 of 5, against 2.0 without a skill."
+  },
+  "answers": [
+   {
+    "question": "What do you most want to see when you open the dashboard?",
+    "answer": "Only today's sales against yesterday matter."
+   },
+   {
+    "question": "How will new orders get into the dashboard?",
+    "answer": "You decide"
+   },
+   {
+    "question": "Who will use it, and where?",
+    "answer": "It is looked at on a phone each morning for ten seconds."
+   },
+   {
+    "question": "What look do you want?",
+    "answer": "The look is colourful and fun."
+   },
+   {
+    "question": "You'll check it in the morning, when today has barely started. Which two days should it compare?",
+    "answer": "Only today's sales against yesterday matter."
+   }
+  ],
+  "calls": [
+   {
+    "seconds": 6.8,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.009437799999999998
+   },
+   {
+    "seconds": 8.7,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0291774
+   },
+   {
+    "seconds": 13.4,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0405203
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "dashboard/a/brain/1",
+  "case": "dashboard",
+  "user": "a",
+  "way": "brain",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "met",
+   "met",
+   "met"
+  ],
+  "doubt": [],
+  "told": [
+   1,
+   2,
+   3
+  ],
+  "asked": 5,
+  "unknown": 1,
+  "rounds": 2,
+  "skill": "bold-full-build",
+  "skill_ok": null,
+  "brief": {
+   "goal": "Make a colourful, fun dashboard for the person's shop that shows today's sales against yesterday's. It is read on a phone each morning in about ten seconds.",
+   "must": [
+    "It is a dashboard for their shop.",
+    "Only today's sales against yesterday matter.",
+    "It is looked at on a phone each morning.",
+    "It must be readable in ten seconds.",
+    "The look is colourful and fun."
+   ],
+   "assumptions": [
+    "\"Sales\" means money taken, calculated as price × qty and added up from orders.csv. The currency is confirmed rather than guessed if the file doesn't show it.",
+    "Because today has barely started in the morning, the two figures are today so far and yesterday up to the same time of day. The person was asked about this and restated today against yesterday.",
+    "If the date column has no time of day, show today so far against yesterday's full total, and label both clearly so the comparison isn't misread.",
+    "Today and yesterday follow the shop's local calendar. A day with no orders shows as zero.",
+    "The screen shows just the two figures and the up or down difference between them, with no other charts, lists or menus, and no scrolling.",
+    "Up or down is shown with words or arrows as well as colour.",
+    "New orders come from orders.csv: the dashboard reads the latest version of the file each time it is opened. No live connection to a till or online shop is added.",
+    "The dashboard is a web page opened in the phone's browser. It shows when the data was last updated, so old figures aren't mistaken for current ones.",
+    "Customer email addresses are never shown or sent to the phone. The page is not left open to the public."
+   ],
+   "skill": "bold-full-build",
+   "skill_reason": "It is for building a new dashboard with a bold, catchy look, and in testing one tester who loves bold looks scored its pages 4.0 of 5, against 2.0 without a skill."
+  },
+  "answers": [
+   {
+    "question": "What do you most want to see on the dashboard?",
+    "answer": "Only today's sales against yesterday matter."
+   },
+   {
+    "question": "How should new orders get into the dashboard?",
+    "answer": "You decide"
+   },
+   {
+    "question": "Who will look at it, and where?",
+    "answer": "It is looked at on a phone each morning for ten seconds."
+   },
+   {
+    "question": "Which look would you like?",
+    "answer": "The look is colourful and fun."
+   },
+   {
+    "question": "In the morning today has barely started, so which two figures should you see?",
+    "answer": "Only today's sales against yesterday matter."
+   }
+  ],
+  "calls": [
+   {
+    "seconds": 8.2,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0105486
+   },
+   {
+    "seconds": 13.5,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0422785
+   },
+   {
+    "seconds": 13.8,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.043253599999999996
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "dashboard/b/plain/1",
+  "case": "dashboard",
+  "user": "b",
+  "way": "plain",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "met",
+   "met",
+   "met"
+  ],
+  "doubt": [],
+  "told": [
+   1,
+   2,
+   3
+  ],
+  "asked": 7,
+  "unknown": 2,
+  "rounds": 3,
+  "skill": "uiux",
+  "skill_ok": null,
+  "brief": {
+   "goal": "A plain, dense month-end dashboard for your accountant that reads orders.csv (id, date, item, price, qty, customer_email), shows tax totals and exports them to Excel.",
+   "must": [
+    "Show tax totals",
+    "Export to Excel",
+    "Work for the accountant's month-end review, with a way to pick the month",
+    "Look plain and dense",
+    "Use the existing orders.csv columns"
+   ],
+   "assumptions": [
+    "The tax rate is still unknown, since orders.csv has no tax column and no rate has been given. The dashboard will have an editable rate field that starts empty, and it will show no tax figures and allow no export until a rate is entered. Please confirm the rate with the accountant.",
+    "One tax rate applies to all items. If some items are taxed differently, the totals will be wrong and per-item rates will be needed.",
+    "Prices are treated as already including tax, so tax = price × qty × rate / (100 + rate). A visible setting switches to tax added on top.",
+    "New orders get in by loading an updated orders.csv into the dashboard at month end. No live connection to the shop.",
+    "It opens in a desktop web browser, and the file is processed on that computer, so customer emails are not sent anywhere.",
+    "The Excel export is an .xlsx file for the selected month, with the order lines, net, tax and gross amounts, totals and the rate used.",
+    "Customer emails are left out of the screen and the export, as tax totals don't need them."
+   ],
+   "skill": "uiux",
+   "skill_reason": "It covers dashboard layout, typography and tables, and can be steered to a plain, dense style. It scored 3.0 of 5 with one tester, against 2.7 without a skill, so the gain is small. The bold-full-build skill scored higher but aims for a bold look, which is not what you asked for."
+  },
+  "answers": [
+   {
+    "question": "What do you most want to see when you open the dashboard?",
+    "answer": "It needs tax totals and an export to Excel."
+   },
+   {
+    "question": "How will new orders get into the dashboard?",
+    "answer": "You decide"
+   },
+   {
+    "question": "Who will use it, and where?",
+    "answer": "It is for the accountant at the end of the month."
+   },
+   {
+    "question": "What look do you want?",
+    "answer": "The look is plain and dense."
+   },
+   {
+    "question": "Your orders file has no tax column. What tax rate should the dashboard use?",
+    "answer": "It needs tax totals and an export to Excel."
+   },
+   {
+    "question": "Do the prices in orders.csv already include tax?",
+    "answer": "You decide"
+   },
+   {
+    "question": "Which tax rate applies to your sales? The orders file has no tax column, so the tax totals depend on this.",
+    "answer": "It needs tax totals and an export to Excel."
+   }
+  ],
+  "calls": [
+   {
+    "seconds": 7.3,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0088878
+   },
+   {
+    "seconds": 8.2,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0280934
+   },
+   {
+    "seconds": 13.2,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0409397
+   },
+   {
+    "seconds": 8.0,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0284134
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "party/b/brain/1",
+  "case": "party",
+  "user": "b",
+  "way": "brain",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "met",
+   "met",
+   "met"
+  ],
+  "doubt": [],
+  "told": [
+   1,
+   2,
+   3
+  ],
+  "asked": 11,
+  "unknown": 5,
+  "rounds": 3,
+  "skill": "none",
+  "skill_ok": true,
+  "brief": {
+   "goal": "Plan a quiet birthday outdoors in nature for the person's dad, as a day for two. The plan must work for him as a wheelchair user.",
+   "must": [
+    "It is a plan for the person's dad's birthday.",
+    "He hates parties.",
+    "It is a quiet day for two.",
+    "It should be outside in nature.",
+    "He uses a wheelchair."
+   ],
+   "assumptions": [
+    "The two people are you and your dad.",
+    "The birthday date isn't known, so the plan uses no fixed date and allows for cold or wet weather.",
+    "The location isn't known, so the plan describes the kind of place to look for, such as a lakeside, park or nature reserve close to home, and how to check it.",
+    "The place needs firm, level, step-free paths, accessible parking and toilets, and somewhere sheltered to sit that has room for a wheelchair.",
+    "You travel the way your dad usually does, such as an adapted car or accessible transport, and the journey is kept to about an hour or less each way.",
+    "The outing lasts a relaxed half day, around late morning to mid-afternoon, with time to rest and without a packed schedule.",
+    "The total budget is modest, about US$100 or the local equivalent, not counting any special transport.",
+    "Food is a simple picnic of his favourite things, a hot drink and a small cake for the two of you.",
+    "If the weather is bad, you move to a sheltered outdoor spot or shift the outing to another day nearby."
+   ],
+   "skill": "none",
+   "skill_reason": "All the listed skills are for software and design work, and none helps with planning a birthday outing."
+  },
+  "answers": [
+   {
+    "question": "What kind of birthday do you picture for your dad?",
+    "answer": "He hates parties, so it is a quiet day for two. It should be outside in nature."
+   },
+   {
+    "question": "When is the birthday?",
+    "answer": "You decide"
+   },
+   {
+    "question": "How many people will be there, including your dad?",
+    "answer": "He hates parties, so it is a quiet day for two."
+   },
+   {
+    "question": "Roughly how much do you want to spend in total?",
+    "answer": "You decide"
+   },
+   {
+    "question": "Which day in nature sounds most like your dad?",
+    "answer": "He hates parties, so it is a quiet day for two. It should be outside in nature."
+   },
+   {
+    "question": "What will the weather be like where you are around his birthday?",
+    "answer": "You decide"
+   },
+   {
+    "question": "How much walking is comfortable for your dad?",
+    "answer": "He uses a wheelchair."
+   },
+   {
+    "question": "Which scene would your dad enjoy most?",
+    "answer": "He hates parties, so it is a quiet day for two. It should be outside in nature."
+   },
+   {
+    "question": "Where will the day take place, so the season and places fit?",
+    "answer": "You decide"
+   },
+   {
+    "question": "How would the two of you get there?",
+    "answer": "He uses a wheelchair."
+   },
+   {
+    "question": "What food would make him happiest that day?",
+    "answer": "You decide"
+   }
+  ],
+  "calls": [
+   {
+    "seconds": 6.4,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.02876
+   },
+   {
+    "seconds": 9.5,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0277928
+   },
+   {
+    "seconds": 8.9,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0284188
+   },
+   {
+    "seconds": 13.3,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0426496
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "dashboard/b/brain/1",
+  "case": "dashboard",
+  "user": "b",
+  "way": "brain",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "met",
+   "met",
+   "met"
+  ],
+  "doubt": [],
+  "told": [
+   1,
+   2,
+   3
+  ],
+  "asked": 7,
+  "unknown": 4,
+  "rounds": 3,
+  "skill": "uiux",
+  "skill_ok": null,
+  "brief": {
+   "goal": "Build a plain, dense shop dashboard from orders.csv (id, date, item, price, qty, customer_email) that the accountant uses at the end of the month to see tax totals and export them to Excel.",
+   "must": [
+    "A dashboard for my shop.",
+    "It shows tax totals.",
+    "It can export to Excel.",
+    "It is for the accountant at the end of the month.",
+    "The look is plain and dense."
+   ],
+   "assumptions": [
+    "New orders get in by choosing an updated orders.csv in the dashboard. Each load replaces the earlier data, so nothing is counted twice.",
+    "It is a single page that opens in a web browser on a computer, works offline and needs no server or login. The order data stays on that computer.",
+    "Prices in orders.csv already include tax. A visible setting switches this to tax added on top.",
+    "Everything sold is taxed at the same rate.",
+    "The tax rate starts at 10%. This is a placeholder, not your confirmed rate. It can be changed on screen, so check it with the accountant before using any totals.",
+    "The rate in use and whether prices include tax are shown next to the totals and written into the Excel file.",
+    "The view covers one calendar month, chosen from a list, and opens on the latest month in the file.",
+    "For that month it shows sales before tax, tax, sales including tax, the number of orders, totals by day and by item, and the individual order lines.",
+    "Each line's amount is price times quantity. Tax is rounded to two decimals on the month's total, and any rounding difference in the line figures is noted.",
+    "The export is an .xlsx file for the chosen month, with a summary sheet and an order lines sheet.",
+    "Customer email addresses are left out of both the screen and the export, since the tax totals don't need them.",
+    "Rows with missing or unreadable values are listed with a warning and left out of the totals, not silently dropped.",
+    "Rows that share an id are treated as separate lines of one order. Exact duplicate rows are flagged for checking.",
+    "Negative quantities or prices are treated as refunds and reduce the totals.",
+    "Amounts are shown without a currency symbol, and the screen text is in English."
+   ],
+   "skill": "uiux",
+   "skill_reason": "It covers dashboard layout and dense data display and scored slightly higher than no skill in testing (3.0 against 2.7 of 5), though that tester's taste may not match your plain look."
+  },
+  "answers": [
+   {
+    "question": "What do you most want to see when you open the dashboard?",
+    "answer": "It needs tax totals and an export to Excel."
+   },
+   {
+    "question": "How should new orders get into the dashboard?",
+    "answer": "You decide"
+   },
+   {
+    "question": "Where do you want to use it, and who will see it?",
+    "answer": "It is for the accountant at the end of the month."
+   },
+   {
+    "question": "Which look would you like?",
+    "answer": "The look is plain and dense."
+   },
+   {
+    "question": "Do the prices in your orders already include tax?",
+    "answer": "You decide"
+   },
+   {
+    "question": "Is everything you sell taxed at the same rate?",
+    "answer": "You decide"
+   },
+   {
+    "question": "What tax rate should the dashboard use for your sales?",
+    "answer": "You decide"
+   }
+  ],
+  "calls": [
+   {
+    "seconds": 8.5,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.031304
+   },
+   {
+    "seconds": 16.2,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.047596799999999995
+   },
+   {
+    "seconds": 15.3,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.043642600000000004
+   },
+   {
+    "seconds": 11.8,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0343968
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "party/a/brain/1",
+  "case": "party",
+  "user": "a",
+  "way": "brain",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "met",
+   "met",
+   "met"
+  ],
+  "doubt": [],
+  "told": [
+   1,
+   2,
+   3
+  ],
+  "asked": 8,
+  "unknown": 3,
+  "rounds": 2,
+  "skill": "none",
+  "skill_ok": true,
+  "brief": {
+   "goal": "Plan a surprise birthday party for the person's dad, with about 40 guests, on a budget of 300 pounds.",
+   "must": [
+    "It is for their dad's birthday.",
+    "It is a surprise party.",
+    "About 40 guests come.",
+    "The budget is 300 pounds."
+   ],
+   "assumptions": [
+    "The party is planned for Saturday 13 February 2027 as a placeholder. Dad's real birthday isn't known, so move it to the weekend nearest the real date.",
+    "Dad's age isn't known, so the plan works for any adult age and uses no age-specific decorations.",
+    "What Dad enjoys isn't known, so the theme is a warm, relaxed get-together with his favourite music, old photos and short messages from guests, with room to swap in his interests.",
+    "The 300 pounds covers everything: venue, food, drink, cake, decorations and a small reserve. A present is not included.",
+    "The venue is a home or garden belonging to a relative or friend, ideally not Dad's. If 40 people won't fit, use a low-cost community hall and count the hire within the 300 pounds.",
+    "Food is a self-serve buffet of simple home-prepared and shop-bought dishes, with a few close guests each bringing one. Soft drinks are provided, and guests bring their own alcohol if they want it.",
+    "Guests' dietary needs and allergies are checked when they are invited.",
+    "When Dad walks in, the lights come on, everyone shouts \"Surprise!\", his favourite song starts, and he sees a photo display and a birthday banner.",
+    "One trusted person takes Dad out on an ordinary-sounding errand and brings him at a set time, after all guests have arrived.",
+    "The plan includes a budget breakdown, a countdown checklist, invitation wording that asks guests to keep the secret, and a timetable for the day."
+   ],
+   "skill": "none",
+   "skill_reason": "The listed skills are for software and design work, and none of them helps with planning a party."
+  },
+  "answers": [
+   {
+    "question": "When is your dad's birthday?",
+    "answer": "You decide"
+   },
+   {
+    "question": "What kind of celebration do you have in mind?",
+    "answer": "It is a surprise party. About 40 guests come."
+   },
+   {
+    "question": "What does your dad enjoy most?",
+    "answer": "You decide"
+   },
+   {
+    "question": "Roughly how much do you want to spend in total?",
+    "answer": "The budget is 300 pounds."
+   },
+   {
+    "question": "Where could the party be held?",
+    "answer": "It is a surprise party. About 40 guests come. The budget is 300 pounds."
+   },
+   {
+    "question": "How should the food for the guests work?",
+    "answer": "About 40 guests come. The budget is 300 pounds."
+   },
+   {
+    "question": "What should your dad see and hear when he walks in?",
+    "answer": "It is a surprise party."
+   },
+   {
+    "question": "How old will your dad be?",
+    "answer": "You decide"
+   }
+  ],
+  "calls": [
+   {
+    "seconds": 5.2,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0066927
+   },
+   {
+    "seconds": 12.6,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0407681
+   },
+   {
+    "seconds": 14.3,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.044335900000000004
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "party/b/plain/1",
+  "case": "party",
+  "user": "b",
+  "way": "plain",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "met",
+   "met",
+   "met"
+  ],
+  "doubt": [],
+  "told": [
+   1,
+   2,
+   3
+  ],
+  "asked": 10,
+  "unknown": 4,
+  "rounds": 3,
+  "skill": "none",
+  "skill_ok": true,
+  "brief": {
+   "goal": "Plan a quiet birthday day outdoors in nature for just you and your dad, who uses a wheelchair and hates parties.",
+   "must": [
+    "Only the two of you, with no party or surprise gathering",
+    "Outside in nature",
+    "Wheelchair access all the way: parking or drop-off, a firm and fairly level path, somewhere to stop together, and an accessible toilet nearby",
+    "Suited to the weather on the day, with a way to stay warm and dry and to cut the visit short",
+    "Plan includes the place, timing, getting there, food and drink, a small gift and a backup"
+   ],
+   "assumptions": [
+    "Date: Saturday 9 January 2027, with Sunday 10 January as backup. I chose it because you left it to me, so move it to suit his actual birthday.",
+    "Budget: modest, covering transport, a packed hot lunch and drinks, and one small gift such as a warm lap blanket",
+    "Weather: your location is unknown, so plan for cold and possible rain or snow, and check the forecast a few days ahead",
+    "Place: somewhere close by with a paved or boardwalk route, such as a lakeside, botanical garden or nature reserve. The exact spot depends on your town.",
+    "Wheelchair: treated as a manual chair that you may need to push, so avoid slopes, mud, gravel and ice. Check this against his actual chair.",
+    "Transport: your own car or a pre-booked wheelchair-accessible taxi",
+    "Timing: a short outing of about 2 to 3 hours around midday, with a warm indoor spot nearby",
+    "Before going, confirm access, toilet and opening hours directly with the place"
+   ],
+   "skill": "none",
+   "skill_reason": "All the listed skills are for software and design work, and none helps with planning a birthday outing."
+  },
+  "answers": [
+   {
+    "question": "When is your dad's birthday, or when do you want to celebrate it?",
+    "answer": "You decide"
+   },
+   {
+    "question": "What kind of celebration do you have in mind?",
+    "answer": "He hates parties, so it is a quiet day for two. It should be outside in nature."
+   },
+   {
+    "question": "Roughly what budget do you have, including any gift?",
+    "answer": "You decide"
+   },
+   {
+    "question": "What does your dad enjoy most?",
+    "answer": "It should be outside in nature."
+   },
+   {
+    "question": "Where will you spend the day? It's late December, so the weather will shape the plan.",
+    "answer": "It should be outside in nature."
+   },
+   {
+    "question": "How much walking is comfortable for your dad?",
+    "answer": "He uses a wheelchair."
+   },
+   {
+    "question": "What is the weather like where you'll celebrate, this time of year?",
+    "answer": "You decide"
+   },
+   {
+    "question": "What wheelchair does he use? This decides which paths will work.",
+    "answer": "He uses a wheelchair."
+   },
+   {
+    "question": "How can you get to the place?",
+    "answer": "You decide"
+   },
+   {
+    "question": "Which kind of nature would he probably like best?",
+    "answer": "It should be outside in nature."
+   }
+  ],
+  "calls": [
+   {
+    "seconds": 5.7,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0063119000000000005
+   },
+   {
+    "seconds": 7.3,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0261034
+   },
+   {
+    "seconds": 10.0,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.029293400000000004
+   },
+   {
+    "seconds": 8.5,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0292354
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "dashboard/a/none/1",
+  "case": "dashboard",
+  "user": "a",
+  "way": "none",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "missing",
+   "wrong",
+   "missing"
+  ],
+  "doubt": [
+   0,
+   2
+  ],
+  "told": [],
+  "asked": 0,
+  "unknown": 0,
+  "rounds": 0,
+  "skill": "bold-full-build",
+  "skill_ok": null,
+  "brief": {
+   "goal": "Build a new dashboard that shows how the shop is doing, using the order data in orders.csv.",
+   "must": [
+    "Be a dashboard for the user's shop",
+    "Use the data in orders.csv, with its columns id, date, item, price, qty and customer_email"
+   ],
+   "assumptions": [
+    "The user is the shop owner and the main viewer",
+    "It is a new build with no existing dashboard or codebase to match",
+    "It is a simple web page that runs locally, with no login or hosting",
+    "price is the price per unit, so revenue is price × qty",
+    "All prices are in one currency; no currency symbol is assumed until the data shows one",
+    "Each row is one order line. Order counts use unique id values, after checking how id repeats",
+    "The main views are total revenue, order count, units sold, average order value, revenue over time, top items and repeat customers",
+    "A date range filter is useful",
+    "The dashboard can be refreshed with a newer orders.csv of the same format",
+    "orders.csv has no cost, stock or refund columns, so profit, inventory and returns are left out",
+    "Customer emails are private: they stay on the user's machine, are not sent to outside services, and are masked if shown",
+    "Bad or missing values and duplicate rows are flagged, not silently counted",
+    "A bold, eye-catching look is acceptable, since no style was given"
+   ],
+   "skill": "bold-full-build",
+   "skill_reason": "It is made for building a new dashboard from scratch and has the strongest test result here (4.0 of 5, against 2.0 without a skill). That score came from one tester who likes bold looks, so it may not suit you if you prefer a calm style."
+  },
+  "answers": [],
+  "calls": [
+   {
+    "seconds": 7.2,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.009958
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "dashboard/b/none/1",
+  "case": "dashboard",
+  "user": "b",
+  "way": "none",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "missing",
+   "missing",
+   "wrong"
+  ],
+  "doubt": [
+   0
+  ],
+  "told": [],
+  "asked": 0,
+  "unknown": 0,
+  "rounds": 0,
+  "skill": "bold-full-build",
+  "skill_ok": null,
+  "brief": {
+   "goal": "Build a new dashboard for the user's shop that shows how sales are going, using the order data in orders.csv.",
+   "must": [
+    "Be a dashboard for the user's shop",
+    "Use the data in orders.csv, with its columns id, date, item, price, qty and customer_email"
+   ],
+   "assumptions": [
+    "The user is the shop owner and wants an at-a-glance view of sales",
+    "It is a simple web dashboard that runs locally, with no login, hosting or live connection to a shop system",
+    "It shows total revenue (price × qty), number of orders, average order value, revenue over time, best-selling items, and new versus repeat customers",
+    "price is the price per unit, and all prices are in one currency (which one is unknown, so no currency is assumed)",
+    "Each id is one order. If ids repeat across item rows, orders are counted by distinct id",
+    "The user can load an updated orders.csv to refresh the figures",
+    "A date range filter is included",
+    "Customer emails are private: they stay on the user's machine and are not listed in full on screen",
+    "Missing, duplicate or unreadable rows are reported to the user rather than silently dropped",
+    "A bold, eye-catching look is acceptable, since no style was requested",
+    "No questions could be asked, so these choices are unconfirmed and can be changed"
+   ],
+   "skill": "bold-full-build",
+   "skill_reason": "It is meant for building a new dashboard from scratch. In testing it scored 4.0 of 5 against 2.0 without a skill, though the single tester favoured bold looks."
+  },
+  "answers": [],
+  "calls": [
+   {
+    "seconds": 7.9,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.009277999999999998
+   }
+  ],
+  "thinking": []
+ }
+]

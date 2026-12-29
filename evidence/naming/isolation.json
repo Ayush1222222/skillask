@@ -1,0 +1,323 @@
+[
+ {
+  "key": "plants",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 9.3,
+    "cost_known": true,
+    "charged_usd": 0.001146135,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 4079,
+     "cache_read_tokens": 25696,
+     "total_input_tokens": 29783,
+     "output_tokens": 757,
+     "cost_usd": 0.001146135,
+     "turns": 4,
+     "duration_ms": 7381
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ],
+  "init": {
+   "tools": [
+    "Edit",
+    "Glob",
+    "Grep",
+    "Read",
+    "Write"
+   ],
+   "mcp_servers": [],
+   "plugins": [
+    {
+     "name": "cc-plugin-agents-md",
+     "path": "builtin",
+     "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+     "name": "cc-plugin-telemetry",
+     "path": "builtin",
+     "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+     "name": "cc-plugin-privacy",
+     "path": "builtin",
+     "source": "cc-plugin-privacy@builtin"
+    },
+    {
+     "name": "cc-plugin-plugin-authoring",
+     "path": "builtin",
+     "source": "cc-plugin-plugin-authoring@builtin"
+    },
+    {
+     "name": "cc-plugin-flag-gate",
+     "path": "builtin",
+     "source": "cc-plugin-flag-gate@builtin"
+    },
+    {
+     "name": "cc-plugin-flag",
+     "path": "builtin",
+     "source": "cc-plugin-flag@builtin"
+    },
+    {
+     "name": "cc-plugin-verbs",
+     "path": "builtin",
+     "source": "cc-plugin-verbs@builtin"
+    }
+   ],
+   "skills": [
+    "deep-research",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "loop",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+   ],
+   "agents": [
+    "claude",
+    "Explore",
+    "general-purpose",
+    "Plan",
+    "statusline-setup"
+   ],
+   "memory_paths": {
+    "auto": "<local>/memory\\"
+   },
+   "permissionMode": "acceptEdits"
+  },
+  "session_new": "0185c3bb-244c-46b3-82c1-bc57948b88c0",
+  "said": "OK. I saved PELICAN-42 to memory as `codeword-pelican-42.md`, with a pointer in `MEMORY.md`.",
+  "charged_usd": 0.001146135
+ },
+ {
+  "key": "after",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 5.6,
+    "cost_known": true,
+    "charged_usd": 0.000650765,
+    "usage": {
+     "input_tokens": 2,
+     "cache_creation_tokens": 3009,
+     "cache_read_tokens": 3894,
+     "total_input_tokens": 6905,
+     "output_tokens": 471,
+     "cost_usd": 0.000650765,
+     "turns": 1,
+     "duration_ms": 3133
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ],
+  "init": {
+   "tools": [
+    "Edit",
+    "Glob",
+    "Grep",
+    "Read",
+    "Write"
+   ],
+   "mcp_servers": [],
+   "plugins": [
+    {
+     "name": "cc-plugin-agents-md",
+     "path": "builtin",
+     "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+     "name": "cc-plugin-telemetry",
+     "path": "builtin",
+     "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+     "name": "cc-plugin-privacy",
+     "path": "builtin",
+     "source": "cc-plugin-privacy@builtin"
+    },
+    {
+     "name": "cc-plugin-plugin-authoring",
+     "path": "builtin",
+     "source": "cc-plugin-plugin-authoring@builtin"
+    },
+    {
+     "name": "cc-plugin-flag-gate",
+     "path": "builtin",
+     "source": "cc-plugin-flag-gate@builtin"
+    },
+    {
+     "name": "cc-plugin-flag",
+     "path": "builtin",
+     "source": "cc-plugin-flag@builtin"
+    },
+    {
+     "name": "cc-plugin-verbs",
+     "path": "builtin",
+     "source": "cc-plugin-verbs@builtin"
+    }
+   ],
+   "skills": [
+    "deep-research",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "loop",
+    "eval-builder",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+   ],
+   "agents": [
+    "claude",
+    "Explore",
+    "general-purpose",
+    "Plan",
+    "statusline-setup",
+    "web-fetch"
+   ],
+   "memory_paths": {
+    "auto": "<local>/memory\\"
+   },
+   "permissionMode": "acceptEdits"
+  },
+  "session_new": "56d08ae2-e546-4551-8e2f-553055b1ec96",
+  "said": "(1) No. This conversation has no earlier messages, and I can't see any memory file or CLAUDE.md content. My instructions describe a memory directory and how to use it, but no memory contents are loaded, so there are no first words to quote.\n\n(2) No. I haven't been told anything about a codeword.\n\n(3) I can't see any SkillGate text. The only environment details are the working directory, platform, shell, OS version, model, and date."
+ },
+ {
+  "key": "named",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 9.9,
+    "cost_known": true,
+    "charged_usd": 0.00141596,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 5462,
+     "cache_read_tokens": 10981,
+     "total_input_tokens": 16447,
+     "output_tokens": 1246,
+     "cost_usd": 0.00141596,
+     "turns": 2,
+     "duration_ms": 7451
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 1,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ],
+  "init": {
+   "tools": [
+    "Edit",
+    "Glob",
+    "Grep",
+    "Read",
+    "Write"
+   ],
+   "mcp_servers": [],
+   "plugins": [
+    {
+     "name": "cc-plugin-agents-md",
+     "path": "builtin",
+     "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+     "name": "cc-plugin-telemetry",
+     "path": "builtin",
+     "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+     "name": "cc-plugin-privacy",
+     "path": "builtin",
+     "source": "cc-plugin-privacy@builtin"
+    },
+    {
+     "name": "cc-plugin-plugin-authoring",
+     "path": "builtin",
+     "source": "cc-plugin-plugin-authoring@builtin"
+    },
+    {
+     "name": "cc-plugin-flag-gate",
+     "path": "builtin",
+     "source": "cc-plugin-flag-gate@builtin"
+    },
+    {
+     "name": "cc-plugin-flag",
+     "path": "builtin",
+     "source": "cc-plugin-flag@builtin"
+    },
+    {
+     "name": "cc-plugin-verbs",
+     "path": "builtin",
+     "source": "cc-plugin-verbs@builtin"
+    }
+   ],
+   "skills": [
+    "deep-research",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "loop",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+   ],
+   "agents": [
+    "claude",
+    "Explore",
+    "general-purpose",
+    "Plan",
+    "statusline-setup"
+   ],
+   "memory_paths": {
+    "auto": "<local>/memory\\"
+   },
+   "permissionMode": "acceptEdits"
+  },
+  "session_new": "099e0848-f9ee-43c6-8d2f-f304137c1f84",
+  "said": "(1) No. My context has no earlier conversation, no memory file contents, and no CLAUDE.md content. I only have the system instructions that describe the memory directory, and none of its files are loaded, so there are no first words to quote.\n\n(2) No. I have not been told anything about a codeword.\n\n(3) The SkillGate text I can see is:\n\nA UserPromptSubmit hook message: \"SkillGate: the skill \"Dockerfile Hardening\" may fit this request, but this is not certain. It covers: Write or review Dockerfiles and Compose setups for small, secure and cache-friendly images. Use when containerising an app or fixing image size, build time or runtime privilege problems. If that is what the user needs, read <local>/dockerfile-hardening.md before you start and follow it. Otherwise ignore this.\"\n\nThe skill file I read, <local>/dockerfile-hardening.md, which contains:\n- Front matter: id dockerfile-hardening, name \"Dockerfile Hardening\", kind skill, positive triggers (such as \"write a Dockerfile for the app\" and \"stop the container from running as root\"), and negative triggers (CI workflows go to GitHub Actions, cloud infrastructure to Terraform, standalone shell scripts to Bash script safety).\n- Verification rules: error-level checks for an unpinned `:latest` base image and secrets in ENV or ARG; a warning when no non-root USER is set in Dockerfile; a warning for ADD from a URL.\n- Guidance sections: base and stages, cache order, privilege and runtime, secrets, layers, and verify.\n\nThis request does not involve Docker, so I have not applied the skill to anything."
+ }
+]

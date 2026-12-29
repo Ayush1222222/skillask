@@ -1,0 +1,246 @@
+[
+ {
+  "prompt": "The nightly job loads vendor CSVs into Postgres. When it reruns after a failure we get duplicate rows, and some files have bad dates that get in silently. We need row counts to reconcile against the source files.",
+  "skill": "data-pipeline-quality"
+ },
+ {
+  "prompt": "docker compose file has privileged: true and mounts the whole host filesystem because the app failed once. can you check if its actually needed and tighten it up",
+  "skill": "dockerfile-hardening"
+ },
+ {
+  "prompt": "my CI workflow fails only on the pull_request event, says permission denied when posting a comment. also how do I cache pip deps there",
+  "skill": "github-actions-ci"
+ },
+ {
+  "prompt": "the React list page lags super bad with 2000 items. feels frozen when i scroll. also the initial load is slow, idk why",
+  "skill": "react-perf-audit"
+ },
+ {
+  "prompt": "should I memoize this expensive function or just cache the response at the HTTP layer? users keep seeing old data after updates, so I think the cache is too sticky",
+  "skill": "caching-strategy"
+ },
+ {
+  "prompt": "my email validation regex hangs the server when someone sends a long string of dots and letters. it's the one with nested quantifiers. can u rewrite it so it cant freeze",
+  "skill": "regex-safety"
+ },
+ {
+  "prompt": "fastapi endpoint takes a user id and returns their orders. anyone can change the id in the url and see other people's data?? how do i lock this down, also rate limiting on login would be nice",
+  "skill": "backend-api-hardening"
+ },
+ {
+  "prompt": "asyncio.gather over 5000 urls kills our server and sometimes the aiohttp session never closes. help",
+  "skill": "python-async-correctness"
+ },
+ {
+  "prompt": "errors in our worker get swallowed. jobs fail silently and nobody knows until customers complain. we need retries with backoff, real logs, and some metrics so we can see what's happening",
+  "skill": "error-handling-observability"
+ },
+ {
+  "prompt": "our nightly cron shell script keeps breaking when filenames have spaces in them. also it doesnt stop when a command fails and just keeps going. look at it pls",
+  "skill": "bash-script-safety"
+ },
+ {
+  "prompt": "Dockerfile for our node app is 1.4GB and rebuilds take forever every time I change a line of source code. It also runs as root. Make it smaller, faster to build, and less privileged.",
+  "skill": "dockerfile-hardening"
+ },
+ {
+  "prompt": "make the settings page look less like everything else. right now it's centered cards with rounded corners and drop shadows all over. restyle it with css",
+  "skill": "frontend-deslop"
+ },
+ {
+  "prompt": "I have a branch with 40 files changed, mixed refactor and a bugfix and some debug prints. Need to split this into clean commits that someone can review, then write the PR description. I also accidentally committed a secret yesterday and need to undo that safely",
+  "skill": "git-commit-hygiene"
+ },
+ {
+  "prompt": "launch announcement draft: 'We are thrilled to unveil a game-changing platform that empowers teams to unlock unprecedented productivity.' ugh. can you make it sound like a real person wrote it and say the actual features",
+  "skill": "landing-copy-deslop"
+ },
+ {
+  "prompt": "Review the Express routes in src/api before we deploy. Login issues tokens, but I'm not sure about CORS, the session cookie flags, or whether the error responses leak stack traces.",
+  "skill": "backend-api-hardening"
+ },
+ {
+  "prompt": "my little tool prints random stuff and errors come out as normal output so piping it into other commands breaks. make the commands and error messages behave like a real unix tool",
+  "skill": "cli-tool-design"
+ },
+ {
+  "prompt": "We're adding Redis in front of the product catalog API. Need to decide the TTLs, what keys look like, and how we clear entries when a product changes price. Users in different regions see different prices, so we can't leak between them.",
+  "skill": "caching-strategy"
+ },
+ {
+  "prompt": "Write pytest tests for the discount calculator. Cover the edge cases like zero quantity and expired coupons, use parametrize, and fake out the database layer. Also add a regression test for the bug where 100% coupons gave negative totals.",
+  "skill": "python-test-author"
+ },
+ {
+  "prompt": "csv import keeps doubling records when i rerun it after it crashes halfway. also some rows have null amounts and they just go through. how do i make this safe to rerun and validate stuff",
+  "skill": "data-pipeline-quality"
+ },
+ {
+  "prompt": "our dashboard query is killing the db, its like 8s. the orm is generating a bunch of N+1 stuff too i think. how do i make it fast",
+  "skill": "sql-query-optimizer"
+ },
+ {
+  "prompt": "ts keeps yelling about possibly undefined everywhere and i just keep slapping as any on it. theres like 3 ts-ignore too. make it proper pls",
+  "skill": "typescript-strictness"
+ },
+ {
+  "prompt": "need a regex to pull order ids like ORD-12345 out of log lines. also want to check it wont blow up on weird input. review this one too: ^(\\w+\\s?)*$",
+  "skill": "regex-safety"
+ },
+ {
+  "prompt": "can't believe the client wants everything in a week and still wants it 'lean'. whatever, just tell me what they mean by that word",
+  "skill": null
+ },
+ {
+  "prompt": "hey its me again, did the thing finish or nah",
+  "skill": null
+ },
+ {
+  "prompt": "yo change of plans, skip the migration for now and just finish the UI bits, we'll do the db part next sprint",
+  "skill": null
+ },
+ {
+  "prompt": "so we're at 18k of the 20k budget and it's only the 3rd week. should i be worried or is that fine",
+  "skill": null
+ },
+ {
+  "prompt": "idk if we even need this feature anymore tbh. sales says nobody asked for it. what do u think",
+  "skill": null
+ },
+ {
+  "prompt": "ugh i hate when meetings run over and eat into my afternoon, we have like 40 mins of work left and now i'm stuck, any idea how to get my time back",
+  "skill": null
+ },
+ {
+  "prompt": "ok I'm back from lunch, where were we",
+  "skill": null
+ },
+ {
+  "prompt": "Please pause the rollout I started earlier. We found an issue with the pricing tier copy and legal needs to review it before anything else goes out. Thanks for your patience on this.",
+  "skill": null
+ },
+ {
+  "prompt": "bro the review bot keeps saying 'LGTM with nits' what even are nits",
+  "skill": null
+ },
+ {
+  "prompt": "Thanks for catching that typo in the release notes. I really appreciate you going through the whole thing carefully.",
+  "skill": null
+ },
+ {
+  "prompt": "Hey, quick check-in: I'm moving our sprint review from Thursday to Friday morning because two of the stakeholders are out. Can you let me know if anything on the current plan is blocked by that?",
+  "skill": null
+ },
+ {
+  "prompt": "cool cool. so is the 40% over budget thing a real problem or are we panicking over nothing",
+  "skill": null
+ },
+ {
+  "prompt": "Not sure if this is the right channel, but I wanted to flag that the deadline for the partner integration has moved up to next Tuesday. Let me know how you'd like to adjust the schedule.",
+  "skill": null
+ },
+ {
+  "prompt": "i'm so tired of this standup going in circles every single day, can we just skip it for a week",
+  "skill": null
+ },
+ {
+  "prompt": "make a study schedule for my finals, i have 5 exams in 3 weeks, chem bio stats history and french",
+  "skill": null
+ },
+ {
+  "prompt": "Please help me work out the probability of drawing two aces in a row from a standard deck without replacement. I need to show the reasoning for my maths class.",
+  "skill": null
+ },
+ {
+  "prompt": "Help me choose between two job offers. One pays more but is in a city I don't like, the other is closer to family and pays a bit less. I'm 27 and not sure what I want long term.",
+  "skill": null
+ },
+ {
+  "prompt": "kan du hjälpa mig att hitta en bra present till min pappa som gillar fiske och historia? budget ca 300 kr",
+  "skill": null
+ },
+ {
+  "prompt": "tips for not getting bored while learning guitar alone?? i keep quitting after like 2 weeks",
+  "skill": null
+ },
+ {
+  "prompt": "Can you come up with a catchy name for a bakery that specialises in sourdough and is run by two sisters in a small town in Ohio?",
+  "skill": null
+ },
+ {
+  "prompt": "Could you explain the rules of Settlers of Catan, especially how the robber works when someone rolls a seven? My friends keep arguing about it and I want to settle it.",
+  "skill": null
+ },
+ {
+  "prompt": "i wanna write a song about my ex but like not sad, more like funny and petty. any lyric ideas for a chorus?",
+  "skill": null
+ },
+ {
+  "prompt": "hey can u help me sort my downloads folder? its a mess lol, tons of random pdfs and installers",
+  "skill": null
+ },
+ {
+  "prompt": "ok so i need a business idea. i have like 500 bucks and some free time on weekends. nothing too complicated pls",
+  "skill": null
+ },
+ {
+  "prompt": "What is the capital of Australia and roughly how far is it from Sydney by car?",
+  "skill": null
+ },
+ {
+  "prompt": "I am a teacher and I want to plan a unit on the French Revolution for 14-year-olds. It should cover causes, key events, and consequences across about six lessons, with a suggested activity for each lesson that gets them talking.",
+  "skill": null
+ },
+ {
+  "prompt": "explain the offside rule in football like im 10",
+  "skill": null
+ },
+ {
+  "prompt": "Okay so the thing is the investors want a monthly update and I always forget what to include. Last time I just sent a wall of text and nobody read it. Can you help me make a simple template with three sections, something like wins, problems, and what I need from them?",
+  "skill": null
+ },
+ {
+  "prompt": "bro so the route we picked for the company is kinda chaotic rn, like we pivoted twice and now everyone on the team is confused about what we even sell. i dont need u to build anything, just help me write a short message to the team explaining where we are and why, keep it chill not corporate. also if someone asks about the price change just say we're testing stuff, right?",
+  "skill": null
+ },
+ {
+  "prompt": "can u summarize my notes from the investor call pls, i wrote them on my phone in a taxi so they're messy",
+  "skill": null
+ },
+ {
+  "prompt": "can u make this email shorter",
+  "skill": null
+ },
+ {
+  "prompt": "hey so we're doing a release thing next month and i keep flip flopping on the price, like do we charge monthly or yearly, my cofounder thinks yearly is better but i'm not sure. honestly i just want to talk through the tradeoffs in plain english, no code needed, and maybe help me figure out what to tell customers when they ask why it changed",
+  "skill": null
+ },
+ {
+  "prompt": "I am founder of small company in Lagos. My customers are asking when new version will come out, and I am not sure how to answer them. Please help me write reply that is honest but not too technical.",
+  "skill": null
+ },
+ {
+  "prompt": "is this normal for a startup",
+  "skill": null
+ },
+ {
+  "prompt": "what is a KPI exactly",
+  "skill": null
+ },
+ {
+  "prompt": "ok so ive been thinking a lot about the landing page and honestly i'm not even sure what the page is supposed to do anymore. my sister said it should focus on the pricing but my investor said focus on the waitlist. we also have an api key thing for partners that expired last week and i don't really get what that means for us as a business, is it a big deal or just paperwork? sorry this is all over the place, i'm running on coffee and no sleep",
+  "skill": null
+ },
+ {
+  "prompt": "so we're trying to hire our first sales person and we have three candidates. one is really experienced but wants a huge salary, one is cheap but seems green, and one is kinda in between but didn't send a thank you note after the interview which bugs me a bit. we need someone who can start before the next release and hit the quarterly number. i keep going back and forth and my co-founder is on holiday so i'm deciding alone. how do i compare them without just going with my gut, and is the thank you note a dealbreaker or am i being petty?",
+  "skill": null
+ },
+ {
+  "prompt": "should i tell my team about the delay before or after the release date announcement",
+  "skill": null
+ },
+ {
+  "prompt": "I'm writing a speech for our office dinner about the last year. Want to thank the team, mention we hit our revenue goal, and make a joke about the coffee machine breaking. Can you help me structure it so it lands and isn't too long?",
+  "skill": null
+ }
+]

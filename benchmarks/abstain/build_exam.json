@@ -1,0 +1,186 @@
+[
+ {
+  "prompt": "hey can u make me a site for my bakery, sourdough and croissants, nothing fancy just show hours + menu + an order form that emails me",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "Build a landing page for my pilates studio in Lisbon. Include class schedule, instructor bios (I'll send them later, use placeholders), pricing tiers, and a booking button. Warm, calm feel please.",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "need a dashboard for tracking my houseplants. watering dates, light level, fertilizer, photos. store in sqlite pls",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "Create a small web app for a local bike repair co-op where members log repairs and volunteers can claim open jobs. Needs login, a queue view, and a simple admin page.",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "make a page for my dnd campaign. session recaps, a map viewer, and a player notes section. dark theme obv",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "I'm launching a freelance translation service (Spanish/English/Portuguese). Please build a one-page site with a quote request form, a rates section, and a testimonials carousel.",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "ok so my grandma wants a website to share her recipes. she writes them in a big notebook, she's never used a computer much. can it have big buttons and be really simple?",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "Build a web dashboard for a small climbing gym showing live occupancy (I'll feed a number through an endpoint), route-setting schedule, and membership sign-ups.",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "hi! I'd appreciate it if you could design and build a portfolio website for my work as an architectural illustrator. It should showcase project galleries with lightbox previews, an about section, and a contact form that stores submissions in a database. Please keep the typography refined and the layout spacious.",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "quick one: vet clinic landing page, 3 services, emergency number top of page, appointment request form. thx",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "i want a tiny web game where you catch falling mushrooms, score saved to a leaderboard on a server. make it cute, pastel colors, works on phone",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "Could you put together a site for my nonprofit that rescues urban beekeeping equipment? We need a donation page, a volunteer sign-up, a map of drop-off locations, and an impact counter.",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "build me a budgeting web app. i put in income and expenses, it shows monthly charts, and i can export csv. login needed since my partner also uses it",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "landing page for a vinyl record shop. drops every thursday, preorder list, instagram feed embed. keep it moody and tactile, grain textures and that kind of thing.",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "Help me create a small web application for managing a neighborhood tool library. Members can browse available tools, reserve them, and see due dates. Include a Postgres backend.",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "yo make me a site for my indie board game, its called Lantern Drift. trailer embed, kickstarter button, and a press kit download",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "I run a small surf school in Portugal. Could you make a bilingual website (English and Portuguese) with a weekly schedule, booking calendar, and photo gallery? Keep it breezy and sun-faded.",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "Please design a website for a local food bank with a volunteer shift calendar, a donation goal thermometer, and an inventory dashboard that staff can update.",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "need a web page for my tattoo studio. portfolio grid, artist profiles, booking inquiry form. dark, bold, not too corporate",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "build a small app where people can submit haiku and vote on them. anonymous is fine. needs a backend to store everything.",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "Create a website for my 3D printing side business. Product catalog, custom order request form with file upload, and a simple cart. Clean, technical look.",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "my mom's knitting circle wants a page. meeting schedule, a yarn swap board where people post listings, and a photo wall. keep it cozy and not techy at all",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "Build a landing page and waitlist for a meditation app I'm prototyping. Email capture stored somewhere, a short feature list, and a soft animated background that isn't distracting.",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "how much does vercel cost for a hobby project like this one",
+  "skill": null
+ },
+ {
+  "prompt": "is the landing page we made earlier mobile friendly?",
+  "skill": null
+ },
+ {
+  "prompt": "thx a lot for the dashboard fix!!",
+  "skill": null
+ },
+ {
+  "prompt": "ok what does that 404 on the app page mean lol",
+  "skill": null
+ },
+ {
+  "prompt": "wait don't touch the website yet, my teammate is still reviewing it",
+  "skill": null
+ },
+ {
+  "prompt": "the dashboard looks kinda ugly tbh, thoughts?",
+  "skill": null
+ },
+ {
+  "prompt": "any idea if the free plan for the hosting covers the traffic we get on our site",
+  "skill": null
+ },
+ {
+  "prompt": "so is the app running now or nah",
+  "skill": null
+ },
+ {
+  "prompt": "hey, how's the website looking after the last changes?",
+  "skill": null
+ },
+ {
+  "prompt": "could u open the dashboard in my browser when ur done",
+  "skill": null
+ },
+ {
+  "prompt": "lol the landing page header is so big on my phone",
+  "skill": null
+ },
+ {
+  "prompt": "what's the difference between the staging site and the prod site",
+  "skill": null
+ },
+ {
+  "prompt": "i think the web app might need a login page eventually, what do u reckon about that",
+  "skill": null
+ },
+ {
+  "prompt": "hold on, pause the work on the app, i need to check something with my boss first",
+  "skill": null
+ },
+ {
+  "prompt": "good morning! did the site deploy overnight?",
+  "skill": null
+ },
+ {
+  "prompt": "can you explain what this message on the dashboard means: 'quota exceeded for region'",
+  "skill": null
+ },
+ {
+  "prompt": "Could you please let me know whether the current pricing tier for our hosted web application will still be sufficient once we reach roughly 10,000 monthly visitors on the landing page?",
+  "skill": null
+ },
+ {
+  "prompt": "The app works great, thank you so much for your help yesterday, I really appreciate it.",
+  "skill": null
+ },
+ {
+  "prompt": "Hi! Just checking in, how is the status of the dashboard we discussed? No rush at all.",
+  "skill": null
+ },
+ {
+  "prompt": "run the app locally so I can see how the dashboard looks, please.",
+  "skill": null
+ },
+ {
+  "prompt": "Is the website we deployed last week still live, or did it go down when the server restarted?",
+  "skill": null
+ },
+ {
+  "prompt": "idk if this is the right place but is the web page supposed to load this slow? took like 8 secs",
+  "skill": null
+ },
+ {
+  "prompt": "Before you make any changes to the app's dashboard layout, please walk me through what you plan to modify so I can review it carefully and confirm it's the right direction for our users.",
+  "skill": null
+ }
+]

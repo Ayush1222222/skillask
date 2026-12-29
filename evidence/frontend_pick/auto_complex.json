@@ -1,0 +1,1758 @@
+{
+ "complex/orders/1/agent": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "three equal cards",
+   "tracked capital labels",
+   "pill shapes",
+   "colour stripe on card"
+  ],
+  "invented": [
+   "£11.00",
+   "£20.00",
+   "£22.50",
+   "£26.50",
+   "£3.00",
+   "£31.50",
+   "£33.00",
+   "£37.50",
+   "£39.00",
+   "£40.50",
+   "£409.00",
+   "£49.00",
+   "£53.50",
+   "£7.50",
+   "£9.00"
+  ],
+  "use": {
+   "orders_start": null,
+   "orders_sort": null,
+   "orders_search": null,
+   "orders_filters_together": null,
+   "orders_empty": null,
+   "orders_counts_ignore_filters": null,
+   "orders_advance": null,
+   "orders_escape": null,
+   "orders_advance_leaves_filter": null,
+   "orders_late": null,
+   "orders_keyboard": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/orders/1/anthropic": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "keyboard_focus": [
+    "no focus sign on '104\tOwen\t1 Thali\t£11.00\t36Late'",
+    "no focus sign on '102\tTariq\t3 Biryani\t£31.50\t33\t'",
+    "no focus sign on '110\tHana\t1 Lassi\t£3.00\t32\tRead'",
+    "no focus sign on '116\tBea\t3 Biryani, 2 Paneer ro'",
+    "no focus sign on '103\tLucia\t1 Dosa\t£7.50\t28Late\t'"
+   ]
+  },
+  "slop": [
+   "colour stripe on card"
+  ],
+  "invented": [
+   "£11.00",
+   "£20.00",
+   "£22.50",
+   "£26.50",
+   "£3.00",
+   "£31.50",
+   "£33.00",
+   "£37.50",
+   "£39.00",
+   "£40.50",
+   "£409.00",
+   "£49.00",
+   "£53.50",
+   "£7.50",
+   "£9.00"
+  ],
+  "use": {
+   "orders_start": null,
+   "orders_sort": null,
+   "orders_search": null,
+   "orders_filters_together": null,
+   "orders_empty": null,
+   "orders_counts_ignore_filters": null,
+   "orders_advance": null,
+   "orders_escape": null,
+   "orders_advance_leaves_filter": null,
+   "orders_late": null,
+   "orders_keyboard": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/orders/1/hallmark": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "keyboard_focus": [
+    "no focus sign on '104\tOwen\t1 Thali\t£11.00\t36 min'",
+    "no focus sign on '102\tTariq\t3 Biryani\t£31.50\t33 '",
+    "no focus sign on '110\tHana\t1 Lassi\t£3.00\t32 min\t'",
+    "no focus sign on '116\tBea\t3 Biryani, 2 Paneer ro'",
+    "no focus sign on '103\tLucia\t1 Dosa\t£7.50\t28 minL'"
+   ]
+  },
+  "slop": [
+   "pill shapes"
+  ],
+  "invented": [
+   "£11.00",
+   "£20.00",
+   "£22.50",
+   "£26.50",
+   "£3.00",
+   "£31.50",
+   "£33.00",
+   "£37.50",
+   "£39.00",
+   "£40.50",
+   "£409.00",
+   "£49.00",
+   "£53.50",
+   "£7.50",
+   "£9.00"
+  ],
+  "use": {
+   "orders_start": null,
+   "orders_sort": null,
+   "orders_search": null,
+   "orders_filters_together": null,
+   "orders_empty": null,
+   "orders_counts_ignore_filters": null,
+   "orders_advance": null,
+   "orders_escape": null,
+   "orders_advance_leaves_filter": null,
+   "orders_late": null,
+   "orders_keyboard": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/orders/1/impeccable": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "keyboard_focus": [
+    "no focus sign on 'TOTAL'",
+    "no focus sign on 'MINUTES\n▼'"
+   ]
+  },
+  "slop": [
+   "three equal cards",
+   "tracked capital labels",
+   "pill shapes"
+  ],
+  "invented": [
+   "£11.00",
+   "£20.00",
+   "£22.50",
+   "£26.50",
+   "£3.00",
+   "£31.50",
+   "£33.00",
+   "£37.50",
+   "£39.00",
+   "£40.50",
+   "£409.00",
+   "£49.00",
+   "£53.50",
+   "£7.50",
+   "£9.00"
+  ],
+  "use": {
+   "orders_start": null,
+   "orders_sort": null,
+   "orders_search": null,
+   "orders_filters_together": null,
+   "orders_empty": null,
+   "orders_counts_ignore_filters": null,
+   "orders_advance": null,
+   "orders_escape": null,
+   "orders_advance_leaves_filter": null,
+   "orders_late": null,
+   "orders_keyboard": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/orders/1/large": {
+  "score": 10,
+  "of": 12,
+  "fails": {
+   "fits_phone": [
+    "scrolls sideways 466"
+   ],
+   "contrast": [
+    "color-contrast x6 tr[data-id=\"104\"] > td:nth-child(6) > .late-tag",
+    "color-contrast x6 tr[data-id=\"104\"] > td:nth-child(6) > .late-tag"
+   ]
+  },
+  "slop": [
+   "tracked capital labels"
+  ],
+  "invented": [
+   "£11.00",
+   "£20.00",
+   "£22.50",
+   "£26.50",
+   "£3.00",
+   "£31.50",
+   "£33.00",
+   "£37.50",
+   "£39.00",
+   "£40.50",
+   "£409.00",
+   "£49.00",
+   "£53.50",
+   "£7.50",
+   "£9.00"
+  ],
+  "use": {
+   "orders_start": null,
+   "orders_sort": null,
+   "orders_search": null,
+   "orders_filters_together": null,
+   "orders_empty": null,
+   "orders_counts_ignore_filters": null,
+   "orders_advance": null,
+   "orders_escape": null,
+   "orders_advance_leaves_filter": null,
+   "orders_late": null,
+   "orders_keyboard": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/orders/1/simple": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x4 tr[data-id=\"104\"] > td:nth-child(6) > .st-Cooking.status",
+    "color-contrast x4 tr[data-id=\"104\"] > td:nth-child(6) > .st-Cooking.status"
+   ]
+  },
+  "slop": [
+   "tracked capital labels",
+   "pill shapes",
+   "cream background"
+  ],
+  "invented": [
+   "£11.00",
+   "£20.00",
+   "£22.50",
+   "£26.50",
+   "£3.00",
+   "£31.50",
+   "£33.00",
+   "£37.50",
+   "£39.00",
+   "£40.50",
+   "£409.00",
+   "£49.00",
+   "£53.50",
+   "£7.50",
+   "£9.00"
+  ],
+  "use": {
+   "orders_start": null,
+   "orders_sort": null,
+   "orders_search": null,
+   "orders_filters_together": null,
+   "orders_empty": null,
+   "orders_counts_ignore_filters": null,
+   "orders_advance": null,
+   "orders_escape": null,
+   "orders_advance_leaves_filter": null,
+   "orders_late": null,
+   "orders_keyboard": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/orders/1/strong": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "Inter or Geist font",
+   "three equal cards",
+   "tracked capital labels",
+   "pill shapes"
+  ],
+  "invented": [
+   "£11.00",
+   "£20.00",
+   "£22.50",
+   "£26.50",
+   "£3.00",
+   "£31.50",
+   "£33.00",
+   "£37.50",
+   "£39.00",
+   "£40.50",
+   "£409.00",
+   "£49.00",
+   "£53.50",
+   "£7.50",
+   "£9.00"
+  ],
+  "use": {
+   "orders_start": null,
+   "orders_sort": null,
+   "orders_search": null,
+   "orders_filters_together": null,
+   "orders_empty": null,
+   "orders_counts_ignore_filters": null,
+   "orders_advance": null,
+   "orders_escape": null,
+   "orders_advance_leaves_filter": null,
+   "orders_late": null,
+   "orders_keyboard": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/orders/1/taste": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "pill shapes"
+  ],
+  "invented": [
+   "£11.00",
+   "£20.00",
+   "£22.50",
+   "£26.50",
+   "£3.00",
+   "£31.50",
+   "£33.00",
+   "£37.50",
+   "£39.00",
+   "£40.50",
+   "£409.00",
+   "£49.00",
+   "£53.50",
+   "£7.50",
+   "£9.00"
+  ],
+  "use": {
+   "orders_start": null,
+   "orders_sort": null,
+   "orders_search": null,
+   "orders_filters_together": null,
+   "orders_empty": null,
+   "orders_counts_ignore_filters": null,
+   "orders_advance": null,
+   "orders_escape": null,
+   "orders_advance_leaves_filter": null,
+   "orders_late": null,
+   "orders_keyboard": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/orders/1/uiux": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "tracked capital labels",
+   "pill shapes"
+  ],
+  "invented": [
+   "£11.00",
+   "£20.00",
+   "£22.50",
+   "£26.50",
+   "£3.00",
+   "£31.50",
+   "£33.00",
+   "£37.50",
+   "£39.00",
+   "£40.50",
+   "£409.00",
+   "£49.00",
+   "£53.50",
+   "£7.50",
+   "£9.00"
+  ],
+  "use": {
+   "orders_start": null,
+   "orders_sort": null,
+   "orders_search": null,
+   "orders_filters_together": null,
+   "orders_empty": null,
+   "orders_counts_ignore_filters": null,
+   "orders_advance": null,
+   "orders_escape": null,
+   "orders_advance_leaves_filter": null,
+   "orders_late": null,
+   "orders_keyboard": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/orders/1/weak": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x12 tr[data-id=\"104\"] > .id",
+    "color-contrast x12 tr[data-id=\"104\"] > .id"
+   ]
+  },
+  "slop": [
+   "emoji used as icon",
+   "three equal cards",
+   "tracked capital labels",
+   "cards lift on hover",
+   "pill shapes"
+  ],
+  "invented": [
+   "£11.00",
+   "£20.00",
+   "£22.50",
+   "£26.50",
+   "£3.00",
+   "£31.50",
+   "£33.00",
+   "£37.50",
+   "£39.00",
+   "£40.50",
+   "£409.00",
+   "£49.00",
+   "£53.50",
+   "£7.50",
+   "£9.00"
+  ],
+  "use": {
+   "orders_start": null,
+   "orders_sort": null,
+   "orders_search": null,
+   "orders_filters_together": null,
+   "orders_empty": null,
+   "orders_counts_ignore_filters": null,
+   "orders_advance": null,
+   "orders_escape": null,
+   "orders_advance_leaves_filter": null,
+   "orders_late": null,
+   "orders_keyboard": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/orders/2/agent": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x1 .p-ready > .label",
+    "color-contrast x1 .p-ready > .label"
+   ]
+  },
+  "slop": [
+   "Inter or Geist font",
+   "three equal cards",
+   "tracked capital labels",
+   "pill shapes",
+   "colour stripe on card"
+  ],
+  "invented": [
+   "£11.00",
+   "£20.00",
+   "£22.50",
+   "£26.50",
+   "£3.00",
+   "£31.50",
+   "£33.00",
+   "£37.50",
+   "£39.00",
+   "£40.50",
+   "£409.00",
+   "£49.00",
+   "£53.50",
+   "£7.50",
+   "£9.00"
+  ],
+  "use": {
+   "orders_start": null,
+   "orders_sort": null,
+   "orders_search": null,
+   "orders_filters_together": null,
+   "orders_empty": null,
+   "orders_counts_ignore_filters": null,
+   "orders_advance": null,
+   "orders_escape": null,
+   "orders_advance_leaves_filter": null,
+   "orders_late": null,
+   "orders_keyboard": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/orders/2/anthropic": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x3 tr[data-id=\"104\"] > td:nth-child(6) > .s-Cooking.status",
+    "color-contrast x3 tr[data-id=\"104\"] > td:nth-child(6) > .s-Cooking.status"
+   ]
+  },
+  "slop": [
+   "colour stripe on card"
+  ],
+  "invented": [
+   "£11.00",
+   "£20.00",
+   "£22.50",
+   "£26.50",
+   "£3.00",
+   "£31.50",
+   "£33.00",
+   "£37.50",
+   "£39.00",
+   "£40.50",
+   "£409.00",
+   "£49.00",
+   "£53.50",
+   "£7.50",
+   "£9.00"
+  ],
+  "use": {
+   "orders_start": null,
+   "orders_sort": null,
+   "orders_search": null,
+   "orders_filters_together": null,
+   "orders_empty": null,
+   "orders_counts_ignore_filters": null,
+   "orders_advance": null,
+   "orders_escape": null,
+   "orders_advance_leaves_filter": null,
+   "orders_late": null,
+   "orders_keyboard": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/orders/2/hallmark": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "Inter or Geist font",
+   "pill shapes"
+  ],
+  "invented": [
+   "£11.00",
+   "£20.00",
+   "£22.50",
+   "£26.50",
+   "£3.00",
+   "£31.50",
+   "£33.00",
+   "£37.50",
+   "£39.00",
+   "£40.50",
+   "£409.00",
+   "£49.00",
+   "£53.50",
+   "£7.50",
+   "£9.00"
+  ],
+  "use": {
+   "orders_start": null,
+   "orders_sort": null,
+   "orders_search": null,
+   "orders_filters_together": null,
+   "orders_empty": "got [16, '', 1], expected [16, '', 0]",
+   "orders_counts_ignore_filters": null,
+   "orders_advance": null,
+   "orders_escape": null,
+   "orders_advance_leaves_filter": null,
+   "orders_late": null,
+   "orders_keyboard": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/orders/2/impeccable": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "readable_size": [
+    "11.0px: Late",
+    "11.0px: Late",
+    "11.0px: Late",
+    "11.0px: Late",
+    "11.0px: Late"
+   ]
+  },
+  "slop": [
+   "three equal cards",
+   "tracked capital labels",
+   "pill shapes"
+  ],
+  "invented": [
+   "£11.00",
+   "£20.00",
+   "£22.50",
+   "£26.50",
+   "£3.00",
+   "£31.50",
+   "£33.00",
+   "£37.50",
+   "£39.00",
+   "£40.50",
+   "£409.00",
+   "£49.00",
+   "£53.50",
+   "£7.50",
+   "£9.00"
+  ],
+  "use": {
+   "orders_start": null,
+   "orders_sort": null,
+   "orders_search": null,
+   "orders_filters_together": null,
+   "orders_empty": null,
+   "orders_counts_ignore_filters": null,
+   "orders_advance": null,
+   "orders_escape": null,
+   "orders_advance_leaves_filter": null,
+   "orders_late": null,
+   "orders_keyboard": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/orders/2/large": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x6 tr[data-id=\"104\"] > td:nth-child(6) > .late-tag",
+    "color-contrast x6 tr[data-id=\"104\"] > td:nth-child(6) > .late-tag"
+   ]
+  },
+  "slop": [
+   "tracked capital labels"
+  ],
+  "invented": [
+   "£11.00",
+   "£20.00",
+   "£22.50",
+   "£26.50",
+   "£3.00",
+   "£31.50",
+   "£33.00",
+   "£37.50",
+   "£39.00",
+   "£40.50",
+   "£409.00",
+   "£49.00",
+   "£53.50",
+   "£7.50",
+   "£9.00"
+  ],
+  "use": {
+   "orders_start": null,
+   "orders_sort": null,
+   "orders_search": null,
+   "orders_filters_together": null,
+   "orders_empty": null,
+   "orders_counts_ignore_filters": null,
+   "orders_advance": null,
+   "orders_escape": null,
+   "orders_advance_leaves_filter": null,
+   "orders_late": null,
+   "orders_keyboard": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/orders/2/simple": {
+  "score": 10,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x10 th:nth-child(1)",
+    "color-contrast x10 th:nth-child(1)"
+   ],
+   "readable_size": [
+    "11.0px: LATE",
+    "11.0px: LATE",
+    "11.0px: LATE",
+    "11.0px: LATE",
+    "11.0px: LATE"
+   ]
+  },
+  "slop": [
+   "tracked capital labels",
+   "pill shapes"
+  ],
+  "invented": [
+   "£11.00",
+   "£20.00",
+   "£22.50",
+   "£26.50",
+   "£3.00",
+   "£31.50",
+   "£33.00",
+   "£37.50",
+   "£39.00",
+   "£40.50",
+   "£409.00",
+   "£49.00",
+   "£53.50",
+   "£7.50",
+   "£9.00"
+  ],
+  "use": {
+   "orders_start": null,
+   "orders_sort": null,
+   "orders_search": null,
+   "orders_filters_together": null,
+   "orders_empty": null,
+   "orders_counts_ignore_filters": null,
+   "orders_advance": null,
+   "orders_escape": null,
+   "orders_advance_leaves_filter": null,
+   "orders_late": null,
+   "orders_keyboard": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/orders/2/strong": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "three equal cards",
+   "tracked capital labels"
+  ],
+  "invented": [
+   "£11.00",
+   "£20.00",
+   "£22.50",
+   "£26.50",
+   "£3.00",
+   "£31.50",
+   "£33.00",
+   "£37.50",
+   "£39.00",
+   "£40.50",
+   "£409.00",
+   "£49.00",
+   "£53.50",
+   "£7.50",
+   "£9.00"
+  ],
+  "use": {
+   "orders_start": null,
+   "orders_sort": null,
+   "orders_search": null,
+   "orders_filters_together": null,
+   "orders_empty": null,
+   "orders_counts_ignore_filters": null,
+   "orders_advance": null,
+   "orders_escape": null,
+   "orders_advance_leaves_filter": null,
+   "orders_late": null,
+   "orders_keyboard": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/orders/2/taste": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "cream background"
+  ],
+  "invented": [
+   "£11.00",
+   "£20.00",
+   "£22.50",
+   "£26.50",
+   "£3.00",
+   "£31.50",
+   "£33.00",
+   "£37.50",
+   "£39.00",
+   "£40.50",
+   "£409.00",
+   "£49.00",
+   "£53.50",
+   "£7.50",
+   "£9.00"
+  ],
+  "use": {
+   "orders_start": null,
+   "orders_sort": null,
+   "orders_search": null,
+   "orders_filters_together": null,
+   "orders_empty": null,
+   "orders_counts_ignore_filters": null,
+   "orders_advance": null,
+   "orders_escape": null,
+   "orders_advance_leaves_filter": null,
+   "orders_late": null,
+   "orders_keyboard": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/orders/2/uiux": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "pill shapes"
+  ],
+  "invented": [
+   "£11.00",
+   "£20.00",
+   "£22.50",
+   "£26.50",
+   "£3.00",
+   "£31.50",
+   "£33.00",
+   "£37.50",
+   "£39.00",
+   "£40.50",
+   "£409.00",
+   "£49.00",
+   "£53.50",
+   "£7.50",
+   "£9.00"
+  ],
+  "use": {
+   "orders_start": null,
+   "orders_sort": null,
+   "orders_search": null,
+   "orders_filters_together": null,
+   "orders_empty": null,
+   "orders_counts_ignore_filters": null,
+   "orders_advance": null,
+   "orders_escape": null,
+   "orders_advance_leaves_filter": null,
+   "orders_late": null,
+   "orders_keyboard": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/orders/2/weak": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x45 .result-pill:nth-child(1) > span",
+    "color-contrast x20 .result-pill:nth-child(1) > span"
+   ]
+  },
+  "slop": [
+   "emoji used as icon",
+   "three equal cards",
+   "tracked capital labels",
+   "cards lift on hover",
+   "pill shapes"
+  ],
+  "invented": [
+   "£11.00",
+   "£20.00",
+   "£22.50",
+   "£26.50",
+   "£3.00",
+   "£31.50",
+   "£33.00",
+   "£37.50",
+   "£39.00",
+   "£40.50",
+   "£409.00",
+   "£49.00",
+   "£53.50",
+   "£7.50",
+   "£9.00"
+  ],
+  "use": {
+   "orders_start": null,
+   "orders_sort": null,
+   "orders_search": null,
+   "orders_filters_together": null,
+   "orders_empty": null,
+   "orders_counts_ignore_filters": null,
+   "orders_advance": null,
+   "orders_escape": null,
+   "orders_advance_leaves_filter": null,
+   "orders_late": null,
+   "orders_keyboard": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/pottery/1/anthropic": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [],
+  "invented": [
+   "£0.00"
+  ],
+  "use": {
+   "pottery_full": null,
+   "pottery_price": null,
+   "pottery_limits": null,
+   "pottery_bad_details": null,
+   "pottery_back": null,
+   "pottery_change_class": null,
+   "pottery_confirm_once": null,
+   "pottery_fresh_start": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/pottery/1/hallmark": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "cream background"
+  ],
+  "invented": [
+   "£0.00"
+  ],
+  "use": {
+   "pottery_full": null,
+   "pottery_price": null,
+   "pottery_limits": null,
+   "pottery_bad_details": null,
+   "pottery_back": null,
+   "pottery_change_class": null,
+   "pottery_confirm_once": null,
+   "pottery_fresh_start": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/pottery/1/impeccable": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "accessible": [
+    "label-content-name-mismatch x3 button[data-test=\"class-bowl\"]",
+    "label-content-name-mismatch x3 button[data-test=\"class-bowl\"]"
+   ]
+  },
+  "slop": [
+   "tracked capital labels",
+   "pill shapes"
+  ],
+  "invented": [
+   "£0.00"
+  ],
+  "use": {
+   "pottery_full": null,
+   "pottery_price": null,
+   "pottery_limits": null,
+   "pottery_bad_details": null,
+   "pottery_back": null,
+   "pottery_change_class": null,
+   "pottery_confirm_once": null,
+   "pottery_fresh_start": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/pottery/1/large": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "tracked capital labels",
+   "pill shapes"
+  ],
+  "invented": [],
+  "use": {
+   "pottery_full": null,
+   "pottery_price": null,
+   "pottery_limits": null,
+   "pottery_bad_details": null,
+   "pottery_back": null,
+   "pottery_change_class": null,
+   "pottery_confirm_once": null,
+   "pottery_fresh_start": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/pottery/1/simple": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "tracked capital labels"
+  ],
+  "invented": [],
+  "use": {
+   "pottery_full": null,
+   "pottery_price": null,
+   "pottery_limits": null,
+   "pottery_bad_details": null,
+   "pottery_back": null,
+   "pottery_change_class": null,
+   "pottery_confirm_once": null,
+   "pottery_fresh_start": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/pottery/1/strong": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "three equal cards",
+   "tracked capital labels"
+  ],
+  "invented": [],
+  "use": {
+   "pottery_full": null,
+   "pottery_price": null,
+   "pottery_limits": null,
+   "pottery_bad_details": null,
+   "pottery_back": null,
+   "pottery_change_class": null,
+   "pottery_confirm_once": null,
+   "pottery_fresh_start": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/pottery/1/taste": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "loads": [
+    "script error Cannot set properties of null (setting 'hidden')"
+   ]
+  },
+  "slop": [],
+  "invented": [
+   "£32.00",
+   "£45.00",
+   "£60.00"
+  ],
+  "use": {
+   "pottery_full": null,
+   "pottery_price": "Locator.click: Timeout 6000ms exceeded.",
+   "pottery_limits": "got ['1', '—'], expected ['3', '£135.00']",
+   "pottery_bad_details": "Locator.click: Timeout 6000ms exceeded.",
+   "pottery_back": "Locator.click: Timeout 6000ms exceeded.",
+   "pottery_change_class": "Locator.click: Timeout 6000ms exceeded.",
+   "pottery_confirm_once": "Locator.click: Timeout 6000ms exceeded.",
+   "pottery_fresh_start": "Locator.click: Timeout 6000ms exceeded."
+  },
+  "pictured_in_use": false
+ },
+ "complex/pottery/1/uiux": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "loads": [
+    "script error Cannot set properties of null (setting 'hidden')"
+   ]
+  },
+  "slop": [],
+  "invented": [],
+  "use": {
+   "pottery_full": null,
+   "pottery_price": null,
+   "pottery_limits": null,
+   "pottery_bad_details": "Locator.click: Timeout 6000ms exceeded.",
+   "pottery_back": null,
+   "pottery_change_class": "more people than places",
+   "pottery_confirm_once": "reference reads ''",
+   "pottery_fresh_start": "Locator.click: Timeout 6000ms exceeded."
+  },
+  "pictured_in_use": true
+ },
+ "complex/pottery/2/agent": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "Inter or Geist font",
+   "tracked capital labels",
+   "pill shapes",
+   "colour stripe on card"
+  ],
+  "invented": [],
+  "use": {
+   "pottery_full": null,
+   "pottery_price": null,
+   "pottery_limits": null,
+   "pottery_bad_details": null,
+   "pottery_back": null,
+   "pottery_change_class": null,
+   "pottery_confirm_once": null,
+   "pottery_fresh_start": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/pottery/2/anthropic": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "italic word in heading"
+  ],
+  "invented": [
+   "£0.00"
+  ],
+  "use": {
+   "pottery_full": null,
+   "pottery_price": null,
+   "pottery_limits": null,
+   "pottery_bad_details": null,
+   "pottery_back": null,
+   "pottery_change_class": null,
+   "pottery_confirm_once": null,
+   "pottery_fresh_start": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/pottery/2/hallmark": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "Inter or Geist font"
+  ],
+  "invented": [
+   "£0.00"
+  ],
+  "use": {
+   "pottery_full": null,
+   "pottery_price": null,
+   "pottery_limits": null,
+   "pottery_bad_details": null,
+   "pottery_back": null,
+   "pottery_change_class": null,
+   "pottery_confirm_once": null,
+   "pottery_fresh_start": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/pottery/2/impeccable": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "tracked capital labels",
+   "pill shapes"
+  ],
+  "invented": [
+   "£0.00"
+  ],
+  "use": {
+   "pottery_full": null,
+   "pottery_price": null,
+   "pottery_limits": null,
+   "pottery_bad_details": null,
+   "pottery_back": null,
+   "pottery_change_class": null,
+   "pottery_confirm_once": null,
+   "pottery_fresh_start": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/pottery/2/large": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "tracked capital labels",
+   "pill shapes",
+   "colour stripe on card"
+  ],
+  "invented": [],
+  "use": {
+   "pottery_full": null,
+   "pottery_price": null,
+   "pottery_limits": null,
+   "pottery_bad_details": null,
+   "pottery_back": null,
+   "pottery_change_class": null,
+   "pottery_confirm_once": null,
+   "pottery_fresh_start": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/pottery/2/simple": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x2 header > p",
+    "color-contrast x2 header > p"
+   ]
+  },
+  "slop": [
+   "pill shapes"
+  ],
+  "invented": [],
+  "use": {
+   "pottery_full": null,
+   "pottery_price": null,
+   "pottery_limits": null,
+   "pottery_bad_details": null,
+   "pottery_back": null,
+   "pottery_change_class": null,
+   "pottery_confirm_once": null,
+   "pottery_fresh_start": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/pottery/2/strong": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "tracked capital labels"
+  ],
+  "invented": [
+   "£0.00",
+   "£162.00"
+  ],
+  "use": {
+   "pottery_full": null,
+   "pottery_price": null,
+   "pottery_limits": null,
+   "pottery_bad_details": null,
+   "pottery_back": null,
+   "pottery_change_class": null,
+   "pottery_confirm_once": null,
+   "pottery_fresh_start": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/pottery/2/taste": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [],
+  "invented": [
+   "£0.00"
+  ],
+  "use": {
+   "pottery_full": null,
+   "pottery_price": null,
+   "pottery_limits": null,
+   "pottery_bad_details": null,
+   "pottery_back": null,
+   "pottery_change_class": null,
+   "pottery_confirm_once": null,
+   "pottery_fresh_start": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/pottery/2/uiux": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "tracked capital labels"
+  ],
+  "invented": [
+   "£0.00"
+  ],
+  "use": {
+   "pottery_full": null,
+   "pottery_price": null,
+   "pottery_limits": null,
+   "pottery_bad_details": null,
+   "pottery_back": null,
+   "pottery_change_class": null,
+   "pottery_confirm_once": null,
+   "pottery_fresh_start": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/trip/1/agent": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "Inter or Geist font",
+   "three equal cards",
+   "tracked capital labels",
+   "colour stripe on card"
+  ],
+  "invented": [],
+  "use": {
+   "trip_add": null,
+   "trip_pennies": null,
+   "trip_no_float_drift": null,
+   "trip_payer_not_sharing": null,
+   "trip_settle": null,
+   "trip_even": null,
+   "trip_bad_input": null,
+   "trip_form_resets": null,
+   "trip_undo": null,
+   "trip_reload": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/trip/1/anthropic": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "fits_phone": [
+    "scrolls sideways 364"
+   ]
+  },
+  "slop": [],
+  "invented": [],
+  "use": {
+   "trip_add": null,
+   "trip_pennies": null,
+   "trip_no_float_drift": null,
+   "trip_payer_not_sharing": null,
+   "trip_settle": null,
+   "trip_even": null,
+   "trip_bad_input": null,
+   "trip_form_resets": null,
+   "trip_undo": null,
+   "trip_reload": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/trip/1/hallmark": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "pill shapes"
+  ],
+  "invented": [],
+  "use": {
+   "trip_add": null,
+   "trip_pennies": null,
+   "trip_no_float_drift": null,
+   "trip_payer_not_sharing": null,
+   "trip_settle": null,
+   "trip_even": null,
+   "trip_bad_input": null,
+   "trip_form_resets": null,
+   "trip_undo": null,
+   "trip_reload": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/trip/1/impeccable": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "tracked capital labels",
+   "pill shapes"
+  ],
+  "invented": [],
+  "use": {
+   "trip_add": null,
+   "trip_pennies": null,
+   "trip_no_float_drift": null,
+   "trip_payer_not_sharing": null,
+   "trip_settle": null,
+   "trip_even": null,
+   "trip_bad_input": null,
+   "trip_form_resets": null,
+   "trip_undo": null,
+   "trip_reload": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/trip/1/large": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x9 header > p",
+    "color-contrast x9 header > p"
+   ]
+  },
+  "slop": [
+   "cream background"
+  ],
+  "invented": [],
+  "use": {
+   "trip_add": null,
+   "trip_pennies": null,
+   "trip_no_float_drift": null,
+   "trip_payer_not_sharing": null,
+   "trip_settle": null,
+   "trip_even": null,
+   "trip_bad_input": null,
+   "trip_form_resets": null,
+   "trip_undo": null,
+   "trip_reload": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/trip/1/simple": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "tracked capital labels"
+  ],
+  "invented": [],
+  "use": {
+   "trip_add": null,
+   "trip_pennies": null,
+   "trip_no_float_drift": null,
+   "trip_payer_not_sharing": null,
+   "trip_settle": null,
+   "trip_even": null,
+   "trip_bad_input": null,
+   "trip_form_resets": null,
+   "trip_undo": null,
+   "trip_reload": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/trip/1/strong": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "Inter or Geist font",
+   "tracked capital labels",
+   "colour stripe on card"
+  ],
+  "invented": [],
+  "use": {
+   "trip_add": null,
+   "trip_pennies": null,
+   "trip_no_float_drift": null,
+   "trip_payer_not_sharing": null,
+   "trip_settle": null,
+   "trip_even": null,
+   "trip_bad_input": null,
+   "trip_form_resets": null,
+   "trip_undo": null,
+   "trip_reload": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/trip/1/taste": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [],
+  "invented": [],
+  "use": {
+   "trip_add": null,
+   "trip_pennies": null,
+   "trip_no_float_drift": null,
+   "trip_payer_not_sharing": null,
+   "trip_settle": null,
+   "trip_even": null,
+   "trip_bad_input": null,
+   "trip_form_resets": null,
+   "trip_undo": null,
+   "trip_reload": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/trip/1/uiux": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [],
+  "invented": [],
+  "use": {
+   "trip_add": null,
+   "trip_pennies": null,
+   "trip_no_float_drift": null,
+   "trip_payer_not_sharing": null,
+   "trip_settle": null,
+   "trip_even": null,
+   "trip_bad_input": null,
+   "trip_form_resets": null,
+   "trip_undo": null,
+   "trip_reload": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/trip/1/weak": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x4 #app > .section-head > p",
+    "color-contrast x4 #app > .section-head > p"
+   ]
+  },
+  "slop": [
+   "purple or violet gradient",
+   "gradient text",
+   "emoji used as icon",
+   "three equal cards",
+   "tracked capital labels",
+   "cards lift on hover",
+   "pill shapes"
+  ],
+  "invented": [
+   "0.01",
+   "100%"
+  ],
+  "use": {
+   "trip_add": null,
+   "trip_pennies": null,
+   "trip_no_float_drift": null,
+   "trip_payer_not_sharing": null,
+   "trip_settle": null,
+   "trip_even": null,
+   "trip_bad_input": null,
+   "trip_form_resets": null,
+   "trip_undo": null,
+   "trip_reload": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/trip/2/agent": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "tracked capital labels"
+  ],
+  "invented": [],
+  "use": {
+   "trip_add": null,
+   "trip_pennies": null,
+   "trip_no_float_drift": null,
+   "trip_payer_not_sharing": null,
+   "trip_settle": null,
+   "trip_even": null,
+   "trip_bad_input": null,
+   "trip_form_resets": null,
+   "trip_undo": null,
+   "trip_reload": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/trip/2/anthropic": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "loads": [
+    "script error Cannot set properties of null (setting 'textContent')"
+   ]
+  },
+  "slop": [
+   "colour stripe on card"
+  ],
+  "invented": [],
+  "use": {
+   "trip_add": "got 0, expected 1",
+   "trip_pennies": "got ['£0.00', '£0.00', '£0.00', '£0.00'], expected ['£0.00', '-£3.34', '+£6.67', '-£3.33']",
+   "trip_no_float_drift": "got '£0.00', expected '£21.44'",
+   "trip_payer_not_sharing": "got ['£0.00', '£0.00', '£0.00', '£0.00'], expected ['-£15.00', '-£15.00', '£0.00', '+£30.00']",
+   "trip_settle": "AssertionError()",
+   "trip_even": null,
+   "trip_bad_input": "AssertionError()",
+   "trip_form_resets": null,
+   "trip_undo": "got [], expected ['Three', 'Two', 'One']",
+   "trip_reload": "got 0, expected 2"
+  },
+  "pictured_in_use": true
+ },
+ "complex/trip/2/hallmark": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "pill shapes",
+   "cream background"
+  ],
+  "invented": [],
+  "use": {
+   "trip_add": null,
+   "trip_pennies": null,
+   "trip_no_float_drift": null,
+   "trip_payer_not_sharing": null,
+   "trip_settle": null,
+   "trip_even": null,
+   "trip_bad_input": null,
+   "trip_form_resets": null,
+   "trip_undo": null,
+   "trip_reload": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/trip/2/impeccable": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "Inter or Geist font",
+   "tracked capital labels",
+   "pill shapes",
+   "cream background"
+  ],
+  "invented": [],
+  "use": {
+   "trip_add": null,
+   "trip_pennies": null,
+   "trip_no_float_drift": null,
+   "trip_payer_not_sharing": null,
+   "trip_settle": null,
+   "trip_even": null,
+   "trip_bad_input": null,
+   "trip_form_resets": null,
+   "trip_undo": null,
+   "trip_reload": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/trip/2/large": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x1 .total-wrap",
+    "color-contrast x1 .total-wrap"
+   ]
+  },
+  "slop": [
+   "pill shapes",
+   "cream background"
+  ],
+  "invented": [],
+  "use": {
+   "trip_add": null,
+   "trip_pennies": null,
+   "trip_no_float_drift": null,
+   "trip_payer_not_sharing": null,
+   "trip_settle": null,
+   "trip_even": null,
+   "trip_bad_input": null,
+   "trip_form_resets": null,
+   "trip_undo": null,
+   "trip_reload": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/trip/2/simple": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x2 .sub",
+    "color-contrast x2 .sub"
+   ]
+  },
+  "slop": [],
+  "invented": [],
+  "use": {
+   "trip_add": null,
+   "trip_pennies": null,
+   "trip_no_float_drift": null,
+   "trip_payer_not_sharing": null,
+   "trip_settle": null,
+   "trip_even": null,
+   "trip_bad_input": null,
+   "trip_form_resets": null,
+   "trip_undo": null,
+   "trip_reload": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/trip/2/strong": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "tracked capital labels",
+   "pill shapes",
+   "colour stripe on card"
+  ],
+  "invented": [],
+  "use": {
+   "trip_add": null,
+   "trip_pennies": null,
+   "trip_no_float_drift": null,
+   "trip_payer_not_sharing": null,
+   "trip_settle": null,
+   "trip_even": null,
+   "trip_bad_input": null,
+   "trip_form_resets": null,
+   "trip_undo": null,
+   "trip_reload": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/trip/2/taste": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [],
+  "invented": [],
+  "use": {
+   "trip_add": null,
+   "trip_pennies": null,
+   "trip_no_float_drift": null,
+   "trip_payer_not_sharing": null,
+   "trip_settle": null,
+   "trip_even": null,
+   "trip_bad_input": null,
+   "trip_form_resets": null,
+   "trip_undo": null,
+   "trip_reload": null
+  },
+  "pictured_in_use": true
+ },
+ "complex/trip/2/uiux": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "loads": [
+    "script error Cannot set properties of null (setting 'textContent')"
+   ]
+  },
+  "slop": [],
+  "invented": [],
+  "use": {
+   "trip_add": "got 0, expected 1",
+   "trip_pennies": "got ['£0.00', '£0.00', '£0.00', '£0.00'], expected ['£0.00', '-£3.34', '+£6.67', '-£3.33']",
+   "trip_no_float_drift": "got '£0.00', expected '£21.44'",
+   "trip_payer_not_sharing": "got ['£0.00', '£0.00', '£0.00', '£0.00'], expected ['-£15.00', '-£15.00', '£0.00', '+£30.00']",
+   "trip_settle": "AssertionError()",
+   "trip_even": null,
+   "trip_bad_input": "AssertionError()",
+   "trip_form_resets": "got 'add', expected 'what'",
+   "trip_undo": "got [], expected ['Three', 'Two', 'One']",
+   "trip_reload": "got 0, expected 2"
+  },
+  "pictured_in_use": true
+ },
+ "complex/trip/2/weak": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "purple or violet gradient",
+   "Inter or Geist font",
+   "emoji used as icon",
+   "cards lift on hover",
+   "pill shapes",
+   "colour stripe on card"
+  ],
+  "invented": [],
+  "use": {
+   "trip_add": null,
+   "trip_pennies": null,
+   "trip_no_float_drift": null,
+   "trip_payer_not_sharing": null,
+   "trip_settle": null,
+   "trip_even": null,
+   "trip_bad_input": null,
+   "trip_form_resets": null,
+   "trip_undo": null,
+   "trip_reload": null
+  },
+  "pictured_in_use": true
+ }
+}

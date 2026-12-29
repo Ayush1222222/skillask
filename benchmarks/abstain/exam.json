@@ -1,0 +1,242 @@
+[
+ {
+  "prompt": "Our TypeScript codebase has over 200 uses of any and a bunch of as casts plus @ts-ignore comments. Tighten the types, turn on strict mode, and get rid of the suppressions without breaking the build.",
+  "skill": "typescript-strictness"
+ },
+ {
+  "prompt": "I'm building a CLI for our team to sync files between buckets. Need to settle the flag names, what goes to stdout vs stderr, and what exit codes it should return when some files fail. Help me design it before I write too much code.",
+  "skill": "cli-tool-design"
+ },
+ {
+  "prompt": "terraform plan says 1 to destroy, its the prod database?? why would it do that, i just renamed a module. help me figure out if i can apply safely",
+  "skill": "terraform-review"
+ },
+ {
+  "prompt": "Build a pricing dashboard page in Tailwind. It should feel like a real product, not the generic purple gradient AI template that every landing page has. Cards for plans, a comparison table, the usual.",
+  "skill": "frontend-deslop"
+ },
+ {
+  "prompt": "i want to rename the users.email column and drop the old legacy_token table. prod db, cant be down. what order do i do this in",
+  "skill": "db-migration-safety"
+ },
+ {
+  "prompt": "commit msgs in our repo are all 'fix' and 'wip'. can u help me write proper ones and also make a changelog from the last 3 releases",
+  "skill": "git-commit-hygiene"
+ },
+ {
+  "prompt": "Hero section copy for our project management app. Right now it says 'Revolutionize your workflow with cutting-edge synergy.' Nobody believes that. Rewrite the headline, subhead and the three feature blurbs so they say what it does.",
+  "skill": "landing-copy-deslop"
+ },
+ {
+  "prompt": "need unit tests for parse_invoice(). make a fixture for a sample invoice, fake the http client, and one test that reproduces the crash when the currency field is missing",
+  "skill": "python-test-author"
+ },
+ {
+  "prompt": "our signup form is basically unusable with keyboard only, tab skips the error messages and the modal traps focus. screen reader users are complaining too. can you go through the React components and fix it to meet WCAG AA",
+  "skill": "accessibility-audit"
+ },
+ {
+  "prompt": "our async FastAPI service hangs under load. I think somewhere we call requests.get inside an async def and block the loop, and some background tasks are created without being awaited so they vanish. Need it fixed and connection pool bounded.",
+  "skill": "python-async-correctness"
+ },
+ {
+  "prompt": "Write the README for our internal auth library. Include the setup steps, an API reference for the public functions, and an architecture note on how tokens refresh. Check every claim against the actual code, not what we remember.",
+  "skill": "technical-docs-writer"
+ },
+ {
+  "prompt": "the custom dropdown we built has no labels and the gray text on white is hard to read. also the icon buttons have no accessible names. need this checked and fixed",
+  "skill": "accessibility-audit"
+ },
+ {
+  "prompt": "Our GitHub Actions release workflow uses @master for every action and has write-all permissions. It also reruns the full npm install every build which is slow. Fix the permissions, pin the actions, and add caching and a test matrix for node 20 and 22.",
+  "skill": "github-actions-ci"
+ },
+ {
+  "prompt": "bare except: pass everywhere in the payments module. when stuff breaks at 3am I have no idea why. add proper logging and retry logic for the external calls",
+  "skill": "error-handling-observability"
+ },
+ {
+  "prompt": "write a bash script for the deploy. it copies build/ to the server, restarts the service, and cleans up old releases. it must stop on any error and not rm the wrong dir if a var is empty",
+  "skill": "bash-script-safety"
+ },
+ {
+  "prompt": "Review this Terraform for the new S3 bucket and IAM role. The policy uses '*' on actions, the state is local, and the plan says it will destroy the RDS instance. Check before we apply anything.",
+  "skill": "terraform-review"
+ },
+ {
+  "prompt": "This report query takes 40 seconds on the orders join customers table with a date filter. EXPLAIN ANALYZE shows a seq scan. Figure out which index helps and rewrite the query if it makes sense.",
+  "skill": "sql-query-optimizer"
+ },
+ {
+  "prompt": "new devs keep asking how to run the project locally. can u write a how-to doc for setup and the env vars? check it against the actual config files please",
+  "skill": "technical-docs-writer"
+ },
+ {
+  "prompt": "Need to add a NOT NULL column and a new index to the orders table, which has about 80M rows and is live with traffic all day. Plan the rollout so we don't lock writes or lose data.",
+  "skill": "db-migration-safety"
+ },
+ {
+  "prompt": "Our product table re-renders every time the user types in the search box, and the bundle is 2MB. Also the dashboard waterfalls three fetches one after another. Find the cause and fix the slow parts in this Next.js app.",
+  "skill": "react-perf-audit"
+ },
+ {
+  "prompt": "our utils.py is a mess, same logic copied in 4 places, and there are no type hints anywhere. clean it up without changing what it does",
+  "skill": "python-refactoring"
+ },
+ {
+  "prompt": "This 300-line process_order function does validation, pricing, db writes and email all in one. Break it up into smaller functions and remove the duplicated tax logic, but the behavior must stay exactly the same. Go in small steps and keep the tests passing.",
+  "skill": "python-refactoring"
+ },
+ {
+  "prompt": "gonna sleep now, leave the job running and i'll look at the output tmrw",
+  "skill": null
+ },
+ {
+  "prompt": "approved, go ahead and merge the change once you're done with the review notes",
+  "skill": null
+ },
+ {
+  "prompt": "lol the intern just asked me what 'ship it' means and i couldn't stop laughing, what do i tell them",
+  "skill": null
+ },
+ {
+  "prompt": "what does 'eventually consistent' mean in the context of the sync service docs? i keep seeing it and nodding along lol",
+  "skill": null
+ },
+ {
+  "prompt": "thanks man, that fixed it",
+  "skill": null
+ },
+ {
+  "prompt": "how much did the staging database cost us last month? finance is asking and I don't want to guess",
+  "skill": null
+ },
+ {
+  "prompt": "this is the third time the tests have flaked this week and honestly I'm losing patience with this pipeline, it's wasting everyone's time and I want to know why nobody has fixed it yet",
+  "skill": null
+ },
+ {
+  "prompt": "so the estimate was 3 days and its been 9 days now. how do i explain that to the client without sounding like we dont know what were doing",
+  "skill": null
+ },
+ {
+  "prompt": "hi! Just wanted to say the handoff notes from yesterday were super clear, made picking this up way easier. Have a good night!",
+  "skill": null
+ },
+ {
+  "prompt": "what's the difference between a story point and an hour in our planning doc? someone new asked me and i didn't know how to answer",
+  "skill": null
+ },
+ {
+  "prompt": "is it normal that the vendor invoice is due in 2 days but we don't get paid until net 45? asking bc i'm the only one who noticed and i feel like i'm going crazy",
+  "skill": null
+ },
+ {
+  "prompt": "wait no, don't touch the login page yet, the design team sent new mocks and we have to wait for those first",
+  "skill": null
+ },
+ {
+  "prompt": "ok so the build passed finally, can u just tell me if the staging deploy went out or do i need to check myself",
+  "skill": null
+ },
+ {
+  "prompt": "whats the difference between a fixed and variable rate mortgage, quickly",
+  "skill": null
+ },
+ {
+  "prompt": "Please give me the rules for a two-player version of Go, including scoring and what counts as a ko. I've only played chess before so start from the basics.",
+  "skill": null
+ },
+ {
+  "prompt": "tengo que organizar mi presupuesto mensual, cuánto debería destinar a comida si gano 2500 al mes? no sé cómo empezar",
+  "skill": null
+ },
+ {
+  "prompt": "solve for x: 3x + 7 = 22, show steps",
+  "skill": null
+ },
+ {
+  "prompt": "can you suggest a 5-day trip through northern Vietnam for someone who has never been to Asia before? i like hiking and street food but I am scared of big crowds.",
+  "skill": null
+ },
+ {
+  "prompt": "what should i name my new cat? shes gray and always sitting in the sink",
+  "skill": null
+ },
+ {
+  "prompt": "bro what chords go with a minor pentatonic riff for a blues jam, im stuck",
+  "skill": null
+ },
+ {
+  "prompt": "is it git reset --soft HEAD~1 to undo last commit but keep changes?",
+  "skill": null
+ },
+ {
+  "prompt": "Could you put together a checklist for packing a carry-on only for a 10 day trip to Japan in October? I'm trying to avoid checked bags entirely.",
+  "skill": null
+ },
+ {
+  "prompt": "Write me a short playlist for a rainy Sunday morning, mostly acoustic and jazzy, maybe 8 songs, with a little description for each one so I know why it's there.",
+  "skill": null
+ },
+ {
+  "prompt": "What's a good way to lay out a monthly expense tracker in a spreadsheet by hand, with columns for each category and a running total? I'd rather type the formulas myself than use a template.",
+  "skill": null
+ },
+ {
+  "prompt": "Can you help me plan a 3 day itinerary for Lisbon? I'm mostly interested in food, old trams, and a bit of nightlife, and I don't want to rush between neighborhoods.",
+  "skill": null
+ },
+ {
+  "prompt": "I'm trying to decide between a MacBook Air and a Dell XPS 13 for uni. Mostly writing essays, some light video editing, and I travel a lot. Budget is around 1200.",
+  "skill": null
+ },
+ {
+  "prompt": "ok so last week we had a long chat with our advisor and she said we're spending too much time on the wrong stuff. honestly i feel like we're just busy. i wanted to test a few ideas with real people, like maybe a simple sign up page, but i'm not sure which one matters. she also mentioned the key relationships we have with distributors. i just want help sorting our priorities for the next quarter into a simple list i can share with the team on monday, nothing technical.",
+  "skill": null
+ },
+ {
+  "prompt": "need a polite email to a vendor who missed the deadline again. not angry just firm",
+  "skill": null
+ },
+ {
+  "prompt": "tbh i dont know how to explain our business model to my mum she keeps asking what we do",
+  "skill": null
+ },
+ {
+  "prompt": "So we have like four customers and two of them are churning, which is scary. I want to write a note to the two of them asking what went wrong, but I'm worried it sounds desperate. Can you help me work out the tone, like how much to apologize and whether to offer a discount?",
+  "skill": null
+ },
+ {
+  "prompt": "Quick one. What's a good agenda for a 30 minute team sync? We need to cover hiring, the roadmap and whether we're on track for the metric we promised the board.",
+  "skill": null
+ },
+ {
+  "prompt": "ok so what now lol",
+  "skill": null
+ },
+ {
+  "prompt": "do we need a lawyer to sign the advisor agreement or is a template fine for now",
+  "skill": null
+ },
+ {
+  "prompt": "should we raise now or wait till after launch? be honest",
+  "skill": null
+ },
+ {
+  "prompt": "yo so ur gonna laugh but i wanna do a launch party for the release and i have no idea how many people to invite or what budget makes sense. we got like 5k left in the bank. i was thinking the office rooftop, idk if thats dumb. what do founders normally do for this kinda thing, any vibes or advice?",
+  "skill": null
+ },
+ {
+  "prompt": "I got an offer from a freelancer who says he can finish the whole thing in two weeks for a set fee. My gut says too good to be true. Do you think I should ask him for references or just trust my gut here? I'm not technical so I can't judge him myself.",
+  "skill": null
+ },
+ {
+  "prompt": "my dad asked if the app is making money yet and i didn't know what to say. how do i answer that without sounding bad",
+  "skill": null
+ },
+ {
+  "prompt": "rate my plan for the weekend: sleep, then sales calls, then maybe a nap",
+  "skill": null
+ }
+]

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "skillgate"
+version = "0.1.0"
+description = "Asks what a request forgot, picks a tested skill, and hands both to your coding agent"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+embeddings = ["sentence-transformers>=3.0"]
+local-ir = ["fastembed>=0.9", "onnxruntime>=1.19", "numpy>=1.26", "tokenizers>=0.20", "huggingface-hub>=0.25"]
+
+[project.scripts]
+skillgate = "skillgate.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.0", "numpy>=1.26"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/router", "src/skillgate"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

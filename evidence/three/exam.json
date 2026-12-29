@@ -1,0 +1,962 @@
+[
+ {
+  "prompt": "how do i add retries w/ backoff to this http call",
+  "skill": "error-handling-observability",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "my csv import makes duplicates when i rerun it",
+  "skill": "data-pipeline-quality",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "my competitor just dropped their price by half and i am panicking a bit. we are small, 3 people. should i match it or not?? i keep going back and forth. can u lay out pros and cons for me and maybe ask me some questions so i can think clearly. dont need anything technical just business advice",
+  "skill": null,
+  "kind": "ramble",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "review my flask login route, is the session cookie setup safe?",
+  "skill": "backend-api-hardening",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "Please change the timeout value in config.yaml from 30 to 45.",
+  "skill": null,
+  "kind": "near",
+  "by": "haiku"
+ },
+ {
+  "prompt": "pytest said 1 skipped, what does skipped mean",
+  "skill": null,
+  "kind": "near",
+  "by": "haiku"
+ },
+ {
+  "prompt": "spreadsheet formula to sum column B only where column A says apples",
+  "skill": null,
+  "kind": "other",
+  "by": "haiku"
+ },
+ {
+  "prompt": "i accidentally committed my .env to main help",
+  "skill": "git-commit-hygiene",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "rename the variable tmp to count in this one function only",
+  "skill": null,
+  "kind": "near",
+  "by": "haiku"
+ },
+ {
+  "prompt": "so my backup.sh runs from cron and uses $DIR/* in an rm command, if DIR is unset weird things happen i think. also i never quote variables because the paths never have spaces lol. can you look at the whole script and make it safe to run unattended",
+  "skill": "bash-script-safety",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "this launch announcement sounds like ai slop, make it plain",
+  "skill": "landing-copy-deslop",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "review my deploy.sh before i put it in cron",
+  "skill": "bash-script-safety",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "help me split these changes into clean commits",
+  "skill": "git-commit-hygiene",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "The settings page we shipped looks exactly like the default shadcn demo. Rounded cards with drop shadows, gradient hero text, emoji icons on every heading. Users say it feels cheap and generic. Can you restyle the components and Tailwind classes so it feels calm and a bit more distinctive, keep the layout and the existing components working though",
+  "skill": "frontend-deslop",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "how do i mock the db in pytest without hitting postgres",
+  "skill": "python-test-author",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "In my Unity game the player's health bar should regenerate 2 points per second but only after 5 seconds without taking damage. How should I structure that timer logic in C#?",
+  "skill": null,
+  "kind": "other",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "hi so i am starting a little business selling handmade candles online, my cousin built the first version of the site and now i am trying to figure out what to charge. i think maybe 18 dollars but my friend says 25. can you help me think through how to decide on a price? not the code, just the thinking, like how do i know",
+  "skill": null,
+  "kind": "ramble",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "convert 72 fahrenheit to celsius and also 5 miles to km",
+  "skill": null,
+  "kind": "other",
+  "by": "haiku"
+ },
+ {
+  "prompt": "solve for x: 3x^2 - 12x + 9 = 0. also tell me the vertex of the parabola",
+  "skill": null,
+  "kind": "other",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "Can we push the demo to Thursday instead? Client moved their call.",
+  "skill": null,
+  "kind": "chat",
+  "by": "haiku"
+ },
+ {
+  "prompt": "i committed to main by mistake, how to undo safe",
+  "skill": "git-commit-hygiene",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "background tasks disappear randomly, create_task no await",
+  "skill": "python-async-correctness",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "Pasting the plan summary: 2 to add, 1 to change, 3 to destroy. Destroys are an aws_db_instance, a security group and an s3 bucket with versioning off. Someone says it's just a rename but I'm not convinced. We use a remote s3 backend with dynamo locking. Before I run apply on prod, can you check whether this is safe and what the state implications are?",
+  "skill": "terraform-review",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "suggest me 10 songs for a rainy sunday afternoon, mellow jazz or lo-fi, no vocals pls",
+  "skill": null,
+  "kind": "other",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "i load a vendor csv every night into postgres. sometimes the file has bad dates or half the rows missing and nobody notices. i want validation, rejects saved aside, and a way to reconcile totals with the source file",
+  "skill": "data-pipeline-quality",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "hero text sounds like every other saas site, fix pls",
+  "skill": "landing-copy-deslop",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "validate phone numbers with regex, which pattern wont explode",
+  "skill": "regex-safety",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "does terraform have a command to just print the installed version? forgot it",
+  "skill": null,
+  "kind": "near",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "our repo has no architecture notes and new devs get lost. could you read through the code and write a doc explaining the main modules, how data flows between them, and a setup guide that actually works",
+  "skill": "technical-docs-writer",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "dockerfile runs as root, fix it pls",
+  "skill": "dockerfile-hardening",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "Please explain the difference between mean and median and when I should use each one.",
+  "skill": null,
+  "kind": "other",
+  "by": "haiku"
+ },
+ {
+  "prompt": "express api cors allow all origins, is it ok for prod",
+  "skill": "backend-api-hardening",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "which python version does this project use? i cant find it",
+  "skill": null,
+  "kind": "near",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "add NOT NULL to users.email without locking table",
+  "skill": "db-migration-safety",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "whats a tuple vs a list, one line",
+  "skill": null,
+  "kind": "near",
+  "by": "haiku"
+ },
+ {
+  "prompt": "show me the last 20 lines of the nginx error log pls",
+  "skill": null,
+  "kind": "near",
+  "by": "haiku"
+ },
+ {
+  "prompt": "how should i lock down CORS and JWT handling on my express api",
+  "skill": "backend-api-hardening",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "nightly load keeps failing silently, some rows just vanish",
+  "skill": "data-pipeline-quality",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "move all pdf files from downloads to documents/invoices, but only the ones bigger than 1mb",
+  "skill": null,
+  "kind": "other",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "we need to drop the old status column on the orders table, but the api servers are rolling out in batches so old code will still read it for a while. the table has about 80 million rows and we are on postgres. what order should the steps go in and how do we roll back if the new index build hurts performance",
+  "skill": "db-migration-safety",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "hey how long do you think the rest of this will take me, honest answer pls",
+  "skill": null,
+  "kind": "chat",
+  "by": "haiku"
+ },
+ {
+  "prompt": "is this iam policy too permissive? terraform",
+  "skill": "terraform-review",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "Upgrade my node version from 18 to whatever the current LTS is, on my laptop.",
+  "skill": null,
+  "kind": "other",
+  "by": "haiku"
+ },
+ {
+  "prompt": "limit concurrent aiohttp requests, gather spawns thousands",
+  "skill": "python-async-correctness",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "dinner ideas tonight?",
+  "skill": null,
+  "kind": "other",
+  "by": "haiku"
+ },
+ {
+  "prompt": "screen reader says 'button' with no name on my icons",
+  "skill": "accessibility-audit",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "design subcommands for a small backup tool, flags naming etc",
+  "skill": "cli-tool-design",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "where is the dockerfile for the api",
+  "skill": null,
+  "kind": "near",
+  "by": "haiku"
+ },
+ {
+  "prompt": "sorry i dont understand what u mean by 'tradeoff' here, can u explain in simple words? english is not my first language",
+  "skill": null,
+  "kind": "chat",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "is port 3000 already taken on my machine? windows",
+  "skill": null,
+  "kind": "near",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "my python module is tangled, circular imports and no type hints anywhere. i want to clean it up in small steps and keep the tests passing the whole time. where should i start?",
+  "skill": "python-refactoring",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "hey so my co-founder and i disagree about whether we should hire a part time person for ops or just keep doing it ourselves. he thinks we need someone yesterday. i think we can squeeze another quarter out of the current setup. the thing is we are burning through cash faster than i expected and i don't want to panic. what questions should i be asking myself before deciding?",
+  "skill": null,
+  "kind": "ramble",
+  "by": "haiku"
+ },
+ {
+  "prompt": "thanks, that looks good. go ahead and keep going with the next step",
+  "skill": null,
+  "kind": "chat",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "ts says 'Property id does not exist on type {}' what does that mean in simple words",
+  "skill": null,
+  "kind": "near",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "remove duplication in these two classes without changing behavior",
+  "skill": "python-refactoring",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "need api reference for the orders endpoints, devs keep asking",
+  "skill": "technical-docs-writer",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "pls install python 3.12 alongside my 3.9, i need both on my laptop and dont know how to switch",
+  "skill": null,
+  "kind": "other",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "just curious, what is the difference between you and chatgpt? my friend says to use one for writing and other for coding but i dont know if thats true. i mostly want help with business stuff like making a plan for hiring our first employee, writing a job post, and thinking about salary. which should i use",
+  "skill": null,
+  "kind": "ramble",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "regex to validate email without redos issues",
+  "skill": "regex-safety",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "add etag and cache-control to my api responses",
+  "skill": "caching-strategy",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "my list re-renders every keystroke, its laggy",
+  "skill": "react-perf-audit",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "here is the feature section text for our invoicing app landing page. it says things like 'supercharge your workflow' and 'seamless experience'. can you rewrite it so its specific and people actually believe it?",
+  "skill": "landing-copy-deslop",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "adding not null column to big prod table, will it lock",
+  "skill": "db-migration-safety",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "cache key for user dashboard, worried someone sees another users data",
+  "skill": "caching-strategy",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "Quick question: what's the difference between a review meeting and a retrospective? Non-native here, sorry.",
+  "skill": null,
+  "kind": "chat",
+  "by": "haiku"
+ },
+ {
+  "prompt": "i have a backup shell script that runs nightly and sometimes keeps going after a command fails, and filenames with spaces break it. can you rewrite it so it stops on errors, quotes everything, and never deletes outside the target folder?",
+  "skill": "bash-script-safety",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "lol my cat knocked my coffee on my laptop keyboard what do i do rn",
+  "skill": null,
+  "kind": "other",
+  "by": "haiku"
+ },
+ {
+  "prompt": "Sorry for the late reply, I was in meetings all morning. Where are we now?",
+  "skill": null,
+  "kind": "chat",
+  "by": "haiku"
+ },
+ {
+  "prompt": "so roughly how long will the remaining part take, in hours? i need to tell the team something realistic and also whether it's worth paying for a second contractor",
+  "skill": null,
+  "kind": "chat",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "whats the difference between git fetch and git pull, quick answer only",
+  "skill": null,
+  "kind": "near",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "audit my modal for keyboard and screen reader access",
+  "skill": "accessibility-audit",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "our app swallows exceptions and prod bugs are invisible",
+  "skill": "error-handling-observability",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "i wrote a long message to a customer who is very angry because her order came late and she wants a refund. i dont want to sound defensive. can you read it and tell me if the tone is ok? i will paste it below. its about 200 words. she also mentioned she tried to open the page many times and it didnt load, which is another thing i feel bad about",
+  "skill": null,
+  "kind": "ramble",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "so i keep going back and forth on whether to raise a small round now or wait till we have more paying users. my accountant says wait, my friend who sold his company says raise now. the cap table is kinda messy from the early days too. idk. what should i be thinking about first? i dont need the legal stuff yet just the big picture",
+  "skill": null,
+  "kind": "ramble",
+  "by": "haiku"
+ },
+ {
+  "prompt": "i want to make a short video for linkedin about why i started the company. no script yet. can you ask me questions one at a time to pull the story out of me, and then help me shape it in 60 seconds? i get nervous on camera so keep the tone relaxed. we sell software for small dentists clinics, btw",
+  "skill": null,
+  "kind": "ramble",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "do you know any good books or podcasts for first time founders who are not from tech? i keep hearing words like query, sprint, backlog in meetings with my dev team and i feel lost. i dont want to learn coding, just enough vocabulary to follow along and ask good questions. a short list of resources would be perfect",
+  "skill": null,
+  "kind": "ramble",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "we cache dashboard queries in redis keyed by endpoint url and yesterday a customer saw another customers numbers. help me fix the keys and set sensible TTLs so it cant happen again",
+  "skill": "caching-strategy",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "nvm forget what i said before, lets do it the way you first suggested",
+  "skill": null,
+  "kind": "chat",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "deploy.sh deleted the wrong folder once, how do i stop that",
+  "skill": "bash-script-safety",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "ok did the report finish uploading or nah",
+  "skill": null,
+  "kind": "chat",
+  "by": "haiku"
+ },
+ {
+  "prompt": "is this iam policy too broad? s3:* on *",
+  "skill": "terraform-review",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "i have a meeting with investors next tuesday and they will probably ask about our tech. i dont really understand what an api is, my cofounder left the company last month. can you give me a simple explanation i can say out loud without sounding stupid? like a analogy maybe with restaurants or something",
+  "skill": null,
+  "kind": "ramble",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "We have a python service hitting the same pricing lookup thousands of times an hour. Some prices update from an admin panel and people complain they see old numbers for ages. I want to add caching but I don't want to end up serving one tenant's discounts to another tenant. What TTL makes sense and how do I clear entries when an admin edits a price?",
+  "skill": "caching-strategy",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "New hires on the team can't get the service running locally. The README is from two years ago and mentions a setup script we deleted. I'd like a how-to for local setup and a short architecture note on how the worker queue talks to the API, and both should match what the code actually does, so please check the config and entry points before writing anything",
+  "skill": "technical-docs-writer",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "this query takes 30 sec, how to speed up",
+  "skill": "sql-query-optimizer",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "I'm adding a subcommand to our internal tool that syncs configs between machines. Right now it prints progress and errors both to stdout and when something breaks the message is like 'failed' with no hint. Flags are inconsistent too, some take -o and some --output. How should I structure this so scripts can rely on it?",
+  "skill": "cli-tool-design",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "why does ts let me cast as any, its hiding bugs",
+  "skill": "typescript-strictness",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "my modal traps focus?? tab goes behind it",
+  "skill": "accessibility-audit",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "so my freelancer says our site is slow bc of 'cache' and 'docker' and some other things and wants 2000 euro to fix it. i have no idea if that is fair. can you help me write polite questions to ask him so i understand what he is doing before i say yes? i dont want to seem like i dont trust him",
+  "skill": null,
+  "kind": "ramble",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "i have an async worker where create_task calls get garbage collected sometimes and the db connections never get closed on cancel. can you go through it and fix the task handling and cleanup properly",
+  "skill": "python-async-correctness",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "my python service module has grown into a mess, one file with around 900 lines, a handful of functions that take like 12 args, and the same date parsing logic repeated in four spots with tiny differences. I need to clean it up but the tests are only partial so whatever we do has to keep behaviour identical. Add type hints too if it's easy.",
+  "skill": "python-refactoring",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "Help me write a polite email to my landlord asking whether I can paint the bedroom wall, and offering to repaint it white when I move out.",
+  "skill": null,
+  "kind": "other",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "which node version r we on rn",
+  "skill": null,
+  "kind": "near",
+  "by": "haiku"
+ },
+ {
+  "prompt": "github actions workflow keeps failing on cache step",
+  "skill": "github-actions-ci",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "ok so we are a small team, two devs and me, and I keep hearing the word release thrown around like it's a big deal. honestly I don't even know what happens when we ship. my cofounder says we should wait until the page feels right but the investors want something by March. can you just help me think through how to explain our timeline to them without sounding clueless? thanks a lot really",
+  "skill": null,
+  "kind": "ramble",
+  "by": "haiku"
+ },
+ {
+  "prompt": "prod queue consumer keeps dying at random and when it does we get no idea why. the catch block just does console.log(err.message) and moves on so half the jobs just vanish. we have datadog but nothing useful shows up on dashboards. how should i handle failures so i can actually tell what broke and retry the right jobs",
+  "skill": "error-handling-observability",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "i wrote a pattern to pull dates and ids from log lines but on some big lines the python process just spins at 100% cpu. can you check the pattern for nested quantifiers and rewrite it safely",
+  "skill": "regex-safety",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "Hi, I am new. What does ECONNREFUSED mean when my Express app starts?",
+  "skill": null,
+  "kind": "near",
+  "by": "haiku"
+ },
+ {
+  "prompt": "bump the timeout in .github/workflows/ci.yml from 10 to 15 minutes",
+  "skill": null,
+  "kind": "near",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "rename column without breaking the app during deploy",
+  "skill": "db-migration-safety",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "our codebase is full of 'as unknown as' casts and @ts-ignore comments. i want to go through them, replace with proper types or type guards, and tighten the compiler options so they dont creep back",
+  "skill": "typescript-strictness",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "I'm planning a three-week road trip across the western US with two friends. We want national parks, cheap motels, and a playlist for the drive. Could you sketch a route and order the stops?",
+  "skill": null,
+  "kind": "other",
+  "by": "haiku"
+ },
+ {
+  "prompt": "gh actions workflow fails on release, permissions error on push",
+  "skill": "github-actions-ci",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "ok change of plan. client moved the deadline to friday so lets skip the nice-to-haves and just get the main flow working",
+  "skill": null,
+  "kind": "chat",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "users keep reporting random failures in checkout but our logs say nothing useful and there are no metrics. help me set up proper error handling, correlation ids in logs, and tracing so we can find out what breaks?",
+  "skill": "error-handling-observability",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "lol ok that was not what i asked for. i said NOT to touch the second folder. please just tell me what you changed so far",
+  "skill": null,
+  "kind": "chat",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "launch post for our invoicing tool goes out friday. the draft says things like seamless, revolutionary, and empower your team to do more. honestly nobody on our team talks like that. we have real numbers, like cutting invoice time from 20 minutes to about 4, but they're buried. can u make it sound like a real person wrote it",
+  "skill": "landing-copy-deslop",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "flask login returns 200 even when user not found",
+  "skill": "backend-api-hardening",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "our monthly sales report query joins five tables and is hammering the database during business hours. here is the SQL and the execution plan. can you find the bottleneck and rewrite or index it?",
+  "skill": "sql-query-optimizer",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "need a 3 day itinerary for lisbon, we like food and walking, not much budget",
+  "skill": null,
+  "kind": "other",
+  "by": "haiku"
+ },
+ {
+  "prompt": "my bash script says permission denied, where do i check file perms",
+  "skill": null,
+  "kind": "near",
+  "by": "haiku"
+ },
+ {
+  "prompt": "Rename the variable 'tmp' to 'running_total' everywhere in my Java file, it's used in about six places and I don't want to miss any.",
+  "skill": null,
+  "kind": "other",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "My FastAPI service fans out to about 2000 upstream URLs using asyncio.gather on one big list. It runs fine locally but in prod we hit connection resets and memory spikes. I also have a pool of aiohttp sessions that I think never get closed when a request errors out. How do I limit concurrency and make sure every task and connection gets cleaned up properly",
+  "skill": "python-async-correctness",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "ya the report's still pending on my end, will ping u when its in. how r we on time?",
+  "skill": null,
+  "kind": "chat",
+  "by": "haiku"
+ },
+ {
+  "prompt": "nightly etl needs row count checks after load",
+  "skill": "data-pipeline-quality",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "do we really need to do this today? i'm thinking we could wait till monday and spend the time on the demo instead. what do you think?",
+  "skill": null,
+  "kind": "chat",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "the dashboard page in our Next app feels really slow, there seem to be fetches that wait on each other and components re-render a lot. can you profile it and suggest fixes for the waterfalls and renders?",
+  "skill": "react-perf-audit",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "This is taking way longer than I was told. Why is it still not done?",
+  "skill": null,
+  "kind": "chat",
+  "by": "haiku"
+ },
+ {
+  "prompt": "my react list rerenders on every keystroke, why",
+  "skill": "react-perf-audit",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "Hi, I am founder of a small food delivery startup in Lagos. My English is not perfect, sorry. Our price is confusing for customers, many people ask me why it changes. I want advice on how to think about pricing for the next quarter, what questions I should ask my team and how to present this at Monday meeting. Also my docker guy quit last week so I am nervous about who will fix things.",
+  "skill": null,
+  "kind": "ramble",
+  "by": "haiku"
+ },
+ {
+  "prompt": "approved. go ahead with the plan you described earlier.",
+  "skill": null,
+  "kind": "chat",
+  "by": "haiku"
+ },
+ {
+  "prompt": "I am founder of a small company making tools for farmers in Brazil. I am not so good in English so please be simple. Our team is three people, we sell by subscription, and the monthly fee is changing. Some customers are angry. I want to write a message to them explaining why, but I need to think first about what they care about and what I should not promise. Can you help me organize my thinking about this?",
+  "skill": null,
+  "kind": "ramble",
+  "by": "haiku"
+ },
+ {
+  "prompt": "hey, which version of react are we on? check package.json pls",
+  "skill": null,
+  "kind": "near",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "how should my cli handle exit codes and stderr",
+  "skill": "cli-tool-design",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "I am writing to request a plain-language summary of a meeting I missed. My head of operations says we agreed to delay the release until the stack of supplier contracts is reviewed, and to revisit the page layout strategy next month. I would appreciate your help understanding what decisions were made, what remains open, and which items need my sign-off. Please keep the answer short and avoid jargon where possible.",
+  "skill": null,
+  "kind": "ramble",
+  "by": "haiku"
+ },
+ {
+  "prompt": "every time i change one line of python the docker build reinstalls all the pip packages and takes ages. can you rework my Dockerfile and compose file so layers cache properly and the container doesnt run privileged",
+  "skill": "dockerfile-hardening",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "can u suggest chord progressions for a sad song in A minor",
+  "skill": null,
+  "kind": "other",
+  "by": "haiku"
+ },
+ {
+  "prompt": "change the port in the docker compose file from 8080 to 8081 pls",
+  "skill": null,
+  "kind": "near",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "tsc complaining about any everywhere, how to turn on strict",
+  "skill": "typescript-strictness",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "pin my actions to sha and set minimal permissions",
+  "skill": "github-actions-ci",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "my landing page looks so ai generated, make it less generic",
+  "skill": "frontend-deslop",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "bro the investor deck is due and i have no clue what slide order makes sense. we got a cool release last month, a couple partnerships, and our price is way cheaper than the competitors but honestly i don't know if that's a good thing. i just want the story to feel real not like every other startup pitch. any high level thoughts on how to think about the story?",
+  "skill": null,
+  "kind": "ramble",
+  "by": "haiku"
+ },
+ {
+  "prompt": "ok so what is the difference between 401 and 403 status codes, short answer please, I'm in a rush and have a meeting in 5 minutes",
+  "skill": null,
+  "kind": "near",
+  "by": "haiku"
+ },
+ {
+  "prompt": "k sounds good",
+  "skill": null,
+  "kind": "chat",
+  "by": "haiku"
+ },
+ {
+  "prompt": "i keep losing at the last level of my platformer, the jump timing feels off, how do i tune gravity",
+  "skill": null,
+  "kind": "other",
+  "by": "haiku"
+ },
+ {
+  "prompt": "this query takes 40s, why",
+  "skill": "sql-query-optimizer",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "docker image is 1.8gb for a small flask app, why so big",
+  "skill": "dockerfile-hardening",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "need a pytest for the parse_date bug, reproduce it first",
+  "skill": "python-test-author",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "can you explain me the difference between a startup accelerator and an incubator? i read many articles and they all say different things. also is it worth to give 7 percent of my company for 125k dollars? i am from brazil and my english for finance words is not so good so please use simple words",
+  "skill": null,
+  "kind": "ramble",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "we have a spreadsheet of customers from last year, around 300 rows, and i want to know which ones bought more than twice. i dont want you to write any program, just tell me how to do it in excel or google sheets by clicking around, because i dont know formulas. step by step please",
+  "skill": null,
+  "kind": "ramble",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "Budget is tight this quarter so can we hold off on paying the contractor until next month?",
+  "skill": null,
+  "kind": "chat",
+  "by": "haiku"
+ },
+ {
+  "prompt": "is redis up?",
+  "skill": null,
+  "kind": "near",
+  "by": "haiku"
+ },
+ {
+  "prompt": "how do i install ffmpeg on windows",
+  "skill": null,
+  "kind": "other",
+  "by": "haiku"
+ },
+ {
+  "prompt": "what does the async keyword do before def",
+  "skill": null,
+  "kind": "near",
+  "by": "haiku"
+ },
+ {
+  "prompt": "my client said the site looks like every other purple gradient saas page. can you redo the css for the hero and pricing sections so it feels calmer and has its own personality, nothing flashy",
+  "skill": "frontend-deslop",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "how do i upgrade node to the latest LTS on windows without breaking my other projects",
+  "skill": null,
+  "kind": "other",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "I've got a branch with like 14 commits, half are 'wip' and 'fix typo' and one has three unrelated changes mashed together. Before I open the PR I want it to be reviewable, and I need a changelog entry too. Reviewers hate giant diffs so please help me split and reword these without losing anything.",
+  "skill": "git-commit-hygiene",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "I'm really frustrated. You changed the plan twice without asking me first.",
+  "skill": null,
+  "kind": "chat",
+  "by": "haiku"
+ },
+ {
+  "prompt": "i fixed a bug where discounts stacked wrong when two coupons applied together. before merging I want a regression test that fails on the old code and passes now. also the module has zero tests so maybe parametrize over a few coupon combos and use a fake payment gateway instead of the real client. the fixtures should be simple",
+  "skill": "python-test-author",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "what's the best way to learn guitar chords as an adult beginner, i have 20 min a day and an acoustic guitar with old strings",
+  "skill": null,
+  "kind": "other",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "my terminal program has messy args, some positional some flags, and error messages are just stack traces. help me restructure the interface so it's predictable, has useful --help and errors, and works well in pipes?",
+  "skill": "cli-tool-design",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "hello, im preparing a presentation for our team all hands about our goals for next quarter. we want more customers, better reviews and fewer refunds. can u help me turn those 3 goals into a simple outline of 6 slides? i dont need design stuff, only the structure and what to say on each one. keep it simple pls",
+  "skill": null,
+  "kind": "ramble",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "we're launching next week and our client wants the checkout form to pass wcag before sign off. the error messages are red text only and some of the labels are just placeholders. can you go through the form and tell me what fails and fix what you can",
+  "skill": "accessibility-audit",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "my wife thinks i should stop the startup and go back to a normal job bc money is getting tight, 8 months of runway left. i dont want to quit but i also dont want to be stubborn. how do i decide honestly? i have 40 paying users, small but growing about 10 percent each month. i just need someone to think with",
+  "skill": null,
+  "kind": "ramble",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "need a workflow that tests my python package on 3.10 to 3.13 across ubuntu and windows, caches pip, and then publishes to pypi when i push a version tag, with safe token permissions",
+  "skill": "github-actions-ci",
+  "kind": "need",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "hmm i think thats wrong but not sure. can you tell me how confident you are in that answer before i pass it on to my boss",
+  "skill": null,
+  "kind": "chat",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "ok so quick question, im not technical at all. my developer keeps saying we need to 'do a release' on friday and i nod but honestly i dont know what it means for me. can you explain in plain words what happens when a release goes out and what i should be doing as the founder that day? thanks",
+  "skill": null,
+  "kind": "ramble",
+  "by": "sonnet"
+ },
+ {
+  "prompt": "landing page feels templated, purple gradients everywhere, can u fix",
+  "skill": "frontend-deslop",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "We containerise a node api and every build reinstalls all npm packages because the COPY . is above the install step. The final image still has gcc and the full build toolchain in it, and compose mounts the whole repo as a volume. Can you tidy the Dockerfile and compose file so builds are faster, the image is smaller and nothing runs with more rights than it needs",
+  "skill": "dockerfile-hardening",
+  "kind": "need",
+  "by": "haiku"
+ },
+ {
+  "prompt": "no no no stop. dont run anything yet, i need to check with my teammate first. will tell u when ready",
+  "skill": null,
+  "kind": "chat",
+  "by": "sonnet"
+ }
+]

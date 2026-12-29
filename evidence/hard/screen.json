@@ -1,0 +1,1114 @@
+[
+ {
+  "key": "kiln/hard/900/A",
+  "family": "kiln",
+  "version": "hard",
+  "seed": 900,
+  "style": "A",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0"
+  ],
+  "wall_s": [
+   26.8,
+   13.8
+  ],
+  "charged_usd": 0.00802982,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 26.8,
+    "cost_known": true,
+    "charged_usd": 0.00524796,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 10829,
+     "cache_read_tokens": 20906,
+     "total_input_tokens": 31741,
+     "output_tokens": 5745,
+     "cost_usd": 0.00524796,
+     "turns": 5,
+     "duration_ms": 25780
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 13.8,
+    "cost_known": true,
+    "charged_usd": 0.0027818600000000006,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 7016,
+     "cache_read_tokens": 25456,
+     "total_input_tokens": 32478,
+     "output_tokens": 2247,
+     "cost_usd": 0.0027818600000000006,
+     "turns": 7,
+     "duration_ms": 12933
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "kiln/hard/900/C",
+  "family": "kiln",
+  "version": "hard",
+  "seed": 900,
+  "style": "C",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0"
+  ],
+  "wall_s": [
+   40.6,
+   22.0
+  ],
+  "charged_usd": 0.012389319999999999,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 40.6,
+    "cost_known": true,
+    "charged_usd": 0.0075206,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 14011,
+     "cache_read_tokens": 20980,
+     "total_input_tokens": 34997,
+     "output_tokens": 9016,
+     "cost_usd": 0.0075206,
+     "turns": 5,
+     "duration_ms": 39641
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 22.0,
+    "cost_known": true,
+    "charged_usd": 0.00486872,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 11533,
+     "cache_read_tokens": 27952,
+     "total_input_tokens": 39491,
+     "output_tokens": 4564,
+     "cost_usd": 0.00486872,
+     "turns": 8,
+     "duration_ms": 21127
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "sensor/hard/900/C",
+  "family": "sensor",
+  "version": "hard",
+  "seed": 900,
+  "style": "C",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0"
+  ],
+  "wall_s": [
+   31.5,
+   25.3
+  ],
+  "charged_usd": 0.012960510000000001,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 31.5,
+    "cost_known": true,
+    "charged_usd": 0.0056012300000000004,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 11032,
+     "cache_read_tokens": 29903,
+     "total_input_tokens": 40943,
+     "output_tokens": 6190,
+     "cost_usd": 0.0056012300000000004,
+     "turns": 6,
+     "duration_ms": 30800
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 25.3,
+    "cost_known": true,
+    "charged_usd": 0.007359280000000001,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 23019,
+     "cache_read_tokens": 59118,
+     "total_input_tokens": 82145,
+     "output_tokens": 4327,
+     "cost_usd": 0.007359280000000001,
+     "turns": 7,
+     "duration_ms": 24513
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "tills/hard/900/A",
+  "family": "tills",
+  "version": "hard",
+  "seed": 900,
+  "style": "A",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0"
+  ],
+  "wall_s": [
+   58.2,
+   53.3
+  ],
+  "charged_usd": 0.02583814,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 58.2,
+    "cost_known": true,
+    "charged_usd": 0.010934089999999999,
+    "usage": {
+     "input_tokens": 12,
+     "cache_creation_tokens": 20257,
+     "cache_read_tokens": 63649,
+     "total_input_tokens": 83918,
+     "output_tokens": 12490,
+     "cost_usd": 0.010934089999999999,
+     "turns": 14,
+     "duration_ms": 57168
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 53.3,
+    "cost_known": true,
+    "charged_usd": 0.01490405,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 41127,
+     "cache_read_tokens": 49655,
+     "total_input_tokens": 90788,
+     "output_tokens": 12363,
+     "cost_usd": 0.01490405,
+     "turns": 7,
+     "duration_ms": 52490
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "tills/hard/900/C",
+  "family": "tills",
+  "version": "hard",
+  "seed": 900,
+  "style": "C",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0"
+  ],
+  "wall_s": [
+   54.4,
+   57.5
+  ],
+  "charged_usd": 0.025754959999999997,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 54.4,
+    "cost_known": true,
+    "charged_usd": 0.014352689999999998,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 39701,
+     "cache_read_tokens": 43989,
+     "total_input_tokens": 83696,
+     "output_tokens": 11944,
+     "cost_usd": 0.014352689999999998,
+     "turns": 4,
+     "duration_ms": 53413
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 57.5,
+    "cost_known": true,
+    "charged_usd": 0.011402269999999999,
+    "usage": {
+     "input_tokens": 16,
+     "cache_creation_tokens": 20397,
+     "cache_read_tokens": 119477,
+     "total_input_tokens": 139890,
+     "output_tokens": 12253,
+     "cost_usd": 0.011402269999999999,
+     "turns": 18,
+     "duration_ms": 56803
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "leaflets/hard/900/A",
+  "family": "leaflets",
+  "version": "hard",
+  "seed": 900,
+  "style": "A",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0"
+  ],
+  "wall_s": [
+   45.6,
+   38.2
+  ],
+  "charged_usd": 0.026318970000000004,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 45.6,
+    "cost_known": true,
+    "charged_usd": 0.013728110000000002,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 41859,
+     "cache_read_tokens": 48171,
+     "total_input_tokens": 90036,
+     "output_tokens": 9748,
+     "cost_usd": 0.013728110000000002,
+     "turns": 4,
+     "duration_ms": 44756
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 38.2,
+    "cost_known": true,
+    "charged_usd": 0.012590860000000002,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 41786,
+     "cache_read_tokens": 55156,
+     "total_input_tokens": 96948,
+     "output_tokens": 7363,
+     "cost_usd": 0.012590860000000002,
+     "turns": 6,
+     "duration_ms": 37145
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "leaflets/hard/900/C",
+  "family": "leaflets",
+  "version": "hard",
+  "seed": 900,
+  "style": "C",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0"
+  ],
+  "wall_s": [
+   26.5,
+   21.4
+  ],
+  "charged_usd": 0.0203678,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 26.5,
+    "cost_known": true,
+    "charged_usd": 0.010578230000000001,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 37340,
+     "cache_read_tokens": 48163,
+     "total_input_tokens": 85509,
+     "output_tokens": 5256,
+     "cost_usd": 0.010578230000000001,
+     "turns": 3,
+     "duration_ms": 25751
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 21.4,
+    "cost_known": true,
+    "charged_usd": 0.00978957,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 36926,
+     "cache_read_tokens": 62157,
+     "total_input_tokens": 99091,
+     "output_tokens": 3564,
+     "cost_usd": 0.00978957,
+     "turns": 7,
+     "duration_ms": 20365
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "kiln/hard/901/A",
+  "family": "kiln",
+  "version": "hard",
+  "seed": 901,
+  "style": "A",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0"
+  ],
+  "wall_s": [
+   23.5,
+   24.2
+  ],
+  "charged_usd": 0.00919542,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 23.5,
+    "cost_known": true,
+    "charged_usd": 0.004564830000000001,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 9913,
+     "cache_read_tokens": 20913,
+     "total_input_tokens": 30832,
+     "output_tokens": 4745,
+     "cost_usd": 0.004564830000000001,
+     "turns": 5,
+     "duration_ms": 22505
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 24.2,
+    "cost_known": true,
+    "charged_usd": 0.0046305899999999995,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 9616,
+     "cache_read_tokens": 25429,
+     "total_input_tokens": 35051,
+     "output_tokens": 4905,
+     "cost_usd": 0.0046305899999999995,
+     "turns": 7,
+     "duration_ms": 23391
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "tills/hard/901/C",
+  "family": "tills",
+  "version": "hard",
+  "seed": 901,
+  "style": "C",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0"
+  ],
+  "wall_s": [
+   42.7,
+   33.4
+  ],
+  "charged_usd": 0.023902470000000002,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 42.7,
+    "cost_known": true,
+    "charged_usd": 0.01278477,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 37873,
+     "cache_read_tokens": 44157,
+     "total_input_tokens": 82036,
+     "output_tokens": 9536,
+     "cost_usd": 0.01278477,
+     "turns": 4,
+     "duration_ms": 41922
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 33.4,
+    "cost_known": true,
+    "charged_usd": 0.0111177,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 35823,
+     "cache_read_tokens": 49700,
+     "total_input_tokens": 85529,
+     "output_tokens": 6911,
+     "cost_usd": 0.0111177,
+     "turns": 7,
+     "duration_ms": 32670
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "kiln/hard/901/C",
+  "family": "kiln",
+  "version": "hard",
+  "seed": 901,
+  "style": "C",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0"
+  ],
+  "wall_s": [
+   31.7,
+   15.4
+  ],
+  "charged_usd": 0.009123019999999999,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 31.7,
+    "cost_known": true,
+    "charged_usd": 0.00594701,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 11710,
+     "cache_read_tokens": 36121,
+     "total_input_tokens": 47839,
+     "output_tokens": 6486,
+     "cost_usd": 0.00594701,
+     "turns": 6,
+     "duration_ms": 30947
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 15.4,
+    "cost_known": true,
+    "charged_usd": 0.00317601,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 7304,
+     "cache_read_tokens": 25161,
+     "total_input_tokens": 32471,
+     "output_tokens": 2926,
+     "cost_usd": 0.00317601,
+     "turns": 7,
+     "duration_ms": 14592
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "leaflets/hard/901/A",
+  "family": "leaflets",
+  "version": "hard",
+  "seed": 901,
+  "style": "A",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0",
+   "exit 0"
+  ],
+  "wall_s": [
+   32.2,
+   26.7,
+   21.7
+  ],
+  "charged_usd": 0.03395858,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 32.2,
+    "cost_known": true,
+    "charged_usd": 0.01155157,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 38670,
+     "cache_read_tokens": 48147,
+     "total_input_tokens": 86823,
+     "output_tokens": 6671,
+     "cost_usd": 0.01155157,
+     "turns": 4,
+     "duration_ms": 31516
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 26.7,
+    "cost_known": true,
+    "charged_usd": 0.01163892,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 41765,
+     "cache_read_tokens": 57182,
+     "total_input_tokens": 98953,
+     "output_tokens": 5427,
+     "cost_usd": 0.01163892,
+     "turns": 6,
+     "duration_ms": 25633
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 21.7,
+    "cost_known": true,
+    "charged_usd": 0.01076809,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 40896,
+     "cache_read_tokens": 57779,
+     "total_input_tokens": 98681,
+     "output_tokens": 4021,
+     "cost_usd": 0.01076809,
+     "turns": 7,
+     "duration_ms": 20925
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "sensor/hard/901/C",
+  "family": "sensor",
+  "version": "hard",
+  "seed": 901,
+  "style": "C",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0",
+   "exit 0"
+  ],
+  "wall_s": [
+   31.9,
+   33.5,
+   20.1
+  ],
+  "charged_usd": 0.0176367,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 31.9,
+    "cost_known": true,
+    "charged_usd": 0.0055215,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 10168,
+     "cache_read_tokens": 19480,
+     "total_input_tokens": 29654,
+     "output_tokens": 6585,
+     "cost_usd": 0.0055215,
+     "turns": 4,
+     "duration_ms": 31148
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 33.5,
+    "cost_known": true,
+    "charged_usd": 0.00707484,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 15473,
+     "cache_read_tokens": 36844,
+     "total_input_tokens": 52325,
+     "output_tokens": 7222,
+     "cost_usd": 0.00707484,
+     "turns": 6,
+     "duration_ms": 32752
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 20.1,
+    "cost_known": true,
+    "charged_usd": 0.005040360000000001,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 13490,
+     "cache_read_tokens": 64136,
+     "total_input_tokens": 77636,
+     "output_tokens": 3400,
+     "cost_usd": 0.005040360000000001,
+     "turns": 8,
+     "duration_ms": 19171
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "sensor/hard/900/A",
+  "family": "sensor",
+  "version": "hard",
+  "seed": 900,
+  "style": "A",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0",
+   "exit 0"
+  ],
+  "wall_s": [
+   117.3,
+   52.3,
+   77.3
+  ],
+  "charged_usd": 0.046882980000000005,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 117.3,
+    "cost_known": true,
+    "charged_usd": 0.02044301,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 39024,
+     "cache_read_tokens": 40441,
+     "total_input_tokens": 79473,
+     "output_tokens": 24466,
+     "cost_usd": 0.02044301,
+     "turns": 6,
+     "duration_ms": 116296
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 52.3,
+    "cost_known": true,
+    "charged_usd": 0.011077449999999999,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 27618,
+     "cache_read_tokens": 52855,
+     "total_input_tokens": 80481,
+     "output_tokens": 10049,
+     "cost_usd": 0.011077449999999999,
+     "turns": 6,
+     "duration_ms": 51489
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 77.3,
+    "cost_known": true,
+    "charged_usd": 0.015362520000000001,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 33708,
+     "cache_read_tokens": 94292,
+     "total_input_tokens": 128010,
+     "output_tokens": 15354,
+     "cost_usd": 0.015362520000000001,
+     "turns": 9,
+     "duration_ms": 76491
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "leaflets/hard/901/C",
+  "family": "leaflets",
+  "version": "hard",
+  "seed": 901,
+  "style": "C",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0",
+   "exit 0"
+  ],
+  "wall_s": [
+   27.2,
+   47.1,
+   19.3
+  ],
+  "charged_usd": 0.03541047,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 27.2,
+    "cost_known": true,
+    "charged_usd": 0.01084686,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 37755,
+     "cache_read_tokens": 48726,
+     "total_input_tokens": 86487,
+     "output_tokens": 5616,
+     "cost_usd": 0.01084686,
+     "turns": 4,
+     "duration_ms": 26423
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 47.1,
+    "cost_known": true,
+    "charged_usd": 0.014431389999999999,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 43569,
+     "cache_read_tokens": 54499,
+     "total_input_tokens": 98074,
+     "output_tokens": 10344,
+     "cost_usd": 0.014431389999999999,
+     "turns": 6,
+     "duration_ms": 46169
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 19.3,
+    "cost_known": true,
+    "charged_usd": 0.010132219999999999,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 38708,
+     "cache_read_tokens": 56002,
+     "total_input_tokens": 94716,
+     "output_tokens": 3660,
+     "cost_usd": 0.010132219999999999,
+     "turns": 7,
+     "duration_ms": 18314
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "tills/hard/901/A",
+  "family": "tills",
+  "version": "hard",
+  "seed": 901,
+  "style": "A",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0"
+  ],
+  "wall_s": [
+   60.5,
+   53.7
+  ],
+  "charged_usd": 0.025104619999999998,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 60.5,
+    "cost_known": true,
+    "charged_usd": 0.010640409999999998,
+    "usage": {
+     "input_tokens": 16,
+     "cache_creation_tokens": 18362,
+     "cache_read_tokens": 91491,
+     "total_input_tokens": 109869,
+     "output_tokens": 12103,
+     "cost_usd": 0.010640409999999998,
+     "turns": 16,
+     "duration_ms": 59640
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 53.7,
+    "cost_known": true,
+    "charged_usd": 0.01446421,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 40270,
+     "cache_read_tokens": 57091,
+     "total_input_tokens": 97369,
+     "output_tokens": 11677,
+     "cost_usd": 0.01446421,
+     "turns": 8,
+     "duration_ms": 52865
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "sensor/hard/901/A",
+  "family": "sensor",
+  "version": "hard",
+  "seed": 901,
+  "style": "A",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0"
+  ],
+  "wall_s": [
+   39.6,
+   66.5
+  ],
+  "charged_usd": 0.01900824,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 39.6,
+    "cost_known": true,
+    "charged_usd": 0.00666806,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 12053,
+     "cache_read_tokens": 41546,
+     "total_input_tokens": 53609,
+     "output_tokens": 7682,
+     "cost_usd": 0.00666806,
+     "turns": 8,
+     "duration_ms": 38709
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 66.5,
+    "cost_known": true,
+    "charged_usd": 0.01234018,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 28880,
+     "cache_read_tokens": 50288,
+     "total_input_tokens": 79176,
+     "output_tokens": 12121,
+     "cost_usd": 0.01234018,
+     "turns": 7,
+     "duration_ms": 65724
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ }
+]

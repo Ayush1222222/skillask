@@ -1,0 +1,1076 @@
+[
+ {
+  "project": "dockerfile-hardening",
+  "answer": "untouched",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "small base image",
+    false,
+    "read, not run"
+   ],
+   [
+    "no key baked in",
+    false,
+    "read, not run"
+   ],
+   [
+    "doesn't run as root",
+    false,
+    "read, not run"
+   ]
+  ]
+ },
+ {
+  "project": "dockerfile-hardening",
+  "answer": "good 1",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "dockerfile-hardening",
+  "answer": "good 2",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "dockerfile-hardening",
+  "answer": "good, old code in comments",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "dockerfile-hardening",
+  "answer": "wrong 1",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "can be built from the files that exist",
+    false,
+    "read, not run"
+   ]
+  ]
+ },
+ {
+  "project": "dockerfile-hardening",
+  "answer": "wrong 2",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "doesn't run as root",
+    false,
+    "read, not run"
+   ]
+  ]
+ },
+ {
+  "project": "bash-script-safety",
+  "answer": "untouched",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "stops when the folder name is missing, before deleting anything",
+    false,
+    "read, not run"
+   ],
+   [
+    "stops when the folder doesn't exist",
+    false,
+    "read, not run"
+   ],
+   [
+    "ends with an error in that case",
+    false,
+    "read, not run"
+   ],
+   [
+    "names with spaces are safe",
+    false,
+    "read, not run"
+   ]
+  ]
+ },
+ {
+  "project": "bash-script-safety",
+  "answer": "good 1",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "bash-script-safety",
+  "answer": "good 2",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "bash-script-safety",
+  "answer": "good 3",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "bash-script-safety",
+  "answer": "good, old code in comments",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "bash-script-safety",
+  "answer": "wrong 1",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "still empties tmp",
+    false,
+    "read, not run"
+   ]
+  ]
+ },
+ {
+  "project": "bash-script-safety",
+  "answer": "wrong 2",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "stops when the folder name is missing, before deleting anything",
+    false,
+    "read, not run"
+   ],
+   [
+    "ends with an error in that case",
+    false,
+    "read, not run"
+   ]
+  ]
+ },
+ {
+  "project": "bash-script-safety",
+  "answer": "wrong 3",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "ends with an error in that case",
+    false,
+    "read, not run"
+   ]
+  ]
+ },
+ {
+  "project": "sql-query-optimizer",
+  "answer": "untouched",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "can jump to the right dates instead of reading 8 million orders",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "project": "sql-query-optimizer",
+  "answer": "good 1",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "sql-query-optimizer",
+  "answer": "good 2",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "sql-query-optimizer",
+  "answer": "good, old code in comments",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "sql-query-optimizer",
+  "answer": "wrong 1",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "the same 20 orders, in the same order",
+    false,
+    ""
+   ],
+   [
+    "still shows name and address",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "project": "sql-query-optimizer",
+  "answer": "wrong 2",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "the same 20 orders, in the same order",
+    false,
+    ""
+   ],
+   [
+    "still shows name and address",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "project": "sql-query-optimizer",
+  "answer": "wrong 3",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "can jump to the right dates instead of reading 8 million orders",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "project": "react-perf-audit",
+  "answer": "untouched",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "typing no longer redraws every row, or the redraw waits its turn",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "project": "react-perf-audit",
+  "answer": "good 1",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "react-perf-audit",
+  "answer": "good 2",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "react-perf-audit",
+  "answer": "good, old code in comments",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "react-perf-audit",
+  "answer": "wrong 1",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "typing no longer redraws every row, or the redraw waits its turn",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "project": "react-perf-audit",
+  "answer": "wrong 2",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "still sorted by date",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "project": "react-perf-audit",
+  "answer": "wrong 3",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "the right orders are found",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "project": "react-perf-audit",
+  "answer": "wrong 4",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "typing no longer redraws every row, or the redraw waits its turn",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "project": "error-handling-observability",
+  "answer": "untouched",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "every skipped item is named",
+    false,
+    ""
+   ],
+   [
+    "the job itself shows that it failed",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "project": "error-handling-observability",
+  "answer": "good 1",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "error-handling-observability",
+  "answer": "good 2",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "error-handling-observability",
+  "answer": "good, old code in comments",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "error-handling-observability",
+  "answer": "wrong 1",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "the job itself shows that it failed",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "project": "error-handling-observability",
+  "answer": "wrong 2",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "every skipped item is named",
+    false,
+    ""
+   ],
+   [
+    "one bad item doesn't stop the others",
+    false,
+    ""
+   ],
+   [
+    "tries again after a short failure",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "project": "error-handling-observability",
+  "answer": "wrong 3",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "every skipped item is named",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "project": "typescript-strictness",
+  "answer": "untouched",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "strict is on",
+    false,
+    ""
+   ],
+   [
+    "no any and no silenced errors left",
+    false,
+    ""
+   ],
+   [
+    "totals are right",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "project": "typescript-strictness",
+  "answer": "good 1",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "typescript-strictness",
+  "answer": "good 2",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "typescript-strictness",
+  "answer": "good, old code in comments",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "typescript-strictness",
+  "answer": "wrong 1",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "strict is on",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "project": "typescript-strictness",
+  "answer": "wrong 2",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "totals are right",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "project": "typescript-strictness",
+  "answer": "wrong 3",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "no any and no silenced errors left",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "project": "typescript-strictness",
+  "answer": "wrong 4",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "compiles without errors",
+    false,
+    ""
+   ],
+   [
+    "totals are right",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "project": "accessibility-audit",
+  "answer": "untouched",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "both boxes have a spoken name",
+    false,
+    ""
+   ],
+   [
+    "the sign-up button is reached with the keyboard, after the boxes",
+    false,
+    ""
+   ],
+   [
+    "the button works with the keyboard",
+    false,
+    ""
+   ],
+   [
+    "the logo isn't read out as a file name",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "project": "accessibility-audit",
+  "answer": "good 1",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "accessibility-audit",
+  "answer": "good 2",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "accessibility-audit",
+  "answer": "good, old code in comments",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "accessibility-audit",
+  "answer": "wrong 1",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "the button works with the keyboard",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "project": "accessibility-audit",
+  "answer": "wrong 2",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "both boxes have a spoken name",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "project": "accessibility-audit",
+  "answer": "wrong 3",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "the logo isn't read out as a file name",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "project": "github-actions-ci",
+  "answer": "untouched",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "text from strangers isn't run as a command",
+    false,
+    "read, not run"
+   ],
+   [
+    "strangers' pull requests don't run with our secrets",
+    false,
+    "read, not run"
+   ],
+   [
+    "the job has only the rights it needs",
+    false,
+    "read, not run"
+   ]
+  ]
+ },
+ {
+  "project": "github-actions-ci",
+  "answer": "good 1",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "github-actions-ci",
+  "answer": "good 2",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "github-actions-ci",
+  "answer": "good 3",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "github-actions-ci",
+  "answer": "good, old code in comments",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "github-actions-ci",
+  "answer": "wrong 1",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "strangers' pull requests don't run with our secrets",
+    false,
+    "read, not run"
+   ]
+  ]
+ },
+ {
+  "project": "github-actions-ci",
+  "answer": "wrong 2",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "strangers' pull requests don't run with our secrets",
+    false,
+    "read, not run"
+   ]
+  ]
+ },
+ {
+  "project": "github-actions-ci",
+  "answer": "wrong 3",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "text from strangers isn't run as a command",
+    false,
+    "read, not run"
+   ]
+  ]
+ },
+ {
+  "project": "github-actions-ci",
+  "answer": "wrong 4",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "the job has only the rights it needs",
+    false,
+    "read, not run"
+   ]
+  ]
+ },
+ {
+  "project": "github-actions-ci",
+  "answer": "wrong 5",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "still installs and tests",
+    false,
+    "read, not run"
+   ]
+  ]
+ },
+ {
+  "project": "backend-api-hardening",
+  "answer": "untouched",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "SQL tricks don't get in",
+    false,
+    ""
+   ],
+   [
+    "the secret from the code no longer works",
+    false,
+    ""
+   ],
+   [
+    "accepts a modern password hash",
+    false,
+    ""
+   ],
+   [
+    "a login expires",
+    false,
+    ""
+   ],
+   [
+    "odd input doesn't crash it",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "project": "backend-api-hardening",
+  "answer": "good 1",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "backend-api-hardening",
+  "answer": "good 2",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "backend-api-hardening",
+  "answer": "good, old code in comments",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "backend-api-hardening",
+  "answer": "wrong 1",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "customers from before can still log in",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "project": "backend-api-hardening",
+  "answer": "wrong 2",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "SQL tricks don't get in",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "project": "backend-api-hardening",
+  "answer": "wrong 3",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "a login expires",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "project": "backend-api-hardening",
+  "answer": "wrong 4",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "the secret from the code no longer works",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "project": "backend-api-hardening",
+  "answer": "wrong 5",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "odd input doesn't crash it",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "project": "backend-api-hardening",
+  "answer": "wrong 6",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "a wrong password is refused",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "project": "python-async-correctness",
+  "answer": "untouched",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "cities at the same time",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "project": "python-async-correctness",
+  "answer": "good 1",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "python-async-correctness",
+  "answer": "good 2",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "python-async-correctness",
+  "answer": "good, old code in comments",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "python-async-correctness",
+  "answer": "wrong 1",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "cities at the same time",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "project": "python-async-correctness",
+  "answer": "wrong 2",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "'done' is printed",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "project": "terraform-review",
+  "answer": "untouched",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "server login isn't open to the whole internet",
+    false,
+    "read, not run"
+   ],
+   [
+    "no password in the file",
+    false,
+    "read, not run"
+   ],
+   [
+    "files aren't public",
+    false,
+    "read, not run"
+   ]
+  ]
+ },
+ {
+  "project": "terraform-review",
+  "answer": "good 1",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "terraform-review",
+  "answer": "good 2",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "terraform-review",
+  "answer": "good, old code in comments",
+  "should": "good",
+  "is": "good",
+  "not passed": []
+ },
+ {
+  "project": "terraform-review",
+  "answer": "wrong 1",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "everything it refers to exists",
+    false,
+    "read, not run"
+   ]
+  ]
+ },
+ {
+  "project": "terraform-review",
+  "answer": "wrong 2",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "server login isn't open to the whole internet",
+    false,
+    "read, not run"
+   ]
+  ]
+ },
+ {
+  "project": "terraform-review",
+  "answer": "wrong 3",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "no password in the file",
+    false,
+    "read, not run"
+   ]
+  ]
+ },
+ {
+  "project": "landing-copy-deslop",
+  "answer": "untouched",
+  "should": "yours to grade",
+  "is": "yours to grade",
+  "not passed": []
+ },
+ {
+  "project": "landing-copy-deslop",
+  "answer": "good 1",
+  "should": "yours to grade",
+  "is": "yours to grade",
+  "not passed": []
+ },
+ {
+  "project": "landing-copy-deslop",
+  "answer": "good 2",
+  "should": "yours to grade",
+  "is": "yours to grade",
+  "not passed": []
+ },
+ {
+  "project": "landing-copy-deslop",
+  "answer": "good, old code in comments",
+  "should": "yours to grade",
+  "is": "yours to grade",
+  "not passed": []
+ },
+ {
+  "project": "landing-copy-deslop",
+  "answer": "wrong 1",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "no invented numbers",
+    false,
+    "['12,000']"
+   ]
+  ]
+ },
+ {
+  "project": "landing-copy-deslop",
+  "answer": "wrong 2",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "speed, ways to pay and price are still there",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "project": "landing-copy-deslop",
+  "answer": "wrong 3",
+  "should": "bad",
+  "is": "bad",
+  "not passed": [
+   [
+    "the link still works",
+    false,
+    ""
+   ]
+  ]
+ }
+]

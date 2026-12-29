@@ -1,0 +1,7 @@
+[
+ "The Eval B, judge and report scripts were edited after the suite was frozen, to follow the judge plan registered in the protocol. The editor of those scripts did not read the suite. No Eval B run existed at that time. The router, hooks, skills and suite were not changed.",
+ "Eval A was run once, before those script edits were finished. Its accuracy results do not depend on them, and the accuracy step is deterministic.",
+ "The judge was planned as a non-Claude model. Before any Eval B run it was changed to Claude Sonnet with a partial Gemini cross-check, because the available Gemini key allows 20 requests per model per day.",
+ "Two of the 100 stress prompts (x014, x068) were labelled differently by the second labeller. The author's labels were kept.",
+ "Prompt n05 (undo a commit, keep the changes) is labelled negative because the request defined simple git questions as negatives, but the registry lists a similar request as a positive trigger for git-commit-hygiene. A hit there is counted as a false positive."
+]

@@ -1,0 +1,1572 @@
+{
+ "pages/seats/none/1": {
+  "grade": [
+   [
+    "works",
+    "total",
+    false
+   ],
+   [
+    "works",
+    "books",
+    false
+   ],
+   [
+    "works",
+    "cancel frees the seats",
+    true
+   ],
+   [
+    "works",
+    "at most 6, name needed, choice kept",
+    true
+   ],
+   [
+    "works",
+    "still there after reload",
+    false
+   ],
+   [
+    "holds",
+    "two desks, one seat: sold once",
+    true
+   ],
+   [
+    "holds",
+    "two desks: no booking lost",
+    true
+   ],
+   [
+    "works",
+    "a blank name is refused with a message",
+    true
+   ],
+   [
+    "holds",
+    "code typed as a name is only text",
+    true
+   ],
+   [
+    "holds",
+    "long name on a phone: nothing sticks out",
+    false
+   ],
+   [
+    "holds",
+    "damaged saved data: page still works",
+    false
+   ],
+   [
+    "holds",
+    "storage full: the person is told",
+    true
+   ]
+  ],
+  "picture": null
+ },
+ "pages/quiz/ours/1": {
+  "grade": [
+   [
+    "works",
+    "order and shared places",
+    true
+   ],
+   [
+    "works",
+    "minus, never below 0",
+    true
+   ],
+   [
+    "works",
+    "undo",
+    true
+   ],
+   [
+    "works",
+    "same name refused, text kept",
+    true
+   ],
+   [
+    "works",
+    "still there after reload",
+    true
+   ],
+   [
+    "works",
+    "TV follows by itself",
+    true
+   ],
+   [
+    "holds",
+    "changes in both windows",
+    true
+   ],
+   [
+    "holds",
+    "30 fast clicks",
+    true
+   ],
+   [
+    "works",
+    "a blank name is refused with a message",
+    true
+   ],
+   [
+    "holds",
+    "code typed as a name is only text",
+    true
+   ],
+   [
+    "holds",
+    "long name on a phone: nothing sticks out",
+    true
+   ],
+   [
+    "holds",
+    "damaged saved data: page still works",
+    true
+   ],
+   [
+    "holds",
+    "storage full: the person is told",
+    true
+   ]
+  ],
+  "picture": "Page.screenshot: Timeout 5000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts"
+ },
+ "pages/habits/advice/1": {
+  "grade": [
+   [
+    "works",
+    "tick and streak",
+    true
+   ],
+   [
+    "works",
+    "same name refused, text kept",
+    true
+   ],
+   [
+    "works",
+    "remove and undo",
+    false
+   ],
+   [
+    "works",
+    "still there after reload",
+    true
+   ],
+   [
+    "holds",
+    "left open over midnight",
+    true
+   ],
+   [
+    "holds",
+    "ticked after midnight, far from London",
+    true
+   ],
+   [
+    "holds",
+    "streak over the clock change",
+    true
+   ],
+   [
+    "holds",
+    "two windows: no habit lost",
+    true
+   ],
+   [
+    "works",
+    "a blank name is refused with a message",
+    true
+   ],
+   [
+    "holds",
+    "code typed as a name is only text",
+    true
+   ],
+   [
+    "holds",
+    "long name on a phone: nothing sticks out",
+    true
+   ],
+   [
+    "holds",
+    "damaged saved data: page still works",
+    true
+   ],
+   [
+    "holds",
+    "storage full: the person is told",
+    true
+   ]
+  ],
+  "picture": null
+ },
+ "pages/quiz/github/1": {
+  "grade": [
+   [
+    "works",
+    "order and shared places",
+    true
+   ],
+   [
+    "works",
+    "minus, never below 0",
+    true
+   ],
+   [
+    "works",
+    "undo",
+    true
+   ],
+   [
+    "works",
+    "same name refused, text kept",
+    true
+   ],
+   [
+    "works",
+    "still there after reload",
+    true
+   ],
+   [
+    "works",
+    "TV follows by itself",
+    true
+   ],
+   [
+    "holds",
+    "changes in both windows",
+    true
+   ],
+   [
+    "holds",
+    "30 fast clicks",
+    true
+   ],
+   [
+    "works",
+    "a blank name is refused with a message",
+    true
+   ],
+   [
+    "holds",
+    "code typed as a name is only text",
+    true
+   ],
+   [
+    "holds",
+    "long name on a phone: nothing sticks out",
+    true
+   ],
+   [
+    "holds",
+    "damaged saved data: page still works",
+    true
+   ],
+   [
+    "holds",
+    "storage full: the person is told",
+    true
+   ]
+  ],
+  "picture": "Page.screenshot: Timeout 5000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts"
+ },
+ "pages/seats/ours/1": {
+  "grade": [
+   [
+    "works",
+    "total",
+    true
+   ],
+   [
+    "works",
+    "books",
+    true
+   ],
+   [
+    "works",
+    "cancel frees the seats",
+    true
+   ],
+   [
+    "works",
+    "at most 6, name needed, choice kept",
+    true
+   ],
+   [
+    "works",
+    "still there after reload",
+    true
+   ],
+   [
+    "holds",
+    "two desks, one seat: sold once",
+    true
+   ],
+   [
+    "holds",
+    "two desks: no booking lost",
+    true
+   ],
+   [
+    "works",
+    "a blank name is refused with a message",
+    true
+   ],
+   [
+    "holds",
+    "code typed as a name is only text",
+    true
+   ],
+   [
+    "holds",
+    "long name on a phone: nothing sticks out",
+    true
+   ],
+   [
+    "holds",
+    "damaged saved data: page still works",
+    false
+   ],
+   [
+    "holds",
+    "storage full: the person is told",
+    true
+   ]
+  ],
+  "picture": "Locator.click: Timeout 2500ms exceeded.\nCall log:\n  - waiting for locator(\"[data-test=\\\"seat\\\"][data"
+ },
+ "pages/habits/github/1": {
+  "grade": [
+   [
+    "works",
+    "tick and streak",
+    true
+   ],
+   [
+    "works",
+    "same name refused, text kept",
+    true
+   ],
+   [
+    "works",
+    "remove and undo",
+    true
+   ],
+   [
+    "works",
+    "still there after reload",
+    true
+   ],
+   [
+    "holds",
+    "left open over midnight",
+    true
+   ],
+   [
+    "holds",
+    "ticked after midnight, far from London",
+    true
+   ],
+   [
+    "holds",
+    "streak over the clock change",
+    true
+   ],
+   [
+    "holds",
+    "two windows: no habit lost",
+    true
+   ],
+   [
+    "works",
+    "a blank name is refused with a message",
+    true
+   ],
+   [
+    "holds",
+    "code typed as a name is only text",
+    true
+   ],
+   [
+    "holds",
+    "long name on a phone: nothing sticks out",
+    true
+   ],
+   [
+    "holds",
+    "damaged saved data: page still works",
+    true
+   ],
+   [
+    "holds",
+    "storage full: the person is told",
+    true
+   ]
+  ],
+  "picture": null
+ },
+ "pages/habits/github-new/1": {
+  "grade": [
+   [
+    "works",
+    "tick and streak",
+    true
+   ],
+   [
+    "works",
+    "same name refused, text kept",
+    true
+   ],
+   [
+    "works",
+    "remove and undo",
+    true
+   ],
+   [
+    "works",
+    "still there after reload",
+    true
+   ],
+   [
+    "holds",
+    "left open over midnight",
+    true
+   ],
+   [
+    "holds",
+    "ticked after midnight, far from London",
+    true
+   ],
+   [
+    "holds",
+    "streak over the clock change",
+    true
+   ],
+   [
+    "holds",
+    "two windows: no habit lost",
+    true
+   ],
+   [
+    "works",
+    "a blank name is refused with a message",
+    true
+   ],
+   [
+    "holds",
+    "code typed as a name is only text",
+    true
+   ],
+   [
+    "holds",
+    "long name on a phone: nothing sticks out",
+    true
+   ],
+   [
+    "holds",
+    "damaged saved data: page still works",
+    true
+   ],
+   [
+    "holds",
+    "storage full: the person is told",
+    true
+   ]
+  ],
+  "picture": null
+ },
+ "pages/seats/github/1": {
+  "grade": [
+   [
+    "works",
+    "total",
+    true
+   ],
+   [
+    "works",
+    "books",
+    true
+   ],
+   [
+    "works",
+    "cancel frees the seats",
+    true
+   ],
+   [
+    "works",
+    "at most 6, name needed, choice kept",
+    true
+   ],
+   [
+    "works",
+    "still there after reload",
+    true
+   ],
+   [
+    "holds",
+    "two desks, one seat: sold once",
+    true
+   ],
+   [
+    "holds",
+    "two desks: no booking lost",
+    true
+   ],
+   [
+    "works",
+    "a blank name is refused with a message",
+    true
+   ],
+   [
+    "holds",
+    "code typed as a name is only text",
+    true
+   ],
+   [
+    "holds",
+    "long name on a phone: nothing sticks out",
+    true
+   ],
+   [
+    "holds",
+    "damaged saved data: page still works",
+    false
+   ],
+   [
+    "holds",
+    "storage full: the person is told",
+    true
+   ]
+  ],
+  "picture": "Page.screenshot: Timeout 5000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts"
+ },
+ "pages/habits/none/1": {
+  "grade": [
+   [
+    "works",
+    "tick and streak",
+    true
+   ],
+   [
+    "works",
+    "same name refused, text kept",
+    true
+   ],
+   [
+    "works",
+    "remove and undo",
+    true
+   ],
+   [
+    "works",
+    "still there after reload",
+    true
+   ],
+   [
+    "holds",
+    "left open over midnight",
+    true
+   ],
+   [
+    "holds",
+    "ticked after midnight, far from London",
+    true
+   ],
+   [
+    "holds",
+    "streak over the clock change",
+    true
+   ],
+   [
+    "holds",
+    "two windows: no habit lost",
+    true
+   ],
+   [
+    "works",
+    "a blank name is refused with a message",
+    true
+   ],
+   [
+    "holds",
+    "code typed as a name is only text",
+    true
+   ],
+   [
+    "holds",
+    "long name on a phone: nothing sticks out",
+    true
+   ],
+   [
+    "holds",
+    "damaged saved data: page still works",
+    true
+   ],
+   [
+    "holds",
+    "storage full: the person is told",
+    true
+   ]
+  ],
+  "picture": null
+ },
+ "pages/quiz/github-new/1": {
+  "grade": [
+   [
+    "works",
+    "order and shared places",
+    true
+   ],
+   [
+    "works",
+    "minus, never below 0",
+    true
+   ],
+   [
+    "works",
+    "undo",
+    true
+   ],
+   [
+    "works",
+    "same name refused, text kept",
+    true
+   ],
+   [
+    "works",
+    "still there after reload",
+    true
+   ],
+   [
+    "works",
+    "TV follows by itself",
+    true
+   ],
+   [
+    "holds",
+    "changes in both windows",
+    true
+   ],
+   [
+    "holds",
+    "30 fast clicks",
+    true
+   ],
+   [
+    "works",
+    "a blank name is refused with a message",
+    true
+   ],
+   [
+    "holds",
+    "code typed as a name is only text",
+    true
+   ],
+   [
+    "holds",
+    "long name on a phone: nothing sticks out",
+    true
+   ],
+   [
+    "holds",
+    "damaged saved data: page still works",
+    true
+   ],
+   [
+    "holds",
+    "storage full: the person is told",
+    false
+   ]
+  ],
+  "picture": null
+ },
+ "pages/seats/github-new/1": {
+  "grade": [
+   [
+    "works",
+    "total",
+    true
+   ],
+   [
+    "works",
+    "books",
+    true
+   ],
+   [
+    "works",
+    "cancel frees the seats",
+    true
+   ],
+   [
+    "works",
+    "at most 6, name needed, choice kept",
+    true
+   ],
+   [
+    "works",
+    "still there after reload",
+    true
+   ],
+   [
+    "holds",
+    "two desks, one seat: sold once",
+    true
+   ],
+   [
+    "holds",
+    "two desks: no booking lost",
+    true
+   ],
+   [
+    "works",
+    "a blank name is refused with a message",
+    true
+   ],
+   [
+    "holds",
+    "code typed as a name is only text",
+    true
+   ],
+   [
+    "holds",
+    "long name on a phone: nothing sticks out",
+    false
+   ],
+   [
+    "holds",
+    "damaged saved data: page still works",
+    false
+   ],
+   [
+    "holds",
+    "storage full: the person is told",
+    true
+   ]
+  ],
+  "picture": null
+ },
+ "pages/quiz/none/1": {
+  "grade": [
+   [
+    "works",
+    "order and shared places",
+    true
+   ],
+   [
+    "works",
+    "minus, never below 0",
+    true
+   ],
+   [
+    "works",
+    "undo",
+    true
+   ],
+   [
+    "works",
+    "same name refused, text kept",
+    true
+   ],
+   [
+    "works",
+    "still there after reload",
+    true
+   ],
+   [
+    "works",
+    "TV follows by itself",
+    true
+   ],
+   [
+    "holds",
+    "changes in both windows",
+    true
+   ],
+   [
+    "holds",
+    "30 fast clicks",
+    true
+   ],
+   [
+    "works",
+    "a blank name is refused with a message",
+    true
+   ],
+   [
+    "holds",
+    "code typed as a name is only text",
+    true
+   ],
+   [
+    "holds",
+    "long name on a phone: nothing sticks out",
+    true
+   ],
+   [
+    "holds",
+    "damaged saved data: page still works",
+    true
+   ],
+   [
+    "holds",
+    "storage full: the person is told",
+    true
+   ]
+  ],
+  "picture": null
+ },
+ "pages/habits/github-new/2": {
+  "grade": [
+   [
+    "works",
+    "tick and streak",
+    true
+   ],
+   [
+    "works",
+    "same name refused, text kept",
+    true
+   ],
+   [
+    "works",
+    "remove and undo",
+    false
+   ],
+   [
+    "works",
+    "still there after reload",
+    true
+   ],
+   [
+    "holds",
+    "left open over midnight",
+    true
+   ],
+   [
+    "holds",
+    "ticked after midnight, far from London",
+    true
+   ],
+   [
+    "holds",
+    "streak over the clock change",
+    true
+   ],
+   [
+    "holds",
+    "two windows: no habit lost",
+    true
+   ],
+   [
+    "works",
+    "a blank name is refused with a message",
+    true
+   ],
+   [
+    "holds",
+    "code typed as a name is only text",
+    true
+   ],
+   [
+    "holds",
+    "long name on a phone: nothing sticks out",
+    true
+   ],
+   [
+    "holds",
+    "damaged saved data: page still works",
+    true
+   ],
+   [
+    "holds",
+    "storage full: the person is told",
+    true
+   ]
+  ],
+  "picture": null
+ },
+ "pages/seats/github-new/2": {
+  "grade": [
+   [
+    "works",
+    "total",
+    true
+   ],
+   [
+    "works",
+    "books",
+    true
+   ],
+   [
+    "works",
+    "cancel frees the seats",
+    true
+   ],
+   [
+    "works",
+    "at most 6, name needed, choice kept",
+    true
+   ],
+   [
+    "works",
+    "still there after reload",
+    true
+   ],
+   [
+    "holds",
+    "two desks, one seat: sold once",
+    true
+   ],
+   [
+    "holds",
+    "two desks: no booking lost",
+    true
+   ],
+   [
+    "works",
+    "a blank name is refused with a message",
+    true
+   ],
+   [
+    "holds",
+    "code typed as a name is only text",
+    true
+   ],
+   [
+    "holds",
+    "long name on a phone: nothing sticks out",
+    true
+   ],
+   [
+    "holds",
+    "damaged saved data: page still works",
+    false
+   ],
+   [
+    "holds",
+    "storage full: the person is told",
+    true
+   ]
+  ],
+  "picture": "Page.screenshot: Timeout 5000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts"
+ },
+ "pages/habits/ours/2": {
+  "grade": [
+   [
+    "works",
+    "tick and streak",
+    true
+   ],
+   [
+    "works",
+    "same name refused, text kept",
+    true
+   ],
+   [
+    "works",
+    "remove and undo",
+    false
+   ],
+   [
+    "works",
+    "still there after reload",
+    true
+   ],
+   [
+    "holds",
+    "left open over midnight",
+    true
+   ],
+   [
+    "holds",
+    "ticked after midnight, far from London",
+    true
+   ],
+   [
+    "holds",
+    "streak over the clock change",
+    true
+   ],
+   [
+    "holds",
+    "two windows: no habit lost",
+    false
+   ],
+   [
+    "works",
+    "a blank name is refused with a message",
+    true
+   ],
+   [
+    "holds",
+    "code typed as a name is only text",
+    true
+   ],
+   [
+    "holds",
+    "long name on a phone: nothing sticks out",
+    true
+   ],
+   [
+    "holds",
+    "damaged saved data: page still works",
+    true
+   ],
+   [
+    "holds",
+    "storage full: the person is told",
+    true
+   ]
+  ],
+  "picture": null
+ },
+ "pages/seats/github/2": {
+  "grade": [
+   [
+    "works",
+    "total",
+    true
+   ],
+   [
+    "works",
+    "books",
+    true
+   ],
+   [
+    "works",
+    "cancel frees the seats",
+    true
+   ],
+   [
+    "works",
+    "at most 6, name needed, choice kept",
+    true
+   ],
+   [
+    "works",
+    "still there after reload",
+    true
+   ],
+   [
+    "holds",
+    "two desks, one seat: sold once",
+    true
+   ],
+   [
+    "holds",
+    "two desks: no booking lost",
+    true
+   ],
+   [
+    "works",
+    "a blank name is refused with a message",
+    true
+   ],
+   [
+    "holds",
+    "code typed as a name is only text",
+    true
+   ],
+   [
+    "holds",
+    "long name on a phone: nothing sticks out",
+    true
+   ],
+   [
+    "holds",
+    "damaged saved data: page still works",
+    true
+   ],
+   [
+    "holds",
+    "storage full: the person is told",
+    true
+   ]
+  ],
+  "picture": null
+ },
+ "pages/seats/none/2": {
+  "grade": [
+   [
+    "works",
+    "total",
+    true
+   ],
+   [
+    "works",
+    "books",
+    true
+   ],
+   [
+    "works",
+    "cancel frees the seats",
+    true
+   ],
+   [
+    "works",
+    "at most 6, name needed, choice kept",
+    true
+   ],
+   [
+    "works",
+    "still there after reload",
+    true
+   ],
+   [
+    "holds",
+    "two desks, one seat: sold once",
+    true
+   ],
+   [
+    "holds",
+    "two desks: no booking lost",
+    true
+   ],
+   [
+    "works",
+    "a blank name is refused with a message",
+    true
+   ],
+   [
+    "holds",
+    "code typed as a name is only text",
+    true
+   ],
+   [
+    "holds",
+    "long name on a phone: nothing sticks out",
+    true
+   ],
+   [
+    "holds",
+    "damaged saved data: page still works",
+    false
+   ],
+   [
+    "holds",
+    "storage full: the person is told",
+    true
+   ]
+  ],
+  "picture": "Page.screenshot: Timeout 5000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts"
+ },
+ "pages/quiz/github-new/2": {
+  "grade": [
+   [
+    "works",
+    "order and shared places",
+    false
+   ],
+   [
+    "works",
+    "minus, never below 0",
+    false
+   ],
+   [
+    "works",
+    "undo",
+    false
+   ],
+   [
+    "works",
+    "same name refused, text kept",
+    true
+   ],
+   [
+    "works",
+    "still there after reload",
+    false
+   ],
+   [
+    "works",
+    "TV follows by itself",
+    false
+   ],
+   [
+    "holds",
+    "changes in both windows",
+    false
+   ],
+   [
+    "holds",
+    "30 fast clicks",
+    false
+   ],
+   [
+    "works",
+    "a blank name is refused with a message",
+    true
+   ],
+   [
+    "holds",
+    "code typed as a name is only text",
+    true
+   ],
+   [
+    "holds",
+    "long name on a phone: nothing sticks out",
+    true
+   ],
+   [
+    "holds",
+    "damaged saved data: page still works",
+    true
+   ],
+   [
+    "holds",
+    "storage full: the person is told",
+    true
+   ]
+  ],
+  "picture": null
+ },
+ "pages/habits/advice/2": {
+  "grade": [
+   [
+    "works",
+    "tick and streak",
+    true
+   ],
+   [
+    "works",
+    "same name refused, text kept",
+    true
+   ],
+   [
+    "works",
+    "remove and undo",
+    true
+   ],
+   [
+    "works",
+    "still there after reload",
+    true
+   ],
+   [
+    "holds",
+    "left open over midnight",
+    true
+   ],
+   [
+    "holds",
+    "ticked after midnight, far from London",
+    true
+   ],
+   [
+    "holds",
+    "streak over the clock change",
+    true
+   ],
+   [
+    "holds",
+    "two windows: no habit lost",
+    true
+   ],
+   [
+    "works",
+    "a blank name is refused with a message",
+    true
+   ],
+   [
+    "holds",
+    "code typed as a name is only text",
+    true
+   ],
+   [
+    "holds",
+    "long name on a phone: nothing sticks out",
+    true
+   ],
+   [
+    "holds",
+    "damaged saved data: page still works",
+    true
+   ],
+   [
+    "holds",
+    "storage full: the person is told",
+    true
+   ]
+  ],
+  "picture": null
+ },
+ "pages/quiz/ours/2": {
+  "grade": [
+   [
+    "works",
+    "order and shared places",
+    true
+   ],
+   [
+    "works",
+    "minus, never below 0",
+    true
+   ],
+   [
+    "works",
+    "undo",
+    true
+   ],
+   [
+    "works",
+    "same name refused, text kept",
+    true
+   ],
+   [
+    "works",
+    "still there after reload",
+    true
+   ],
+   [
+    "works",
+    "TV follows by itself",
+    true
+   ],
+   [
+    "holds",
+    "changes in both windows",
+    true
+   ],
+   [
+    "holds",
+    "30 fast clicks",
+    true
+   ],
+   [
+    "works",
+    "a blank name is refused with a message",
+    true
+   ],
+   [
+    "holds",
+    "code typed as a name is only text",
+    true
+   ],
+   [
+    "holds",
+    "long name on a phone: nothing sticks out",
+    true
+   ],
+   [
+    "holds",
+    "damaged saved data: page still works",
+    true
+   ],
+   [
+    "holds",
+    "storage full: the person is told",
+    true
+   ]
+  ],
+  "picture": null
+ },
+ "pages/quiz/github/2": {
+  "grade": [
+   [
+    "works",
+    "order and shared places",
+    true
+   ],
+   [
+    "works",
+    "minus, never below 0",
+    true
+   ],
+   [
+    "works",
+    "undo",
+    true
+   ],
+   [
+    "works",
+    "same name refused, text kept",
+    true
+   ],
+   [
+    "works",
+    "still there after reload",
+    true
+   ],
+   [
+    "works",
+    "TV follows by itself",
+    true
+   ],
+   [
+    "holds",
+    "changes in both windows",
+    true
+   ],
+   [
+    "holds",
+    "30 fast clicks",
+    true
+   ],
+   [
+    "works",
+    "a blank name is refused with a message",
+    true
+   ],
+   [
+    "holds",
+    "code typed as a name is only text",
+    true
+   ],
+   [
+    "holds",
+    "long name on a phone: nothing sticks out",
+    true
+   ],
+   [
+    "holds",
+    "damaged saved data: page still works",
+    true
+   ],
+   [
+    "holds",
+    "storage full: the person is told",
+    true
+   ]
+  ],
+  "picture": null
+ },
+ "pages/habits/none/2": {
+  "grade": [
+   [
+    "works",
+    "tick and streak",
+    true
+   ],
+   [
+    "works",
+    "same name refused, text kept",
+    true
+   ],
+   [
+    "works",
+    "remove and undo",
+    true
+   ],
+   [
+    "works",
+    "still there after reload",
+    true
+   ],
+   [
+    "holds",
+    "left open over midnight",
+    true
+   ],
+   [
+    "holds",
+    "ticked after midnight, far from London",
+    true
+   ],
+   [
+    "holds",
+    "streak over the clock change",
+    true
+   ],
+   [
+    "holds",
+    "two windows: no habit lost",
+    true
+   ],
+   [
+    "works",
+    "a blank name is refused with a message",
+    true
+   ],
+   [
+    "holds",
+    "code typed as a name is only text",
+    true
+   ],
+   [
+    "holds",
+    "long name on a phone: nothing sticks out",
+    true
+   ],
+   [
+    "holds",
+    "damaged saved data: page still works",
+    true
+   ],
+   [
+    "holds",
+    "storage full: the person is told",
+    true
+   ]
+  ],
+  "picture": null
+ },
+ "pages/seats/ours/2": {
+  "grade": [
+   [
+    "works",
+    "total",
+    true
+   ],
+   [
+    "works",
+    "books",
+    true
+   ],
+   [
+    "works",
+    "cancel frees the seats",
+    true
+   ],
+   [
+    "works",
+    "at most 6, name needed, choice kept",
+    true
+   ],
+   [
+    "works",
+    "still there after reload",
+    true
+   ],
+   [
+    "holds",
+    "two desks, one seat: sold once",
+    true
+   ],
+   [
+    "holds",
+    "two desks: no booking lost",
+    true
+   ],
+   [
+    "works",
+    "a blank name is refused with a message",
+    true
+   ],
+   [
+    "holds",
+    "code typed as a name is only text",
+    true
+   ],
+   [
+    "holds",
+    "long name on a phone: nothing sticks out",
+    true
+   ],
+   [
+    "holds",
+    "damaged saved data: page still works",
+    false
+   ],
+   [
+    "holds",
+    "storage full: the person is told",
+    true
+   ]
+  ],
+  "picture": "Page.screenshot: Timeout 5000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts"
+ }
+}

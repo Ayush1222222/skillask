@@ -1,0 +1,194 @@
+[
+ {
+  "id": "accessibility-audit",
+  "source": "ours",
+  "about": "Check and fix web interfaces for keyboard access, screen reader support, contrast and WCAG 2.2 AA. Use when reviewing existing UI for accessibility or building controls that must be accessible.",
+  "record": "Not tested yet."
+ },
+ {
+  "id": "backend-api-hardening",
+  "source": "ours",
+  "about": "Secure FastAPI, Flask or Express endpoints, especially authentication, sessions, tokens, CORS, input validation and error responses. Use when writing or reviewing server code that accepts untrusted requests.",
+  "record": "Not tested yet."
+ },
+ {
+  "id": "bash-script-safety",
+  "source": "ours",
+  "about": "Write and review shell scripts that fail loudly, quote correctly and do not destroy the wrong files. Use for Bash or sh scripts, deploy helpers and cron jobs.",
+  "record": "Not tested yet."
+ },
+ {
+  "id": "bold-full-build",
+  "source": "ours",
+  "about": "Build a new website, landing page, dashboard or full web app (page, server and database together) that looks bold and catchy, works correctly and holds up in real use. Use when creating a new page, site or app from scratch.",
+  "record": "Tested: one tester who loves bold looks scored its pages 4.0 of 5, against 2.0 without a skill."
+ },
+ {
+  "id": "caching-strategy",
+  "source": "ours",
+  "about": "Decide what to cache, where, for how long and how to invalidate it, without serving stale or another user's data. Use when adding Redis, HTTP caching or memoisation.",
+  "record": "Not tested yet."
+ },
+ {
+  "id": "cli-tool-design",
+  "source": "ours",
+  "about": "Design command-line tools with predictable arguments, exit codes, stdout and stderr use, and helpful errors. Use when building or improving a terminal program or subcommand.",
+  "record": "Not tested yet."
+ },
+ {
+  "id": "data-pipeline-quality",
+  "source": "ours",
+  "about": "Build ETL and batch jobs that are idempotent, validated and reconcilable, so bad or duplicate data does not slip through. Use for CSV imports, transforms and scheduled data loads.",
+  "record": "Not tested yet."
+ },
+ {
+  "id": "db-migration-safety",
+  "source": "ours",
+  "about": "Plan and review schema migrations so they run without downtime or data loss. Use when adding, changing or removing tables, columns, constraints or indexes in a live database.",
+  "record": "Not tested yet."
+ },
+ {
+  "id": "dockerfile-hardening",
+  "source": "ours",
+  "about": "Write or review Dockerfiles and Compose setups for small, secure and cache-friendly images. Use when containerising an app or fixing image size, build time or runtime privilege problems.",
+  "record": "Not tested yet."
+ },
+ {
+  "id": "error-handling-observability",
+  "source": "ours",
+  "about": "Design exception handling, retries, structured logging, metrics and tracing so failures are visible and recoverable. Use when errors are swallowed or production issues are hard to diagnose.",
+  "record": "Not tested yet."
+ },
+ {
+  "id": "frontend-deslop",
+  "source": "ours",
+  "about": "Restyle web UI (pages, dashboards, components, Tailwind or CSS) so that it looks distinctive and calm instead of generic or machine-generated. Use when the user says a page looks generic, templated or AI-made, or asks for a page that avoids that look.",
+  "record": "Not tested yet."
+ },
+ {
+  "id": "git-commit-hygiene",
+  "source": "ours",
+  "about": "Split work into reviewable commits, write clear messages and pull request descriptions, and recover from git mistakes safely. Use for commits, history cleanup and changelogs.",
+  "record": "Not tested yet."
+ },
+ {
+  "id": "github-actions-ci",
+  "source": "ours",
+  "about": "Author and fix GitHub Actions workflows with safe permissions, pinned actions, caching and matrices. Use when setting up or debugging CI and release pipelines on GitHub.",
+  "record": "Not tested yet."
+ },
+ {
+  "id": "landing-copy-deslop",
+  "source": "ours",
+  "about": "Rewrite marketing and product copy so it is specific, plain and believable. Use for headlines, hero text, feature descriptions, calls to action and launch announcements.",
+  "record": "Not tested yet."
+ },
+ {
+  "id": "python-async-correctness",
+  "source": "ours",
+  "about": "Fix and write asyncio code without blocked event loops, lost tasks, leaked connections or unbounded concurrency. Use for async Python services and concurrency bugs.",
+  "record": "Not tested yet."
+ },
+ {
+  "id": "python-refactoring",
+  "source": "ours",
+  "about": "Restructure Python code for readability and maintainability without changing behaviour, in small verified steps. Use for long functions, duplication, tangled modules and type hints.",
+  "record": "Not tested yet."
+ },
+ {
+  "id": "python-test-author",
+  "source": "ours",
+  "about": "Write focused pytest tests for Python code, including fixtures, parametrization, fakes and regression tests. Use when Python behaviour needs test coverage or a bug needs a reproducing test.",
+  "record": "Not tested yet."
+ },
+ {
+  "id": "react-perf-audit",
+  "source": "ours",
+  "about": "Find and fix slow rendering, excess re-renders, large bundles and data-fetch waterfalls in React and Next.js apps. Use when a React UI feels laggy or loads slowly.",
+  "record": "Not tested yet."
+ },
+ {
+  "id": "regex-safety",
+  "source": "ours",
+  "about": "Write and review regular expressions that are correct and resistant to catastrophic backtracking. Use when validating or extracting text with patterns, or when a regex hangs.",
+  "record": "Not tested yet."
+ },
+ {
+  "id": "sql-query-optimizer",
+  "source": "ours",
+  "about": "Diagnose and speed up slow SQL queries using execution plans, indexes and rewrites. Use when a database query, report or ORM call is slow or uses too much load.",
+  "record": "Not tested yet."
+ },
+ {
+  "id": "technical-docs-writer",
+  "source": "ours",
+  "about": "Write accurate READMEs, how-to guides, API references and architecture notes that are checked against the code. Use when developers need documentation for a project or feature.",
+  "record": "Not tested yet."
+ },
+ {
+  "id": "terraform-review",
+  "source": "ours",
+  "about": "Review and write Terraform for security, least privilege, state safety and destructive changes. Use for infrastructure-as-code changes, plan output and module design.",
+  "record": "Not tested yet."
+ },
+ {
+  "id": "typescript-strictness",
+  "source": "ours",
+  "about": "Remove any, unsafe casts and suppressed errors, and tighten TypeScript types and compiler settings. Use when fixing type errors or raising type safety in a TypeScript codebase.",
+  "record": "Not tested yet."
+ },
+ {
+  "id": "uiux",
+  "source": "GitHub",
+  "about": "UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixing interfaces, including pages, components, design systems, accessibility, interaction, responsive layout, typography, color, charts, and stack-specific UI implementation. Searchable local data: 80 searchable styles (51 active), 194 product palettes and reasoning profiles, 74 font pairings, 14",
+  "record": "Tested: 3.0 of 5, against 2.7 without a skill. Same tester."
+ },
+ {
+  "id": "impeccable",
+  "source": "GitHub",
+  "about": "Use to design, redesign, critique, audit, polish or animate a frontend: websites, landing pages, dashboards, app UI, components, native iOS/Android screens, or a design system (DESIGN.md).",
+  "record": "Tested: 2.7 of 5, the same as without a skill. Same tester."
+ },
+ {
+  "id": "taste",
+  "source": "GitHub",
+  "about": "Design, build or critique distinctive websites, landing pages, product pages, portfolios and working web dashboards. Use for new frontend work, redesigns or generic AI-looking UI. Includes brief-specific art direction, plain language and a local responsive browser check.",
+  "record": "Tested: 2.2 of 5, lower than without a skill (2.7). Same tester."
+ },
+ {
+  "id": "hallmark",
+  "source": "GitHub",
+  "about": "Design skill for websites and new pages that look designed, not generated. Use when the user asks to build or design something new, or names Hallmark. Never use it on an existing design unless the user names Hallmark, as in `/hallmark redesign <path>`.",
+  "record": "Tested: 2.3 of 5, lower than without a skill (2.7). Same tester."
+ },
+ {
+  "id": "unslop",
+  "source": "GitHub",
+  "about": "Turns vibecoded, AI-looking UI into a designed interface with its own character. Finds a direction from the product itself, then fixes spacing, color, icons, copy, type, layout, details, visuals and motion in that order, and can generate a real hero visual with an image tool when one is available. Use when the user asks to unslop, polish, clean up or redesign a screen so it stops looking AI-generated, or when a UI sh",
+  "record": "Not tested yet."
+ },
+ {
+  "id": "frontend-ui-engineering",
+  "source": "GitHub",
+  "about": "Builds production-quality, accessible, responsive user-facing UIs. Use when building or modifying interfaces and pages, creating components, implementing layouts, meeting WCAG accessibility requirements, managing state, or when the output needs to look and feel production-quality rather than AI-generated.",
+  "record": "Not tested yet."
+ },
+ {
+  "id": "python-error-handling",
+  "source": "GitHub",
+  "about": "Python error handling patterns including input validation, exception hierarchies, and partial failure handling. Use when implementing validation logic, designing exception strategies, handling batch processing failures, or building robust APIs.",
+  "record": "Not tested yet."
+ },
+ {
+  "id": "race-conditions",
+  "source": "GitHub",
+  "about": "Use when multiple operations access shared state. Use when order of operations matters. Use when \"it works most of the time\" but occasionally fails mysteriously.",
+  "record": "Not tested yet."
+ },
+ {
+  "id": "idempotency-keys",
+  "source": "GitHub",
+  "about": "Makes operations safe to repeat so retries and at-least-once delivery don't double-charge or double-create — idempotency by design first (PUT/upsert, conditional writes with version/ETag/If-Match, natural deterministic keys, set-don't-increment) and by key second (client Idempotency-Key header, a dedup table keyed unique on the key that stores request fingerprint + status + response and replays the SAME response, 409",
+  "record": "Not tested yet."
+ }
+]

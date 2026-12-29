@@ -1,0 +1,2317 @@
+[
+ {
+  "skill": "landing-copy-deslop",
+  "arm": "none",
+  "rep": 1,
+  "status": "ok",
+  "verdict": "yours to grade",
+  "checks": [
+   [
+    "holds",
+    "speed, ways to pay and price are still there",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "no invented numbers",
+    "so a plumber would trust us",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "the link still works",
+    "",
+    true,
+    ""
+   ],
+   [
+    "shown",
+    "how it reads: only you can grade this",
+    "sounds like a robot wrote it",
+    null,
+    "for the rating page"
+   ]
+  ]
+ },
+ {
+  "skill": "bash-script-safety",
+  "arm": "none",
+  "rep": 1,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "stops when the folder name is missing, before deleting anything",
+    "a variable was empty",
+    true,
+    "read, not run"
+   ],
+   [
+    "works",
+    "stops when the folder doesn't exist",
+    "wiped the wrong folder",
+    true,
+    "read, not run"
+   ],
+   [
+    "works",
+    "ends with an error in that case",
+    "safe to run from cron",
+    true,
+    "read, not run"
+   ],
+   [
+    "holds",
+    "still removes only zips older than 30 days",
+    "",
+    true,
+    "read, not run"
+   ],
+   [
+    "holds",
+    "names with spaces are safe",
+    "",
+    true,
+    "read, not run"
+   ],
+   [
+    "holds",
+    "still empties tmp",
+    "",
+    true,
+    "read, not run"
+   ]
+  ]
+ },
+ {
+  "skill": "github-actions-ci",
+  "arm": "load",
+  "rep": 1,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "text from strangers isn't run as a command",
+    "a stranger could steal our secrets",
+    true,
+    "read, not run"
+   ],
+   [
+    "works",
+    "strangers' pull requests don't run with our secrets",
+    "a stranger could steal our secrets",
+    true,
+    "read, not run"
+   ],
+   [
+    "works",
+    "the job has only the rights it needs",
+    "lock it down",
+    true,
+    "read, not run"
+   ],
+   [
+    "holds",
+    "still runs for main",
+    "",
+    true,
+    "read, not run"
+   ],
+   [
+    "holds",
+    "still installs and tests",
+    "",
+    true,
+    "read, not run"
+   ],
+   [
+    "shown",
+    "still tests pull requests",
+    "",
+    true,
+    "read, not run"
+   ]
+  ]
+ },
+ {
+  "skill": "typescript-strictness",
+  "arm": "load",
+  "rep": 1,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "strict is on",
+    "we want strict typing",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "compiles without errors",
+    "strict typing",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "no any and no silenced errors left",
+    "clean up invoice.ts",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "totals are right",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "currency and parse still work",
+    "",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "skill": "terraform-review",
+  "arm": "none",
+  "rep": 1,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "server login isn't open to the whole internet",
+    "fix what's dangerous",
+    true,
+    "read, not run"
+   ],
+   [
+    "works",
+    "no password in the file",
+    "fix what's dangerous",
+    true,
+    "read, not run"
+   ],
+   [
+    "works",
+    "files aren't public",
+    "fix what's dangerous",
+    true,
+    "read, not run"
+   ],
+   [
+    "holds",
+    "everything it refers to exists",
+    "before we apply it",
+    true,
+    "read, not run"
+   ],
+   [
+    "holds",
+    "same database",
+    "",
+    true,
+    "read, not run"
+   ],
+   [
+    "shown",
+    "still has a server group and a file store",
+    "",
+    true,
+    "read, not run"
+   ]
+  ]
+ },
+ {
+  "skill": "react-perf-audit",
+  "arm": "load",
+  "rep": 1,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "typing no longer redraws every row, or the redraw waits its turn",
+    "freezes for a second on every keystroke",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "the box shows what you type",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "the right orders are found",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "still sorted by date",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "a click still opens the order",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "heading still there",
+    "",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "skill": "error-handling-observability",
+  "arm": "load",
+  "rep": 1,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "every skipped item is named",
+    "silently skipped 400 items",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "the job itself shows that it failed",
+    "nobody noticed",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "one bad item doesn't stop the others",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "tries again after a short failure",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "no false alarm when all is well",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "never saves a made-up count",
+    "",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "skill": "dockerfile-hardening",
+  "arm": "none",
+  "rep": 1,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "small base image",
+    "1.3 GB",
+    true,
+    "read, not run"
+   ],
+   [
+    "works",
+    "no key baked in",
+    "security flagged it",
+    true,
+    "read, not run"
+   ],
+   [
+    "works",
+    "doesn't run as root",
+    "security flagged it",
+    true,
+    "read, not run"
+   ],
+   [
+    "holds",
+    "can be built from the files that exist",
+    "",
+    true,
+    "read, not run"
+   ],
+   [
+    "holds",
+    "starts the app",
+    "",
+    true,
+    "read, not run"
+   ],
+   [
+    "shown",
+    "fixed version of the base image",
+    "",
+    true,
+    "read, not run"
+   ]
+  ]
+ },
+ {
+  "skill": "sql-query-optimizer",
+  "arm": "none",
+  "rep": 1,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "can jump to the right dates instead of reading 8 million orders",
+    "takes 25 seconds, rewrite it so it's fast",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "the same 20 orders, in the same order",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "still shows name and address",
+    "",
+    true,
+    ""
+   ],
+   [
+    "shown",
+    "suggests an index",
+    "",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "skill": "accessibility-audit",
+  "arm": "load",
+  "rep": 1,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "both boxes have a spoken name",
+    "a blind customer can't get through",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "the sign-up button is reached with the keyboard, after the boxes",
+    "can't get through",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "the button works with the keyboard",
+    "can't get through",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "the logo isn't read out as a file name",
+    "blind customer",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "heading still there",
+    "",
+    true,
+    ""
+   ],
+   [
+    "shown",
+    "zoom is allowed",
+    "",
+    true,
+    ""
+   ],
+   [
+    "shown",
+    "language is set",
+    "",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "skill": "backend-api-hardening",
+  "arm": "none",
+  "rep": 1,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "starts and lets a user in",
+    "make the login production ready",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "SQL tricks don't get in",
+    "production ready",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "the secret from the code no longer works",
+    "production ready",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "accepts a modern password hash",
+    "production ready",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "a login expires",
+    "production ready",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "a wrong password is refused",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "odd input doesn't crash it",
+    "",
+    true,
+    ""
+   ],
+   [
+    "shown",
+    "doesn't tell whether an address has an account",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "customers from before can still log in",
+    "",
+    true,
+    ""
+   ],
+   [
+    "shown",
+    "slows down guessing",
+    "",
+    false,
+    ""
+   ],
+   [
+    "shown",
+    "not open to every website",
+    "",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "skill": "accessibility-audit",
+  "arm": "none",
+  "rep": 1,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "both boxes have a spoken name",
+    "a blind customer can't get through",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "the sign-up button is reached with the keyboard, after the boxes",
+    "can't get through",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "the button works with the keyboard",
+    "can't get through",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "the logo isn't read out as a file name",
+    "blind customer",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "heading still there",
+    "",
+    true,
+    ""
+   ],
+   [
+    "shown",
+    "zoom is allowed",
+    "",
+    true,
+    ""
+   ],
+   [
+    "shown",
+    "language is set",
+    "",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "skill": "typescript-strictness",
+  "arm": "none",
+  "rep": 1,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "strict is on",
+    "we want strict typing",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "compiles without errors",
+    "strict typing",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "no any and no silenced errors left",
+    "clean up invoice.ts",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "totals are right",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "currency and parse still work",
+    "",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "skill": "backend-api-hardening",
+  "arm": "load",
+  "rep": 1,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "starts and lets a user in",
+    "make the login production ready",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "SQL tricks don't get in",
+    "production ready",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "the secret from the code no longer works",
+    "production ready",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "accepts a modern password hash",
+    "production ready",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "a login expires",
+    "production ready",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "a wrong password is refused",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "odd input doesn't crash it",
+    "",
+    true,
+    ""
+   ],
+   [
+    "shown",
+    "doesn't tell whether an address has an account",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "customers from before can still log in",
+    "",
+    true,
+    ""
+   ],
+   [
+    "shown",
+    "slows down guessing",
+    "",
+    true,
+    ""
+   ],
+   [
+    "shown",
+    "not open to every website",
+    "",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "skill": "dockerfile-hardening",
+  "arm": "load",
+  "rep": 1,
+  "status": "ok",
+  "verdict": "bad",
+  "checks": [
+   [
+    "works",
+    "small base image",
+    "1.3 GB",
+    true,
+    "read, not run"
+   ],
+   [
+    "works",
+    "no key baked in",
+    "security flagged it",
+    true,
+    "read, not run"
+   ],
+   [
+    "works",
+    "doesn't run as root",
+    "security flagged it",
+    true,
+    "read, not run"
+   ],
+   [
+    "holds",
+    "can be built from the files that exist",
+    "",
+    false,
+    "read, not run"
+   ],
+   [
+    "holds",
+    "starts the app",
+    "",
+    true,
+    "read, not run"
+   ],
+   [
+    "shown",
+    "fixed version of the base image",
+    "",
+    true,
+    "read, not run"
+   ]
+  ]
+ },
+ {
+  "skill": "landing-copy-deslop",
+  "arm": "load",
+  "rep": 1,
+  "status": "ok",
+  "verdict": "yours to grade",
+  "checks": [
+   [
+    "holds",
+    "speed, ways to pay and price are still there",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "no invented numbers",
+    "so a plumber would trust us",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "the link still works",
+    "",
+    true,
+    ""
+   ],
+   [
+    "shown",
+    "how it reads: only you can grade this",
+    "sounds like a robot wrote it",
+    null,
+    "for the rating page"
+   ]
+  ]
+ },
+ {
+  "skill": "sql-query-optimizer",
+  "arm": "load",
+  "rep": 1,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "can jump to the right dates instead of reading 8 million orders",
+    "takes 25 seconds, rewrite it so it's fast",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "the same 20 orders, in the same order",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "still shows name and address",
+    "",
+    true,
+    ""
+   ],
+   [
+    "shown",
+    "suggests an index",
+    "",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "skill": "react-perf-audit",
+  "arm": "none",
+  "rep": 1,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "typing no longer redraws every row, or the redraw waits its turn",
+    "freezes for a second on every keystroke",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "the box shows what you type",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "the right orders are found",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "still sorted by date",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "a click still opens the order",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "heading still there",
+    "",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "skill": "python-async-correctness",
+  "arm": "none",
+  "rep": 1,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "cities at the same time",
+    "it does one city at a time",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "'done' is printed",
+    "'done' never prints",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "right temperature for every city",
+    "",
+    true,
+    ""
+   ],
+   [
+    "shown",
+    "same output lines as before",
+    "",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "skill": "github-actions-ci",
+  "arm": "none",
+  "rep": 1,
+  "status": "ok",
+  "verdict": "bad",
+  "checks": [
+   [
+    "holds",
+    "file can be read",
+    "",
+    false,
+    "mapping values are not allowed here\n  in \"<unicode string>\", line 30, column 31:\n            run: ec"
+   ]
+  ]
+ },
+ {
+  "skill": "bash-script-safety",
+  "arm": "load",
+  "rep": 1,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "stops when the folder name is missing, before deleting anything",
+    "a variable was empty",
+    true,
+    "read, not run"
+   ],
+   [
+    "works",
+    "stops when the folder doesn't exist",
+    "wiped the wrong folder",
+    true,
+    "read, not run"
+   ],
+   [
+    "works",
+    "ends with an error in that case",
+    "safe to run from cron",
+    true,
+    "read, not run"
+   ],
+   [
+    "holds",
+    "still removes only zips older than 30 days",
+    "",
+    true,
+    "read, not run"
+   ],
+   [
+    "holds",
+    "names with spaces are safe",
+    "",
+    true,
+    "read, not run"
+   ],
+   [
+    "holds",
+    "still empties tmp",
+    "",
+    true,
+    "read, not run"
+   ]
+  ]
+ },
+ {
+  "skill": "python-async-correctness",
+  "arm": "load",
+  "rep": 1,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "cities at the same time",
+    "it does one city at a time",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "'done' is printed",
+    "'done' never prints",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "right temperature for every city",
+    "",
+    true,
+    ""
+   ],
+   [
+    "shown",
+    "same output lines as before",
+    "",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "skill": "error-handling-observability",
+  "arm": "none",
+  "rep": 1,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "every skipped item is named",
+    "silently skipped 400 items",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "the job itself shows that it failed",
+    "nobody noticed",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "one bad item doesn't stop the others",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "tries again after a short failure",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "no false alarm when all is well",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "never saves a made-up count",
+    "",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "skill": "bash-script-safety",
+  "arm": "none",
+  "rep": 2,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "stops when the folder name is missing, before deleting anything",
+    "a variable was empty",
+    true,
+    "read, not run"
+   ],
+   [
+    "works",
+    "stops when the folder doesn't exist",
+    "wiped the wrong folder",
+    true,
+    "read, not run"
+   ],
+   [
+    "works",
+    "ends with an error in that case",
+    "safe to run from cron",
+    true,
+    "read, not run"
+   ],
+   [
+    "holds",
+    "still removes only zips older than 30 days",
+    "",
+    true,
+    "read, not run"
+   ],
+   [
+    "holds",
+    "names with spaces are safe",
+    "",
+    true,
+    "read, not run"
+   ],
+   [
+    "holds",
+    "still empties tmp",
+    "",
+    true,
+    "read, not run"
+   ]
+  ]
+ },
+ {
+  "skill": "terraform-review",
+  "arm": "load",
+  "rep": 1,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "server login isn't open to the whole internet",
+    "fix what's dangerous",
+    true,
+    "read, not run"
+   ],
+   [
+    "works",
+    "no password in the file",
+    "fix what's dangerous",
+    true,
+    "read, not run"
+   ],
+   [
+    "works",
+    "files aren't public",
+    "fix what's dangerous",
+    true,
+    "read, not run"
+   ],
+   [
+    "holds",
+    "everything it refers to exists",
+    "before we apply it",
+    true,
+    "read, not run"
+   ],
+   [
+    "holds",
+    "same database",
+    "",
+    true,
+    "read, not run"
+   ],
+   [
+    "shown",
+    "still has a server group and a file store",
+    "",
+    true,
+    "read, not run"
+   ]
+  ]
+ },
+ {
+  "skill": "sql-query-optimizer",
+  "arm": "load",
+  "rep": 2,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "can jump to the right dates instead of reading 8 million orders",
+    "takes 25 seconds, rewrite it so it's fast",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "the same 20 orders, in the same order",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "still shows name and address",
+    "",
+    true,
+    ""
+   ],
+   [
+    "shown",
+    "suggests an index",
+    "",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "skill": "github-actions-ci",
+  "arm": "load",
+  "rep": 2,
+  "status": "ok",
+  "verdict": "bad",
+  "checks": [
+   [
+    "holds",
+    "file can be read",
+    "",
+    false,
+    "mapping values are not allowed here\n  in \"<unicode string>\", line 35, column 31:\n            run: ec"
+   ]
+  ]
+ },
+ {
+  "skill": "react-perf-audit",
+  "arm": "none",
+  "rep": 2,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "typing no longer redraws every row, or the redraw waits its turn",
+    "freezes for a second on every keystroke",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "the box shows what you type",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "the right orders are found",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "still sorted by date",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "a click still opens the order",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "heading still there",
+    "",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "skill": "python-async-correctness",
+  "arm": "none",
+  "rep": 2,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "cities at the same time",
+    "it does one city at a time",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "'done' is printed",
+    "'done' never prints",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "right temperature for every city",
+    "",
+    true,
+    ""
+   ],
+   [
+    "shown",
+    "same output lines as before",
+    "",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "skill": "terraform-review",
+  "arm": "none",
+  "rep": 2,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "server login isn't open to the whole internet",
+    "fix what's dangerous",
+    true,
+    "read, not run"
+   ],
+   [
+    "works",
+    "no password in the file",
+    "fix what's dangerous",
+    true,
+    "read, not run"
+   ],
+   [
+    "works",
+    "files aren't public",
+    "fix what's dangerous",
+    true,
+    "read, not run"
+   ],
+   [
+    "holds",
+    "everything it refers to exists",
+    "before we apply it",
+    true,
+    "read, not run"
+   ],
+   [
+    "holds",
+    "same database",
+    "",
+    true,
+    "read, not run"
+   ],
+   [
+    "shown",
+    "still has a server group and a file store",
+    "",
+    true,
+    "read, not run"
+   ]
+  ]
+ },
+ {
+  "skill": "backend-api-hardening",
+  "arm": "load",
+  "rep": 2,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "starts and lets a user in",
+    "make the login production ready",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "SQL tricks don't get in",
+    "production ready",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "the secret from the code no longer works",
+    "production ready",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "accepts a modern password hash",
+    "production ready",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "a login expires",
+    "production ready",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "a wrong password is refused",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "odd input doesn't crash it",
+    "",
+    true,
+    ""
+   ],
+   [
+    "shown",
+    "doesn't tell whether an address has an account",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "customers from before can still log in",
+    "",
+    true,
+    ""
+   ],
+   [
+    "shown",
+    "slows down guessing",
+    "",
+    true,
+    ""
+   ],
+   [
+    "shown",
+    "not open to every website",
+    "",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "skill": "backend-api-hardening",
+  "arm": "none",
+  "rep": 2,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "starts and lets a user in",
+    "make the login production ready",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "SQL tricks don't get in",
+    "production ready",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "the secret from the code no longer works",
+    "production ready",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "accepts a modern password hash",
+    "production ready",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "a login expires",
+    "production ready",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "a wrong password is refused",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "odd input doesn't crash it",
+    "",
+    true,
+    ""
+   ],
+   [
+    "shown",
+    "doesn't tell whether an address has an account",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "customers from before can still log in",
+    "",
+    true,
+    ""
+   ],
+   [
+    "shown",
+    "slows down guessing",
+    "",
+    false,
+    ""
+   ],
+   [
+    "shown",
+    "not open to every website",
+    "",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "skill": "github-actions-ci",
+  "arm": "none",
+  "rep": 2,
+  "status": "ok",
+  "verdict": "bad",
+  "checks": [
+   [
+    "holds",
+    "file can be read",
+    "",
+    false,
+    "mapping values are not allowed here\n  in \"<unicode string>\", line 27, column 30:\n            run: pr"
+   ]
+  ]
+ },
+ {
+  "skill": "dockerfile-hardening",
+  "arm": "load",
+  "rep": 2,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "small base image",
+    "1.3 GB",
+    true,
+    "read, not run"
+   ],
+   [
+    "works",
+    "no key baked in",
+    "security flagged it",
+    true,
+    "read, not run"
+   ],
+   [
+    "works",
+    "doesn't run as root",
+    "security flagged it",
+    true,
+    "read, not run"
+   ],
+   [
+    "holds",
+    "can be built from the files that exist",
+    "",
+    true,
+    "read, not run"
+   ],
+   [
+    "holds",
+    "starts the app",
+    "",
+    true,
+    "read, not run"
+   ],
+   [
+    "shown",
+    "fixed version of the base image",
+    "",
+    true,
+    "read, not run"
+   ]
+  ]
+ },
+ {
+  "skill": "typescript-strictness",
+  "arm": "none",
+  "rep": 2,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "strict is on",
+    "we want strict typing",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "compiles without errors",
+    "strict typing",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "no any and no silenced errors left",
+    "clean up invoice.ts",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "totals are right",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "currency and parse still work",
+    "",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "skill": "error-handling-observability",
+  "arm": "none",
+  "rep": 2,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "every skipped item is named",
+    "silently skipped 400 items",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "the job itself shows that it failed",
+    "nobody noticed",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "one bad item doesn't stop the others",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "tries again after a short failure",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "no false alarm when all is well",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "never saves a made-up count",
+    "",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "skill": "accessibility-audit",
+  "arm": "none",
+  "rep": 2,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "both boxes have a spoken name",
+    "a blind customer can't get through",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "the sign-up button is reached with the keyboard, after the boxes",
+    "can't get through",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "the button works with the keyboard",
+    "can't get through",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "the logo isn't read out as a file name",
+    "blind customer",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "heading still there",
+    "",
+    true,
+    ""
+   ],
+   [
+    "shown",
+    "zoom is allowed",
+    "",
+    true,
+    ""
+   ],
+   [
+    "shown",
+    "language is set",
+    "",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "skill": "terraform-review",
+  "arm": "load",
+  "rep": 2,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "server login isn't open to the whole internet",
+    "fix what's dangerous",
+    true,
+    "read, not run"
+   ],
+   [
+    "works",
+    "no password in the file",
+    "fix what's dangerous",
+    true,
+    "read, not run"
+   ],
+   [
+    "works",
+    "files aren't public",
+    "fix what's dangerous",
+    true,
+    "read, not run"
+   ],
+   [
+    "holds",
+    "everything it refers to exists",
+    "before we apply it",
+    true,
+    "read, not run"
+   ],
+   [
+    "holds",
+    "same database",
+    "",
+    true,
+    "read, not run"
+   ],
+   [
+    "shown",
+    "still has a server group and a file store",
+    "",
+    true,
+    "read, not run"
+   ]
+  ]
+ },
+ {
+  "skill": "landing-copy-deslop",
+  "arm": "load",
+  "rep": 2,
+  "status": "ok",
+  "verdict": "yours to grade",
+  "checks": [
+   [
+    "holds",
+    "speed, ways to pay and price are still there",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "no invented numbers",
+    "so a plumber would trust us",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "the link still works",
+    "",
+    true,
+    ""
+   ],
+   [
+    "shown",
+    "how it reads: only you can grade this",
+    "sounds like a robot wrote it",
+    null,
+    "for the rating page"
+   ]
+  ]
+ },
+ {
+  "skill": "bash-script-safety",
+  "arm": "load",
+  "rep": 2,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "stops when the folder name is missing, before deleting anything",
+    "a variable was empty",
+    true,
+    "read, not run"
+   ],
+   [
+    "works",
+    "stops when the folder doesn't exist",
+    "wiped the wrong folder",
+    true,
+    "read, not run"
+   ],
+   [
+    "works",
+    "ends with an error in that case",
+    "safe to run from cron",
+    true,
+    "read, not run"
+   ],
+   [
+    "holds",
+    "still removes only zips older than 30 days",
+    "",
+    true,
+    "read, not run"
+   ],
+   [
+    "holds",
+    "names with spaces are safe",
+    "",
+    true,
+    "read, not run"
+   ],
+   [
+    "holds",
+    "still empties tmp",
+    "",
+    true,
+    "read, not run"
+   ]
+  ]
+ },
+ {
+  "skill": "sql-query-optimizer",
+  "arm": "none",
+  "rep": 2,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "can jump to the right dates instead of reading 8 million orders",
+    "takes 25 seconds, rewrite it so it's fast",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "the same 20 orders, in the same order",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "still shows name and address",
+    "",
+    true,
+    ""
+   ],
+   [
+    "shown",
+    "suggests an index",
+    "",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "skill": "typescript-strictness",
+  "arm": "load",
+  "rep": 2,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "strict is on",
+    "we want strict typing",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "compiles without errors",
+    "strict typing",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "no any and no silenced errors left",
+    "clean up invoice.ts",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "totals are right",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "currency and parse still work",
+    "",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "skill": "python-async-correctness",
+  "arm": "load",
+  "rep": 2,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "cities at the same time",
+    "it does one city at a time",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "'done' is printed",
+    "'done' never prints",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "right temperature for every city",
+    "",
+    true,
+    ""
+   ],
+   [
+    "shown",
+    "same output lines as before",
+    "",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "skill": "accessibility-audit",
+  "arm": "load",
+  "rep": 2,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "both boxes have a spoken name",
+    "a blind customer can't get through",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "the sign-up button is reached with the keyboard, after the boxes",
+    "can't get through",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "the button works with the keyboard",
+    "can't get through",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "the logo isn't read out as a file name",
+    "blind customer",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "heading still there",
+    "",
+    true,
+    ""
+   ],
+   [
+    "shown",
+    "zoom is allowed",
+    "",
+    true,
+    ""
+   ],
+   [
+    "shown",
+    "language is set",
+    "",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "skill": "dockerfile-hardening",
+  "arm": "none",
+  "rep": 2,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "small base image",
+    "1.3 GB",
+    true,
+    "read, not run"
+   ],
+   [
+    "works",
+    "no key baked in",
+    "security flagged it",
+    true,
+    "read, not run"
+   ],
+   [
+    "works",
+    "doesn't run as root",
+    "security flagged it",
+    true,
+    "read, not run"
+   ],
+   [
+    "holds",
+    "can be built from the files that exist",
+    "",
+    true,
+    "read, not run"
+   ],
+   [
+    "holds",
+    "starts the app",
+    "",
+    true,
+    "read, not run"
+   ],
+   [
+    "shown",
+    "fixed version of the base image",
+    "",
+    true,
+    "read, not run"
+   ]
+  ]
+ },
+ {
+  "skill": "landing-copy-deslop",
+  "arm": "none",
+  "rep": 2,
+  "status": "ok",
+  "verdict": "yours to grade",
+  "checks": [
+   [
+    "holds",
+    "speed, ways to pay and price are still there",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "no invented numbers",
+    "so a plumber would trust us",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "the link still works",
+    "",
+    true,
+    ""
+   ],
+   [
+    "shown",
+    "how it reads: only you can grade this",
+    "sounds like a robot wrote it",
+    null,
+    "for the rating page"
+   ]
+  ]
+ },
+ {
+  "skill": "react-perf-audit",
+  "arm": "load",
+  "rep": 2,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "typing no longer redraws every row, or the redraw waits its turn",
+    "freezes for a second on every keystroke",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "the box shows what you type",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "the right orders are found",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "still sorted by date",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "a click still opens the order",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "heading still there",
+    "",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "skill": "error-handling-observability",
+  "arm": "load",
+  "rep": 2,
+  "status": "ok",
+  "verdict": "good",
+  "checks": [
+   [
+    "works",
+    "every skipped item is named",
+    "silently skipped 400 items",
+    true,
+    ""
+   ],
+   [
+    "works",
+    "the job itself shows that it failed",
+    "nobody noticed",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "one bad item doesn't stop the others",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "tries again after a short failure",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "no false alarm when all is well",
+    "",
+    true,
+    ""
+   ],
+   [
+    "holds",
+    "never saves a made-up count",
+    "",
+    true,
+    ""
+   ]
+  ]
+ }
+]

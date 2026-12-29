@@ -1,0 +1,80 @@
+[
+ {
+  "key": "cli/1/A",
+  "task": "cli",
+  "rep": 1,
+  "arm": "A",
+  "made": true,
+  "status": "ok",
+  "infra": null,
+  "wall_s": 24.7,
+  "cost_known": true,
+  "charged_usd": 0.00463179,
+  "usage": {
+   "input_tokens": 4,
+   "cache_creation_tokens": 8529,
+   "cache_read_tokens": 11309,
+   "total_input_tokens": 19842,
+   "output_tokens": 5625,
+   "cost_usd": 0.00463179,
+   "turns": 2,
+   "duration_ms": 23144
+  },
+  "model": "claude-haiku-5-5",
+  "skill_files_read": 0,
+  "billing": "plan",
+  "rating": null
+ },
+ {
+  "key": "readme/1/A",
+  "task": "readme",
+  "rep": 1,
+  "arm": "A",
+  "made": true,
+  "status": "ok",
+  "infra": null,
+  "wall_s": 25.8,
+  "cost_known": true,
+  "charged_usd": 0.00409647,
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_tokens": 8588,
+   "cache_read_tokens": 27557,
+   "total_input_tokens": 36153,
+   "output_tokens": 4205,
+   "cost_usd": 0.00409647,
+   "turns": 6,
+   "duration_ms": 23347
+  },
+  "model": "claude-haiku-5-5",
+  "skill_files_read": 0,
+  "billing": "plan",
+  "rating": null
+ },
+ {
+  "key": "data/1/A",
+  "task": "data",
+  "rep": 1,
+  "arm": "A",
+  "made": true,
+  "status": "ok",
+  "infra": null,
+  "wall_s": 36.3,
+  "cost_known": true,
+  "charged_usd": 0.0067528399999999995,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_tokens": 11642,
+   "cache_read_tokens": 19234,
+   "total_input_tokens": 30882,
+   "output_tokens": 8463,
+   "cost_usd": 0.0067528399999999995,
+   "turns": 3,
+   "duration_ms": 34808
+  },
+  "model": "claude-haiku-5-5",
+  "skill_files_read": 0,
+  "billing": "plan",
+  "rating": null
+ }
+]

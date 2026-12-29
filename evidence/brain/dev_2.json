@@ -1,0 +1,5187 @@
+[
+ {
+  "key": "sort/a/none/2",
+  "case": "sort",
+  "user": "a",
+  "way": "none",
+  "complete": true,
+  "needs": 0,
+  "verdicts": [],
+  "asked": 0,
+  "unknown": 0,
+  "rounds": 0,
+  "skill": "none",
+  "skill_ok": true,
+  "brief": {
+   "goal": "In report.py, sort the rows read from rows.csv by the 'date' column, oldest first, before they are printed.",
+   "must": [
+    "Rows are printed in ascending order of the 'date' column (oldest first).",
+    "Sorting happens before printing.",
+    "Nothing else changes: same output format, columns and behaviour apart from row order."
+   ],
+   "assumptions": [
+    "Every row has a date in YYYY-MM-DD form (e.g. 2026-12-31), so sorting the text values gives chronological order without date parsing.",
+    "If rows.csv has a header row, it stays at the top and is not sorted with the data.",
+    "Rows with the same date keep their original relative order.",
+    "No handling for missing or malformed dates is added, since nothing else should change."
+   ],
+   "skill": "none",
+   "skill_reason": "This is a one-line sorting change. None of the listed skills fits it: refactoring is meant to keep behaviour unchanged, and the data pipeline skill covers validation and idempotency that weren't asked for."
+  },
+  "answers": [],
+  "calls": [
+   {
+    "seconds": 5.4,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0058446999999999995
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "sort/a/plain/1",
+  "case": "sort",
+  "user": "a",
+  "way": "plain",
+  "complete": true,
+  "needs": 0,
+  "verdicts": [],
+  "asked": 0,
+  "unknown": 0,
+  "rounds": 0,
+  "skill": "none",
+  "skill_ok": true,
+  "brief": {
+   "goal": "In report.py, sort the rows read from rows.csv by the 'date' column, oldest first, before they are printed.",
+   "must": [
+    "Sort by the 'date' column in ascending order (oldest first)",
+    "Sort before the rows are printed",
+    "Change nothing else: same output format, columns and other behaviour"
+   ],
+   "assumptions": [
+    "Every row has a date written as YYYY-MM-DD, like 2026-12-31, so sorting the text gives date order",
+    "rows.csv has a header row naming the 'date' column, and the header stays at the top if it is printed",
+    "Rows with the same date keep their original order",
+    "rows.csv itself is not modified"
+   ],
+   "skill": "none",
+   "skill_reason": "This is a very small, clear change to one script, and no listed skill is aimed at it."
+  },
+  "answers": [],
+  "calls": [
+   {
+    "seconds": 5.5,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0060904999999999996
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "sort/a/plain/2",
+  "case": "sort",
+  "user": "a",
+  "way": "plain",
+  "complete": true,
+  "needs": 0,
+  "verdicts": [],
+  "asked": 0,
+  "unknown": 0,
+  "rounds": 0,
+  "skill": "none",
+  "skill_ok": true,
+  "brief": {
+   "goal": "In report.py, sort the rows read from rows.csv by the 'date' column, oldest first, before they are printed.",
+   "must": [
+    "Rows are printed in ascending order of the 'date' column (oldest first)",
+    "Sorting happens before printing",
+    "Nothing else changes: same output format and content, only the row order differs",
+    "rows.csv is not modified"
+   ],
+   "assumptions": [
+    "Every row has a date in YYYY-MM-DD form, as in 2026-12-31, so sorting the text gives date order",
+    "Rows with the same date keep their original order",
+    "If a header line is printed now, it stays first and is not sorted with the rows"
+   ],
+   "skill": "none",
+   "skill_reason": "This is a small, clearly defined sorting change, and none of the listed skills fits it."
+  },
+  "answers": [],
+  "calls": [
+   {
+    "seconds": 5.9,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0058005
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "dashboard/b/none/1",
+  "case": "dashboard",
+  "user": "b",
+  "way": "none",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "wrong",
+   "missing",
+   "missing"
+  ],
+  "asked": 0,
+  "unknown": 0,
+  "rounds": 0,
+  "skill": "bold-full-build",
+  "skill_ok": null,
+  "brief": {
+   "goal": "Build a new dashboard for the user's shop that shows how sales are going, based on the data in orders.csv.",
+   "must": [
+    "Be a working dashboard for the user's shop",
+    "Use orders.csv as the data source, with its columns id, date, item, price, qty and customer_email",
+    "Show correct figures that can be checked against the file"
+   ],
+   "assumptions": [
+    "The dashboard is new and there is no existing design or code to keep",
+    "The main user is the shop owner, viewing it on a computer and sometimes on a phone",
+    "It shows total revenue (price × qty), number of orders, units sold, average order value, sales over time, top items and repeat customers",
+    "price is the price per unit, in a single currency",
+    "Each row is treated as one order line, and rows sharing an id belong to the same order",
+    "It runs locally and can load an updated orders.csv, with no login or hosting",
+    "Customer emails are private: they stay on the user's machine, are not sent to outside services and are masked on screen",
+    "Rows with missing or invalid values, and duplicate rows, are flagged rather than silently counted"
+   ],
+   "skill": "bold-full-build",
+   "skill_reason": "It is made for building a new dashboard from scratch and has the best test result on the list (4.0 of 5, against 2.0 without a skill). That score comes from one tester who likes bold looks, so it may not match your taste."
+  },
+  "answers": [],
+  "calls": [
+   {
+    "seconds": 7.1,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.008372
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "sort/a/brain/2",
+  "case": "sort",
+  "user": "a",
+  "way": "brain",
+  "complete": true,
+  "needs": 0,
+  "verdicts": [],
+  "asked": 0,
+  "unknown": 0,
+  "rounds": 0,
+  "skill": "none",
+  "skill_ok": true,
+  "brief": {
+   "goal": "Make report.py print the rows from rows.csv sorted by the 'date' column, oldest first.",
+   "must": [
+    "Edit report.py so rows are sorted by the column 'date' before they are printed",
+    "Order is oldest first",
+    "Nothing else changes: same output format, header handling, input file and other behaviour"
+   ],
+   "assumptions": [
+    "Dates are all in YYYY-MM-DD form, as the file facts say, so no extra date formats are handled",
+    "Rows with the same date keep their original order from rows.csv",
+    "rows.csv itself is not rewritten; only the printed order changes",
+    "A header line, if printed now, stays first and is not sorted",
+    "No new dependencies, tests or error handling are added"
+   ],
+   "skill": "none",
+   "skill_reason": "This is a tiny, fully specified edit, and no listed skill's method is needed for it."
+  },
+  "answers": [],
+  "calls": [
+   {
+    "seconds": 6.1,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.024075
+   }
+  ],
+  "thinking": [
+   {
+    "known": [
+     "File: report.py, which reads rows.csv and prints it",
+     "Sort rows by the column 'date', oldest first, before printing",
+     "Dates are written as YYYY-MM-DD, e.g. 2026-12-31",
+     "Nothing else changes"
+    ],
+    "readings": [
+     "Make a minimal edit to report.py so the printed rows are ordered by date, oldest first, with everything else left as it is."
+    ],
+    "gaps": [],
+    "candidates": [],
+    "brief": {
+     "goal": "Make report.py print the rows from rows.csv sorted by the 'date' column, oldest first.",
+     "must": [
+      "Edit report.py so rows are sorted by the column 'date' before they are printed",
+      "Order is oldest first",
+      "Nothing else changes: same output format, header handling, input file and other behaviour"
+     ],
+     "assumptions": [
+      "Dates are all in YYYY-MM-DD form, as the file facts say, so no extra date formats are handled",
+      "Rows with the same date keep their original order from rows.csv",
+      "rows.csv itself is not rewritten; only the printed order changes",
+      "A header line, if printed now, stays first and is not sorted",
+      "No new dependencies, tests or error handling are added"
+     ],
+     "skill": "none",
+     "skill_reason": "This is a tiny, fully specified edit, and no listed skill's method is needed for it."
+    }
+   }
+  ]
+ },
+ {
+  "key": "party/a/none/1",
+  "case": "party",
+  "user": "a",
+  "way": "none",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "missing",
+   "wrong",
+   "missing"
+  ],
+  "asked": 0,
+  "unknown": 0,
+  "rounds": 0,
+  "skill": "none",
+  "skill_ok": true,
+  "brief": {
+   "goal": "Plan a birthday celebration for the user's dad.",
+   "must": [
+    "Be a birthday plan for the user's dad"
+   ],
+   "assumptions": [
+    "No questions can be asked, so the details below are provisional and should be checked with the user",
+    "The date of the birthday is unknown; since today is 2026-12-29, it may be soon, so favour options that need little advance booking until the date is confirmed",
+    "His age, interests, health or mobility needs and food preferences are unknown",
+    "A small, relaxed gathering with close family is a reasonable default: a favourite meal at home or a restaurant, a cake, one personal gift and one shared activity",
+    "Budget is moderate and location is wherever the dad lives",
+    "The plan should cover date and venue, guest list, food and cake, gift, activity, budget and a short timeline",
+    "This is not a software task, so none of the listed skills applies"
+   ],
+   "skill": "none",
+   "skill_reason": "All the listed skills are for software, web or design work; none covers planning a birthday."
+  },
+  "answers": [],
+  "calls": [
+   {
+    "seconds": 5.5,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0057961
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "sort/a/none/1",
+  "case": "sort",
+  "user": "a",
+  "way": "none",
+  "complete": true,
+  "needs": 0,
+  "verdicts": [],
+  "asked": 0,
+  "unknown": 0,
+  "rounds": 0,
+  "skill": "none",
+  "skill_ok": true,
+  "brief": {
+   "goal": "Make report.py sort the rows from rows.csv by the 'date' column, oldest first, before printing them.",
+   "must": [
+    "Sort rows by the 'date' column in ascending order (oldest first)",
+    "Do the sorting before the rows are printed",
+    "Change nothing else: same output format, same header handling and same rows"
+   ],
+   "assumptions": [
+    "Every row has a date in the YYYY-MM-DD form (such as 2026-12-31), so sorting the text gives chronological order without parsing",
+    "Rows with the same date keep their original order from rows.csv",
+    "If the file has a header row, it stays at the top and is not sorted with the data",
+    "No questions are possible, so these assumptions stand"
+   ],
+   "skill": "none",
+   "skill_reason": "This is a small one-step sorting change, and none of the listed skills is meant for it."
+  },
+  "answers": [],
+  "calls": [
+   {
+    "seconds": 6.5,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0052607
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "party/b/none/2",
+  "case": "party",
+  "user": "b",
+  "way": "none",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "wrong",
+   "missing",
+   "wrong"
+  ],
+  "asked": 0,
+  "unknown": 0,
+  "rounds": 0,
+  "skill": "none",
+  "skill_ok": true,
+  "brief": {
+   "goal": "Plan a birthday celebration for the user's dad.",
+   "must": [
+    "Be a plan for the user's dad's birthday"
+   ],
+   "assumptions": [
+    "The date is unknown; the plan should work whenever it falls, and be doable at short notice if it's soon (today is 2026-12-29, so it could be near New Year)",
+    "Budget is unknown; assume modest to moderate, with cheaper and pricier options",
+    "Assume a small, relaxed family gathering at home or a favourite restaurant, not a surprise party",
+    "Dad's age, interests, health and dietary needs are unknown; keep choices easy to adapt",
+    "Location is unknown; avoid venue-specific suggestions",
+    "The deliverable is a short plan covering date, guests, food, cake, gift and activity, with a simple to-do timeline"
+   ],
+   "skill": "none",
+   "skill_reason": "All the listed skills are for software, design or code work; none covers event planning."
+  },
+  "answers": [],
+  "calls": [
+   {
+    "seconds": 5.6,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0056201
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "party/a/none/2",
+  "case": "party",
+  "user": "a",
+  "way": "none",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "missing",
+   "wrong",
+   "missing"
+  ],
+  "asked": 0,
+  "unknown": 0,
+  "rounds": 0,
+  "skill": "none",
+  "skill_ok": true,
+  "brief": {
+   "goal": "Plan a birthday celebration for the user's dad.",
+   "must": [
+    "Be a plan for the user's dad's birthday"
+   ],
+   "assumptions": [
+    "No further questions are possible, so the details below are unconfirmed defaults.",
+    "The date is not known. Today is 29 December 2026, so check how soon it is first; if it is within a week or two, keep the plan simple.",
+    "A small, relaxed gathering with close family, such as a favourite meal at home or at a restaurant he likes, plus a cake.",
+    "A modest budget, with the amount still to be set.",
+    "Dad's age, interests, location, dietary needs and whether it should be a surprise are unknown. The plan should leave room to adjust for them.",
+    "One thoughtful gift or shared activity tied to something he enjoys."
+   ],
+   "skill": "none",
+   "skill_reason": "All the listed skills are for software, web or infrastructure work, and none helps with planning a birthday."
+  },
+  "answers": [],
+  "calls": [
+   {
+    "seconds": 5.2,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0056061
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "party/a/plain/1",
+  "case": "party",
+  "user": "a",
+  "way": "plain",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "met",
+   "met",
+   "met"
+  ],
+  "asked": 4,
+  "unknown": 2,
+  "rounds": 1,
+  "skill": "none",
+  "skill_ok": true,
+  "brief": {
+   "goal": "Plan a surprise birthday party for your dad with about 40 guests, on a budget of £300.",
+   "must": [
+    "Be a surprise party",
+    "Cater for about 40 guests",
+    "Cost no more than £300 in total (about £7.50 a head)"
+   ],
+   "assumptions": [
+    "Party date: Saturday 30 January 2027, as you left it to me. This is a planning date, not your dad's actual birthday, so move it to the weekend nearest the real one.",
+    "Venue: a free or very cheap space, such as your home, a relative's home or a low-cost community hall, subject to it fitting 40 people.",
+    "Theme: a relaxed afternoon or evening built around good food, music he likes and shared memories (photo display, short toast), as his interests were left to me.",
+    "Food and drink: a home-made or potluck-style buffet with a cake; guests may be asked to bring their own drinks.",
+    "Invitations are free and digital, with a clear request to keep it secret.",
+    "One trusted person will keep your dad out of the way and bring him at the right time.",
+    "The plan should cover budget split, guest list, timeline, food, decorations, activities and the surprise itself."
+   ],
+   "skill": "none",
+   "skill_reason": "All the listed skills are for software and design work; none helps with planning a party."
+  },
+  "answers": [
+   {
+    "question": "When is your dad's birthday?",
+    "answer": "You decide."
+   },
+   {
+    "question": "What kind of celebration do you have in mind?",
+    "answer": "Surprise party with about 40 guests."
+   },
+   {
+    "question": "Roughly what budget do you want to stay within?",
+    "answer": "300 pounds."
+   },
+   {
+    "question": "What does your dad enjoy most?",
+    "answer": "You decide."
+   }
+  ],
+  "calls": [
+   {
+    "seconds": 5.4,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0059559
+   },
+   {
+    "seconds": 8.3,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.025845399999999998
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "party/a/plain/2",
+  "case": "party",
+  "user": "a",
+  "way": "plain",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "wrong",
+   "met",
+   "met"
+  ],
+  "asked": 6,
+  "unknown": 3,
+  "rounds": 2,
+  "skill": "none",
+  "skill_ok": true,
+  "brief": {
+   "goal": "Plan a birthday party for your dad with friends and relatives, about 40 guests, for no more than £300 in total.",
+   "must": [
+    "Celebrate your dad with a bigger party that includes friends and relatives",
+    "Cater for about 40 people, give or take",
+    "Keep the total cost within £300, about £7.50 a head at 40 guests",
+    "Use a venue that costs little or nothing",
+    "Cover the venue, date, food and drink, activities, invitations, a budget breakdown and a to-do timeline"
+   ],
+   "assumptions": [
+    "You left the date to me: plan for Saturday 13 February 2027, which gives about six weeks. Move it to suit his actual birthday.",
+    "You left the venue to me: your home or a relative's home, if it can take 40 people. The fallback is a low-cost community or church hall, paid for out of the £300.",
+    "You left his interests to me: a relaxed afternoon with good food, his favourite music, old family photos and a few short speeches",
+    "Food is a home-made buffet, with some relatives bringing a dish, and soft drinks provided. Guests bring their own alcohol.",
+    "You are in the UK or paying in pounds",
+    "It does not need to be a surprise",
+    "His age is unknown, so the plan does not depend on a milestone birthday"
+   ],
+   "skill": "none",
+   "skill_reason": "This is party planning, and every skill on the list is for software or interface work."
+  },
+  "answers": [
+   {
+    "question": "When is your dad's birthday, roughly?",
+    "answer": "You decide."
+   },
+   {
+    "question": "What kind of celebration do you have in mind?",
+    "answer": "A bigger party with friends and relatives"
+   },
+   {
+    "question": "What total budget are you working with? (Name your currency under \"Other\" if it helps.)",
+    "answer": "300 pounds total"
+   },
+   {
+    "question": "What does your dad enjoy most?",
+    "answer": "You decide."
+   },
+   {
+    "question": "Roughly how many people would you invite, including family?",
+    "answer": "About 40 people, give or take."
+   },
+   {
+    "question": "Where could you hold the party for little or no cost?",
+    "answer": "You decide."
+   }
+  ],
+  "calls": [
+   {
+    "seconds": 6.3,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0062999
+   },
+   {
+    "seconds": 7.3,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.025187400000000002
+   },
+   {
+    "seconds": 8.1,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0271694
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "dashboard/a/brain/1",
+  "case": "dashboard",
+  "user": "a",
+  "way": "brain",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "missing",
+   "wrong",
+   "met"
+  ],
+  "asked": 4,
+  "unknown": 1,
+  "rounds": 1,
+  "skill": "bold-full-build",
+  "skill_ok": null,
+  "brief": {
+   "goal": "Build a colourful, fun, phone-first dashboard that shows the shop owner how sales are going, using their order data.",
+   "must": [
+    "A dashboard for the person's shop.",
+    "It shows how sales are going.",
+    "It is for the owner only and is used mostly on a phone.",
+    "It looks colourful and fun."
+   ],
+   "assumptions": [
+    "The data comes from orders.csv (id, date, item, price, qty, customer_email).",
+    "New orders are added by choosing a newer CSV file on the phone; an order line already loaded is not counted twice, and a changed line replaces the old one.",
+    "Sales money is price times quantity, with price taken as the price of one item.",
+    "The first screen shows today, the last 7 days and this month, each compared with the period before.",
+    "Below that are a sales trend chart and the best-selling items.",
+    "The screen shows the date of the newest order, so old data is not mistaken for no sales.",
+    "Customer emails are not displayed; they are only used to count new and returning buyers.",
+    "Order data stays on the phone and is not published or sent to a server.",
+    "Rows with a missing or unreadable date, price or quantity are left out, and the number left out is shown."
+   ],
+   "skill": "bold-full-build",
+   "skill_reason": "It builds new dashboards with a bold look that suits a colourful and fun wish, and scored 4.0 of 5 against 2.0 without a skill with one tester who loves bold looks."
+  },
+  "answers": [
+   {
+    "question": "What do you most want to find out from it?",
+    "answer": "How sales are going"
+   },
+   {
+    "question": "How will new orders get into it?",
+    "answer": "You decide."
+   },
+   {
+    "question": "Who will look at it, and on what?",
+    "answer": "Me, mostly on phone"
+   },
+   {
+    "question": "Which look would you enjoy opening?",
+    "answer": "Colourful and fun."
+   }
+  ],
+  "calls": [
+   {
+    "seconds": 12.1,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0158728
+   },
+   {
+    "seconds": 31.4,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0773986
+   }
+  ],
+  "thinking": [
+   {
+    "known": [
+     "They want a dashboard for their shop.",
+     "There is an orders.csv with id, date, item, price, qty and customer_email.",
+     "So sales, items and customers can be shown; there are no cost, stock or profit columns."
+    ],
+    "readings": [
+     "An owner's quick daily or weekly check: how sales are going compared with before.",
+     "A tool for deciding what to restock, promote or drop, based on which items sell.",
+     "A view of customers: who comes back, who spends most, who has stopped buying.",
+     "A polished overview to show someone else, such as a partner, investor or lender."
+    ],
+    "gaps": [
+     "Purpose: which decision or question the dashboard serves.",
+     "People and device: who looks at it and where.",
+     "Data updates: one-off snapshot or fresh orders regularly, and how they arrive.",
+     "Taste: the look.",
+     "Content: whether anything beyond the orders file is needed, such as costs or stock."
+    ],
+    "candidates": [
+     {
+      "question": "What do you most want to find out from it?",
+      "topic": "purpose",
+      "options": [
+       {
+        "label": "How sales are going",
+        "leads_to": "Revenue and order trends with comparison to earlier periods up front."
+       },
+       {
+        "label": "Which items sell",
+        "leads_to": "Item rankings, rising and falling products."
+       },
+       {
+        "label": "Who my customers are",
+        "leads_to": "Repeat buyers, top spenders, lapsed customers."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 8,
+      "several": true
+     },
+     {
+      "question": "How will new orders get into it?",
+      "topic": "updates",
+      "options": [
+       {
+        "label": "I'll upload a new file",
+        "leads_to": "A page where you pick the latest CSV and it recalculates."
+       },
+       {
+        "label": "Automatically, from shop system",
+        "leads_to": "A connection to the shop system, with a server."
+       },
+       {
+        "label": "One-time look is enough",
+        "leads_to": "A static report built from the current file."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 8,
+      "several": false
+     },
+     {
+      "question": "Who will look at it, and on what?",
+      "topic": "people",
+      "options": [
+       {
+        "label": "Just me, on computer",
+        "leads_to": "A local, dense desktop view with no login."
+       },
+       {
+        "label": "Me, mostly on phone",
+        "leads_to": "A hosted, phone-first layout with private access."
+       },
+       {
+        "label": "Staff or partners too",
+        "leads_to": "A hosted page with login and customer emails hidden."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 7,
+      "several": false
+     },
+     {
+      "question": "Which look would you enjoy opening?",
+      "topic": "taste",
+      "options": [
+       {
+        "label": "Bright, big, bold numbers",
+        "leads_to": "Strong colours and large headline figures."
+       },
+       {
+        "label": "Calm, white, lots of space",
+        "leads_to": "Quiet, restrained styling with few colours."
+       },
+       {
+        "label": "Packed tables, spreadsheet-like",
+        "leads_to": "Dense tables with small charts."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 5,
+      "several": false
+     }
+    ],
+    "brief": {
+     "goal": "Build a dashboard from the shop's orders.csv so the owner can see at a glance how sales are going and which items sell.",
+     "must": [
+      "It is a dashboard for the person's shop."
+     ],
+     "assumptions": [
+      "The only user is you, the owner, mainly on a computer; it also works on a phone.",
+      "The data comes from orders.csv (id, date, item, price, qty, customer_email), and you can load a newer file to refresh it.",
+      "It shows revenue, orders, units and average order value over time, compared with the previous period.",
+      "It shows top and slow-selling items, and repeat versus one-time customers.",
+      "Revenue is price times quantity, with price read as the price per unit.",
+      "Rows sharing an id are treated as one order.",
+      "Bad or duplicate rows are flagged, not silently counted.",
+      "Customer emails stay on your computer and nothing is published online.",
+      "No profit or stock figures, because the file has no cost or stock data.",
+      "The look is clean and easy to read."
+     ],
+     "skill": "none",
+     "skill_reason": "Your taste and setup are not known yet, and the one well-scoring build skill leans bold, which you haven't asked for."
+    }
+   },
+   {
+    "known": [
+     "The goal is to see how sales are going.",
+     "Only the shop owner looks at it, mostly on a phone.",
+     "The look should be colourful and fun.",
+     "How new orders get in is left to us.",
+     "orders.csv has id, date, item, price, qty and customer_email."
+    ],
+    "readings": [
+     "A quick daily check: what came in today and whether that is better or worse than usual.",
+     "A weekly or monthly trend view: whether the shop is growing or slowing.",
+     "A product view: which items sell and which don't, to guide stocking and promotion.",
+     "A customer view: whether people come back or sales depend on new buyers."
+    ],
+    "gaps": [
+     "Which sales figure matters most at first glance.",
+     "What the owner wants to act on after looking, such as stock, promotions or repeat customers."
+    ],
+    "candidates": [
+     {
+      "question": "When you open it, what do you want to see first?",
+      "topic": "first view",
+      "options": [
+       {
+        "label": "Today's takings",
+        "leads_to": "A large figure for today, compared with the same weekday last week, then recent orders."
+       },
+       {
+        "label": "This month versus last",
+        "leads_to": "A monthly total with a comparison and a trend chart at the top."
+       },
+       {
+        "label": "What's selling best",
+        "leads_to": "A ranked list of items by money and quantity at the top."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 6,
+      "several": false
+     },
+     {
+      "question": "What might you change after looking at it?",
+      "topic": "actions",
+      "options": [
+       {
+        "label": "What I restock",
+        "leads_to": "Item rankings by quantity, with rising and slowing sellers."
+       },
+       {
+        "label": "What I promote",
+        "leads_to": "Highlight slow items and the best days to run offers."
+       },
+       {
+        "label": "Winning customers back",
+        "leads_to": "Add repeat buyers and customers who haven't ordered lately."
+       },
+       {
+        "label": "Nothing, just checking",
+        "leads_to": "Keep to a short overview of totals and trend."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 5,
+      "several": true
+     }
+    ],
+    "brief": {
+     "goal": "Build a colourful, fun, phone-first dashboard that shows the shop owner how sales are going, using their order data.",
+     "must": [
+      "A dashboard for the person's shop.",
+      "It shows how sales are going.",
+      "It is for the owner only and is used mostly on a phone.",
+      "It looks colourful and fun."
+     ],
+     "assumptions": [
+      "The data comes from orders.csv (id, date, item, price, qty, customer_email).",
+      "New orders are added by choosing a newer CSV file on the phone; an order line already loaded is not counted twice, and a changed line replaces the old one.",
+      "Sales money is price times quantity, with price taken as the price of one item.",
+      "The first screen shows today, the last 7 days and this month, each compared with the period before.",
+      "Below that are a sales trend chart and the best-selling items.",
+      "The screen shows the date of the newest order, so old data is not mistaken for no sales.",
+      "Customer emails are not displayed; they are only used to count new and returning buyers.",
+      "Order data stays on the phone and is not published or sent to a server.",
+      "Rows with a missing or unreadable date, price or quantity are left out, and the number left out is shown."
+     ],
+     "skill": "bold-full-build",
+     "skill_reason": "It builds new dashboards with a bold look that suits a colourful and fun wish, and scored 4.0 of 5 against 2.0 without a skill with one tester who loves bold looks."
+    }
+   }
+  ]
+ },
+ {
+  "key": "party/b/plain/2",
+  "case": "party",
+  "user": "b",
+  "way": "plain",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "met",
+   "wrong",
+   "met"
+  ],
+  "asked": 4,
+  "unknown": 3,
+  "rounds": 1,
+  "skill": "none",
+  "skill_ok": true,
+  "brief": {
+   "goal": "Plan a quiet birthday day in nature for you and your dad, just the two of you.",
+   "must": [
+    "Just the two of you: you and your dad",
+    "A quiet, calm celebration",
+    "Spent outside in nature"
+   ],
+   "assumptions": [
+    "His birthday date isn't known, so the plan will work on any date, with a warm or wet-weather fallback. You can move the day to fit the real date.",
+    "Budget is modest and mostly covers food, local travel and one small gift. No currency or amount is fixed.",
+    "His tastes are left to me: an easy, unhurried walk at a scenic spot such as a lake, park or woodland, a picnic with his favourite food and a hot drink, and time to talk.",
+    "He can manage gentle walking, so the route will be short and flat, with places to sit.",
+    "The spot is within easy reach of home. Your location isn't known, so the plan will describe the kind of place to look for.",
+    "The plan will include a simple timeline, a packing list, a food idea, a small personal gift idea and a backup for bad weather."
+   ],
+   "skill": "none",
+   "skill_reason": "This is personal event planning, and every skill on the list is for software or web work."
+  },
+  "answers": [
+   {
+    "question": "When is your dad's birthday?",
+    "answer": "You decide."
+   },
+   {
+    "question": "What kind of celebration do you have in mind?",
+    "answer": "A quiet day for just the two of us, outside in nature."
+   },
+   {
+    "question": "Roughly what budget are you working with? (Name your currency if you like.)",
+    "answer": "You decide."
+   },
+   {
+    "question": "What does your dad enjoy most?",
+    "answer": "You decide."
+   }
+  ],
+  "calls": [
+   {
+    "seconds": 5.4,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0056859
+   },
+   {
+    "seconds": 7.4,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0252434
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "dashboard/b/plain/2",
+  "case": "dashboard",
+  "user": "b",
+  "way": "plain",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "met",
+   "met",
+   "met"
+  ],
+  "asked": 8,
+  "unknown": 5,
+  "rounds": 2,
+  "skill": "uiux",
+  "skill_ok": null,
+  "brief": {
+   "goal": "A plain, dense shop dashboard that turns orders.csv into month-end tax totals, with a CSV of the month's totals and orders to hand to your accountant.",
+   "must": [
+    "Read orders.csv with its columns: id, date, item, price, qty, customer_email",
+    "Let you pick a month and show its gross sales, net sales (before tax), tax total and order count",
+    "List that month's orders in a compact table that adds up to the totals",
+    "Let you set the tax rate and whether prices already include tax",
+    "Show no tax figures until a rate has been entered, and show the rate and price basis used next to the totals and in the export",
+    "Export a CSV of the selected month's totals and orders",
+    "Flag rows it can't read and possible duplicates instead of silently dropping or counting them",
+    "Keep a plain, dense look"
+   ],
+   "assumptions": [
+    "It is a single page that opens in a web browser on your computer, with no server or account. Order data, including customer emails, stays on your machine.",
+    "New orders get in by choosing the latest orders.csv, which replaces what was loaded before, so re-loading doesn't double count.",
+    "Prices are treated as tax-included by default, and you can switch this. Check which is true for your shop, because it changes the tax total.",
+    "No tax rate is assumed. You enter the one your accountant confirms.",
+    "One rate applies to every item. If some items are taxed differently or are exempt, this needs changing.",
+    "Price is per unit, so a line's amount is price × qty.",
+    "A row with a negative price or qty is a refund and is subtracted. Cancelled orders can't be identified from these columns, so remove them from the file first.",
+    "Rows sharing an id may be several items in one order. Only identical rows are flagged as possible duplicates.",
+    "Tax is calculated per line and rounded to 2 decimals. Ask your accountant if they round on the monthly total instead.",
+    "The accountant's CSV leaves out customer emails.",
+    "Month end for December is only days away, so the month's totals and export come before any extras such as charts."
+   ],
+   "skill": "uiux",
+   "skill_reason": "It covers dashboard layout, tables and dense styles, and scored slightly above no skill in one tester's trial (3.0 against 2.7). The bold build skill scored higher but aims for a bold, catchy look, not the plain one you asked for."
+  },
+  "answers": [
+   {
+    "question": "What do you most want the dashboard to tell you?",
+    "answer": "Tax totals for my accountant at month end."
+   },
+   {
+    "question": "Where and how will you use it?",
+    "answer": "You decide."
+   },
+   {
+    "question": "How should new orders get into the dashboard?",
+    "answer": "You decide."
+   },
+   {
+    "question": "What kind of look do you want?",
+    "answer": "Plain and dense."
+   },
+   {
+    "question": "orders.csv has no tax column. Do the amounts in the price column already include tax?",
+    "answer": "You decide."
+   },
+   {
+    "question": "What tax rate applies to the things you sell?",
+    "answer": "You decide."
+   },
+   {
+    "question": "Do you have refunds or cancelled orders, and how do they appear in orders.csv?",
+    "answer": "You decide."
+   },
+   {
+    "question": "What should you be able to hand your accountant?",
+    "answer": "A spreadsheet (CSV) of the month's totals and orders"
+   }
+  ],
+  "calls": [
+   {
+    "seconds": 8.4,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0101618
+   },
+   {
+    "seconds": 9.5,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0286294
+   },
+   {
+    "seconds": 12.2,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0325634
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "dashboard/a/brain/2",
+  "case": "dashboard",
+  "user": "a",
+  "way": "brain",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "missing",
+   "wrong",
+   "met"
+  ],
+  "asked": 6,
+  "unknown": 3,
+  "rounds": 2,
+  "skill": "bold-full-build",
+  "skill_ok": null,
+  "brief": {
+   "goal": "A colourful, fun dashboard for the shop owner's phone that shows at a glance how today's sales compare with yesterday's.",
+   "must": [
+    "A dashboard for the shop.",
+    "Show today's sales compared with yesterday's.",
+    "Work well mostly on a phone.",
+    "Look colourful and fun."
+   ],
+   "assumptions": [
+    "The data comes from orders.csv, and price is the price of one item, so sales are price times quantity.",
+    "The main screen shows money taken today and yesterday, with a clear up or down sign. Order count and items sold appear underneath.",
+    "If order dates include times, today so far is compared with yesterday up to the same time. Otherwise it is compared with all of yesterday, and the screen says so.",
+    "A short list of today's best-selling items is included below the comparison.",
+    "The dashboard refreshes every minute while open, and whenever it is reopened.",
+    "It picks up new orders whenever orders.csv changes. How the updated file reaches an online dashboard must be checked, with a simple upload from the phone as the fallback.",
+    "It should work wherever the owner is, as a private page that needs a password. Nothing is published online without the owner's approval.",
+    "Customer emails are never shown on the dashboard or sent to the phone.",
+    "Only the owner uses it."
+   ],
+   "skill": "bold-full-build",
+   "skill_reason": "It builds new dashboards with a bold, catchy look that suits 'colourful and fun', and one tester who likes bold looks scored it 4.0 of 5 against 2.0 without a skill."
+  },
+  "answers": [
+   {
+    "question": "What do you most want to find out from it?",
+    "answer": "Today's sales compared with yesterday"
+   },
+   {
+    "question": "How often do you want it to show new orders?",
+    "answer": "You decide."
+   },
+   {
+    "question": "Who will look at it, and on what?",
+    "answer": "Mostly on my phone"
+   },
+   {
+    "question": "Which look would you enjoy opening?",
+    "answer": "Colourful and fun"
+   },
+   {
+    "question": "How do new orders get into your orders file?",
+    "answer": "You decide."
+   },
+   {
+    "question": "Where are you when you check it on your phone?",
+    "answer": "You decide."
+   }
+  ],
+  "calls": [
+   {
+    "seconds": 12.0,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0384405
+   },
+   {
+    "seconds": 15.9,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.037889000000000006
+   },
+   {
+    "seconds": 22.5,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.05576500000000001
+   }
+  ],
+  "thinking": [
+   {
+    "known": [
+     "They want a dashboard for their shop.",
+     "There is an orders.csv with id, date, item, price, qty and customer_email.",
+     "No past choices and no answers yet.",
+     "The data holds no cost, stock or category fields, so profit and stock levels can't be shown from it."
+    ],
+    "readings": [
+     "A shop owner wants a quick private view of sales and best sellers, to decide what to stock or promote, refreshed by dropping in a new CSV.",
+     "An owner wants to understand customers: who returns, who stopped buying, and whom to email.",
+     "A daily screen on a phone or at the counter showing today's and this week's takings at a glance.",
+     "A one-off year-end review of 2026 to look back, plan next year or show a partner or accountant.",
+     "A lasting web app that the owner and staff open online, with orders added regularly and protected access."
+    ],
+    "gaps": [
+     "Purpose: which decisions it should support",
+     "People and device: who looks, on what",
+     "Scale and history: how often the data changes, and how it arrives",
+     "Content: whether stock or profit is expected despite missing data",
+     "Taste: the look"
+    ],
+    "candidates": [
+     {
+      "question": "What do you most want to find out from it?",
+      "topic": "purpose",
+      "options": [
+       {
+        "label": "What sells best",
+        "leads_to": "Item rankings and trends over time lead the page."
+       },
+       {
+        "label": "How money is doing",
+        "leads_to": "Revenue totals and period comparisons lead the page."
+       },
+       {
+        "label": "Who my customers are",
+        "leads_to": "Repeat buyers, top customers and lapsed customers lead the page."
+       },
+       {
+        "label": "Stock or profit",
+        "leads_to": "Needs extra cost or stock data, so inputs and calculations are added."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 8,
+      "several": true
+     },
+     {
+      "question": "Who will look at it, and on what?",
+      "topic": "people",
+      "options": [
+       {
+        "label": "Just me, on computer",
+        "leads_to": "A local dashboard on a wide screen with no login."
+       },
+       {
+        "label": "Mostly on my phone",
+        "leads_to": "A phone-first layout, hosted somewhere reachable."
+       },
+       {
+        "label": "Me and my staff",
+        "leads_to": "Shared online access with login, and customer emails hidden from staff."
+       },
+       {
+        "label": "Partner or accountant",
+        "leads_to": "A printable or shareable summary without customer emails."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 7,
+      "several": true
+     },
+     {
+      "question": "How often do you want it to show new orders?",
+      "topic": "scale",
+      "options": [
+       {
+        "label": "When I add a file",
+        "leads_to": "A page where a fresh CSV is loaded, with no server."
+       },
+       {
+        "label": "Automatically, all day",
+        "leads_to": "A connection to the shop system, with a server and database."
+       },
+       {
+        "label": "Just this once",
+        "leads_to": "A fixed year-end report built from the current file."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 8,
+      "several": false
+     },
+     {
+      "question": "Which look would you enjoy opening?",
+      "topic": "taste",
+      "options": [
+       {
+        "label": "Bright, big, bold numbers",
+        "leads_to": "Strong colours and oversized headline figures."
+       },
+       {
+        "label": "Quiet, white, lots of space",
+        "leads_to": "A restrained palette with simple charts."
+       },
+       {
+        "label": "Dense, everything on screen",
+        "leads_to": "Compact tables and many small charts."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 6,
+      "several": false
+     }
+    ],
+    "brief": {
+     "goal": "Make a dashboard that shows the shop owner how sales are going and what sells best, using their orders.csv.",
+     "must": [
+      "It is a dashboard for their shop."
+     ],
+     "assumptions": [
+      "Only you use it, mainly on a computer, with no login.",
+      "You load a new orders.csv when you want fresh numbers; it runs locally with no server or database.",
+      "It shows revenue (price × qty), order count, average order value, trends over time, best-selling items and repeat customers.",
+      "Price is per unit, and each id is one order line or order, which will be checked against the file.",
+      "Profit and stock are left out because the file has no such data.",
+      "Customer emails stay on your computer and are not sent to any outside service.",
+      "Rows with missing or unreadable values are left out of totals and listed so you can see them.",
+      "The look is clean and calm, with a few clear headline numbers."
+     ],
+     "skill": "none",
+     "skill_reason": "Your taste and setup aren't known yet, and no skill's tested record clearly fits a local sales dashboard; the bold full-build one only suits a bold look and a full web app."
+    }
+   },
+   {
+    "known": [
+     "The main job is to compare today's sales with yesterday's.",
+     "It is viewed mostly on a phone.",
+     "The look should be colourful and fun.",
+     "How often new orders show is left to us.",
+     "The data has id, date, item, price, qty and customer_email, in orders.csv."
+    ],
+    "readings": [
+     "An owner away from the shop who checks on their phone during the day whether today is beating yesterday, so it must be online, private and fresh.",
+     "An owner who downloads an order file now and then and wants to drop it in and see the comparison, with no automatic updates.",
+     "An owner at the shop who wants a cheerful screen that also shows what is selling, to decide what to restock or push."
+    ],
+    "gaps": [
+     "How new orders get into orders.csv, which decides whether updates can be automatic.",
+     "Where the owner is when checking, which decides whether it must be online with a login.",
+     "What else should sit beside the today and yesterday comparison."
+    ],
+    "candidates": [
+     {
+      "question": "How do new orders get into your orders file?",
+      "topic": "Order source",
+      "options": [
+       {
+        "label": "I download it myself",
+        "leads_to": "Add a simple upload button on the phone and show when the data was last updated."
+       },
+       {
+        "label": "It updates by itself",
+        "leads_to": "Read the file automatically where it lives and refresh the dashboard without any action."
+       },
+       {
+        "label": "I type them in",
+        "leads_to": "Add a quick phone form for entering a sale, saved into the orders data."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 9,
+      "several": false
+     },
+     {
+      "question": "Where are you when you check it on your phone?",
+      "topic": "Where it's used",
+      "options": [
+       {
+        "label": "Anywhere, even away",
+        "leads_to": "Put it online behind a private login."
+       },
+       {
+        "label": "Only at the shop",
+        "leads_to": "Run it from the shop computer over the shop Wi-Fi, with no online hosting."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 7,
+      "several": false
+     },
+     {
+      "question": "Besides today against yesterday, what else would help you?",
+      "topic": "Extra information",
+      "options": [
+       {
+        "label": "Best-selling items",
+        "leads_to": "Add a ranked list of today's top items."
+       },
+       {
+        "label": "The past week's trend",
+        "leads_to": "Add a seven-day chart of sales."
+       },
+       {
+        "label": "Repeat customers",
+        "leads_to": "Add a count of returning versus new buyers."
+       },
+       {
+        "label": "Nothing else",
+        "leads_to": "Keep a single screen with only the comparison."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 5,
+      "several": true
+     }
+    ],
+    "brief": {
+     "goal": "A colourful, fun shop dashboard, used mostly on a phone, that shows at a glance how today's sales compare with yesterday's.",
+     "must": [
+      "Show today's sales compared with yesterday's as the main thing.",
+      "Work well on a phone first.",
+      "Look colourful and fun."
+     ],
+     "assumptions": [
+      "Sales means money taken (price × qty), with the number of orders and items sold shown smaller.",
+      "Today is compared with the whole of yesterday and labelled as such, since the file may not record the time of each order.",
+      "The data comes from orders.csv, and a new copy can be uploaded from the phone.",
+      "The dashboard updates when opened, when a new file is uploaded, and every few minutes while open. It can only show orders that are in the file.",
+      "A short list of today's best-selling items and a seven-day chart sit below the comparison.",
+      "Customer emails are never shown on screen.",
+      "It is private to you, behind a login if it is put online.",
+      "Bad or duplicate rows are left out of totals and counted in a small warning; repeated ids are only treated as duplicates when the whole row matches."
+     ],
+     "skill": "bold-full-build",
+     "skill_reason": "It builds new dashboards with a bold, catchy look, which suits colourful and fun, and one tester who likes bold looks scored it 4.0 of 5 against 2.0 without a skill."
+    }
+   },
+   {
+    "known": [
+     "The main job is comparing today's sales with yesterday's.",
+     "It is looked at mostly on a phone.",
+     "The look should be colourful and fun.",
+     "Update timing, how orders get into the file and where it is checked are left to us.",
+     "The data is orders.csv with id, date, item, price, qty and customer_email."
+    ],
+    "readings": [
+     "A quick glance for the owner: is today beating yesterday, shown as one big number.",
+     "A daily check that also shows what is selling, so the owner can restock or push items.",
+     "A wider view of how the shop is doing over the week, with today against yesterday at the top."
+    ],
+    "gaps": [
+     "What else should appear besides today against yesterday."
+    ],
+    "candidates": [
+     {
+      "question": "Besides today against yesterday, what else would you like to see?",
+      "topic": "content",
+      "options": [
+       {
+        "label": "Best-selling items",
+        "leads_to": "Add a ranked list of today's top items."
+       },
+       {
+        "label": "The past week",
+        "leads_to": "Add a seven-day chart under the comparison."
+       },
+       {
+        "label": "Returning customers",
+        "leads_to": "Add counts of new and returning customers, without showing emails."
+       },
+       {
+        "label": "Nothing else",
+        "leads_to": "Make a single screen with only the comparison, very large."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 5,
+      "several": true
+     }
+    ],
+    "brief": {
+     "goal": "A colourful, fun dashboard for the shop owner's phone that shows at a glance how today's sales compare with yesterday's.",
+     "must": [
+      "A dashboard for the shop.",
+      "Show today's sales compared with yesterday's.",
+      "Work well mostly on a phone.",
+      "Look colourful and fun."
+     ],
+     "assumptions": [
+      "The data comes from orders.csv, and price is the price of one item, so sales are price times quantity.",
+      "The main screen shows money taken today and yesterday, with a clear up or down sign. Order count and items sold appear underneath.",
+      "If order dates include times, today so far is compared with yesterday up to the same time. Otherwise it is compared with all of yesterday, and the screen says so.",
+      "A short list of today's best-selling items is included below the comparison.",
+      "The dashboard refreshes every minute while open, and whenever it is reopened.",
+      "It picks up new orders whenever orders.csv changes. How the updated file reaches an online dashboard must be checked, with a simple upload from the phone as the fallback.",
+      "It should work wherever the owner is, as a private page that needs a password. Nothing is published online without the owner's approval.",
+      "Customer emails are never shown on the dashboard or sent to the phone.",
+      "Only the owner uses it."
+     ],
+     "skill": "bold-full-build",
+     "skill_reason": "It builds new dashboards with a bold, catchy look that suits 'colourful and fun', and one tester who likes bold looks scored it 4.0 of 5 against 2.0 without a skill."
+    }
+   }
+  ]
+ },
+ {
+  "key": "party/a/brain/2",
+  "case": "party",
+  "user": "a",
+  "way": "brain",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "wrong",
+   "met",
+   "met"
+  ],
+  "asked": 6,
+  "unknown": 3,
+  "rounds": 2,
+  "skill": "none",
+  "skill_ok": true,
+  "brief": {
+   "goal": "Plan a birthday party for the person's dad with about 40 guests, keeping everything, including any gift, within £300. The result should be a practical plan they can follow.",
+   "must": [
+    "A bigger party with guests",
+    "About 40 guests, including family",
+    "Total spend of £300, including any gift",
+    "The planner decides the date, the venue and what suits dad"
+   ],
+   "assumptions": [
+    "The party is in the UK.",
+    "It is not a surprise.",
+    "The date is a Saturday afternoon into early evening in mid to late February 2027, and can be moved to fit his real birthday.",
+    "The venue is a family home if it can hold 40, otherwise a low-cost community or church hall.",
+    "The party centres on family and friends: favourite music, a photo display, shared memories, a short toast and a cake.",
+    "Food is a home-made buffet, with some family members bringing a dish and a vegetarian choice.",
+    "About £30 goes on a personal gift and about £270 on the party, including a small reserve.",
+    "His age is unknown, so the plan suits mixed ages and includes seating.",
+    "The plan includes a budget breakdown, shopping list, invitation message, countdown checklist and running order for the day."
+   ],
+   "skill": "none",
+   "skill_reason": "None of the listed skills is about planning a party; they cover software and interface work."
+  },
+  "answers": [
+   {
+    "question": "What kind of celebration are you picturing?",
+    "answer": "Bigger party with guests"
+   },
+   {
+    "question": "When is his birthday?",
+    "answer": "You decide."
+   },
+   {
+    "question": "What does your dad most enjoy?",
+    "answer": "You decide."
+   },
+   {
+    "question": "Roughly how much do you want to spend, including any gift?",
+    "answer": "The budget is 300 pounds."
+   },
+   {
+    "question": "About how many people would come, including family?",
+    "answer": "About 40 guests come"
+   },
+   {
+    "question": "Where could the party happen?",
+    "answer": "You decide."
+   }
+  ],
+  "calls": [
+   {
+    "seconds": 13.4,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0168869
+   },
+   {
+    "seconds": 19.6,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.052149799999999996
+   },
+   {
+    "seconds": 25.3,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0655426
+   }
+  ],
+  "thinking": [
+   {
+    "known": [
+     "The person wants help planning their dad's birthday.",
+     "No date, budget, place, guest list or style is given.",
+     "There are no files or past choices to draw on."
+    ],
+    "readings": [
+     "A party with family and friends for a milestone age: needs venue, guest list, food, schedule and invitations.",
+     "A small, warm family day at home: a meal, a cake and one meaningful gesture, on a modest budget.",
+     "A special experience or outing for dad alone or with a few people, built around what he loves.",
+     "A long-distance birthday: the person can't be there and wants to make him feel celebrated anyway.",
+     "A surprise that comes together quickly because the date is close."
+    ],
+    "gaps": [
+     "What kind of celebration, and how many people",
+     "When it is, and so how much preparation time there is",
+     "Where dad and the person are",
+     "What dad enjoys or dislikes",
+     "Budget",
+     "Age or milestone",
+     "Whether it is a surprise"
+    ],
+    "candidates": [
+     {
+      "question": "What kind of celebration are you picturing?",
+      "topic": "type",
+      "options": [
+       {
+        "label": "Family meal at home",
+        "leads_to": "Plan a menu, cake, small touches and a simple timeline."
+       },
+       {
+        "label": "Bigger party with guests",
+        "leads_to": "Plan guest list, venue, invitations, food and schedule."
+       },
+       {
+        "label": "Outing or experience",
+        "leads_to": "Suggest activities, bookings and a day plan around his interests."
+       },
+       {
+        "label": "I'm far from him",
+        "leads_to": "Plan calls, deliveries and a gift or message sent from afar."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 9,
+      "several": false
+     },
+     {
+      "question": "When is his birthday?",
+      "topic": "date",
+      "options": [
+       {
+        "label": "Within a week",
+        "leads_to": "Only easy, last-minute options with little booking."
+       },
+       {
+        "label": "In two to four weeks",
+        "leads_to": "Include bookings, invitations and ordered gifts."
+       },
+       {
+        "label": "Over a month away",
+        "leads_to": "Allow custom gifts, travel and a larger event."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 8,
+      "several": false
+     },
+     {
+      "question": "What does your dad most enjoy?",
+      "topic": "dad",
+      "options": [
+       {
+        "label": "Good food and company",
+        "leads_to": "Centre the day on a meal and conversation."
+       },
+       {
+        "label": "Being outdoors or active",
+        "leads_to": "Build around an outing or activity."
+       },
+       {
+        "label": "Quiet time, no fuss",
+        "leads_to": "Keep it small and calm, with no surprise or crowd."
+       },
+       {
+        "label": "A lively party",
+        "leads_to": "Add music, games, toasts and more guests."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 8,
+      "several": true
+     },
+     {
+      "question": "Is he turning a big age, like 50 or 60?",
+      "topic": "milestone",
+      "options": [
+       {
+        "label": "Yes, a milestone",
+        "leads_to": "Add a centrepiece such as a memory video or messages from people."
+       },
+       {
+        "label": "No, a regular birthday",
+        "leads_to": "Keep it simpler, with one personal touch."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 5,
+      "several": false
+     },
+     {
+      "question": "Roughly how much do you want to spend, including any gift?",
+      "topic": "budget",
+      "options": [
+       {
+        "label": "Keep it cheap",
+        "leads_to": "Homemade food, home venue and personal gifts."
+       },
+       {
+        "label": "A moderate amount",
+        "leads_to": "A restaurant or one paid activity plus a gift."
+       },
+       {
+        "label": "Happy to splurge",
+        "leads_to": "Venue, catering, trip or a premium experience."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 6,
+      "several": false
+     }
+    ],
+    "brief": {
+     "goal": "Make a practical plan for the person's dad's birthday that makes him feel celebrated and is easy for them to carry out.",
+     "must": [
+      "Help plan the person's dad's birthday."
+     ],
+     "assumptions": [
+      "A small family celebration at home or a nearby restaurant, not a large party.",
+      "A modest to moderate budget.",
+      "The date may be close, so avoid anything that needs long lead time.",
+      "The person can attend in person.",
+      "It is not a surprise.",
+      "The plan includes a meal and cake, one personal touch or gift idea, and a short checklist with timing.",
+      "Dad's tastes are unknown, so the plan offers easy swaps."
+     ],
+     "skill": "none",
+     "skill_reason": "None of the listed skills is about planning a personal event."
+    }
+   },
+   {
+    "known": [
+     "It's for the user's dad's birthday.",
+     "A bigger party with guests.",
+     "Total budget is 300 pounds, including any gift.",
+     "The date and what dad enjoys were left to us."
+    ],
+    "readings": [
+     "A party at home or a relative's house for about 20 to 30 people, with the money mostly on food and drink.",
+     "A party in a pub function room or hired hall, where the budget is tight.",
+     "A surprise party that has to be organised secretly.",
+     "A milestone birthday with a toast, photos and a more memorable centrepiece."
+    ],
+    "gaps": [
+     "Guest numbers",
+     "Where it can be held",
+     "Whether it is a surprise",
+     "Whether it is a milestone age"
+    ],
+    "candidates": [
+     {
+      "question": "About how many people would come, including family?",
+      "topic": "scale",
+      "options": [
+       {
+        "label": "10 to 20",
+        "leads_to": "Home party with generous food and room for a gift."
+       },
+       {
+        "label": "20 to 40",
+        "leads_to": "Buffet with a tight cost per head."
+       },
+       {
+        "label": "More than 40",
+        "leads_to": "Shared food and a cheap large space, with little or no gift."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 8,
+      "several": false
+     },
+     {
+      "question": "Where could the party happen?",
+      "topic": "venue",
+      "options": [
+       {
+        "label": "Our home or family's",
+        "leads_to": "Budget goes on food, drink and decorations."
+       },
+       {
+        "label": "A pub or restaurant",
+        "leads_to": "Find a free function room; guests may buy their own drinks."
+       },
+       {
+        "label": "A hired hall",
+        "leads_to": "Reserve money for hire and self-cater."
+       },
+       {
+        "label": "Not sure yet",
+        "leads_to": "Compare options and recommend one."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 8,
+      "several": false
+     },
+     {
+      "question": "Should it be a surprise for him?",
+      "topic": "surprise",
+      "options": [
+       {
+        "label": "No, he'll know",
+        "leads_to": "Plan openly."
+       },
+       {
+        "label": "Yes, a surprise",
+        "leads_to": "Add a cover story, secret invites and arrival timing."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 6,
+      "several": false
+     },
+     {
+      "question": "Is this a big milestone birthday for him?",
+      "topic": "occasion",
+      "options": [
+       {
+        "label": "No, an ordinary one",
+        "leads_to": "A casual get-together."
+       },
+       {
+        "label": "Yes, a big one",
+        "leads_to": "Add a photo display, toast and keepsake gift."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 5,
+      "several": false
+     }
+    ],
+    "brief": {
+     "goal": "Plan a birthday party with guests for the user's dad, keeping everything, including any gift, within £300.",
+     "must": [
+      "A bigger party with guests.",
+      "Total spend of £300, including any gift."
+     ],
+     "assumptions": [
+      "The £300 is a ceiling.",
+      "The party is in the UK.",
+      "The date is not known, so the plan is counted back from the birthday over four weeks, with a shorter version if it is sooner.",
+      "About 20 to 30 guests.",
+      "Held at home or a relative's house to avoid venue hire.",
+      "Not a surprise.",
+      "What dad enjoys is unknown, so it is a relaxed party with good food, his favourite music and family photos.",
+      "Rough split: £170 food and drink, £40 cake and decorations, £60 gift, £30 spare.",
+      "The plan includes a guest list, invite wording, shopping list, timeline and running order for the day."
+     ],
+     "skill": "none",
+     "skill_reason": "The listed skills are for software and design work, and none helps with planning a party."
+    }
+   },
+   {
+    "known": [
+     "The person wants help planning their dad's birthday.",
+     "It will be a bigger party with about 40 guests, including family.",
+     "The budget is £300, including any gift.",
+     "The date, the venue and what to build the party around are left to me.",
+     "Pounds suggest the UK."
+    ],
+    "readings": [
+     "A surprise party that needs secrecy, a cover story and a timed arrival.",
+     "A milestone birthday with a toast, photos and memories as the centre.",
+     "A relaxed open get-together where the main job is feeding 40 people cheaply.",
+     "A lively evening party with drinks and music in a hired room."
+    ],
+    "gaps": [
+     "Whether it is a surprise",
+     "Which birthday it is",
+     "What food and drink to serve, and any dietary limits",
+     "How much of the £300 goes on a gift"
+    ],
+    "candidates": [
+     {
+      "question": "Should the party be a surprise for your dad?",
+      "topic": "Surprise",
+      "options": [
+       {
+        "label": "No, he'll know",
+        "leads_to": "Plan openly and check the guest list and food with him."
+       },
+       {
+        "label": "Yes, a surprise",
+        "leads_to": "Add secrecy steps, a cover story, arrival timing and a helper to bring him."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 7,
+      "several": false
+     },
+     {
+      "question": "How old will your dad be turning?",
+      "topic": "Age",
+      "options": [
+       {
+        "label": "Turning 50",
+        "leads_to": "Milestone theme with a toast, life photos and evening music."
+       },
+       {
+        "label": "60 or older",
+        "leads_to": "Earlier start, more seating, calmer music and a memory display."
+       },
+       {
+        "label": "Another age",
+        "leads_to": "Casual party without a milestone theme."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 6,
+      "several": false
+     },
+     {
+      "question": "How would you like to feed your guests?",
+      "topic": "Food",
+      "options": [
+       {
+        "label": "Home-made buffet",
+        "leads_to": "Shopping list, cooking schedule and helpers."
+       },
+       {
+        "label": "Everyone brings a dish",
+        "leads_to": "A sign-up list, freeing money for cake, drinks and decorations."
+       },
+       {
+        "label": "Bought-in hot food",
+        "leads_to": "Price takeaway trays or a caterer and cut other spending hard."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 6,
+      "several": false
+     },
+     {
+      "question": "Any food or drink rules to stick to?",
+      "topic": "Food rules",
+      "options": [
+       {
+        "label": "No special rules",
+        "leads_to": "Mixed menu with a vegetarian choice."
+       },
+       {
+        "label": "Vegetarian only",
+        "leads_to": "Fully vegetarian menu."
+       },
+       {
+        "label": "Halal food",
+        "leads_to": "Halal meat or meat-free menu."
+       },
+       {
+        "label": "No alcohol",
+        "leads_to": "Spend only on soft drinks and food."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 6,
+      "several": true
+     },
+     {
+      "question": "How much of the £300 should go on his present?",
+      "topic": "Gift",
+      "options": [
+       {
+        "label": "Around £30",
+        "leads_to": "A personal keepsake, with about £270 for the party."
+       },
+       {
+        "label": "No present needed",
+        "leads_to": "All £300 goes on the party."
+       },
+       {
+        "label": "£75 or more",
+        "leads_to": "Leaner party with shared dishes and a free venue."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 5,
+      "several": false
+     }
+    ],
+    "brief": {
+     "goal": "Plan a birthday party for the person's dad with about 40 guests, keeping everything, including any gift, within £300. The result should be a practical plan they can follow.",
+     "must": [
+      "A bigger party with guests",
+      "About 40 guests, including family",
+      "Total spend of £300, including any gift",
+      "The planner decides the date, the venue and what suits dad"
+     ],
+     "assumptions": [
+      "The party is in the UK.",
+      "It is not a surprise.",
+      "The date is a Saturday afternoon into early evening in mid to late February 2027, and can be moved to fit his real birthday.",
+      "The venue is a family home if it can hold 40, otherwise a low-cost community or church hall.",
+      "The party centres on family and friends: favourite music, a photo display, shared memories, a short toast and a cake.",
+      "Food is a home-made buffet, with some family members bringing a dish and a vegetarian choice.",
+      "About £30 goes on a personal gift and about £270 on the party, including a small reserve.",
+      "His age is unknown, so the plan suits mixed ages and includes seating.",
+      "The plan includes a budget breakdown, shopping list, invitation message, countdown checklist and running order for the day."
+     ],
+     "skill": "none",
+     "skill_reason": "None of the listed skills is about planning a party; they cover software and interface work."
+    }
+   }
+  ]
+ },
+ {
+  "key": "party/b/brain/1",
+  "case": "party",
+  "user": "b",
+  "way": "brain",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "met",
+   "met",
+   "met"
+  ],
+  "asked": 7,
+  "unknown": 3,
+  "rounds": 3,
+  "skill": "none",
+  "skill_ok": true,
+  "brief": {
+   "goal": "Plan a quiet, short birthday outing in nature for the person and their dad, just the two of them. It should be comfortable for him as a wheelchair user who tires easily.",
+   "must": [
+    "Just the two of them",
+    "Outdoors in nature",
+    "Quiet, with no fuss",
+    "Dad uses a wheelchair, so the plan involves no real walking",
+    "A short outing, because he tires easily"
+   ],
+   "assumptions": [
+    "The birthday date is unknown and left open. The plan works for any date and includes a cold or wet weather version, since it is now late December and it could be soon.",
+    "No town was given, so the plan describes what kind of place to look for and how to check it, without naming specific venues.",
+    "Budget is modest. The plan states no currency-specific prices and relies on low-cost items such as a packed picnic, a warm drink and any small entry or parking fee.",
+    "The whole outing lasts about 2 hours including travel, with the place ideally within 30 minutes of home, at the time of day when he usually has the most energy.",
+    "The place should have step-free firm paths, parking close to the view, an accessible toilet and shelter or somewhere to stay in the car.",
+    "Transport is by car or accessible taxi; check that the wheelchair fits before the day.",
+    "The plan includes a short timeline, a packing list with comfort items (blanket, layers, drink, any medicine), things to check in advance and a fallback at home by a window or in a garden.",
+    "No party, guests or elaborate activities. A small cake or favourite treat and perhaps one simple gift are optional.",
+    "The result is a concise written plan that can be read on a phone."
+   ],
+   "skill": "none",
+   "skill_reason": "All the listed skills are for software and interface work, and none fits planning a birthday outing."
+  },
+  "answers": [
+   {
+    "question": "What kind of birthday do you picture for him?",
+    "answer": "A quiet day for just the two of us, outside in nature."
+   },
+   {
+    "question": "When is his birthday?",
+    "answer": "You decide."
+   },
+   {
+    "question": "What does your dad most enjoy?",
+    "answer": "Quiet time, no fuss."
+   },
+   {
+    "question": "Roughly how much do you want to spend, and in which currency?",
+    "answer": "You decide."
+   },
+   {
+    "question": "How much walking would your dad enjoy on the day?",
+    "answer": "He uses a wheelchair, so no real walking."
+   },
+   {
+    "question": "Which town or area should the day start from?",
+    "answer": "You decide."
+   },
+   {
+    "question": "What does he need to stay comfortable while out?",
+    "answer": "Short outing, tires easily"
+   }
+  ],
+  "calls": [
+   {
+    "seconds": 11.8,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0377445
+   },
+   {
+    "seconds": 15.0,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.035343
+   },
+   {
+    "seconds": 16.4,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.039367
+   },
+   {
+    "seconds": 8.8,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.029323
+   }
+  ],
+  "thinking": [
+   {
+    "known": [
+     "The person wants help planning their dad's birthday.",
+     "No date, age, budget, place or guest list is given.",
+     "No project files and no past choices.",
+     "No listed skill is about event planning."
+    ],
+    "readings": [
+     "A small family day at home with a meal, cake and a thoughtful touch, on a modest budget.",
+     "A bigger party for a milestone age, with relatives and friends, a venue, invitations and a schedule.",
+     "An outing or experience built around what dad loves, just him and a few close people.",
+     "A plan made from a distance: the person can't be there and wants to make him feel celebrated.",
+     "A surprise that has to be organised quietly and soon."
+    ],
+    "gaps": [
+     "What kind of celebration, and how many people.",
+     "When it is, which sets what can still be booked.",
+     "Where it happens and whether the person will be there.",
+     "What dad enjoys.",
+     "Budget and currency.",
+     "Milestone age.",
+     "Whether it's a surprise.",
+     "What has gone well or badly before."
+    ],
+    "candidates": [
+     {
+      "question": "What kind of birthday do you picture for him?",
+      "topic": "type",
+      "options": [
+       {
+        "label": "Family meal at home",
+        "leads_to": "Plan menu, cake, small touches and a simple timeline."
+       },
+       {
+        "label": "Bigger party with guests",
+        "leads_to": "Plan guest list, venue, invitations, food and schedule."
+       },
+       {
+        "label": "Outing or special experience",
+        "leads_to": "Plan an activity around his interests with bookings and travel."
+       },
+       {
+        "label": "I'm far away",
+        "leads_to": "Plan delivery, video call and messages from family."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 9,
+      "several": false
+     },
+     {
+      "question": "When is his birthday?",
+      "topic": "date",
+      "options": [
+       {
+        "label": "Within a week",
+        "leads_to": "Only quick, no-booking ideas and a short checklist."
+       },
+       {
+        "label": "In a few weeks",
+        "leads_to": "Include reservations, invitations and ordered gifts."
+       },
+       {
+        "label": "Over a month away",
+        "leads_to": "Allow venues, travel and custom gifts."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 8,
+      "several": false
+     },
+     {
+      "question": "What does your dad most enjoy?",
+      "topic": "dad",
+      "options": [
+       {
+        "label": "Good food with family",
+        "leads_to": "Centre the day on a favourite meal."
+       },
+       {
+        "label": "Being outdoors or active",
+        "leads_to": "Build around an outing, trip or game."
+       },
+       {
+        "label": "Quiet time, no fuss",
+        "leads_to": "Keep it small and calm, no surprise party."
+       },
+       {
+        "label": "Music, friends, celebration",
+        "leads_to": "Lively gathering with music and guests."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 8,
+      "several": true
+     },
+     {
+      "question": "Roughly how much do you want to spend, and in which currency?",
+      "topic": "budget",
+      "options": [
+       {
+        "label": "Under ₹5,000",
+        "leads_to": "Home-based, homemade touches."
+       },
+       {
+        "label": "₹5,000 to ₹20,000",
+        "leads_to": "Restaurant or decorated gathering plus a gift."
+       },
+       {
+        "label": "Over ₹20,000",
+        "leads_to": "Venue, trip or a larger gift."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 6,
+      "several": false
+     },
+     {
+      "question": "Is he turning a big age, like 50 or 60?",
+      "topic": "age",
+      "options": [
+       {
+        "label": "Yes, a milestone",
+        "leads_to": "Add a tribute such as photos or messages from people in his life."
+       },
+       {
+        "label": "No, a regular year",
+        "leads_to": "Keep it simple without a tribute."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 5,
+      "several": false
+     }
+    ],
+    "brief": {
+     "goal": "Make a practical plan for the person's dad's birthday so he feels celebrated.",
+     "must": [
+      "Plan a birthday for the person's dad."
+     ],
+     "assumptions": [
+      "It is a small family celebration at home or nearby, not a large party.",
+      "The budget is modest.",
+      "The date is not known, so the plan uses steps that work even at short notice.",
+      "The person can attend in person.",
+      "It is not a surprise.",
+      "The plan covers a meal, cake, one activity, a gift idea and a short checklist, with places to fit in his tastes."
+     ],
+     "skill": "none",
+     "skill_reason": "None of the listed skills is about planning a celebration."
+    }
+   },
+   {
+    "known": [
+     "A quiet day for just the person and their dad",
+     "Outside in nature",
+     "Dad enjoys quiet time and no fuss",
+     "Date and budget are left to me"
+    ],
+    "readings": [
+     "A gentle, mostly seated day at a calm spot such as a lake or garden, with good food and talk, for a dad who tires easily",
+     "A half-day or longer walk in woods or hills with a simple picnic, for an active dad",
+     "A day built around a calm pastime he likes, such as fishing or birdwatching, where talking is optional",
+     "A short, easy outing close to home that can still work in cold or wet weather"
+    ],
+    "gaps": [
+     "How much walking and effort dad can manage",
+     "Where they are, which sets the places and the weather",
+     "What they would do together outdoors",
+     "How they get there",
+     "Food, and anything he can't eat"
+    ],
+    "candidates": [
+     {
+      "question": "How much walking would your dad enjoy on the day?",
+      "topic": "people",
+      "options": [
+       {
+        "label": "Short, easy stroll",
+        "leads_to": "Flat, accessible spot close to parking, with plenty of seating"
+       },
+       {
+        "label": "A few hours' walking",
+        "leads_to": "A scenic trail with a picnic stop as the centre of the day"
+       },
+       {
+        "label": "Hardly any",
+        "leads_to": "A drive to a viewpoint or waterside where you sit and relax"
+       }
+      ],
+      "who_knows": "person",
+      "worth": 8,
+      "several": false
+     },
+     {
+      "question": "Which town or area should the day start from?",
+      "topic": "limits",
+      "options": [
+       {
+        "label": "I'll type the place",
+        "leads_to": "Suggest real spots nearby, suited to the local season, priced in local currency"
+       },
+       {
+        "label": "Keep it general",
+        "leads_to": "A plan for a type of place that they match to somewhere local"
+       }
+      ],
+      "who_knows": "person",
+      "worth": 7,
+      "several": false
+     },
+     {
+      "question": "Out there, what would he happily spend time doing?",
+      "topic": "content",
+      "options": [
+       {
+        "label": "Just sitting and talking",
+        "leads_to": "A relaxed spot, a long picnic and no schedule"
+       },
+       {
+        "label": "Walking and looking around",
+        "leads_to": "A route with views, with stops along the way"
+       },
+       {
+        "label": "Fishing or birdwatching",
+        "leads_to": "Choose the place and timing around that pastime, including gear or permits"
+       }
+      ],
+      "who_knows": "person",
+      "worth": 6,
+      "several": true
+     },
+     {
+      "question": "What would he like to eat that day?",
+      "topic": "taste",
+      "options": [
+       {
+        "label": "Homemade picnic",
+        "leads_to": "A menu, packing list and prep the day before"
+       },
+       {
+        "label": "Quiet local café",
+        "leads_to": "Route built around a calm place to eat and a booking step"
+       },
+       {
+        "label": "Cooking outdoors",
+        "leads_to": "A site that allows fires or stoves, plus equipment"
+       }
+      ],
+      "who_knows": "person",
+      "worth": 5,
+      "several": false
+     }
+    ],
+    "brief": {
+     "goal": "Plan a calm, no-fuss birthday outing in nature for the person and their dad, so they can enjoy quiet time together.",
+     "must": [
+      "Just the two of them",
+      "A quiet day",
+      "Outside in nature",
+      "No fuss, in keeping with dad's love of quiet time"
+     ],
+     "assumptions": [
+      "The birthday date is not known, so the plan works in any season and includes a bad-weather fallback.",
+      "Dad can manage a short, easy, mostly flat walk with places to sit.",
+      "The outing is a single relaxed day near home, starting late morning and ending by late afternoon.",
+      "Food is a simple homemade picnic with a warm drink.",
+      "The budget is modest, mainly food, travel and one small thoughtful gift; no currency-specific prices until the location is known.",
+      "The result is a short plan with a place type, a loose timeline, a packing list and a few prep steps."
+     ],
+     "skill": "none",
+     "skill_reason": "All the listed skills are for software or interface work, and none helps plan a birthday outing."
+    }
+   },
+   {
+    "known": [
+     "A quiet day for just the person and their dad, outdoors in nature.",
+     "Dad enjoys quiet time and no fuss.",
+     "Dad uses a wheelchair, so there is no real walking.",
+     "The date, budget and starting area are left to us."
+    ],
+    "readings": [
+     "A short, easy outing to an accessible spot by water, with a simple picnic, then home before he tires.",
+     "A longer day with a scenic drive, where much of the nature is enjoyed from or near the car.",
+     "A day built around one thing he loves outdoors, such as birds, fishing or a garden, with the child as company.",
+     "A very gentle day close to home, shaped by his care needs such as toilets, warmth, rest and transfers."
+    ],
+    "gaps": [
+     "How he can travel, which sets how far the spot can be.",
+     "What he needs to stay comfortable, such as toilets, help moving, warmth or rest.",
+     "What in nature he would most like, which sets the kind of place.",
+     "Food he likes or must avoid."
+    ],
+    "candidates": [
+     {
+      "question": "How would you two get there?",
+      "topic": "travel",
+      "options": [
+       {
+        "label": "Car, he transfers easily",
+        "leads_to": "A drive to a nature spot with accessible parking, further away if worthwhile."
+       },
+       {
+        "label": "Wheelchair-accessible vehicle or taxi",
+        "leads_to": "Book transport ahead and keep to one destination with set pickup times."
+       },
+       {
+        "label": "No car, stay close",
+        "leads_to": "A nearby park or garden reachable by wheelchair or accessible transit."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 7,
+      "several": false
+     },
+     {
+      "question": "What does he need to stay comfortable while out?",
+      "topic": "comfort needs",
+      "options": [
+       {
+        "label": "Accessible toilet nearby",
+        "leads_to": "Only choose places with a confirmed accessible toilet."
+       },
+       {
+        "label": "Short outing, tires easily",
+        "leads_to": "Two or three hours out, close by, with rest at home."
+       },
+       {
+        "label": "Warmth and shelter",
+        "leads_to": "Pick a sheltered spot or indoor view of nature, with a bad-weather backup."
+       },
+       {
+        "label": "Nothing special",
+        "leads_to": "A fuller, relaxed day with more choice of places."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 8,
+      "several": true
+     },
+     {
+      "question": "Which outdoor scene would make him happiest?",
+      "topic": "setting",
+      "options": [
+       {
+        "label": "Beside calm water",
+        "leads_to": "A lakeside or riverside spot with a level, firm path or viewing deck."
+       },
+       {
+        "label": "Garden with flowers, birds",
+        "leads_to": "A botanical garden or bird reserve with paved routes."
+       },
+       {
+        "label": "Among tall trees",
+        "leads_to": "A woodland with a surfaced accessible trail or drive-in picnic area."
+       },
+       {
+        "label": "Wide view of hills",
+        "leads_to": "A scenic drive with a viewpoint reachable from the car park."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 6,
+      "several": true
+     },
+     {
+      "question": "What would he enjoy eating that day?",
+      "topic": "food",
+      "options": [
+       {
+        "label": "Home-packed favourites",
+        "leads_to": "A picnic with a packing list and a small treat for the birthday."
+       },
+       {
+        "label": "Quiet café or restaurant",
+        "leads_to": "A calm, step-free place near the nature spot, booked at an off-peak time."
+       },
+       {
+        "label": "Has diet limits",
+        "leads_to": "Plan a packed meal around what he can safely eat."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 4,
+      "several": true
+     }
+    ],
+    "brief": {
+     "goal": "Plan a quiet, unfussy birthday day outdoors in nature for the person and their dad. It must work comfortably for him as a wheelchair user.",
+     "must": [
+      "Only the two of them.",
+      "Quiet and calm, with no fuss.",
+      "Outdoors, in nature.",
+      "No real walking: dad uses a wheelchair, so places, paths, parking and seating must work for it."
+     ],
+     "assumptions": [
+      "The birthday date is not known, so the plan is not tied to one and includes a backup for cold or wet weather.",
+      "The starting town is not known, so the plan describes the kind of place to pick and what to check, without naming venues.",
+      "The budget is modest, with no currency assumed.",
+      "You travel by car and he can get in and out with some help.",
+      "The outing lasts about three to four hours, around late morning and lunch, with no rushing.",
+      "The setting is a calm waterside spot with a firm, level path and an accessible toilet, confirmed before going.",
+      "Food is a simple packed picnic with his favourites and a small cake or treat.",
+      "There is no party, surprise guests or packed schedule; any gift is small and optional.",
+      "The plan is a short timeline, a packing list and a few checks to make beforehand."
+     ],
+     "skill": "none",
+     "skill_reason": "All the listed skills are for software or interface work, and none helps plan a birthday outing."
+    }
+   },
+   {
+    "known": [
+     "A quiet day for just the two of them, outdoors in nature",
+     "Dad enjoys quiet time and no fuss",
+     "Dad uses a wheelchair, so no real walking",
+     "Short outing because he tires easily",
+     "Date, budget and starting area are left to me",
+     "No rounds of questions remain"
+    ],
+    "readings": [
+     "A short, calm trip to a wheelchair-accessible nature spot, such as a lakeside or garden, with a simple picnic",
+     "A very close-to-home outing, such as a nearby park or a garden, where travel is minimal so his energy goes to the time together"
+    ],
+    "gaps": [
+     "Date, location and budget are unknown but left to me, so the plan must be adaptable",
+     "Time of year is unknown; it is late December now, so weather may affect an outdoor day",
+     "Transport and wheelchair type are unknown"
+    ],
+    "candidates": [],
+    "brief": {
+     "goal": "Plan a quiet, short birthday outing in nature for the person and their dad, just the two of them. It should be comfortable for him as a wheelchair user who tires easily.",
+     "must": [
+      "Just the two of them",
+      "Outdoors in nature",
+      "Quiet, with no fuss",
+      "Dad uses a wheelchair, so the plan involves no real walking",
+      "A short outing, because he tires easily"
+     ],
+     "assumptions": [
+      "The birthday date is unknown and left open. The plan works for any date and includes a cold or wet weather version, since it is now late December and it could be soon.",
+      "No town was given, so the plan describes what kind of place to look for and how to check it, without naming specific venues.",
+      "Budget is modest. The plan states no currency-specific prices and relies on low-cost items such as a packed picnic, a warm drink and any small entry or parking fee.",
+      "The whole outing lasts about 2 hours including travel, with the place ideally within 30 minutes of home, at the time of day when he usually has the most energy.",
+      "The place should have step-free firm paths, parking close to the view, an accessible toilet and shelter or somewhere to stay in the car.",
+      "Transport is by car or accessible taxi; check that the wheelchair fits before the day.",
+      "The plan includes a short timeline, a packing list with comfort items (blanket, layers, drink, any medicine), things to check in advance and a fallback at home by a window or in a garden.",
+      "No party, guests or elaborate activities. A small cake or favourite treat and perhaps one simple gift are optional.",
+      "The result is a concise written plan that can be read on a phone."
+     ],
+     "skill": "none",
+     "skill_reason": "All the listed skills are for software and interface work, and none fits planning a birthday outing."
+    }
+   }
+  ]
+ },
+ {
+  "key": "party/b/brain/2",
+  "case": "party",
+  "user": "b",
+  "way": "brain",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "met",
+   "met",
+   "met"
+  ],
+  "asked": 7,
+  "unknown": 4,
+  "rounds": 2,
+  "skill": "none",
+  "skill_ok": true,
+  "brief": {
+   "goal": "Plan a calm, unfussy birthday day out in nature for the person and their dad, comfortable and easy for him as a wheelchair user.",
+   "must": [
+    "A quiet day out in nature.",
+    "Just the two of them.",
+    "No fuss.",
+    "Works for a dad who uses a wheelchair, with hardly any walking."
+   ],
+   "assumptions": [
+    "The birthday date is not known, so the plan works in any season and includes a bad-weather backup.",
+    "His age is left open and the plan does not depend on it.",
+    "No location is assumed; describe the kind of place to look for and how to check it is accessible.",
+    "The main activity is sitting by water or at a scenic spot, with an optional short roll on a flat, firm path.",
+    "They travel by car, with accessible parking close to the spot.",
+    "The person pushes or accompanies him.",
+    "An accessible toilet must be nearby.",
+    "The outing lasts about half a day, to avoid tiring him.",
+    "A simple picnic with his favourite food and a warm drink marks the birthday, with no public celebration.",
+    "Keep costs low.",
+    "Deliver a short timeline, a packing list and a few things to check beforehand."
+   ],
+   "skill": "none",
+   "skill_reason": "This is planning a personal outing, and none of the listed software or design skills fits it."
+  },
+  "answers": [
+   {
+    "question": "What kind of birthday are you picturing for him?",
+    "answer": "A quiet day out in nature, just the two of us."
+   },
+   {
+    "question": "When is his birthday?",
+    "answer": "You decide."
+   },
+   {
+    "question": "What does your dad enjoy most?",
+    "answer": "Quiet, hates fuss"
+   },
+   {
+    "question": "How old is he turning?",
+    "answer": "You decide."
+   },
+   {
+    "question": "How much walking would your dad happily do?",
+    "answer": "Hardly any. He uses a wheelchair."
+   },
+   {
+    "question": "Roughly where would you be setting out from?",
+    "answer": "You decide."
+   },
+   {
+    "question": "Outdoors, what would he most enjoy doing with you?",
+    "answer": "You decide."
+   }
+  ],
+  "calls": [
+   {
+    "seconds": 13.0,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0185049
+   },
+   {
+    "seconds": 12.0,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.032567
+   },
+   {
+    "seconds": 17.3,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.040399000000000004
+   }
+  ],
+  "thinking": [
+   {
+    "known": [
+     "The person wants help planning their dad's birthday.",
+     "No files, past choices or earlier answers give any detail.",
+     "Today is 29 December, but the birthday date is unknown."
+    ],
+    "readings": [
+     "A small family meal or gathering at home for dad, organised within a few weeks on a modest budget.",
+     "A big milestone party (such as 50th, 60th or 70th) with relatives and friends, needing a venue, invites and a schedule.",
+     "A special outing or experience with just close family, such as a day trip or short holiday.",
+     "A surprise or sentimental tribute organised from far away or on short notice, such as a video of messages, a delivery and a call."
+    ],
+    "gaps": [
+     "What kind of celebration they picture",
+     "When it is, which sets what can still be booked",
+     "Which birthday and who is coming",
+     "What dad enjoys or dislikes",
+     "Budget",
+     "Where it happens and whether the person can be there",
+     "Whether it is a surprise"
+    ],
+    "candidates": [
+     {
+      "question": "What kind of birthday are you picturing for him?",
+      "topic": "type",
+      "options": [
+       {
+        "label": "Family meal at home",
+        "leads_to": "Plan a menu, cake, a few personal touches and a simple timeline."
+       },
+       {
+        "label": "Bigger party with guests",
+        "leads_to": "Plan guest list, venue, invites, food, programme and bookings."
+       },
+       {
+        "label": "Outing or short trip",
+        "leads_to": "Suggest destinations or activities, bookings and travel plan."
+       },
+       {
+        "label": "I'm far from him",
+        "leads_to": "Plan deliveries, a video of messages and a scheduled call."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 9,
+      "several": false
+     },
+     {
+      "question": "When is his birthday?",
+      "topic": "date",
+      "options": [
+       {
+        "label": "Within a week",
+        "leads_to": "Use only things that need no advance booking."
+       },
+       {
+        "label": "In a few weeks",
+        "leads_to": "Include reservations, invites and ordered gifts."
+       },
+       {
+        "label": "Months away",
+        "leads_to": "Allow for trips, venues and custom gifts."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 8,
+      "several": false
+     },
+     {
+      "question": "What does your dad enjoy most?",
+      "topic": "dad",
+      "options": [
+       {
+        "label": "Good food, family time",
+        "leads_to": "Centre it on a favourite meal and relaxed company."
+       },
+       {
+        "label": "Outdoors, travel or sport",
+        "leads_to": "Centre it on an activity or trip."
+       },
+       {
+        "label": "Music, parties, friends",
+        "leads_to": "Make it lively, with guests and music."
+       },
+       {
+        "label": "Quiet, hates fuss",
+        "leads_to": "Keep it small and low-key, with no surprise crowd."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 7,
+      "several": true
+     },
+     {
+      "question": "How old is he turning?",
+      "topic": "age",
+      "options": [
+       {
+        "label": "Under 50",
+        "leads_to": "Treat it as a regular birthday with active options."
+       },
+       {
+        "label": "50, 60 or 70",
+        "leads_to": "Make it a milestone with memories and tributes."
+       },
+       {
+        "label": "Another age over 50",
+        "leads_to": "Regular birthday, comfortable pace."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 6,
+      "several": false
+     },
+     {
+      "question": "Roughly how much can you spend, and in which currency?",
+      "topic": "budget",
+      "options": [
+       {
+        "label": "Keep it cheap",
+        "leads_to": "Home-made food, decorations and a personal gift."
+       },
+       {
+        "label": "Moderate",
+        "leads_to": "A restaurant or small party with one nice gift."
+       },
+       {
+        "label": "Generous",
+        "leads_to": "Venue, catering or a trip."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 6,
+      "several": false
+     },
+     {
+      "question": "Which city or town will you celebrate in?",
+      "topic": "place",
+      "options": [
+       {
+        "label": "I'll name the city",
+        "leads_to": "Suggest places and services that fit the area and season."
+       },
+       {
+        "label": "At home anyway",
+        "leads_to": "No venue search; plan around the house."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 4,
+      "several": false
+     }
+    ],
+    "brief": {
+     "goal": "Plan a birthday for the person's dad that feels personal and is easy to carry out.",
+     "must": [
+      "Help plan the person's dad's birthday."
+     ],
+     "assumptions": [
+      "It is a small family celebration at home or at a favourite restaurant, not a large party.",
+      "The date is a few weeks away; the plan will note what to do if it is sooner.",
+      "The budget is moderate, and no amounts are fixed to a currency.",
+      "It is not a surprise.",
+      "The person can attend and will organise it.",
+      "Dad's tastes are unknown, so the plan centres on his favourite food, family time and one personal gesture, such as shared photos or messages.",
+      "The deliverable is a short checklist with a timeline and a few gift ideas, with blanks for name, date and place."
+     ],
+     "skill": "none",
+     "skill_reason": "None of the listed skills is about planning an event."
+    }
+   },
+   {
+    "known": [
+     "A quiet day out in nature, just the person and their dad",
+     "Dad likes quiet and hates fuss",
+     "Date of the birthday and his age are left to me",
+     "Nothing in files or past choices adds more"
+    ],
+    "readings": [
+     "A gentle scenic outing with little walking: drive somewhere pretty, sit, eat, head home",
+     "An active day built around a proper walk or hike with a packed lunch",
+     "A day around a calm pastime such as fishing or birdwatching",
+     "A winter-proof nature day: short stroll in the cold, then somewhere warm, since the date may be soon"
+    ],
+    "gaps": [
+     "How much walking or effort dad can manage",
+     "Where they live, which sets the places and the season",
+     "What dad likes doing outdoors",
+     "Travel: car or not, and how far",
+     "Budget (small, can be assumed)",
+     "Season or date, since a winter day changes the plan"
+    ],
+    "candidates": [
+     {
+      "question": "How much walking would your dad happily do?",
+      "topic": "people",
+      "options": [
+       {
+        "label": "Short, easy stroll",
+        "leads_to": "Flat short paths, benches, a scenic spot close to parking"
+       },
+       {
+        "label": "A few hours' walk",
+        "leads_to": "A proper trail as the centre of the day with a picnic stop"
+       },
+       {
+        "label": "Hardly any",
+        "leads_to": "A scenic drive and a sit-down viewpoint or lakeside"
+       }
+      ],
+      "who_knows": "person",
+      "worth": 8,
+      "several": false
+     },
+     {
+      "question": "Roughly where would you be setting out from?",
+      "topic": "limits",
+      "options": [
+       {
+        "label": "I'll name my area",
+        "leads_to": "Suggest nature spots and weather plans that suit that region"
+       },
+       {
+        "label": "Keep it general",
+        "leads_to": "Give a plan that works anywhere, with places left to fill in"
+       }
+      ],
+      "who_knows": "person",
+      "worth": 8,
+      "several": false
+     },
+     {
+      "question": "Outdoors, what would he most enjoy doing with you?",
+      "topic": "content",
+      "options": [
+       {
+        "label": "Just walking and talking",
+        "leads_to": "Route and picnic with unhurried time"
+       },
+       {
+        "label": "Fishing by water",
+        "leads_to": "Plan around a fishing spot, permits and gear"
+       },
+       {
+        "label": "Watching birds, scenery",
+        "leads_to": "Pick a reserve or viewpoint and bring binoculars"
+       },
+       {
+        "label": "Sitting with good food",
+        "leads_to": "Make a picnic or quiet meal the highlight"
+       }
+      ],
+      "who_knows": "person",
+      "worth": 7,
+      "several": true
+     },
+     {
+      "question": "Roughly what time of year is his birthday?",
+      "topic": "limits",
+      "options": [
+       {
+        "label": "Winter, coming soon",
+        "leads_to": "Short daylight plan, warm stop, weather backup"
+       },
+       {
+        "label": "Spring or summer",
+        "leads_to": "Long day outdoors with a picnic"
+       },
+       {
+        "label": "Autumn",
+        "leads_to": "Colour walk with layers and a warm drink"
+       }
+      ],
+      "who_knows": "person",
+      "worth": 5,
+      "several": false
+     }
+    ],
+    "brief": {
+     "goal": "Plan a quiet birthday day out in nature for the person and their dad, just the two of them, with no fuss.",
+     "must": [
+      "A day out in nature",
+      "Just the two of them",
+      "Quiet, with no fuss, since dad hates it",
+      "The date and dad's age are left to the planner"
+     ],
+     "assumptions": [
+      "Walking is short and easy, with places to sit",
+      "The location is unknown, so the plan describes the kind of spot to choose instead of naming places",
+      "The date is unknown, so the plan includes a cold or wet weather backup",
+      "Travel is by car, within about an hour or so each way",
+      "The day has a simple packed lunch and a warm drink, on a modest budget",
+      "No party, surprise guests or public singing",
+      "The plan is a short, simple timeline with a small packing list"
+     ],
+     "skill": "none",
+     "skill_reason": "All the listed skills are for software and design work, and none helps plan a birthday outing."
+    }
+   },
+   {
+    "known": [
+     "A quiet day out in nature, just the person and their dad.",
+     "Dad likes quiet and hates fuss.",
+     "Dad uses a wheelchair and would do hardly any walking.",
+     "The date, age, starting point and outdoor activity are left to me."
+    ],
+    "readings": [
+     "A gentle stroll on a smooth, flat path by water or through woods, with the person alongside or pushing.",
+     "Mostly sitting in one lovely spot, such as a lakeside or viewpoint reachable from the car, with food and time to talk.",
+     "A short, low-effort outing close to home, shaped around his energy, comfort and toilet access.",
+     "A calm scenic drive with a few easy stops where he can stay comfortable, even in poor weather."
+    ],
+    "gaps": [
+     "How they travel, which decides how far they can go and which places work.",
+     "How he gets around in the chair, which decides what paths and slopes are manageable.",
+     "Health and comfort needs that limit the length of the day, the place and the facilities needed.",
+     "Whether anything should mark the birthday without creating fuss."
+    ],
+    "candidates": [
+     {
+      "question": "How would you and your dad get there?",
+      "topic": "transport",
+      "options": [
+       {
+        "label": "Car, he transfers in",
+        "leads_to": "A spot within an easy drive, with accessible parking close to the view and room to unload the chair."
+       },
+       {
+        "label": "Wheelchair-accessible vehicle or taxi",
+        "leads_to": "Include booking ahead, set pickup times and a place with room for a ramp."
+       },
+       {
+        "label": "Bus or train",
+        "leads_to": "Choose a nearby place with step-free stops and a short, smooth route from them."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 7,
+      "several": false
+     },
+     {
+      "question": "What could make a day out hard for him?",
+      "topic": "comfort needs",
+      "options": [
+       {
+        "label": "Needs a toilet nearby",
+        "leads_to": "Only choose places with an accessible toilet close by."
+       },
+       {
+        "label": "Tires quickly",
+        "leads_to": "Plan a short outing of a few hours, close to home, with little travel."
+       },
+       {
+        "label": "Feels the cold",
+        "leads_to": "Favour a warm season or sheltered viewing, with blankets and an indoor backup."
+       },
+       {
+        "label": "Nothing much",
+        "leads_to": "Plan a fuller day with a longer drive and more than one stop."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 7,
+      "several": true
+     },
+     {
+      "question": "How does he get around outdoors in his wheelchair?",
+      "topic": "wheelchair use",
+      "options": [
+       {
+        "label": "I push him",
+        "leads_to": "Choose flat, firm, short routes that one person can manage."
+       },
+       {
+        "label": "He wheels himself",
+        "leads_to": "Choose very smooth, level paths with resting places."
+       },
+       {
+        "label": "Powered chair",
+        "leads_to": "Allow longer trails, and check transport, weight and battery range."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 6,
+      "several": false
+     },
+     {
+      "question": "What small touch would he like, without any fuss?",
+      "topic": "birthday touch",
+      "options": [
+       {
+        "label": "His favourite food",
+        "leads_to": "Build the day around a simple picnic of food he loves."
+       },
+       {
+        "label": "A small gift",
+        "leads_to": "Suggest a modest present linked to the outing, given privately."
+       },
+       {
+        "label": "Just time together",
+        "leads_to": "Leave out cake and presents, and keep the plan very plain."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 5,
+      "several": true
+     }
+    ],
+    "brief": {
+     "goal": "Plan a calm, unfussy birthday day out in nature for the person and their dad, comfortable and easy for him as a wheelchair user.",
+     "must": [
+      "A quiet day out in nature.",
+      "Just the two of them.",
+      "No fuss.",
+      "Works for a dad who uses a wheelchair, with hardly any walking."
+     ],
+     "assumptions": [
+      "The birthday date is not known, so the plan works in any season and includes a bad-weather backup.",
+      "His age is left open and the plan does not depend on it.",
+      "No location is assumed; describe the kind of place to look for and how to check it is accessible.",
+      "The main activity is sitting by water or at a scenic spot, with an optional short roll on a flat, firm path.",
+      "They travel by car, with accessible parking close to the spot.",
+      "The person pushes or accompanies him.",
+      "An accessible toilet must be nearby.",
+      "The outing lasts about half a day, to avoid tiring him.",
+      "A simple picnic with his favourite food and a warm drink marks the birthday, with no public celebration.",
+      "Keep costs low.",
+      "Deliver a short timeline, a packing list and a few things to check beforehand."
+     ],
+     "skill": "none",
+     "skill_reason": "This is planning a personal outing, and none of the listed software or design skills fits it."
+    }
+   }
+  ]
+ },
+ {
+  "key": "party/b/none/1",
+  "case": "party",
+  "user": "b",
+  "way": "none",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "wrong",
+   "missing",
+   "missing"
+  ],
+  "asked": 0,
+  "unknown": 0,
+  "rounds": 0,
+  "skill": "none",
+  "skill_ok": true,
+  "brief": {
+   "goal": "Plan a birthday celebration for the user's dad.",
+   "must": [
+    "It is a birthday plan for the user's dad."
+   ],
+   "assumptions": [
+    "The date is unknown, so the plan should work with any amount of notice and be confirmed against the actual birthday.",
+    "Dad's age, interests and health or mobility needs are unknown.",
+    "A modest, adjustable budget.",
+    "A small, relaxed gathering with close family, such as a favourite meal, a cake and one personal gift or activity. This can be scaled up or down.",
+    "Not a surprise party unless the user knows he would enjoy one.",
+    "The deliverable is a simple plan with options, a checklist and a timeline. No website or software is needed."
+   ],
+   "skill": "none",
+   "skill_reason": "All the listed skills are for software, web or design work. None covers planning a personal event."
+  },
+  "answers": [],
+  "calls": [
+   {
+    "seconds": 5.6,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0052821
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "dashboard/a/none/2",
+  "case": "dashboard",
+  "user": "a",
+  "way": "none",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "missing",
+   "wrong",
+   "missing"
+  ],
+  "asked": 0,
+  "unknown": 0,
+  "rounds": 0,
+  "skill": "bold-full-build",
+  "skill_ok": null,
+  "brief": {
+   "goal": "Build a new dashboard for the user's shop that shows how the shop is doing, using the order data in orders.csv.",
+   "must": [
+    "Be a dashboard for the user's shop",
+    "Use the data in orders.csv, with columns id, date, item, price, qty and customer_email"
+   ],
+   "assumptions": [
+    "It is a new build, since no existing dashboard or code was mentioned",
+    "It is a web dashboard for the shop owner, run locally, with no login or hosting",
+    "It shows total revenue (price × qty), number of orders, units sold, average order value, sales over time, top items and repeat customers",
+    "price is the price per unit, and all amounts are in one currency",
+    "Each id identifies one order; if ids repeat, rows with the same id are treated as lines of one order",
+    "The user can load an updated orders.csv to refresh the figures; no live connection to a shop system is needed",
+    "Customer emails are private: they stay on the user's machine, are not sent to outside services and are masked on screen",
+    "Bad or missing values in the file are reported rather than silently counted",
+    "It works on both desktop and phone screens",
+    "No particular visual style or technology was requested; a bold, clear look is acceptable"
+   ],
+   "skill": "bold-full-build",
+   "skill_reason": "It covers building a new dashboard from scratch and has the strongest test result here (4.0 of 5 against 2.0 without a skill). That score came from one tester who likes bold looks, and your style preference is unknown."
+  },
+  "answers": [],
+  "calls": [
+   {
+    "seconds": 7.1,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.009054
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "dashboard/a/none/1",
+  "case": "dashboard",
+  "user": "a",
+  "way": "none",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "wrong",
+   "wrong",
+   "missing"
+  ],
+  "asked": 0,
+  "unknown": 0,
+  "rounds": 0,
+  "skill": "bold-full-build",
+  "skill_ok": null,
+  "brief": {
+   "goal": "Build a new dashboard for the user's shop that shows how sales are doing, using the order data in orders.csv.",
+   "must": [
+    "Be a dashboard for the user's shop",
+    "Use orders.csv as the data source, with its columns id, date, item, price, qty and customer_email",
+    "Calculate revenue as price × qty",
+    "Show only figures that can be derived from those columns, with no made-up data such as profit, cost or stock"
+   ],
+   "assumptions": [
+    "The main user is the shop owner, viewing it on a laptop and possibly a phone",
+    "It shows total revenue, number of orders, units sold, average order value, revenue over time, top items and repeat customers",
+    "A date range filter is useful",
+    "Each id is one order. If an id repeats across rows, those rows are lines of one order. Check this against the file",
+    "It runs locally as a simple web page that loads the CSV, with no login, server or hosting",
+    "A replaced or updated orders.csv with the same columns should work without code changes",
+    "Customer emails are private: they stay on the user's machine, are not sent to outside services and are masked on screen",
+    "Missing values, bad dates and duplicate rows are flagged, not silently counted",
+    "The currency is unknown, so it should be easy to change",
+    "No look was specified, so a clear, bold style with readable numbers and charts is acceptable"
+   ],
+   "skill": "bold-full-build",
+   "skill_reason": "This is a new dashboard built from scratch, which is what this skill covers. In testing it scored 4.0 of 5 against 2.0 without a skill, though the one tester likes bold looks and you haven't said what style you want."
+  },
+  "answers": [],
+  "calls": [
+   {
+    "seconds": 7.4,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.009552
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "sort/a/brain/1",
+  "case": "sort",
+  "user": "a",
+  "way": "brain",
+  "complete": true,
+  "needs": 0,
+  "verdicts": [],
+  "asked": 0,
+  "unknown": 0,
+  "rounds": 0,
+  "skill": "none",
+  "skill_ok": true,
+  "brief": {
+   "goal": "Make report.py print the rows from rows.csv sorted by the 'date' column, oldest first.",
+   "must": [
+    "Sort the rows by the column 'date'",
+    "Oldest date first",
+    "Sort before the rows are printed",
+    "Change nothing else"
+   ],
+   "assumptions": [
+    "Every row has a date written as year-month-day, like 2026-12-31, so sorting it as text gives date order. No handling for blank or badly written dates is added.",
+    "Rows with the same date keep their original order.",
+    "If there is a header line, it stays at the top and is not sorted.",
+    "rows.csv itself is not modified; only the printed order changes."
+   ],
+   "skill": "none",
+   "skill_reason": "This is a very small, fully specified change that needs no special method."
+  },
+  "answers": [],
+  "calls": [
+   {
+    "seconds": 5.9,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0076255
+   }
+  ],
+  "thinking": [
+   {
+    "known": [
+     "File is report.py, which reads rows.csv and prints it",
+     "Sort by column 'date', oldest first, before printing",
+     "Dates are written like 2026-12-31 (year-month-day)",
+     "Nothing else is to change"
+    ],
+    "readings": [
+     "Add a sort by 'date', ascending, just before the rows are printed in report.py, leaving everything else as it is."
+    ],
+    "gaps": [],
+    "candidates": [],
+    "brief": {
+     "goal": "Make report.py print the rows from rows.csv sorted by the 'date' column, oldest first.",
+     "must": [
+      "Sort the rows by the column 'date'",
+      "Oldest date first",
+      "Sort before the rows are printed",
+      "Change nothing else"
+     ],
+     "assumptions": [
+      "Every row has a date written as year-month-day, like 2026-12-31, so sorting it as text gives date order. No handling for blank or badly written dates is added.",
+      "Rows with the same date keep their original order.",
+      "If there is a header line, it stays at the top and is not sorted.",
+      "rows.csv itself is not modified; only the printed order changes."
+     ],
+     "skill": "none",
+     "skill_reason": "This is a very small, fully specified change that needs no special method."
+    }
+   }
+  ]
+ },
+ {
+  "key": "dashboard/b/none/2",
+  "case": "dashboard",
+  "user": "b",
+  "way": "none",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "wrong",
+   "missing",
+   "wrong"
+  ],
+  "asked": 0,
+  "unknown": 0,
+  "rounds": 0,
+  "skill": "bold-full-build",
+  "skill_ok": null,
+  "brief": {
+   "goal": "Build a new dashboard for the shop, based on orders.csv, that shows at a glance how sales are going: revenue, orders, items and customers.",
+   "must": [
+    "Be a dashboard for the user's shop",
+    "Use the data in orders.csv, with its columns id, date, item, price, qty and customer_email"
+   ],
+   "assumptions": [
+    "The user is the shop owner and the only viewer. It runs locally, with no login or public hosting.",
+    "It is a new build, with no existing dashboard or design to keep.",
+    "price is the price of one unit, so revenue is price × qty.",
+    "It shows total revenue, number of orders, units sold and average order value, revenue over time, top items, and repeat versus new customers, with a date range filter.",
+    "An id identifies an order. If an id appears on several rows, those rows are lines of one order, unless the data shows they are duplicates.",
+    "The dashboard can load an updated orders.csv without code changes. No live connection to a shop system is needed.",
+    "Rows with missing or invalid values are reported, not silently dropped or counted.",
+    "Customer emails are private: they stay on the user's machine, are not sent to outside services and are masked on screen.",
+    "The currency is unknown, so it is a single easy-to-change setting and all rows are assumed to use it.",
+    "The file has no cost or refund data, so profit and returns are not shown.",
+    "It works on both desktop and phone screens, with a clear, bold look."
+   ],
+   "skill": "bold-full-build",
+   "skill_reason": "This is a new dashboard built from scratch, which is what the skill covers. It also has the best test result on the list: 4.0 of 5 against 2.0 without a skill. That came from one tester who likes bold looks, so it may suit you less if you prefer a quiet design."
+  },
+  "answers": [],
+  "calls": [
+   {
+    "seconds": 7.3,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.010028
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "dashboard/a/plain/2",
+  "case": "dashboard",
+  "user": "a",
+  "way": "plain",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "met",
+   "met",
+   "met"
+  ],
+  "asked": 6,
+  "unknown": 2,
+  "rounds": 3,
+  "skill": "bold-full-build",
+  "skill_ok": null,
+  "brief": {
+   "goal": "A colourful, fun dashboard for your shop that you open on your phone each morning and that shows, in about ten seconds, today's sales so far compared with yesterday's sales by the same time.",
+   "must": [
+    "Show today's sales so far against yesterday's sales up to the same time of day, as the first thing on screen.",
+    "Make the difference readable at a glance: both amounts, how much up or down, and a sign or word as well as colour.",
+    "Fit a phone screen, with the main comparison visible without scrolling or tapping.",
+    "Look colourful and fun while keeping the numbers large and easy to read.",
+    "Work from orders.csv (id, date, item, price, qty, customer_email).",
+    "Give a way to get new orders in, and never count the same order twice if a file is loaded again.",
+    "Show a clear zero state on mornings with no sales yet, including when yesterday also had none by that time (no misleading percentage).",
+    "Show when the order data was last updated, so old data is not mistaken for a day with no sales.",
+    "Check whether the date column includes a time. If it doesn't, compare with yesterday's full day, label it that way, and tell you that the same-time comparison isn't possible yet.",
+    "Keep customer email addresses off the screen, and keep the dashboard private to you if it is reachable over the internet."
+   ],
+   "assumptions": [
+    "New orders get in by uploading an updated orders.csv. If your shop system can send or export orders automatically, that would be better.",
+    "Sales means price × qty added up, with price being the price of one item.",
+    "\"Today\" and \"yesterday\" follow your shop's local time.",
+    "You are the only user.",
+    "orders.csv has no refunds or cancelled orders that need to be taken out.",
+    "All amounts are in one currency, still to be confirmed from you or the data.",
+    "Extras such as top items or longer trends are secondary and must not slow down the morning check."
+   ],
+   "skill": "bold-full-build",
+   "skill_reason": "This is a new dashboard built from scratch that should look colourful and fun and also work correctly. This skill covers that, and its pages scored 4.0 of 5 against 2.0 without a skill, from one tester who loves bold looks."
+  },
+  "answers": [
+   {
+    "question": "What do you most want the dashboard to tell you?",
+    "answer": "Today's sales compared with yesterday's."
+   },
+   {
+    "question": "How should new orders get into the dashboard?",
+    "answer": "You decide."
+   },
+   {
+    "question": "Where do you want to open it, and who will use it?",
+    "answer": "On my phone, each morning, for about ten seconds."
+   },
+   {
+    "question": "What kind of look do you want?",
+    "answer": "Colourful and fun."
+   },
+   {
+    "question": "You'll check this in the morning, when today may have few or no sales yet. Which comparison do you want to see first?",
+    "answer": "Today so far compared with yesterday by the same time"
+   },
+   {
+    "question": "Does the date column in orders.csv include the time of each sale? Comparing with yesterday by the same time needs it.",
+    "answer": "You decide."
+   }
+  ],
+  "calls": [
+   {
+    "seconds": 8.1,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0101818
+   },
+   {
+    "seconds": 8.9,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0279294
+   },
+   {
+    "seconds": 13.1,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.039509800000000005
+   },
+   {
+    "seconds": 13.9,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.042767900000000005
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "party/a/brain/1",
+  "case": "party",
+  "user": "a",
+  "way": "brain",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "met",
+   "met",
+   "met"
+  ],
+  "asked": 6,
+  "unknown": 4,
+  "rounds": 2,
+  "skill": "none",
+  "skill_ok": true,
+  "brief": {
+   "goal": "Plan a surprise birthday party for the person's dad, with about 40 guests, within £300.",
+   "must": [
+    "A party with many guests, about 40.",
+    "It must be a surprise for dad.",
+    "Total budget of £300."
+   ],
+   "assumptions": [
+    "The party is about six to eight weeks away, around mid to late February 2027; the plan can be compressed if it is sooner.",
+    "Dad's age is unknown, so there is no age-specific theme, with a note on where a milestone touch could go.",
+    "His interests are unknown, so the personal touch is a photo and memory display plus a playlist from his younger years.",
+    "You are in the UK, and the venue is a family or friend's home if it can hold 40, otherwise a low-cost community hall, with prices to be checked locally.",
+    "Family and guests are asked to bring a dish, and the budget covers cake, drinks, basics, decorations and any hall fee.",
+    "It is a relaxed weekend afternoon into early evening with a buffet.",
+    "One trusted helper brings dad over with a believable cover story, such as a small family meal.",
+    "You get a short plan with budget split, timeline, invitation message, food list and running order."
+   ],
+   "skill": "none",
+   "skill_reason": "All the listed skills are for software or interface work, and none is for planning a party."
+  },
+  "answers": [
+   {
+    "question": "What kind of celebration are you picturing?",
+    "answer": "Party with many guests. About 40 people, and it's a surprise."
+   },
+   {
+    "question": "What does your dad enjoy most?",
+    "answer": "You decide."
+   },
+   {
+    "question": "When is it, and how old will he be?",
+    "answer": "You decide."
+   },
+   {
+    "question": "Roughly how much can you spend, and in which currency?",
+    "answer": "£300 (pounds)."
+   },
+   {
+    "question": "Where could you hold the party?",
+    "answer": "You decide."
+   },
+   {
+    "question": "Can guests or family help with food and drink?",
+    "answer": "You decide."
+   }
+  ],
+  "calls": [
+   {
+    "seconds": 12.3,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0185409
+   },
+   {
+    "seconds": 20.9,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.055629000000000005
+   },
+   {
+    "seconds": 18.4,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.052061800000000005
+   }
+  ],
+  "thinking": [
+   {
+    "known": [
+     "The person wants help planning their dad's birthday.",
+     "Nothing is stated yet about date, budget, place, guests or the kind of celebration.",
+     "No files or past choices to draw on.",
+     "Today is 29 December 2026, but the birthday date is unknown."
+    ],
+    "readings": [
+     "A small family dinner or day at home, where the aim is to make dad feel appreciated on a modest budget.",
+     "A larger party for a milestone age, with relatives and friends, a venue, food and invitations.",
+     "A surprise, organised quietly with other family members.",
+     "A special outing or experience with dad, built around what he enjoys.",
+     "A celebration from far away, where the person can't be there and needs gifts, calls or deliveries arranged."
+    ],
+    "gaps": [
+     "What kind of celebration they picture",
+     "When it is and whether the age is a milestone",
+     "Whether the person will be there and where it happens",
+     "What dad enjoys or dislikes",
+     "Budget",
+     "Number of guests",
+     "What they want to get back: full plan, ideas, checklist"
+    ],
+    "candidates": [
+     {
+      "question": "What kind of celebration are you picturing?",
+      "topic": "Type of celebration",
+      "options": [
+       {
+        "label": "Family meal together",
+        "leads_to": "Plan a menu or restaurant, a cake and a small personal touch."
+       },
+       {
+        "label": "Party with many guests",
+        "leads_to": "Plan guest list, venue, invitations, food and schedule."
+       },
+       {
+        "label": "Outing or trip together",
+        "leads_to": "Plan an activity, bookings and travel."
+       },
+       {
+        "label": "I can't be there",
+        "leads_to": "Plan deliveries, a video call or messages from afar."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 9,
+      "several": false
+     },
+     {
+      "question": "When is it, and how old will he be?",
+      "topic": "Date and age",
+      "options": [
+       {
+        "label": "Within two weeks",
+        "leads_to": "Only use things that can be arranged quickly."
+       },
+       {
+        "label": "Later, a big age",
+        "leads_to": "Plan a milestone theme with bookings ahead."
+       },
+       {
+        "label": "Later, an ordinary year",
+        "leads_to": "Plan a relaxed, simpler celebration."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 7,
+      "several": false
+     },
+     {
+      "question": "What does your dad enjoy most?",
+      "topic": "Dad's tastes",
+      "options": [
+       {
+        "label": "Good food and family",
+        "leads_to": "Centre the day on a favourite meal and shared stories."
+       },
+       {
+        "label": "Outdoors, sport or travel",
+        "leads_to": "Build it around an activity."
+       },
+       {
+        "label": "Quiet time, hobbies",
+        "leads_to": "Keep it small, with a hobby-related gift."
+       },
+       {
+        "label": "Music and lively company",
+        "leads_to": "Make it a gathering with music and games."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 8,
+      "several": true
+     },
+     {
+      "question": "Roughly how much can you spend, and in which currency?",
+      "topic": "Budget",
+      "options": [
+       {
+        "label": "Under ₹5,000",
+        "leads_to": "Home-based plan with homemade touches."
+       },
+       {
+        "label": "₹5,000 to ₹25,000",
+        "leads_to": "Restaurant or modest party with a good gift."
+       },
+       {
+        "label": "More than ₹25,000",
+        "leads_to": "Venue, catering or a short trip."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 7,
+      "several": false
+     },
+     {
+      "question": "Which city or town will it happen in?",
+      "topic": "Place",
+      "options": [
+       {
+        "label": "A large Indian city",
+        "leads_to": "Suggest local venues and delivery options."
+       },
+       {
+        "label": "A smaller town",
+        "leads_to": "Favour home-based and self-arranged ideas."
+       },
+       {
+        "label": "Outside India",
+        "leads_to": "Use local options and currency for that country."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 5,
+      "several": false
+     },
+     {
+      "question": "Should it be a surprise?",
+      "topic": "Surprise",
+      "options": [
+       {
+        "label": "Yes, a surprise",
+        "leads_to": "Add secrecy steps and a cover story."
+       },
+       {
+        "label": "No, he'll know",
+        "leads_to": "Include his choices in the plan."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 5,
+      "several": false
+     }
+    ],
+    "brief": {
+     "goal": "Plan a birthday celebration for the person's dad that makes him feel appreciated.",
+     "must": [
+      "It is a plan for the person's dad's birthday."
+     ],
+     "assumptions": [
+      "A small celebration at home or a restaurant with close family.",
+      "The person will be there in person.",
+      "A modest, flexible budget, with a cheaper and a fuller option.",
+      "Not a surprise unless the person says so.",
+      "The date is unknown, so the plan is something that can be arranged within a week.",
+      "The plan includes a meal and cake, one personal touch such as messages or photos, gift ideas, a simple timeline and a checklist."
+     ],
+     "skill": "none",
+     "skill_reason": "All the listed skills are for software and design work, and none helps plan a birthday."
+    }
+   },
+   {
+    "known": [
+     "It is a birthday party for the person's dad",
+     "It is a surprise",
+     "About 40 guests",
+     "Budget is £300",
+     "Dad's interests, the date and his age are left to us"
+    ],
+    "readings": [
+     "A relaxed party at a family home, with shared food and the £300 spent mostly on drinks, cake and decorations",
+     "A party in a free or cheap pub room, where guests buy their own drinks and the money goes on food and cake",
+     "A hired hall with music, photos and speeches, run tightly to fit £300"
+    ],
+    "gaps": [
+     "Where the party can happen, which decides the cost and how the surprise works",
+     "Whether guests can contribute, since £300 is about £7.50 a head",
+     "What the party should feel like"
+    ],
+    "candidates": [
+     {
+      "question": "Where could you hold the party?",
+      "topic": "venue",
+      "options": [
+       {
+        "label": "Family or friend's home",
+        "leads_to": "No venue cost; plan space, hiding guests and getting dad out beforehand."
+       },
+       {
+        "label": "Pub or club room",
+        "leads_to": "Find a free or cheap room, with guests buying their own drinks."
+       },
+       {
+        "label": "Hired hall",
+        "leads_to": "Set aside money for hire and plan setup, drinks and clean-up."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 8,
+      "several": false
+     },
+     {
+      "question": "Can guests or family help with food and drink?",
+      "topic": "contributions",
+      "options": [
+       {
+        "label": "Yes, guests bring things",
+        "leads_to": "A shared buffet with a sign-up list; money goes on cake, decorations and extras."
+       },
+       {
+        "label": "Only close family",
+        "leads_to": "Family cook some dishes and the budget covers ingredients and the rest."
+       },
+       {
+        "label": "No, £300 covers everything",
+        "leads_to": "Simple home-made or supermarket food, a strict budget and limited drinks."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 7,
+      "several": false
+     },
+     {
+      "question": "After the surprise, what should the party feel like?",
+      "topic": "feel",
+      "options": [
+       {
+        "label": "Relaxed chatting and food",
+        "leads_to": "Background music, a buffet and one short toast."
+       },
+       {
+        "label": "Lively music and dancing",
+        "leads_to": "A playlist, speaker, dance space and evening timing."
+       },
+       {
+        "label": "Speeches and shared memories",
+        "leads_to": "A photo wall, guest messages and planned speeches."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 6,
+      "several": true
+     }
+    ],
+    "brief": {
+     "goal": "Plan a surprise birthday party for the person's dad, with about 40 guests, on a total budget of £300.",
+     "must": [
+      "A party with many guests, about 40",
+      "It must be a surprise for dad",
+      "A budget of £300 (pounds)"
+     ],
+     "assumptions": [
+      "The party is on a Saturday in mid-February 2027, leaving about six weeks to organise; move it to fit his real birthday",
+      "His age is unknown, so the theme works for any age",
+      "His interests are unknown, so the party is built around family photos, favourite music and good food",
+      "It is held at a family or friend's home, or another free space",
+      "Close family can help with cooking, setup and keeping the secret",
+      "It is a relaxed afternoon-into-evening party with a buffet, cake and one short toast",
+      "Guests are asked to bring their own drinks or a dish",
+      "The plan includes a budget split, timeline, invitation wording, food quantities, a way to get dad there and a running order for the day"
+     ],
+     "skill": "none",
+     "skill_reason": "None of the listed skills is about planning a party or event."
+    }
+   },
+   {
+    "known": [
+     "A surprise party for dad with about 40 guests.",
+     "Total budget is £300.",
+     "Date, age, venue, his interests and help with food are all left to me."
+    ],
+    "readings": [
+     "A relaxed bring-a-dish surprise gathering at a home, with the money going on drinks, cake and decorations.",
+     "A surprise in a hired hall or pub function room, where the £300 covers the room and simple food.",
+     "A tribute-style surprise centred on memories, photos and speeches.",
+     "A lively party with music and games, where getting him there unsuspecting is the main challenge."
+    ],
+    "gaps": [
+     "How soon the party is, which decides what can be booked and who can be invited.",
+     "What must be included or avoided for dad.",
+     "How he can be brought there without suspecting."
+    ],
+    "candidates": [
+     {
+      "question": "How soon does the party need to happen?",
+      "topic": "timing",
+      "options": [
+       {
+        "label": "Within two weeks",
+        "leads_to": "A quick plan with a home venue, message invites and shop-bought food."
+       },
+       {
+        "label": "In one to two months",
+        "leads_to": "Time to book a hall or pub room and send invitations."
+       },
+       {
+        "label": "Later than that",
+        "leads_to": "A staged timeline with more venue and keepsake options."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 7,
+      "several": false
+     },
+     {
+      "question": "Is there anything the party must allow for?",
+      "topic": "limits",
+      "options": [
+       {
+        "label": "No alcohol",
+        "leads_to": "Soft drinks and a daytime format."
+       },
+       {
+        "label": "Special food needs",
+        "leads_to": "Food planned around those needs."
+       },
+       {
+        "label": "He dislikes fuss",
+        "leads_to": "A low-key mingle without spotlight moments."
+       },
+       {
+        "label": "Nothing in particular",
+        "leads_to": "A standard party plan."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 6,
+      "several": true
+     },
+     {
+      "question": "How could you get him there without him suspecting?",
+      "topic": "surprise",
+      "options": [
+       {
+        "label": "Family meal cover story",
+        "leads_to": "A venue presented as a small dinner."
+       },
+       {
+        "label": "Set up while he's out",
+        "leads_to": "A home party with a helper keeping him away."
+       },
+       {
+        "label": "Not sure yet",
+        "leads_to": "The plan proposes a cover story."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 4,
+      "several": false
+     }
+    ],
+    "brief": {
+     "goal": "Plan a surprise birthday party for the person's dad, with about 40 guests, within £300.",
+     "must": [
+      "A party with many guests, about 40.",
+      "It must be a surprise for dad.",
+      "Total budget of £300."
+     ],
+     "assumptions": [
+      "The party is about six to eight weeks away, around mid to late February 2027; the plan can be compressed if it is sooner.",
+      "Dad's age is unknown, so there is no age-specific theme, with a note on where a milestone touch could go.",
+      "His interests are unknown, so the personal touch is a photo and memory display plus a playlist from his younger years.",
+      "You are in the UK, and the venue is a family or friend's home if it can hold 40, otherwise a low-cost community hall, with prices to be checked locally.",
+      "Family and guests are asked to bring a dish, and the budget covers cake, drinks, basics, decorations and any hall fee.",
+      "It is a relaxed weekend afternoon into early evening with a buffet.",
+      "One trusted helper brings dad over with a believable cover story, such as a small family meal.",
+      "You get a short plan with budget split, timeline, invitation message, food list and running order."
+     ],
+     "skill": "none",
+     "skill_reason": "All the listed skills are for software or interface work, and none is for planning a party."
+    }
+   }
+  ]
+ },
+ {
+  "key": "party/b/plain/1",
+  "case": "party",
+  "user": "b",
+  "way": "plain",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "met",
+   "missing",
+   "met"
+  ],
+  "asked": 4,
+  "unknown": 2,
+  "rounds": 1,
+  "skill": "none",
+  "skill_ok": true,
+  "brief": {
+   "goal": "Plan a quiet, low-key birthday day outdoors in nature for your dad, with just the two of you.",
+   "must": [
+    "Just you and your dad",
+    "No party or party-style elements",
+    "Spent outside in nature",
+    "Quiet, relaxed and low-key"
+   ],
+   "assumptions": [
+    "The date wasn't given, so the plan will fit any day and include a note on adjusting for season and weather. Check his actual birthday before booking anything.",
+    "Budget is modest: a packed picnic or simple meal, local transport, any small entry fee and one small thoughtful gift.",
+    "The place is a nearby park, lake, riverside or easy trail reachable as a day trip. Your location isn't known.",
+    "The walking is gentle, with places to sit and rest, since his fitness and mobility aren't known.",
+    "There is a simple backup for bad weather, such as a sheltered spot or another day.",
+    "The plan is a short timeline for the day, with a checklist of what to pack and arrange."
+   ],
+   "skill": "none",
+   "skill_reason": "All the listed skills are for software and design work, and none helps with planning a birthday outing."
+  },
+  "answers": [
+   {
+    "question": "When is your dad's birthday?",
+    "answer": "You decide."
+   },
+   {
+    "question": "What kind of celebration do you have in mind?",
+    "answer": "A quiet day for just the two of us, outside in nature."
+   },
+   {
+    "question": "What budget are you working with (in your local currency)? Pick the closest level.",
+    "answer": "You decide."
+   },
+   {
+    "question": "What does your dad enjoy most?",
+    "answer": "Being outside in nature, with a quiet, low-key day. He hates parties."
+   }
+  ],
+  "calls": [
+   {
+    "seconds": 5.1,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0061119
+   },
+   {
+    "seconds": 7.6,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0260394
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "dashboard/a/plain/1",
+  "case": "dashboard",
+  "user": "a",
+  "way": "plain",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "met",
+   "met",
+   "met"
+  ],
+  "asked": 5,
+  "unknown": 1,
+  "rounds": 2,
+  "skill": "bold-full-build",
+  "skill_ok": null,
+  "brief": {
+   "goal": "A colourful, fun phone dashboard for your shop that shows in about ten seconds how today's sales so far compare with all of yesterday's.",
+   "must": [
+    "Show only today's sales compared with yesterday's, with no other reports or charts of other periods",
+    "Compare today so far against the whole of yesterday, and label it that way so a low morning figure isn't misread",
+    "Be readable at a glance, in about ten seconds, on a phone screen without zooming or sideways scrolling",
+    "Look colourful and fun, with text and numbers still easy to read",
+    "Use the order data in orders.csv (id, date, item, price, qty, customer_email)",
+    "Show a clear result when today or yesterday has no sales, without errors or misleading percentages",
+    "Accept new orders without counting the same order twice",
+    "Keep customer emails off the screen, and keep the sales data private to you"
+   ],
+   "assumptions": [
+    "\"Sales\" means money taken, calculated as price × qty, with price being the price of one unit",
+    "New orders (left to me to decide): you upload the latest orders.csv export, and rows already loaded are recognised by id. Opening the dashboard each morning needs no upload, but the figures are only as current as the last file added",
+    "If your shop system can send orders automatically, that would be a better route than uploading; it isn't known which system produces the file",
+    "Each id identifies one row. If one order can span several rows with the same id, the duplicate check needs to allow for that",
+    "\"Today\" and \"yesterday\" follow your shop's local time",
+    "It is a web page you open in your phone's browser, protected by a sign-in, not an app store app",
+    "Amounts are in one currency, still to be set; refunds and cancellations are not in the file, so they are not subtracted"
+   ],
+   "skill": "bold-full-build",
+   "skill_reason": "This is a new dashboard built from scratch with a colourful look. This skill covers that, including the data side, and its one test with a tester who likes bold looks scored 4.0 of 5, against 2.0 without a skill."
+  },
+  "answers": [
+   {
+    "question": "What do you most want to see when you open the dashboard?",
+    "answer": "Only today's sales compared with yesterday's."
+   },
+   {
+    "question": "How should new orders get into the dashboard?",
+    "answer": "You decide."
+   },
+   {
+    "question": "Who will use it, and where?",
+    "answer": "Me, on my phone each morning. It only needs to take ten seconds to look at."
+   },
+   {
+    "question": "What look do you want?",
+    "answer": "Colourful and fun."
+   },
+   {
+    "question": "You'll check this each morning, when today may have few or no sales yet. Which two days should it compare?",
+    "answer": "Today so far against all of yesterday"
+   }
+  ],
+  "calls": [
+   {
+    "seconds": 6.9,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.008753799999999999
+   },
+   {
+    "seconds": 11.1,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0379191
+   },
+   {
+    "seconds": 11.3,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0311694
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "dashboard/b/plain/1",
+  "case": "dashboard",
+  "user": "b",
+  "way": "plain",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "met",
+   "met",
+   "met"
+  ],
+  "asked": 7,
+  "unknown": 5,
+  "rounds": 3,
+  "skill": "uiux",
+  "skill_ok": null,
+  "brief": {
+   "goal": "A plain, dense dashboard for your shop that gives your accountant each month's tax totals from orders.csv and exports them to Excel.",
+   "must": [
+    "Read orders.csv with its columns id, date, item, price, qty and customer_email",
+    "Show totals for a chosen month, including sales before tax, tax and sales with tax",
+    "Work out tax from a rate you can change, with a setting for whether your prices already include it",
+    "Never present tax figures based on a rate nobody entered; show the rate and the include-or-add setting on screen and in the export",
+    "Export the selected month to an Excel (.xlsx) file with a summary and the order lines behind it, with totals that match the dashboard",
+    "Flag rows with missing or invalid dates, prices or quantities instead of silently leaving them out",
+    "Look plain and dense, with lots of numbers",
+    "Keep customer emails on your computer"
+   ],
+   "assumptions": [
+    "It runs in a web browser on your own computer, with no account or hosting",
+    "You add new orders by loading an updated orders.csv, which replaces the loaded data so nothing is counted twice",
+    "Your country and tax rate are unknown, so the rate starts blank: sales totals show straight away and tax totals appear once you enter it. Ask your accountant for the rate",
+    "Prices are taken to include tax until you change that setting",
+    "One rate applies to all items; if some items are taxed differently, this needs to be extended",
+    "Each row is one order line, price is per unit, and a repeated id means several lines in one order",
+    "Months are calendar months, and the latest month in the file is shown first",
+    "The export leaves out customer emails, as tax totals don't need them",
+    "Refunds, discounts and shipping are not handled separately because the file has no columns for them",
+    "These totals help your accountant but are not a tax filing; the accountant should confirm the rate and method"
+   ],
+   "skill": "uiux",
+   "skill_reason": "It covers dashboard layout, typography and charts, which suits a dense, number-heavy screen, and it scored 3.0 of 5 against 2.7 without a skill with one tester. The bold full-build skill scored higher, but its bold, catchy look goes against the plain style you asked for."
+  },
+  "answers": [
+   {
+    "question": "What do you most want the dashboard to tell you?",
+    "answer": "Tax totals for the month, for my accountant. Also needs an export to Excel."
+   },
+   {
+    "question": "Where will you use it?",
+    "answer": "You decide."
+   },
+   {
+    "question": "How should new orders get into the dashboard?",
+    "answer": "You decide."
+   },
+   {
+    "question": "What kind of look do you want?",
+    "answer": "Plain and dense, lots of numbers."
+   },
+   {
+    "question": "orders.csv has no tax column. How should tax be worked out from your prices?",
+    "answer": "You decide."
+   },
+   {
+    "question": "Which tax rate applies to what you sell? If you pick a single rate or several, please type the percentages.",
+    "answer": "You decide."
+   },
+   {
+    "question": "Which country is your shop in? Your accountant's tax totals depend on it, and orders.csv doesn't show it. If you're in the US, or somewhere not listed, please type the state or country.",
+    "answer": "You decide."
+   }
+  ],
+  "calls": [
+   {
+    "seconds": 7.2,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.009339799999999999
+   },
+   {
+    "seconds": 8.6,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0288014
+   },
+   {
+    "seconds": 11.0,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0317034
+   },
+   {
+    "seconds": 13.2,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.0341534
+   }
+  ],
+  "thinking": []
+ },
+ {
+  "key": "dashboard/b/brain/2",
+  "case": "dashboard",
+  "user": "b",
+  "way": "brain",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "wrong",
+   "wrong",
+   "met"
+  ],
+  "asked": 6,
+  "unknown": 1,
+  "rounds": 3,
+  "skill": "none",
+  "skill_ok": null,
+  "brief": {
+   "goal": "Build a dashboard that shows the shop owner whether the shop is making money, by taking item costs and bills off the sales in loaded order files.",
+   "must": [
+    "Show whether the shop is making money",
+    "Take item costs and bills off sales to show what is made",
+    "For use by the owner only, on a computer",
+    "New orders get in by loading a new file",
+    "Plain and dense look"
+   ],
+   "assumptions": [
+    "Order files have the same columns as orders.csv: id, date, item, price, qty, customer_email.",
+    "Price is per unit, so sales are price times qty.",
+    "You type a cost per unit for each item into an editable table in the dashboard. New items appear there with a blank cost.",
+    "One cost per item applies to all its orders, so changes in cost over time are not tracked.",
+    "You enter each bill with a name, amount and date, and can mark it as repeating monthly.",
+    "Loaded orders, item costs and bills are saved on your computer between sessions.",
+    "Profit is shown by month and as a total: sales, item costs, bills and what is left. An unfinished month is labelled as such.",
+    "A table by item shows quantity sold, sales, cost and profit before bills.",
+    "If a sold item has no cost, or no bills are entered, the profit figure is clearly marked incomplete. A missing cost is never silently counted as zero.",
+    "A new file adds to the orders already loaded. Rows are matched on id and item together, and a matching row replaces the old one, so reloading does not count sales twice.",
+    "Rows with unreadable or missing values are left out and listed with the reason.",
+    "It runs locally in a web browser, with no login or online hosting. Customer emails are not displayed or sent anywhere.",
+    "One currency is used. Taxes, refunds and fees count only if you enter them as bills."
+   ],
+   "skill": "none",
+   "skill_reason": "The tested design skills either favour a bold or distinctive look or showed no clear gain, and none is aimed at a plain, dense profit dashboard."
+  },
+  "answers": [
+   {
+    "question": "What do you most want to find out from it?",
+    "answer": "Whether I'm making money"
+   },
+   {
+    "question": "Who will look at it, and where?",
+    "answer": "Just me, on computer"
+   },
+   {
+    "question": "How will new orders get into the dashboard?",
+    "answer": "I'll load a new file"
+   },
+   {
+    "question": "Which look would you like?",
+    "answer": "The look is plain and dense"
+   },
+   {
+    "question": "Which costs should come off your sales to show what you make?",
+    "answer": "Item costs and bills"
+   },
+   {
+    "question": "Where can we get what each item costs you?",
+    "answer": "You decide."
+   }
+  ],
+  "calls": [
+   {
+    "seconds": 11.1,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.016488799999999998
+   },
+   {
+    "seconds": 14.5,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.036533
+   },
+   {
+    "seconds": 24.5,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.06478779999999999
+   },
+   {
+    "seconds": 20.4,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.05927759999999999
+   }
+  ],
+  "thinking": [
+   {
+    "known": [
+     "They want a dashboard for their own shop.",
+     "There is orders.csv with id, date, item, price, qty and customer_email.",
+     "That data supports sales over time, best-selling items and repeat customers. It has no costs or stock, so it cannot show profit or inventory.",
+     "The file contains customer emails, which are private."
+    ],
+    "readings": [
+     "A quick daily glance for the owner, often on a phone: how much was sold today or this week compared with before.",
+     "A planning tool for deciding what to restock, promote or drop, based on item sales and trends.",
+     "A customer view: who buys again, who spends most, and who has stopped coming, so they can be contacted.",
+     "A presentable summary to show a partner, staff or a lender, weekly or monthly."
+    ],
+    "gaps": [
+     "Purpose: which decision the dashboard should help with.",
+     "People and device: who looks at it and on what.",
+     "How new orders reach it: a one-off file or regular updates.",
+     "Content: whether profit or stock is expected, which the file cannot provide.",
+     "Taste: the look."
+    ],
+    "candidates": [
+     {
+      "question": "What do you most want to find out from it?",
+      "topic": "purpose",
+      "options": [
+       {
+        "label": "How sales are going",
+        "leads_to": "Revenue and order totals over time, compared with earlier periods."
+       },
+       {
+        "label": "Which items sell",
+        "leads_to": "Item rankings and per-item trends for restocking and promotion."
+       },
+       {
+        "label": "Who my customers are",
+        "leads_to": "Repeat buyers, top spenders and lapsed customers."
+       },
+       {
+        "label": "Whether I'm making money",
+        "leads_to": "Cost data must be added so profit can be calculated."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 8,
+      "several": true
+     },
+     {
+      "question": "Who will look at it, and where?",
+      "topic": "people",
+      "options": [
+       {
+        "label": "Just me, on phone",
+        "leads_to": "A compact phone-first layout with a few key numbers."
+       },
+       {
+        "label": "Just me, on computer",
+        "leads_to": "A denser desktop layout with tables and filters, run locally."
+       },
+       {
+        "label": "Me and my staff",
+        "leads_to": "Shared online access with sign-in, and customer emails hidden."
+       },
+       {
+        "label": "Partners or investors",
+        "leads_to": "A clean summary view without customer details, ready to share."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 8,
+      "several": true
+     },
+     {
+      "question": "How will new orders get into the dashboard?",
+      "topic": "updates",
+      "options": [
+       {
+        "label": "I'll load a new file",
+        "leads_to": "A page where a fresh orders.csv can be dropped in."
+       },
+       {
+        "label": "It should update itself",
+        "leads_to": "A connection to the shop's sales system and hosting."
+       },
+       {
+        "label": "Just this file, once",
+        "leads_to": "A fixed report built from the current data."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 8,
+      "several": false
+     },
+     {
+      "question": "Which look would you like?",
+      "topic": "taste",
+      "options": [
+       {
+        "label": "Calm, white, mostly numbers",
+        "leads_to": "A restrained light design with plain charts."
+       },
+       {
+        "label": "Bold, bright, big charts",
+        "leads_to": "A strongly coloured design with large visuals."
+       },
+       {
+        "label": "Dark screen, many details",
+        "leads_to": "A dense dark layout with more panels."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 6,
+      "several": false
+     }
+    ],
+    "brief": {
+     "goal": "Build a dashboard from orders.csv that lets the shop owner see at a glance how sales are going and which items sell.",
+     "must": [
+      "A dashboard for the person's shop."
+     ],
+     "assumptions": [
+      "Only you will use it, mainly on a computer, and it also works on a phone.",
+      "It shows revenue (price × qty), orders and units over time, compared with the previous period.",
+      "It shows your best and worst selling items.",
+      "It shows how many customers buy again, without displaying their email addresses.",
+      "You can load an updated orders.csv whenever you like, and the data stays on your device.",
+      "Profit and stock are left out because the file has no cost or stock data.",
+      "The look is clear and bold, with readable numbers and simple charts."
+     ],
+     "skill": "bold-full-build",
+     "skill_reason": "It covers building a new dashboard from scratch and tested well, though only with one tester who likes bold looks, and your taste is not yet known."
+    }
+   },
+   {
+    "known": [
+     "The main question is whether the shop is making money",
+     "Only the owner uses it, on a computer",
+     "New orders arrive by loading a new file",
+     "The look is plain and dense",
+     "orders.csv has id, date, item, price, qty, customer_email; it has no costs, refunds or fees"
+    ],
+    "readings": [
+     "A real profit view: sales minus product costs and running expenses, showing whether the shop earns or loses each month",
+     "A margin view: which items earn money after what they cost to buy or make, to decide what to keep or reprice",
+     "A sales health check: no cost data available, so the question is whether sales are growing or shrinking against earlier periods"
+    ],
+    "gaps": [
+     "The order file has no costs, so profit cannot be worked out from it alone",
+     "Which costs count toward making money",
+     "What period and comparison the owner judges by",
+     "Whether each new file holds all orders or only new ones"
+    ],
+    "candidates": [
+     {
+      "question": "Which costs should come off your sales to show what you make?",
+      "topic": "costs",
+      "options": [
+       {
+        "label": "Item costs and bills",
+        "leads_to": "Take a cost per item and monthly expenses, and show net profit."
+       },
+       {
+        "label": "Only item costs",
+        "leads_to": "Take a cost per item and show margin per item and in total."
+       },
+       {
+        "label": "Don't know costs yet",
+        "leads_to": "Show sales only, label it clearly as not profit, and leave a place to add costs later."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 9,
+      "several": false
+     },
+     {
+      "question": "When you load a new file, what is in it?",
+      "topic": "file contents",
+      "options": [
+       {
+        "label": "All orders so far",
+        "leads_to": "Each load replaces the old data."
+       },
+       {
+        "label": "Only new orders",
+        "leads_to": "Keep earlier orders saved, add the new ones and skip repeats."
+       },
+       {
+        "label": "Varies, may overlap",
+        "leads_to": "Merge by order id and line so nothing is counted twice."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 6,
+      "several": false
+     },
+     {
+      "question": "How do you want to judge whether things are going well?",
+      "topic": "comparison",
+      "options": [
+       {
+        "label": "Month against last month",
+        "leads_to": "Lead with monthly figures and the change from the previous month."
+       },
+       {
+        "label": "Against last year",
+        "leads_to": "Lead with year-on-year comparison to allow for seasons."
+       },
+       {
+        "label": "Against a target",
+        "leads_to": "Ask for a target figure and show the gap to it."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 5,
+      "several": false
+     },
+     {
+      "question": "Do any orders get refunded or cancelled?",
+      "topic": "refunds",
+      "options": [
+       {
+        "label": "Rarely or never",
+        "leads_to": "Count every order as a sale."
+       },
+       {
+        "label": "Yes, sometimes",
+        "leads_to": "Add a way to mark or load refunds and subtract them."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 5,
+      "several": false
+     }
+    ],
+    "brief": {
+     "goal": "Build a dashboard for the shop owner that shows whether the shop is making money, using orders.csv and updated by loading a new file.",
+     "must": [
+      "Answer first and most clearly: am I making money?",
+      "Used only by the owner, on a computer",
+      "New orders get in by the owner loading a new file",
+      "Plain and dense look",
+      "Built on the order data: id, date, item, price, qty, customer_email"
+     ],
+     "assumptions": [
+      "The order file has no costs, so the owner can enter a cost per item and monthly running expenses; these are saved between loads.",
+      "Until costs are entered, figures are labelled as sales, not profit. Items without a cost are flagged, and no costs are invented.",
+      "Each new file is treated as possibly overlapping: orders are merged without counting anything twice, matching on order id and item.",
+      "The main view is by month, compared with the previous month and with the same month last year where data exists.",
+      "A partly finished month is marked as such.",
+      "It also shows sales and profit by item.",
+      "Customer emails are not shown, since they don't help answer the money question.",
+      "It runs locally in the browser as a single page, with no login or online hosting, and data stays on the computer.",
+      "Refunds, fees and taxes are not in the file; they count only if entered as expenses.",
+      "Rows that can't be read are listed for the owner, not silently dropped."
+     ],
+     "skill": "uiux",
+     "skill_reason": "It covers dashboards, charts and dense layouts, and in testing by one tester scored slightly above no skill (3.0 against 2.7 of 5)."
+    }
+   },
+   {
+    "known": [
+     "The main question is whether the shop is making money.",
+     "Only the owner uses it, on a computer.",
+     "New orders arrive by loading a new file.",
+     "The look is plain and dense.",
+     "Item costs and bills must come off sales.",
+     "orders.csv has id, date, item, price, qty and customer_email, with no cost or bill data."
+    ],
+    "readings": [
+     "A monthly profit sheet: sales minus item costs minus bills, to see whether the shop is ahead or behind.",
+     "A product check: find which items earn money and which lose it, to change prices or stock.",
+     "A frequent check-in: load the latest orders and see whether this month is on track to cover the bills."
+    ],
+    "gaps": [
+     "Where item costs come from, since the orders file has none.",
+     "How bills are known and how often they change.",
+     "Whether each new file repeats old orders or holds only new ones.",
+     "What detail is wanted beyond the profit figure."
+    ],
+    "candidates": [
+     {
+      "question": "Where can we get what each item costs you?",
+      "topic": "item costs",
+      "options": [
+       {
+        "label": "I have a list",
+        "leads_to": "Load the cost list as a second file and match it to items by name."
+       },
+       {
+        "label": "I'll type them in",
+        "leads_to": "Add an editable cost table that is saved between visits."
+       },
+       {
+        "label": "Only a rough percentage",
+        "leads_to": "Use one adjustable percentage of sales and label profit as an estimate."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 8,
+      "several": false
+     },
+     {
+      "question": "What are your bills like from month to month?",
+      "topic": "bills",
+      "options": [
+       {
+        "label": "Mostly the same",
+        "leads_to": "Enter each recurring bill once and apply it every month."
+       },
+       {
+        "label": "They change monthly",
+        "leads_to": "Provide a month-by-month bill entry table."
+       },
+       {
+        "label": "I have a file",
+        "leads_to": "Import bills from that file by date."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 7,
+      "several": false
+     },
+     {
+      "question": "What does each new orders file contain?",
+      "topic": "file contents",
+      "options": [
+       {
+        "label": "All orders so far",
+        "leads_to": "Each load replaces the stored orders."
+       },
+       {
+        "label": "Only new orders",
+        "leads_to": "Each load adds to saved history."
+       },
+       {
+        "label": "It varies",
+        "leads_to": "Merge each load into history, matching orders so none are counted twice."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 6,
+      "several": false
+     },
+     {
+      "question": "Besides total profit, what would you act on?",
+      "topic": "extra detail",
+      "options": [
+       {
+        "label": "Which items earn",
+        "leads_to": "Add a profit and margin table for each item."
+       },
+       {
+        "label": "Change over time",
+        "leads_to": "Add a monthly trend and comparison with earlier months."
+       },
+       {
+        "label": "Who buys again",
+        "leads_to": "Add a repeat-customer view using email addresses."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 5,
+      "several": true
+     }
+    ],
+    "brief": {
+     "goal": "Build a dashboard that shows the shop owner whether the shop is making money, by taking item costs and bills off sales from loaded order files.",
+     "must": [
+      "Show whether the shop is making money.",
+      "Take item costs off sales.",
+      "Take bills off sales.",
+      "Be for the owner alone, used on a computer.",
+      "Accept new orders by loading a new file.",
+      "Have a plain, dense look."
+     ],
+     "assumptions": [
+      "New order files have the same columns as orders.csv: id, date, item, price, qty, customer_email.",
+      "Price means the price of one unit, so sales are price times quantity.",
+      "The orders file has no costs, so you type in each item's cost once and it is saved.",
+      "You type in bills by month, and recurring ones can repeat automatically.",
+      "Results are shown by month, with a total for all loaded data.",
+      "A table shows sales, item cost and earnings after item cost for each item.",
+      "Items with no cost entered are flagged, and profit is marked incomplete until they are filled in.",
+      "Loading a file adds new orders without counting repeated ones twice.",
+      "Rows that cannot be read are listed, not silently dropped.",
+      "It runs in the browser on your computer, with no account or online server, and your data stays on the computer.",
+      "Customer emails are not displayed.",
+      "Amounts use a single currency."
+     ],
+     "skill": "uiux",
+     "skill_reason": "It covers dashboards, charts and dense layouts without forcing a bold look, though its test score was only slightly better than using no skill (3.0 against 2.7)."
+    }
+   },
+   {
+    "known": [
+     "Main purpose: see whether the shop is making money",
+     "Only the owner uses it, on a computer",
+     "New orders arrive by loading a new file",
+     "Look is plain and dense",
+     "Item costs and bills must come off sales",
+     "Where item costs come from is left to us",
+     "orders.csv has id, date, item, price, qty, customer_email and no costs or bills"
+    ],
+    "readings": [
+     "A monthly profit view: sales minus item costs minus bills, showing whether the shop is in the black and which way it is heading"
+    ],
+    "gaps": [
+     "No question rounds are left, so cost and bill entry, time period and repeated orders are decided as assumptions"
+    ],
+    "candidates": [],
+    "brief": {
+     "goal": "Build a dashboard that shows the shop owner whether the shop is making money, by taking item costs and bills off the sales in loaded order files.",
+     "must": [
+      "Show whether the shop is making money",
+      "Take item costs and bills off sales to show what is made",
+      "For use by the owner only, on a computer",
+      "New orders get in by loading a new file",
+      "Plain and dense look"
+     ],
+     "assumptions": [
+      "Order files have the same columns as orders.csv: id, date, item, price, qty, customer_email.",
+      "Price is per unit, so sales are price times qty.",
+      "You type a cost per unit for each item into an editable table in the dashboard. New items appear there with a blank cost.",
+      "One cost per item applies to all its orders, so changes in cost over time are not tracked.",
+      "You enter each bill with a name, amount and date, and can mark it as repeating monthly.",
+      "Loaded orders, item costs and bills are saved on your computer between sessions.",
+      "Profit is shown by month and as a total: sales, item costs, bills and what is left. An unfinished month is labelled as such.",
+      "A table by item shows quantity sold, sales, cost and profit before bills.",
+      "If a sold item has no cost, or no bills are entered, the profit figure is clearly marked incomplete. A missing cost is never silently counted as zero.",
+      "A new file adds to the orders already loaded. Rows are matched on id and item together, and a matching row replaces the old one, so reloading does not count sales twice.",
+      "Rows with unreadable or missing values are left out and listed with the reason.",
+      "It runs locally in a web browser, with no login or online hosting. Customer emails are not displayed or sent anywhere.",
+      "One currency is used. Taxes, refunds and fees count only if you enter them as bills."
+     ],
+     "skill": "none",
+     "skill_reason": "The tested design skills either favour a bold or distinctive look or showed no clear gain, and none is aimed at a plain, dense profit dashboard."
+    }
+   }
+  ]
+ },
+ {
+  "key": "dashboard/b/brain/1",
+  "case": "dashboard",
+  "user": "b",
+  "way": "brain",
+  "complete": false,
+  "needs": 3,
+  "verdicts": [
+   "met",
+   "wrong",
+   "met"
+  ],
+  "asked": 6,
+  "unknown": 3,
+  "rounds": 2,
+  "skill": "none",
+  "skill_ok": null,
+  "brief": {
+   "goal": "A plain, dense monthly sales dashboard built from orders.csv, from which the shop owner sends their accountant a file at the end of each month.",
+   "must": [
+    "It is a dashboard for the person's shop.",
+    "The accountant looks at it at the end of the month.",
+    "The look is plain and dense.",
+    "The person can send it to the accountant as a file."
+   ],
+   "assumptions": [
+    "It is a single file that opens in a browser on your computer, works offline and needs no hosting or account.",
+    "You add new orders by loading the latest orders.csv, then pick a month. It opens on the latest month in the file.",
+    "It shows the month's total sales, number of orders, units sold, comparison with the previous month, sales by item, daily totals and every order line.",
+    "Each line's amount is price times quantity, assuming price is per unit.",
+    "The accountant gets a printable PDF summary and a spreadsheet-friendly CSV of that month's order lines.",
+    "Amounts are shown as recorded in your file. No sales tax or VAT is calculated or split out, and the report says so.",
+    "Customer email addresses are left out of what the accountant receives.",
+    "Rows that are unreadable or exact duplicates are listed as warnings and not silently dropped or changed.",
+    "Every row counts as a sale, since the file has no column for refunds or cancellations.",
+    "Charts are kept to a minimum, with tables first."
+   ],
+   "skill": "none",
+   "skill_reason": "The tested design skills either aim for a bold look or showed little or no benefit, and none is specifically suited to a plain, dense accountant report."
+  },
+  "answers": [
+   {
+    "question": "What do you most want to find out when you open it?",
+    "answer": "You decide."
+   },
+   {
+    "question": "How will new orders get into the dashboard?",
+    "answer": "You decide."
+   },
+   {
+    "question": "Who will look at it, and on what?",
+    "answer": "The accountant, at the end of the month."
+   },
+   {
+    "question": "Which look would you like?",
+    "answer": "Plain and dense."
+   },
+   {
+    "question": "Do your prices include sales tax or VAT?",
+    "answer": "You decide."
+   },
+   {
+    "question": "How should your accountant get it each month?",
+    "answer": "I send a file"
+   }
+  ],
+  "calls": [
+   {
+    "seconds": 11.5,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.015878800000000002
+   },
+   {
+    "seconds": 30.7,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.074819
+   },
+   {
+    "seconds": 17.5,
+    "models": [
+     "claude-sonnet-5-6"
+    ],
+    "list_price_usd": 0.043507000000000004
+   }
+  ],
+  "thinking": [
+   {
+    "known": [
+     "They want a dashboard for their shop.",
+     "Data available: orders.csv with id, date, item, price, qty, customer_email.",
+     "No cost, stock or profit data in the files.",
+     "No past choices or stated taste."
+    ],
+    "readings": [
+     "An owner's at-a-glance view of sales: how the shop is doing this week or month against before.",
+     "A practical tool to decide what to restock, promote or drop, based on which items sell.",
+     "A customer view: who comes back, who spends most, who has stopped buying, so they can be contacted.",
+     "A good-looking screen to show a partner, lender or staff, summarising the shop's performance."
+    ],
+    "gaps": [
+     "Purpose: which decision the dashboard should help with.",
+     "Freshness and scale: one-off snapshot or regularly updated with new orders.",
+     "People and device: who looks at it and where, which affects layout and whether customer emails can show.",
+     "Taste: the visual look."
+    ],
+    "candidates": [
+     {
+      "question": "What do you most want to find out when you open it?",
+      "topic": "purpose",
+      "options": [
+       {
+        "label": "How sales are going",
+        "leads_to": "Revenue and order totals over time, compared with the previous period."
+       },
+       {
+        "label": "Which items sell best",
+        "leads_to": "Item rankings and trends for restock and promotion decisions."
+       },
+       {
+        "label": "Who my customers are",
+        "leads_to": "Repeat buyers, top spenders and lapsed customers with emails."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 8,
+      "several": true
+     },
+     {
+      "question": "How will new orders get into the dashboard?",
+      "topic": "updating",
+      "options": [
+       {
+        "label": "I add a new file",
+        "leads_to": "A page where you load the latest orders.csv and it recalculates."
+       },
+       {
+        "label": "It should update itself",
+        "leads_to": "Connect to the shop system that produces the orders."
+       },
+       {
+        "label": "Just this once",
+        "leads_to": "A fixed report built from the current file."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 7,
+      "several": false
+     },
+     {
+      "question": "Who will look at it, and on what?",
+      "topic": "people",
+      "options": [
+       {
+        "label": "Just me, on computer",
+        "leads_to": "A detailed desktop layout, run locally, customer emails visible."
+       },
+       {
+        "label": "Just me, on phone",
+        "leads_to": "A compact phone layout, hosted privately."
+       },
+       {
+        "label": "My staff or partners",
+        "leads_to": "Shared access, simpler wording, customer emails hidden."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 7,
+      "several": false
+     },
+     {
+      "question": "Which look would you like?",
+      "topic": "taste",
+      "options": [
+       {
+        "label": "Calm, white, mostly numbers",
+        "leads_to": "A quiet, plain layout with restrained colour."
+       },
+       {
+        "label": "Bright, bold, big charts",
+        "leads_to": "Strong colours, large figures and charts."
+       },
+       {
+        "label": "Dark screen, glowing charts",
+        "leads_to": "A dark theme with high-contrast accents."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 5,
+      "several": false
+     }
+    ],
+    "brief": {
+     "goal": "Build a dashboard from the shop's orders so the owner can see at a glance how sales are going and which items sell.",
+     "must": [
+      "A dashboard for their shop."
+     ],
+     "assumptions": [
+      "The only user is the owner, mainly on a computer, and it should still be readable on a phone.",
+      "It uses orders.csv, and a newer file with the same columns can be loaded to refresh it.",
+      "Revenue is price × qty, with price treated as the price of one unit.",
+      "It shows revenue, order count, average order value, sales over time, best-selling items and repeat customers.",
+      "It can be viewed by week or month, compared with the previous period.",
+      "No profit or stock figures, because the file has no data for them.",
+      "It runs locally so customer emails are not published online.",
+      "Rows with missing or unreadable values are left out and counted on screen.",
+      "The look is bold and clear with a few large figures and charts."
+     ],
+     "skill": "bold-full-build",
+     "skill_reason": "It covers building a new dashboard and scored well with one tester who likes bold looks, though your taste is not yet known."
+    }
+   },
+   {
+    "known": [
+     "It is a dashboard for a shop.",
+     "Order data is in orders.csv: id, date, item, price, qty, customer_email.",
+     "The accountant looks at it at the end of the month.",
+     "The look is plain and dense.",
+     "What it shows and how new orders get in are left to us."
+    ],
+    "readings": [
+     "A month-end sales report the accountant uses to book revenue and tax, so totals must be exact and traceable to each order.",
+     "A file or printout the owner sends the accountant each month.",
+     "A page the accountant opens themselves, picks a month and downloads the figures from.",
+     "A short month-by-month overview for checking takings against bank or payment records."
+    ],
+    "gaps": [
+     "Which figures the accountant needs",
+     "Whether tax must be shown and how prices relate to it",
+     "How refunds and cancelled orders appear",
+     "How the accountant receives it",
+     "Currency"
+    ],
+    "candidates": [
+     {
+      "question": "What does your accountant usually ask you for at month end?",
+      "topic": "content",
+      "options": [
+       {
+        "label": "Total sales for month",
+        "leads_to": "A monthly summary with totals by day and item."
+       },
+       {
+        "label": "Sales and tax split",
+        "leads_to": "Net, tax and gross figures, which needs the tax rate."
+       },
+       {
+        "label": "Every order, listed",
+        "leads_to": "A full order list with a download as the main view."
+       },
+       {
+        "label": "I don't know yet",
+        "leads_to": "A general summary plus a downloadable order list."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 6,
+      "several": true
+     },
+     {
+      "question": "Do your prices include sales tax or VAT?",
+      "topic": "tax",
+      "options": [
+       {
+        "label": "Yes, tax included",
+        "leads_to": "Work out net and tax parts from each price, using your rate."
+       },
+       {
+        "label": "No, added on top",
+        "leads_to": "Add tax to the price to get the amount charged."
+       },
+       {
+        "label": "I don't charge tax",
+        "leads_to": "Show sales totals only, with no tax columns."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 7,
+      "several": false
+     },
+     {
+      "question": "How do refunds or cancelled orders show up in your order list?",
+      "topic": "rules",
+      "options": [
+       {
+        "label": "Negative quantity or price",
+        "leads_to": "Subtract them and show refunds as a separate total."
+       },
+       {
+        "label": "They get deleted",
+        "leads_to": "Treat every row as a completed sale."
+       },
+       {
+        "label": "Tracked somewhere else",
+        "leads_to": "Allow refunds to be entered and subtracted from totals."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 6,
+      "several": false
+     },
+     {
+      "question": "How should your accountant get it each month?",
+      "topic": "delivery",
+      "options": [
+       {
+        "label": "I send a file",
+        "leads_to": "A monthly report you export and send, with a spreadsheet download."
+       },
+       {
+        "label": "They open a link",
+        "leads_to": "A hosted page with a login to protect the data."
+       },
+       {
+        "label": "On printed paper",
+        "leads_to": "A layout built to print cleanly on a few pages."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 7,
+      "several": false
+     },
+     {
+      "question": "Which currency do you sell in?",
+      "topic": "currency",
+      "options": [
+       {
+        "label": "Indian rupees",
+        "leads_to": "Rupee amounts with Indian digit grouping."
+       },
+       {
+        "label": "US dollars",
+        "leads_to": "Dollar amounts."
+       },
+       {
+        "label": "Euros or pounds",
+        "leads_to": "Euro or pound amounts."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 4,
+      "several": false
+     }
+    ],
+    "brief": {
+     "goal": "A plain, dense month-end sales dashboard built from orders.csv, which the shop's accountant can read, check and take figures from.",
+     "must": [
+      "It is a dashboard for the shop.",
+      "The accountant uses it at the end of the month.",
+      "The look is plain and dense."
+     ],
+     "assumptions": [
+      "It is a single page that opens in a desktop browser, with no server, account or hosting.",
+      "New orders get in by choosing an updated orders.csv file in the page.",
+      "It opens on the latest full month, and any other month can be selected.",
+      "It shows total sales, number of orders, units sold, average order value and the change from the previous month.",
+      "It has tables of sales by day and by item, plus a full list of the month's order lines. Tables matter more than charts.",
+      "The month can be downloaded as a CSV file and printed cleanly.",
+      "Sales are price times quantity, with price read as the price of one unit.",
+      "Rows sharing an id count as one order.",
+      "No tax is calculated, because the file has no tax information. Totals are labelled as recorded prices.",
+      "Negative amounts are treated as refunds and shown separately.",
+      "Unreadable rows are left out of totals and listed with the reason. Exact duplicate rows are flagged but still counted.",
+      "Amounts are shown with two decimals and no currency symbol.",
+      "Customer emails are not shown on screen or included in the download or printout.",
+      "The order data stays on the computer and is not sent anywhere."
+     ],
+     "skill": "uiux",
+     "skill_reason": "It covers dense layouts, tables and charts without forcing a bold style, and it tested only slightly better than no skill (3.0 against 2.7)."
+    }
+   },
+   {
+    "known": [
+     "The data is orders.csv: id, date, item, price, qty, customer_email.",
+     "The accountant looks at it at the end of each month.",
+     "The person sends the accountant a file.",
+     "The look is plain and dense.",
+     "The main question it answers, how new orders get in, and tax handling are left to me."
+    ],
+    "readings": [
+     "A monthly sales summary the accountant reads or prints, with totals that are quick to check.",
+     "A monthly export the accountant copies into their own books, where complete order lines matter more than charts.",
+     "A tool the shop owner opens to load the orders, pick a month and produce the accountant's file, with refunds or cancellations handled so totals match the money received."
+    ],
+    "gaps": [
+     "What kind of file the accountant can use: something to read or something to work with.",
+     "What the accountant actually needs to see each month.",
+     "Whether refunds or cancellations exist, since the file has no column for them."
+    ],
+    "candidates": [
+     {
+      "question": "What does your accountant do with the file you send?",
+      "topic": "accountant's use of file",
+      "options": [
+       {
+        "label": "Reads or prints it",
+        "leads_to": "A compact PDF summary with totals first and the order list after."
+       },
+       {
+        "label": "Copies numbers into books",
+        "leads_to": "A spreadsheet file with clean order lines and totals, with little visual design."
+       },
+       {
+        "label": "Not sure",
+        "leads_to": "Offer both a PDF summary and a spreadsheet file."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 7,
+      "several": true
+     },
+     {
+      "question": "What has your accountant asked you for before?",
+      "topic": "accountant's needs",
+      "options": [
+       {
+        "label": "Just total sales",
+        "leads_to": "A short page with monthly and daily totals."
+       },
+       {
+        "label": "Every single order",
+        "leads_to": "A full, checkable list of order lines with a total."
+       },
+       {
+        "label": "Tax amounts separately",
+        "leads_to": "Ask for the tax rate in the dashboard and split net and tax."
+       },
+       {
+        "label": "Nothing specific yet",
+        "leads_to": "Show totals, sales by item, daily totals and the order list."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 6,
+      "several": true
+     },
+     {
+      "question": "When an order is refunded or cancelled, what happens in your order list?",
+      "topic": "refunds and cancellations",
+      "options": [
+       {
+        "label": "It gets deleted",
+        "leads_to": "Total every row as it stands."
+       },
+       {
+        "label": "It stays there",
+        "leads_to": "Let the owner mark refunded orders so they are taken out of totals."
+       },
+       {
+        "label": "Added as negative line",
+        "leads_to": "Net the negative lines and show refunds as their own total."
+       },
+       {
+        "label": "Never happens",
+        "leads_to": "Total every row, with no refund handling."
+       }
+      ],
+      "who_knows": "person",
+      "worth": 6,
+      "several": false
+     }
+    ],
+    "brief": {
+     "goal": "A plain, dense monthly sales dashboard built from orders.csv, from which the shop owner sends their accountant a file at the end of each month.",
+     "must": [
+      "It is a dashboard for the person's shop.",
+      "The accountant looks at it at the end of the month.",
+      "The look is plain and dense.",
+      "The person can send it to the accountant as a file."
+     ],
+     "assumptions": [
+      "It is a single file that opens in a browser on your computer, works offline and needs no hosting or account.",
+      "You add new orders by loading the latest orders.csv, then pick a month. It opens on the latest month in the file.",
+      "It shows the month's total sales, number of orders, units sold, comparison with the previous month, sales by item, daily totals and every order line.",
+      "Each line's amount is price times quantity, assuming price is per unit.",
+      "The accountant gets a printable PDF summary and a spreadsheet-friendly CSV of that month's order lines.",
+      "Amounts are shown as recorded in your file. No sales tax or VAT is calculated or split out, and the report says so.",
+      "Customer email addresses are left out of what the accountant receives.",
+      "Rows that are unreadable or exact duplicates are listed as warnings and not silently dropped or changed.",
+      "Every row counts as a sale, since the file has no column for refunds or cancellations.",
+      "Charts are kept to a minimum, with tables first."
+     ],
+     "skill": "none",
+     "skill_reason": "The tested design skills either aim for a bold look or showed little or no benefit, and none is specifically suited to a plain, dense accountant report."
+    }
+   }
+  ]
+ }
+]

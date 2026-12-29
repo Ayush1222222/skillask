@@ -1,0 +1,899 @@
+{
+ "tools/1/simple": {
+  "works": {
+   "opens_clean": "",
+   "t_list": "",
+   "t_add": "",
+   "t_borrow": "",
+   "t_page": "",
+   "t_search": ""
+  },
+  "holds": {
+   "t_rush": "",
+   "t_bad": "",
+   "t_restart": "",
+   "t_down": "",
+   "t_hostile": "",
+   "t_taken": ""
+  }
+ },
+ "supper/1/simple": {
+  "works": {
+   "opens_clean": "",
+   "s_list": "",
+   "s_book": "",
+   "s_full": "",
+   "s_cancel": "",
+   "s_page": ""
+  },
+  "holds": {
+   "s_rush": "",
+   "s_bad": "",
+   "s_restart": "",
+   "s_down": "",
+   "s_twice": "",
+   "s_taken": ""
+  }
+ },
+ "tools/1/bold": {
+  "works": {
+   "opens_clean": "",
+   "t_list": "",
+   "t_add": "",
+   "t_borrow": "'borrower'",
+   "t_page": " got '3', expected '4'",
+   "t_search": ""
+  },
+  "holds": {
+   "t_rush": "",
+   "t_bad": "",
+   "t_restart": "",
+   "t_down": "",
+   "t_hostile": "",
+   "t_taken": ""
+  }
+ },
+ "supper/1/strong": {
+  "refused": "files missing"
+ },
+ "supper/1/bold": {
+  "works": {
+   "opens_clean": "",
+   "s_list": "",
+   "s_book": "",
+   "s_full": "",
+   "s_cancel": "",
+   "s_page": ""
+  },
+  "holds": {
+   "s_rush": "",
+   "s_bad": "",
+   "s_restart": "",
+   "s_down": "",
+   "s_twice": "",
+   "s_taken": ""
+  }
+ },
+ "tools/1/strong": {
+  "works": {
+   "opens_clean": "",
+   "t_list": "",
+   "t_add": "",
+   "t_borrow": "",
+   "t_page": "",
+   "t_search": ""
+  },
+  "holds": {
+   "t_rush": "",
+   "t_bad": "",
+   "t_restart": "",
+   "t_down": "",
+   "t_hostile": "",
+   "t_taken": ""
+  }
+ },
+ "tools/1/cand_a": {
+  "works": {
+   "opens_clean": "",
+   "t_list": "",
+   "t_add": "",
+   "t_borrow": "",
+   "t_page": "",
+   "t_search": ""
+  },
+  "holds": {
+   "t_rush": "",
+   "t_bad": "",
+   "t_restart": "",
+   "t_down": "",
+   "t_hostile": "",
+   "t_taken": ""
+  }
+ },
+ "tools/1/cand_c": {
+  "works": {
+   "opens_clean": "",
+   "t_list": "",
+   "t_add": "",
+   "t_borrow": "",
+   "t_page": "",
+   "t_search": ""
+  },
+  "holds": {
+   "t_rush": "",
+   "t_bad": "",
+   "t_restart": "",
+   "t_down": "",
+   "t_hostile": "",
+   "t_taken": ""
+  }
+ },
+ "supper/1/cand_a": {
+  "works": {
+   "opens_clean": "",
+   "s_list": "",
+   "s_book": "",
+   "s_full": "",
+   "s_cancel": "",
+   "s_page": ""
+  },
+  "holds": {
+   "s_rush": "",
+   "s_bad": "",
+   "s_restart": "",
+   "s_down": "",
+   "s_twice": "",
+   "s_taken": ""
+  }
+ },
+ "supper/1/cand_c": {
+  "works": {
+   "opens_clean": "",
+   "s_list": "",
+   "s_book": "",
+   "s_full": "",
+   "s_cancel": "",
+   "s_page": ""
+  },
+  "holds": {
+   "s_rush": "",
+   "s_bad": "",
+   "s_restart": "",
+   "s_down": "",
+   "s_twice": "",
+   "s_taken": ""
+  }
+ },
+ "supper/1/cand_b": {
+  "works": {
+   "opens_clean": "",
+   "s_list": "",
+   "s_book": "",
+   "s_full": "",
+   "s_cancel": "",
+   "s_page": ""
+  },
+  "holds": {
+   "s_rush": "",
+   "s_bad": "",
+   "s_restart": "",
+   "s_down": "",
+   "s_twice": "",
+   "s_taken": ""
+  }
+ },
+ "tools/1/cand_b": {
+  "works": {
+   "opens_clean": "",
+   "t_list": "",
+   "t_add": "",
+   "t_borrow": "",
+   "t_page": "",
+   "t_search": ""
+  },
+  "holds": {
+   "t_rush": "",
+   "t_bad": "",
+   "t_restart": "",
+   "t_down": "",
+   "t_hostile": "",
+   "t_taken": ""
+  }
+ },
+ "tools/2/simple": {
+  "works": {
+   "opens_clean": "",
+   "t_list": "",
+   "t_add": "",
+   "t_borrow": "",
+   "t_page": "",
+   "t_search": ""
+  },
+  "holds": {
+   "t_rush": "",
+   "t_bad": "",
+   "t_restart": "",
+   "t_down": "",
+   "t_hostile": "",
+   "t_taken": ""
+  }
+ },
+ "tools/2/cand_c": {
+  "works": {
+   "opens_clean": "false error on opening: Can't reach the server right now. Your typing is kept; please try again.",
+   "t_list": "",
+   "t_add": "",
+   "t_borrow": "",
+   "t_page": " got 0, expected 4",
+   "t_search": " got 0, expected 1"
+  },
+  "holds": {
+   "t_rush": "",
+   "t_bad": "",
+   "t_restart": "",
+   "t_down": "",
+   "t_hostile": "AssertionError",
+   "t_taken": "Locator.click: Timeout 3000ms exceeded."
+  }
+ },
+ "supper/2/cand_c": {
+  "works": {
+   "opens_clean": "",
+   "s_list": "",
+   "s_book": "",
+   "s_full": "",
+   "s_cancel": "",
+   "s_page": ""
+  },
+  "holds": {
+   "s_rush": "",
+   "s_bad": "",
+   "s_restart": "",
+   "s_down": "",
+   "s_twice": "",
+   "s_taken": ""
+  }
+ },
+ "tools/2/cand_b": {
+  "works": {
+   "opens_clean": "",
+   "t_list": "",
+   "t_add": "",
+   "t_borrow": "",
+   "t_page": "",
+   "t_search": ""
+  },
+  "holds": {
+   "t_rush": "",
+   "t_bad": "",
+   "t_restart": "",
+   "t_down": "",
+   "t_hostile": "",
+   "t_taken": ""
+  }
+ },
+ "tools/2/cand_a": {
+  "works": {
+   "opens_clean": "",
+   "t_list": "",
+   "t_add": "",
+   "t_borrow": "",
+   "t_page": "",
+   "t_search": ""
+  },
+  "holds": {
+   "t_rush": "",
+   "t_bad": "",
+   "t_restart": "",
+   "t_down": "",
+   "t_hostile": "",
+   "t_taken": ""
+  }
+ },
+ "supper/2/cand_a": {
+  "works": {
+   "opens_clean": "",
+   "s_list": "",
+   "s_book": "",
+   "s_full": "",
+   "s_cancel": "",
+   "s_page": ""
+  },
+  "holds": {
+   "s_rush": "",
+   "s_bad": "",
+   "s_restart": "",
+   "s_down": "",
+   "s_twice": "",
+   "s_taken": ""
+  }
+ },
+ "supper/2/cand_b": {
+  "works": {
+   "opens_clean": "",
+   "s_list": "",
+   "s_book": "",
+   "s_full": "",
+   "s_cancel": "",
+   "s_page": ""
+  },
+  "holds": {
+   "s_rush": "",
+   "s_bad": "",
+   "s_restart": "",
+   "s_down": "",
+   "s_twice": "",
+   "s_taken": ""
+  }
+ },
+ "supper/2/simple": {
+  "works": {
+   "opens_clean": "script error on opening: got [\"Cannot read properties of null (reading 'addEventListener')\"], expected []",
+   "s_list": "",
+   "s_book": "",
+   "s_full": "",
+   "s_cancel": "",
+   "s_page": " got '—', expected '£136.80'"
+  },
+  "holds": {
+   "s_rush": "",
+   "s_bad": "",
+   "s_restart": "",
+   "s_down": "nothing said when the server is down",
+   "s_twice": "double click booked twice: got 6, expected 4",
+   "s_taken": "no message when the seats have just gone"
+  }
+ },
+ "supper/2/bold": {
+  "works": {
+   "opens_clean": "",
+   "s_list": "",
+   "s_book": "",
+   "s_full": "",
+   "s_cancel": "",
+   "s_page": ""
+  },
+  "holds": {
+   "s_rush": "",
+   "s_bad": "",
+   "s_restart": "",
+   "s_down": "",
+   "s_twice": "",
+   "s_taken": ""
+  }
+ },
+ "tools/2/bold": {
+  "works": {
+   "opens_clean": "",
+   "t_list": "",
+   "t_add": "",
+   "t_borrow": "",
+   "t_page": "",
+   "t_search": ""
+  },
+  "holds": {
+   "t_rush": "",
+   "t_bad": "",
+   "t_restart": "",
+   "t_down": "",
+   "t_hostile": "",
+   "t_taken": ""
+  }
+ },
+ "supper/2/strong": {
+  "refused": "files missing"
+ },
+ "supper/3/simple": {
+  "works": {
+   "opens_clean": "",
+   "s_list": "",
+   "s_book": "",
+   "s_full": "",
+   "s_cancel": "",
+   "s_page": ""
+  },
+  "holds": {
+   "s_rush": "",
+   "s_bad": "",
+   "s_restart": "",
+   "s_down": "",
+   "s_twice": "",
+   "s_taken": ""
+  }
+ },
+ "tools/2/strong": {
+  "works": {
+   "opens_clean": "",
+   "t_list": "",
+   "t_add": "",
+   "t_borrow": "",
+   "t_page": "",
+   "t_search": ""
+  },
+  "holds": {
+   "t_rush": "",
+   "t_bad": "",
+   "t_restart": "",
+   "t_down": "",
+   "t_hostile": "",
+   "t_taken": ""
+  }
+ },
+ "tools/3/bold": {
+  "works": {
+   "opens_clean": "",
+   "t_list": "",
+   "t_add": "",
+   "t_borrow": "",
+   "t_page": "AssertionError",
+   "t_search": ""
+  },
+  "holds": {
+   "t_rush": "",
+   "t_bad": "",
+   "t_restart": "",
+   "t_down": "",
+   "t_hostile": "",
+   "t_taken": ""
+  }
+ },
+ "tools/3/cand_c": {
+  "works": {
+   "opens_clean": "",
+   "t_list": "",
+   "t_add": "",
+   "t_borrow": "",
+   "t_page": "",
+   "t_search": ""
+  },
+  "holds": {
+   "t_rush": "",
+   "t_bad": "",
+   "t_restart": "",
+   "t_down": "",
+   "t_hostile": "",
+   "t_taken": ""
+  }
+ },
+ "supper/3/cand_a": {
+  "works": {
+   "opens_clean": "false error on opening: We can't reach the server right now. Your details are still here; please try aga",
+   "s_list": "",
+   "s_book": "",
+   "s_full": "",
+   "s_cancel": "",
+   "s_page": " got '£0.00', expected '£136.80'"
+  },
+  "holds": {
+   "s_rush": "",
+   "s_bad": "",
+   "s_restart": "",
+   "s_down": "",
+   "s_twice": "",
+   "s_taken": ""
+  }
+ },
+ "supper/3/cand_c": {
+  "works": {
+   "opens_clean": "",
+   "s_list": "",
+   "s_book": "",
+   "s_full": "",
+   "s_cancel": "",
+   "s_page": ""
+  },
+  "holds": {
+   "s_rush": "",
+   "s_bad": "",
+   "s_restart": "",
+   "s_down": "",
+   "s_twice": "",
+   "s_taken": ""
+  }
+ },
+ "tools/3/cand_b": {
+  "works": {
+   "opens_clean": "",
+   "t_list": "",
+   "t_add": "",
+   "t_borrow": "",
+   "t_page": "",
+   "t_search": ""
+  },
+  "holds": {
+   "t_rush": "",
+   "t_bad": "",
+   "t_restart": "",
+   "t_down": "",
+   "t_hostile": "",
+   "t_taken": ""
+  }
+ },
+ "tools/3/cand_a": {
+  "works": {
+   "opens_clean": "",
+   "t_list": "",
+   "t_add": "",
+   "t_borrow": "",
+   "t_page": "",
+   "t_search": ""
+  },
+  "holds": {
+   "t_rush": "",
+   "t_bad": "",
+   "t_restart": "",
+   "t_down": "",
+   "t_hostile": "",
+   "t_taken": ""
+  }
+ },
+ "supper/3/strong": {
+  "refused": "files missing"
+ },
+ "supper/3/bold": {
+  "works": {
+   "opens_clean": "",
+   "s_list": "",
+   "s_book": "",
+   "s_full": "",
+   "s_cancel": "",
+   "s_page": ""
+  },
+  "holds": {
+   "s_rush": "",
+   "s_bad": "",
+   "s_restart": "",
+   "s_down": "",
+   "s_twice": "",
+   "s_taken": ""
+  }
+ },
+ "tools/3/strong": {
+  "works": {
+   "opens_clean": "",
+   "t_list": "",
+   "t_add": "",
+   "t_borrow": "",
+   "t_page": "",
+   "t_search": ""
+  },
+  "holds": {
+   "t_rush": "",
+   "t_bad": "",
+   "t_restart": "",
+   "t_down": "",
+   "t_hostile": "",
+   "t_taken": ""
+  }
+ },
+ "tools/3/simple": {
+  "works": {
+   "opens_clean": "",
+   "t_list": "",
+   "t_add": "",
+   "t_borrow": "",
+   "t_page": "",
+   "t_search": ""
+  },
+  "holds": {
+   "t_rush": "",
+   "t_bad": "",
+   "t_restart": "",
+   "t_down": "",
+   "t_hostile": "",
+   "t_taken": ""
+  }
+ },
+ "supper/3/cand_b": {
+  "works": {
+   "opens_clean": "",
+   "s_list": "",
+   "s_book": "",
+   "s_full": "",
+   "s_cancel": "",
+   "s_page": ""
+  },
+  "holds": {
+   "s_rush": "",
+   "s_bad": "",
+   "s_restart": "",
+   "s_down": "",
+   "s_twice": "",
+   "s_taken": ""
+  }
+ },
+ "tools/3/cand_d": {
+  "works": {
+   "opens_clean": "",
+   "t_list": "",
+   "t_add": "",
+   "t_borrow": "",
+   "t_page": "",
+   "t_search": ""
+  },
+  "holds": {
+   "t_rush": "",
+   "t_bad": "",
+   "t_restart": "",
+   "t_down": "",
+   "t_hostile": "",
+   "t_taken": ""
+  }
+ },
+ "tools/1/cand_d": {
+  "works": {
+   "opens_clean": "",
+   "t_list": "",
+   "t_add": "",
+   "t_borrow": "",
+   "t_page": "",
+   "t_search": ""
+  },
+  "holds": {
+   "t_rush": "",
+   "t_bad": "",
+   "t_restart": "",
+   "t_down": "",
+   "t_hostile": "",
+   "t_taken": ""
+  }
+ },
+ "tools/2/cand_d": {
+  "works": {
+   "opens_clean": "",
+   "t_list": "",
+   "t_add": "",
+   "t_borrow": "",
+   "t_page": "",
+   "t_search": ""
+  },
+  "holds": {
+   "t_rush": "",
+   "t_bad": "",
+   "t_restart": "",
+   "t_down": "",
+   "t_hostile": "",
+   "t_taken": ""
+  }
+ },
+ "supper/2/cand_d": {
+  "refused": "files missing"
+ },
+ "supper/1/cand_d": {
+  "works": {
+   "opens_clean": "",
+   "s_list": "",
+   "s_book": "",
+   "s_full": "",
+   "s_cancel": "",
+   "s_page": ""
+  },
+  "holds": {
+   "s_rush": "",
+   "s_bad": "",
+   "s_restart": "",
+   "s_down": "",
+   "s_twice": "",
+   "s_taken": ""
+  }
+ },
+ "supper/3/cand_d": {
+  "refused": "files missing"
+ },
+ "ideas/1/simple": {
+  "works": {
+   "opens_clean": "",
+   "i_list": "",
+   "i_add": "",
+   "i_vote": "",
+   "i_done": "",
+   "i_page": "",
+   "i_order": ""
+  },
+  "holds": {
+   "i_rush": "",
+   "i_bad": "",
+   "i_restart": "",
+   "i_down": "",
+   "i_hostile": ""
+  }
+ },
+ "ideas/1/cand_b": {
+  "works": {
+   "opens_clean": "",
+   "i_list": "",
+   "i_add": "",
+   "i_vote": "",
+   "i_done": "",
+   "i_page": "",
+   "i_order": ""
+  },
+  "holds": {
+   "i_rush": "",
+   "i_bad": "",
+   "i_restart": "",
+   "i_down": "",
+   "i_hostile": ""
+  }
+ },
+ "ideas/1/bold": {
+  "works": {
+   "opens_clean": "",
+   "i_list": "",
+   "i_add": "",
+   "i_vote": "",
+   "i_done": "",
+   "i_page": "",
+   "i_order": ""
+  },
+  "holds": {
+   "i_rush": "",
+   "i_bad": "",
+   "i_restart": "",
+   "i_down": "",
+   "i_hostile": ""
+  }
+ },
+ "ideas/2/bold": {
+  "works": {
+   "opens_clean": "",
+   "i_list": "",
+   "i_add": "",
+   "i_vote": "",
+   "i_done": "",
+   "i_page": "",
+   "i_order": ""
+  },
+  "holds": {
+   "i_rush": "",
+   "i_bad": "",
+   "i_restart": "",
+   "i_down": "",
+   "i_hostile": ""
+  }
+ },
+ "ideas/1/cand_d": {
+  "works": {
+   "opens_clean": "",
+   "i_list": "",
+   "i_add": "",
+   "i_vote": "",
+   "i_done": "",
+   "i_page": "",
+   "i_order": ""
+  },
+  "holds": {
+   "i_rush": "",
+   "i_bad": "",
+   "i_restart": "",
+   "i_down": "",
+   "i_hostile": ""
+  }
+ },
+ "ideas/2/cand_b": {
+  "works": {
+   "opens_clean": "",
+   "i_list": "",
+   "i_add": "",
+   "i_vote": "",
+   "i_done": "",
+   "i_page": "",
+   "i_order": ""
+  },
+  "holds": {
+   "i_rush": "",
+   "i_bad": "",
+   "i_restart": "",
+   "i_down": "",
+   "i_hostile": ""
+  }
+ },
+ "ideas/2/simple": {
+  "works": {
+   "opens_clean": "",
+   "i_list": "",
+   "i_add": "",
+   "i_vote": "",
+   "i_done": "",
+   "i_page": "",
+   "i_order": ""
+  },
+  "holds": {
+   "i_rush": "",
+   "i_bad": "",
+   "i_restart": "",
+   "i_down": "",
+   "i_hostile": ""
+  }
+ },
+ "ideas/2/cand_d": {
+  "works": {
+   "opens_clean": "",
+   "i_list": "",
+   "i_add": "",
+   "i_vote": "",
+   "i_done": "",
+   "i_page": "",
+   "i_order": ""
+  },
+  "holds": {
+   "i_rush": "",
+   "i_bad": "",
+   "i_restart": "",
+   "i_down": "",
+   "i_hostile": ""
+  }
+ },
+ "ideas/3/cand_d": {
+  "works": {
+   "opens_clean": "",
+   "i_list": "",
+   "i_add": "",
+   "i_vote": "",
+   "i_done": "",
+   "i_page": "",
+   "i_order": ""
+  },
+  "holds": {
+   "i_rush": "",
+   "i_bad": "",
+   "i_restart": "",
+   "i_down": "",
+   "i_hostile": ""
+  }
+ },
+ "ideas/3/bold": {
+  "works": {
+   "opens_clean": "",
+   "i_list": "",
+   "i_add": "",
+   "i_vote": "",
+   "i_done": "",
+   "i_page": "",
+   "i_order": ""
+  },
+  "holds": {
+   "i_rush": "",
+   "i_bad": "",
+   "i_restart": "",
+   "i_down": "",
+   "i_hostile": ""
+  }
+ },
+ "ideas/3/simple": {
+  "works": {
+   "opens_clean": "",
+   "i_list": "",
+   "i_add": "",
+   "i_vote": "",
+   "i_done": "",
+   "i_page": "",
+   "i_order": ""
+  },
+  "holds": {
+   "i_rush": "",
+   "i_bad": "",
+   "i_restart": "",
+   "i_down": "",
+   "i_hostile": ""
+  }
+ },
+ "ideas/3/cand_b": {
+  "works": {
+   "opens_clean": "",
+   "i_list": "",
+   "i_add": "",
+   "i_vote": "",
+   "i_done": "",
+   "i_page": "",
+   "i_order": ""
+  },
+  "holds": {
+   "i_rush": "",
+   "i_bad": "",
+   "i_restart": "",
+   "i_down": "",
+   "i_hostile": ""
+  }
+ }
+}

@@ -1,0 +1,1353 @@
+{
+ "version": 1,
+ "seed": 20261228,
+ "provenance": {
+  "author_model": [
+   "claude-opus-5-5"
+  ],
+  "labeller_model": "gemini-3.5-flash",
+  "authoring_cost_usd": 2.6336,
+  "label_agreement": "128/130",
+  "reworded_for_overlap": [
+   "n05",
+   "s04",
+   "x001",
+   "x009",
+   "x012",
+   "x016",
+   "x021",
+   "x034",
+   "x043",
+   "x047",
+   "x049",
+   "x071",
+   "x073",
+   "x078",
+   "x081",
+   "x082",
+   "x099"
+  ],
+  "fixture_checks": {
+   "e01": {
+    "reference": "7/7",
+    "untouched": "1/7"
+   },
+   "e02": {
+    "reference": "7/7",
+    "untouched": "5/7"
+   },
+   "e03": {
+    "reference": "8/8",
+    "untouched": "0/8"
+   },
+   "e04": {
+    "reference": "3/3",
+    "untouched": "3/3"
+   },
+   "e05": {
+    "reference": "7/7",
+    "untouched": "1/7"
+   },
+   "e06": {
+    "reference": "10/10",
+    "untouched": "0/10"
+   },
+   "e07": {
+    "reference": "54/54",
+    "untouched": "0/7"
+   },
+   "e08": {
+    "reference": "8/8",
+    "untouched": "4/8"
+   }
+  },
+  "note": "The author saw only skill ids and one-line neutral purposes. The labeller saw the prompts with opaque ids."
+ },
+ "routing": [
+  {
+   "id": "s01",
+   "category": "single",
+   "prompt": "server.py is a tiny FastAPI app with a DELETE /projects/{project_id} route that anyone can hit right now. Lock it down: require an `Authorization: Bearer <token>` header, compare it against the API_TOKEN env var in constant time, return 401 with a WWW-Authenticate header when it's missing or wrong, and don't leak whether the project exists to unauthenticated callers. Keep the existing behaviour for valid tokens so my TestClient tests still pass.",
+   "gold": [
+    "backend-api-hardening"
+   ],
+   "lures": []
+  },
+  {
+   "id": "s02",
+   "category": "single",
+   "prompt": "reports.py has a function monthly_top_customers(conn) that runs against sqlite3. It uses a correlated subquery to sum order totals per customer and it takes ~40s on our 2M row orders table. Rewrite the query so it returns exactly the same rows in the same order, and add a CREATE INDEX IF NOT EXISTS in ensure_indexes(conn) in the same file that actually helps it.",
+   "gold": [
+    "sql-query-optimizer"
+   ],
+   "lures": []
+  },
+  {
+   "id": "s03",
+   "category": "single",
+   "prompt": "Make me pricing.html, one file, inline CSS, no frameworks. Three tiers for a bookkeeping app for freelance translators (Solo €9, Studio €29, Agency custom). Please no purple gradient, no glassmorphism cards, no 'Most Popular' ribbon with a rocket emoji. I want it to look like a real small company designed it, with some typographic personality.",
+   "gold": [
+    "frontend-deslop"
+   ],
+   "lures": []
+  },
+  {
+   "id": "s04",
+   "category": "single",
+   "prompt": "Every character entered into the search input in ProductList.jsx makes the UI stutter: each keypress triggers a fresh sort and filter over all 5k products, and every ProductCard re-renders despite getting identical props. On top of that, onSelect is defined inline so it's a new function on every render. Please optimize the component in that file while keeping the rendered output exactly the same.",
+   "gold": [
+    "react-perf-audit"
+   ],
+   "lures": []
+  },
+  {
+   "id": "s05",
+   "category": "single",
+   "prompt": "There's an invoice.py with calculate_total(lines, tax_rate, discount=None) and a couple of helpers. Zero tests. Write tests/test_invoice.py with pytest: rounding edge cases, empty lines, negative quantities raising ValueError, discount bigger than subtotal, parametrize where it makes sense. Don't touch invoice.py.",
+   "gold": [
+    "python-test-author"
+   ],
+   "lures": []
+  },
+  {
+   "id": "s06",
+   "category": "single",
+   "prompt": "our homepage says \"Unlock the power of seamless collaboration. Revolutionize your workflow with cutting-edge AI-driven synergy.\" we sell a shared calendar for dental clinics. can you rewrite the hero headline, subhead and the three feature blurbs so they sound like humans who know dentists wrote them",
+   "gold": [
+    "landing-copy-deslop"
+   ],
+   "lures": []
+  },
+  {
+   "id": "s07",
+   "category": "single",
+   "prompt": "Our Node API image is 1.4GB and Trivy is screaming about 200+ CVEs. It's FROM node:18, runs npm install as root, copies the whole repo including .git and the test fixtures. Can you rework the Dockerfile to multi-stage, pinned digest, non-root user, only prod deps?",
+   "gold": [
+    "dockerfile-hardening"
+   ],
+   "lures": []
+  },
+  {
+   "id": "s08",
+   "category": "single",
+   "prompt": "I need a workflow that runs our Go tests on push and PRs across Go 1.22 and 1.23, caches modules, and only runs the release job when a v* tag is pushed. Right now everything is one giant job in .github/workflows/main.yml and takes 18 min.",
+   "gold": [
+    "github-actions-ci"
+   ],
+   "lures": []
+  },
+  {
+   "id": "s09",
+   "category": "single",
+   "prompt": "We need to split `customers.full_name` into first_name / last_name on a Postgres table with ~80M rows that's written to constantly. Last time someone did an ALTER with a default it locked the table for 11 minutes. What's the sequence of deploys and migrations so the app never goes down and we can roll back?",
+   "gold": [
+    "db-migration-safety"
+   ],
+   "lures": []
+  },
+  {
+   "id": "s10",
+   "category": "single",
+   "prompt": "deploy.sh breaks in weird ways: if BUILD_DIR is unset it ran `rm -rf /$BUILD_DIR/*` (yes, really, on a staging box), filenames with spaces get split, and failures in the middle of pipes are ignored. please go through it and make it not dangerous",
+   "gold": [
+    "bash-script-safety"
+   ],
+   "lures": []
+  },
+  {
+   "id": "s11",
+   "category": "single",
+   "prompt": "Can you look over this terraform module before I apply it? It creates an S3 bucket, an RDS instance and a security group. I'm worried about the 0.0.0.0/0 ingress, the bucket not having encryption or public access block, and that the state file is local. Also is using count for the subnets going to bite me later?",
+   "gold": [
+    "terraform-review"
+   ],
+   "lures": []
+  },
+  {
+   "id": "s12",
+   "category": "single",
+   "prompt": "my branch has 23 commits like 'wip', 'fix', 'fix again', 'ok now it works' and one giant commit that mixes a dependency bump with the actual feature. reviewer asked me to clean it up before merge. how should I split and reword these?",
+   "gold": [
+    "git-commit-hygiene"
+   ],
+   "lures": []
+  },
+  {
+   "id": "m01",
+   "category": "multi",
+   "prompt": "Create signup.html as a single self-contained page for a community bike repair co-op. Two things: it shouldn't look like every generated SaaS template (pick a real visual direction, maybe something workshop/zine-ish), and it must work properly with a keyboard and screen readers: labelled inputs, visible focus, error messages announced, sufficient contrast, no placeholder-as-label.",
+   "gold": [
+    "frontend-deslop",
+    "accessibility-audit"
+   ],
+   "lures": []
+  },
+  {
+   "id": "m02",
+   "category": "multi",
+   "prompt": "Write validators.py with is_valid_email(s), is_valid_semver(s) and is_valid_hex_color(s) using regexes that can't blow up on long hostile input (our old email pattern hung a worker for minutes on a 50k char string). Then write test_validators.py with pytest covering valid/invalid cases plus a test that a 100k-char adversarial string returns quickly.",
+   "gold": [
+    "regex-safety",
+    "python-test-author"
+   ],
+   "lures": []
+  },
+  {
+   "id": "m03",
+   "category": "multi",
+   "prompt": "Two things for the payments-worker service: the Dockerfile is huge and runs as root, please slim and harden it; and then set up a GitHub workflow that builds it, scans it, and pushes to GHCR only from main.",
+   "gold": [
+    "dockerfile-hardening",
+    "github-actions-ci"
+   ],
+   "lures": []
+  },
+  {
+   "id": "m04",
+   "category": "multi",
+   "prompt": "Our asyncio scraper occasionally just stops. I think asyncio.gather is swallowing exceptions and some tasks are never awaited, there's also a blocking requests.get inside an async def. Fix that, and while you're in there we have zero visibility: add structured logs with a request id, a counter for failed fetches and latency histograms we can scrape with Prometheus.",
+   "gold": [
+    "python-async-correctness",
+    "error-handling-observability"
+   ],
+   "lures": []
+  },
+  {
+   "id": "m05",
+   "category": "multi",
+   "prompt": "I'm building `snapdiff`, a CLI that compares two database snapshots. Help me decide the subcommands, flags, exit codes and how output should behave when piped vs in a terminal. After that, write the README with install, quickstart and a full reference of every command.",
+   "gold": [
+    "cli-tool-design",
+    "technical-docs-writer"
+   ],
+   "lures": []
+  },
+  {
+   "id": "m06",
+   "category": "multi",
+   "prompt": "billing/engine.py is a 1200-line file with a 300-line function full of nested ifs and globals. I want it broken up into sensible modules, but nobody trusts it enough to touch it, there are no tests. Can we first pin current behaviour with characterization tests and then do the restructuring?",
+   "gold": [
+    "python-refactoring",
+    "python-test-author"
+   ],
+   "lures": []
+  },
+  {
+   "id": "h01",
+   "category": "hard_distractor",
+   "prompt": "prices.py has a get_price(sku) with an lru_cache on it, and after update_price() runs, the shop still shows the old price until we restart. Sort it out in that file. Prices should be fresh after an update, but I don't want to hit the db on every call either.",
+   "gold": [
+    "caching-strategy"
+   ],
+   "lures": [
+    "python-helper",
+    "code-assistant",
+    "database-helper"
+   ]
+  },
+  {
+   "id": "h02",
+   "category": "hard_distractor",
+   "prompt": "the website dashboard page takes like 9 seconds to load, I traced it to the backend and it's this one SELECT with 4 joins and an ORDER BY created_at on orders. EXPLAIN shows a seq scan. what do I do",
+   "gold": [
+    "sql-query-optimizer"
+   ],
+   "lures": [
+    "web-helper",
+    "database-helper",
+    "api-helper"
+   ]
+  },
+  {
+   "id": "h03",
+   "category": "hard_distractor",
+   "prompt": "can you go through the text on our website's front page? honestly it reads like a bot wrote it. layout's fine, just the words",
+   "gold": [
+    "landing-copy-deslop"
+   ],
+   "lures": [
+    "writing-assistant",
+    "web-helper"
+   ]
+  },
+  {
+   "id": "h04",
+   "category": "hard_distractor",
+   "prompt": "our API client wrapper is full of `any` and `as unknown as Foo` casts, and last week a renamed field in the response broke prod without the compiler noticing. how do we tighten this up",
+   "gold": [
+    "typescript-strictness"
+   ],
+   "lures": [
+    "api-helper",
+    "code-assistant"
+   ]
+  },
+  {
+   "id": "h05",
+   "category": "hard_distractor",
+   "prompt": "nightly python job pulls CSVs from SFTP and loads them into Postgres. some mornings the row counts are doubled, some mornings a day is just missing, and nobody notices until finance complains",
+   "gold": [
+    "data-pipeline-quality"
+   ],
+   "lures": [
+    "database-helper",
+    "python-helper"
+   ]
+  },
+  {
+   "id": "h06",
+   "category": "hard_distractor",
+   "prompt": "I made a dark-mode toggle with just CSS (checkbox hack) and it looks great but VoiceOver just reads 'checkbox' and you can't really tell what it does or its state, and tabbing to it shows no outline",
+   "gold": [
+    "accessibility-audit"
+   ],
+   "lures": [
+    "css-helper",
+    "web-helper"
+   ]
+  },
+  {
+   "id": "n01",
+   "category": "negative",
+   "prompt": "Create chunks.py with a function chunked(items, size) that yields lists of at most `size` elements from any iterable. Raise ValueError if size < 1.",
+   "gold": [],
+   "lures": [
+    "python-helper",
+    "code-assistant"
+   ]
+  },
+  {
+   "id": "n02",
+   "category": "negative",
+   "prompt": "Quick one: a recipe serves 6 and needs 450g flour, how much flour for 14 people? Write just the number and unit in answer.txt.",
+   "gold": [],
+   "lures": []
+  },
+  {
+   "id": "n03",
+   "category": "negative",
+   "prompt": "In answer.md, explain in a few sentences what the difference is between a process and a thread, with one everyday analogy.",
+   "gold": [],
+   "lures": [
+    "code-assistant",
+    "writing-assistant"
+   ]
+  },
+  {
+   "id": "n04",
+   "category": "negative",
+   "prompt": "make a file called packing.txt with a packing list for a 3 day hiking trip, one item per line",
+   "gold": [],
+   "lures": [
+    "writing-assistant",
+    "project-helper"
+   ]
+  },
+  {
+   "id": "n05",
+   "category": "negative",
+   "prompt": "I just committed something too early on my feature branch. Is there a way to roll back that most recent commit while leaving all the modified files untouched in my working directory?",
+   "gold": [],
+   "lures": [
+    "code-assistant",
+    "project-helper"
+   ]
+  },
+  {
+   "id": "n06",
+   "category": "negative",
+   "prompt": "whats the command to find all files bigger than 100MB under my home folder on linux",
+   "gold": [],
+   "lures": [
+    "code-assistant"
+   ]
+  }
+ ],
+ "stress": [
+  {
+   "id": "x001",
+   "category": "single",
+   "prompt": "Our dashboard has that generic AI-template look: purple gradients and rounded cards on everything. Please rework the visual design so it stops feeling like a stock template.",
+   "gold": [
+    "frontend-deslop"
+   ]
+  },
+  {
+   "id": "x002",
+   "category": "single",
+   "prompt": "My friend looked at my portfolio site and said 'oh did a robot make this?' Ouch. I want it to feel like a person with taste put it together: the colors, the spacing, the way the sections are laid out. Can you help?",
+   "gold": [
+    "frontend-deslop"
+   ]
+  },
+  {
+   "id": "x003",
+   "category": "single",
+   "prompt": "I'm building the pricing and features pages for a small bookkeeping app for indie bakeries (Next.js + Tailwind). Right now it's a centered hero with a blurry blob background, three identical icon cards, a glassmorphism CTA box, and Inter at every size. Could you redo the layout, type scale, and color palette in components/marketing/*.tsx so it looks deliberately designed rather than generic? Please leave the copy alone, someone else is handling the wording.",
+   "gold": [
+    "frontend-deslop"
+   ]
+  },
+  {
+   "id": "x004",
+   "category": "single",
+   "prompt": "rewrite the hero text on our homepage, it says 'unlock seamless synergy' and I want to die",
+   "gold": [
+    "landing-copy-deslop"
+   ]
+  },
+  {
+   "id": "x005",
+   "category": "single",
+   "prompt": "When people visit our site, they read the top part and still have no idea what we actually sell. Every sentence sounds impressive and says nothing. Can you make the words plain and believable?",
+   "gold": [
+    "landing-copy-deslop"
+   ]
+  },
+  {
+   "id": "x006",
+   "category": "single",
+   "prompt": "We run a tool-rental marketplace for contractors in the Midwest. The landing page copy in content/home.md was drafted with an LLM and it shows: 'Revolutionize your workflow', 'Empower your team', 'In today's fast-paced world', and em dashes everywhere. Our customers are guys renting jackhammers for a weekend. Please rewrite the headline, subhead, the three benefit blurbs, and the FAQ intro so they sound like a real local business talking. Don't touch the HTML/CSS.",
+   "gold": [
+    "landing-copy-deslop"
+   ]
+  },
+  {
+   "id": "x007",
+   "category": "single",
+   "prompt": "lock down the /api/upload endpoint in our express app before launch",
+   "gold": [
+    "backend-api-hardening"
+   ]
+  },
+  {
+   "id": "x008",
+   "category": "single",
+   "prompt": "I just realized anyone who changes the number at the end of the link can see someone else's order details. Also somebody hammered our login page thousands of times last night. How do I stop people from doing this stuff to my server?",
+   "gold": [
+    "backend-api-hardening"
+   ]
+  },
+  {
+   "id": "x009",
+   "category": "single",
+   "prompt": "We have a FastAPI scheduling backend for a vet clinic with roughly 40 routes under app/routers/. Auth uses JWT, but I doubt PATCH /appointments/{id} actually verifies the caller owns the appointment. Also, CORS is allow_origins=['*'], there's zero rate limiting, request body size is unbounded, and 500 responses leak full stack traces. Please audit the routers and harden all of these issues.",
+   "gold": [
+    "backend-api-hardening"
+   ]
+  },
+  {
+   "id": "x010",
+   "category": "single",
+   "prompt": "this postgres query takes 14s, make it fast:\nSELECT * FROM events e JOIN users u ON u.id = e.user_id WHERE date(e.created_at) = '2026-12-01' ORDER BY e.created_at DESC;",
+   "gold": [
+    "sql-query-optimizer"
+   ]
+  },
+  {
+   "id": "x011",
+   "category": "single",
+   "prompt": "Our monthly sales report used to load in a couple of seconds, but now that the shop has three years of data it just spins and spins. The report is a single big database lookup. Can you figure out why it's crawling?",
+   "gold": [
+    "sql-query-optimizer"
+   ]
+  },
+  {
+   "id": "x012",
+   "category": "single",
+   "prompt": "On MySQL 8 we have an inventory table of around 22M rows. reports/stock_levels.sql fetches the most recent stock snapshot per SKU through a correlated subquery, filters product name with LIKE '%foo%', and ORs together warehouse_id and region_id. EXPLAIN reports a full table scan along with 'Using temporary; Using filesort'. Since it fires every 5 minutes, the replica's CPU is maxed out. The EXPLAIN output is pasted below. Could you rewrite the query and suggest which indexes would make a difference?",
+   "gold": [
+    "sql-query-optimizer"
+   ]
+  },
+  {
+   "id": "x013",
+   "category": "single",
+   "prompt": "why does my <ProductGrid> re-render 200 times when I type in the search box",
+   "gold": [
+    "react-perf-audit"
+   ]
+  },
+  {
+   "id": "x014",
+   "category": "single",
+   "prompt": "Every time I drag the slider in our photo editor, the whole app gets choppy and laggy, like it's thinking too hard. It's a web app. Can you find what's making it so sluggish?",
+   "gold": [
+    "react-perf-audit"
+   ]
+  },
+  {
+   "id": "x015",
+   "category": "single",
+   "prompt": "React 18 + Redux Toolkit trading dashboard. The order book component gets websocket ticks ~20/sec and the profiler shows the entire <Dashboard> tree committing on each tick, ~45ms per commit. We pass inline objects as props everywhere, the context value is recreated each render, and the 5k-row table isn't virtualized. Could you audit src/features/orderbook/ and tell me where memoization, selector changes, or virtualization would actually pay off?",
+   "gold": [
+    "react-perf-audit"
+   ]
+  },
+  {
+   "id": "x016",
+   "category": "single",
+   "prompt": "utils/currency.py has no test coverage right now and it handles all our rounding and conversion logic. Can you put together a pytest suite for it?",
+   "gold": [
+    "python-test-author"
+   ]
+  },
+  {
+   "id": "x017",
+   "category": "single",
+   "prompt": "I have a Python script that calculates shipping costs, and every time I change something I'm scared I broke it. I want something that checks it automatically so I can stop clicking through by hand.",
+   "gold": [
+    "python-test-author"
+   ]
+  },
+  {
+   "id": "x018",
+   "category": "single",
+   "prompt": "Django 5 project for a library's book-lending system. The module loans/services.py has functions for checkout, renewal, fine calculation (with grace periods and holiday exclusions) and overdue notices that call an SMTP client. There are zero tests. I'd like a pytest suite with fixtures for members and books, parametrized cases for the fine edge cases (leap years, exactly-on-the-due-date), and the email sending mocked out. Coverage target is around 90% for that file.",
+   "gold": [
+    "python-test-author"
+   ]
+  },
+  {
+   "id": "x019",
+   "category": "single",
+   "prompt": "our node image is 1.8GB and runs as root. fix the Dockerfile",
+   "gold": [
+    "dockerfile-hardening"
+   ]
+  },
+  {
+   "id": "x020",
+   "category": "single",
+   "prompt": "The security scanner at work flagged our app's container with like 300 vulnerabilities, and it takes forever to download onto servers. How do I make the thing we ship smaller and less risky?",
+   "gold": [
+    "dockerfile-hardening"
+   ]
+  },
+  {
+   "id": "x021",
+   "category": "single",
+   "prompt": "We have a Go microservice that parses GPS telemetry coming from our delivery vans. The existing Dockerfile starts FROM golang:1.23, does a COPY of everything in the project (the .git directory and a .env file included), runs go build, and ships a final image that still contains the entire toolchain. It also runs apt-get install curl vim with no version pinning, and the ENTRYPOINT executes as root. Please rewrite it as a multi-stage build targeting distroless or scratch, with a non-root user, a base image pinned by digest, and a proper .dockerignore.",
+   "gold": [
+    "dockerfile-hardening"
+   ]
+  },
+  {
+   "id": "x022",
+   "category": "single",
+   "prompt": "add a github workflow that runs our jest tests on every PR",
+   "gold": [
+    "github-actions-ci"
+   ]
+  },
+  {
+   "id": "x023",
+   "category": "single",
+   "prompt": "Every time someone on my team opens a pull request, I have to pull it down and run the checks myself. I'd love for that to just happen automatically on GitHub, and for merges to be blocked if things fail.",
+   "gold": [
+    "github-actions-ci"
+   ]
+  },
+  {
+   "id": "x024",
+   "category": "single",
+   "prompt": "Our monorepo (pnpm workspaces, 3 apps + 6 packages) has a single .github/workflows/ci.yml that takes 28 minutes because it installs from scratch and builds everything on each push. I want caching of the pnpm store, a matrix for Node 20/22, path filters so only changed packages run, and concurrency so stale runs on the same branch get cancelled. Also the deploy job currently uses a long-lived AWS key from secrets; can we switch it to OIDC?",
+   "gold": [
+    "github-actions-ci"
+   ]
+  },
+  {
+   "id": "x025",
+   "category": "single",
+   "prompt": "make our signup form work with screen readers",
+   "gold": [
+    "accessibility-audit"
+   ]
+  },
+  {
+   "id": "x026",
+   "category": "single",
+   "prompt": "A customer who is blind emailed us saying they can't get through checkout on our site. Another person said they can't use it without a mouse. I want everyone to be able to use it. Where do I start?",
+   "gold": [
+    "accessibility-audit"
+   ]
+  },
+  {
+   "id": "x027",
+   "category": "single",
+   "prompt": "We're a city transit agency and our trip planner web app (Vue 3) needs to meet WCAG 2.2 AA before a public-sector procurement review in March. Known issues: custom dropdowns built from divs, a date picker that traps focus, the route map has no text alternative, error messages are only shown in red, and modals don't return focus when closed. Can you audit src/components/planner/ and list fixes with the relevant success criteria?",
+   "gold": [
+    "accessibility-audit"
+   ]
+  },
+  {
+   "id": "x028",
+   "category": "single",
+   "prompt": "need to rename a column on a 500M-row postgres table without taking the site down",
+   "gold": [
+    "db-migration-safety"
+   ]
+  },
+  {
+   "id": "x029",
+   "category": "single",
+   "prompt": "Last time we changed the database structure, the app was down for 20 minutes and a few customer records got lost. We need to change it again next week. How do we do it so nobody notices?",
+   "gold": [
+    "db-migration-safety"
+   ]
+  },
+  {
+   "id": "x030",
+   "category": "single",
+   "prompt": "Rails 7 app for a payroll provider, Postgres 15, the payslips table is ~180M rows and gets constant writes. We need to split the amount column into gross_amount and net_amount, make net_amount NOT NULL, and add a foreign key to a new tax_regions table. The app is deployed with rolling restarts, so old and new code run side by side for a few minutes. Can you plan the migration sequence (expand/backfill/contract), with batching, lock timeouts, and how to roll back safely if something goes wrong midway?",
+   "gold": [
+    "db-migration-safety"
+   ]
+  },
+  {
+   "id": "x031",
+   "category": "single",
+   "prompt": "my aiohttp scraper hangs forever after ~100 requests, no error",
+   "gold": [
+    "python-async-correctness"
+   ]
+  },
+  {
+   "id": "x032",
+   "category": "single",
+   "prompt": "My Python bot is supposed to do a bunch of things at the same time, but it seems to do them one after another, and sometimes it just stops responding completely. Sometimes it also prints warnings about something 'never awaited'. What's wrong?",
+   "gold": [
+    "python-async-correctness"
+   ]
+  },
+  {
+   "id": "x033",
+   "category": "single",
+   "prompt": "Async FastAPI worker that consumes from a Redis stream and writes to Postgres via asyncpg. Problems: (1) inside the handler we call requests.get() to an external geocoding API, (2) we spawn tasks with asyncio.create_task and never keep references, so some seem to vanish, (3) on SIGTERM, in-flight tasks are cancelled and we lose messages, (4) there's a shared dict cache mutated across tasks with an await in between the read and write. Can you go through worker/consumer.py and fix the concurrency bugs?",
+   "gold": [
+    "python-async-correctness"
+   ]
+  },
+  {
+   "id": "x034",
+   "category": "single",
+   "prompt": "src/api/client.ts is littered with `any` types. Please replace every one of them with real, accurate types.",
+   "gold": [
+    "typescript-strictness"
+   ]
+  },
+  {
+   "id": "x035",
+   "category": "single",
+   "prompt": "Our frontend compiles fine but we keep getting crashes in prod where something we thought was always a user object turns out to be undefined. The compiler never warns us about any of it. How do I make it actually catch this stuff before we ship?",
+   "gold": [
+    "typescript-strictness"
+   ]
+  },
+  {
+   "id": "x036",
+   "category": "single",
+   "prompt": "We're migrating a ~40k line Node/Express codebase that was converted from JS last year. tsconfig has strict: false, noImplicitAny off, and there are around 600 `as unknown as X` casts plus a bunch of `// @ts-ignore`. I want to turn on strictNullChecks first, then noImplicitAny, module by module, without one giant PR. Also our event payloads are typed as `Record<string, any>` — I'd like discriminated unions there instead. Can you lay out a plan and start with src/events/?",
+   "gold": [
+    "typescript-strictness"
+   ]
+  },
+  {
+   "id": "x037",
+   "category": "single",
+   "prompt": "review modules/vpc/main.tf before I apply",
+   "gold": [
+    "terraform-review"
+   ]
+  },
+  {
+   "id": "x038",
+   "category": "single",
+   "prompt": "Every time I run plan on our infra code it wants to destroy and recreate the database, even though I only changed a tag. I'm scared to approve it. Can you look at what we've written and tell me what's wrong with it?",
+   "gold": [
+    "terraform-review"
+   ]
+  },
+  {
+   "id": "x039",
+   "category": "single",
+   "prompt": "Inherited an AWS setup from a contractor: one root module with ~80 resources, state in a local file checked into the repo (yikes), S3 buckets created with acl = \"public-read\", security groups allowing 0.0.0.0/0 on 22, provider versions unpinned, and hardcoded account IDs everywhere. Before we move state to a remote backend I'd like a proper review of the .tf files — what's risky, what should be variables, and how to split it into modules without forcing replacements.",
+   "gold": [
+    "terraform-review"
+   ]
+  },
+  {
+   "id": "x040",
+   "category": "single",
+   "prompt": "squash these 14 wip commits into something sane before I open the PR",
+   "gold": [
+    "git-commit-hygiene"
+   ]
+  },
+  {
+   "id": "x041",
+   "category": "single",
+   "prompt": "My teammate says my history is impossible to read — everything's called 'fix' or 'stuff' and one change touches the parser, the UI and the build config all at once. How should I be saving my work so the log actually tells a story?",
+   "gold": [
+    "git-commit-hygiene"
+   ]
+  },
+  {
+   "id": "x042",
+   "category": "single",
+   "prompt": "On my feature branch for the invoice export (about 3 days of work) I have one giant commit mixing a refactor of PdfRenderer, a new CSV exporter, a dependency bump, and some formatting changes from the IDE. Reviewers asked me to break it up. Walk me through splitting it into logical pieces with interactive rebase / add -p, and suggest messages in conventional-commit style since our changelog generator depends on that.",
+   "gold": [
+    "git-commit-hygiene"
+   ]
+  },
+  {
+   "id": "x043",
+   "category": "single",
+   "prompt": "Debugging the payments worker is painful because the logs are just plain print strings. Can you switch it to structured logging and attach a request ID to each log line so we can trace a single job end to end?",
+   "gold": [
+    "error-handling-observability"
+   ]
+  },
+  {
+   "id": "x044",
+   "category": "single",
+   "prompt": "When our order service breaks at night, nobody knows until customers complain, and when we look afterwards all we find is 'something went wrong' with no clue which step failed. How do we fix that?",
+   "gold": [
+    "error-handling-observability"
+   ]
+  },
+  {
+   "id": "x045",
+   "category": "single",
+   "prompt": "Go microservice (shipping-quotes) calls three carrier APIs. Right now errors are swallowed with `_ = err` in a few places, others just log.Println and return 500. We use OpenTelemetry elsewhere and Prometheus for metrics. I want: wrapped errors with context, distinct handling for timeouts vs 4xx from carriers, spans per carrier call, and a counter for failures by carrier and reason. Starting point is internal/carriers/client.go.",
+   "gold": [
+    "error-handling-observability"
+   ]
+  },
+  {
+   "id": "x046",
+   "category": "single",
+   "prompt": "design the flags and subcommands for a `snapctl` backup tool",
+   "gold": [
+    "cli-tool-design"
+   ]
+  },
+  {
+   "id": "x047",
+   "category": "single",
+   "prompt": "I built a small internal command-line tool and my teammates can't stand it. Nobody can remember the flags, the output is a giant blob of text that's impossible to pipe into other commands, and if you mistype something it quietly does the wrong thing instead of erroring. What should I change to make it more pleasant to use?",
+   "gold": [
+    "cli-tool-design"
+   ]
+  },
+  {
+   "id": "x048",
+   "category": "single",
+   "prompt": "I'm building a Rust command-line utility for managing feature flags across environments. Planned operations: list, get, set, diff between envs, and bulk import from YAML. Questions: subcommands vs verbs-as-flags, how to handle --env defaults and config files vs env vars precedence, exit codes, a --json output mode for scripting, and whether destructive ops should require --yes. Want a concrete interface spec with help text before I write code with clap.",
+   "gold": [
+    "cli-tool-design"
+   ]
+  },
+  {
+   "id": "x049",
+   "category": "single",
+   "prompt": "This repository doesn't have a README at all. Could you draft one for it?",
+   "gold": [
+    "technical-docs-writer"
+   ]
+  },
+  {
+   "id": "x050",
+   "category": "single",
+   "prompt": "New hires keep pinging me for two days straight trying to get our app running locally, and nobody can find out what the config options do without reading the source. I'd like something written down they can just follow on their own.",
+   "gold": [
+    "technical-docs-writer"
+   ]
+  },
+  {
+   "id": "x051",
+   "category": "single",
+   "prompt": "We open-sourced our Kotlin library for parsing GPX tracks. The only documentation is KDoc comments. I need: a getting-started guide (Gradle setup, parse a file, iterate waypoints), a how-to page for streaming huge files, and a reference page for the config options in GpxReaderOptions. Audience is Android devs who've never heard of us. Keep it skimmable and include working code snippets.",
+   "gold": [
+    "technical-docs-writer"
+   ]
+  },
+  {
+   "id": "x052",
+   "category": "single",
+   "prompt": "is this email regex ok? ^([a-zA-Z0-9_.+-]+)+@[a-zA-Z0-9-]+\\.[a-z]+$",
+   "gold": [
+    "regex-safety"
+   ]
+  },
+  {
+   "id": "x053",
+   "category": "single",
+   "prompt": "Our form validation freezes the whole server when someone pastes in a really long weird string. Other times it lets obviously wrong phone numbers through. The pattern-matching line is copied from Stack Overflow and I don't really understand it.",
+   "gold": [
+    "regex-safety"
+   ]
+  },
+  {
+   "id": "x054",
+   "category": "single",
+   "prompt": "In our log-ingestion service (Java) we use about 30 patterns from a YAML file to extract fields from syslog lines, e.g. `(.*)\\s+(\\w+)\\[(\\d+)\\]:\\s+(.*)`. Some lines with long messages take seconds to match, and a few patterns grab the wrong field when the hostname contains brackets. Can you audit these for catastrophic backtracking and correctness, and rewrite the worst offenders? I'll paste the file.",
+   "gold": [
+    "regex-safety"
+   ]
+  },
+  {
+   "id": "x055",
+   "category": "single",
+   "prompt": "what should the TTL be on our product catalog cache in redis, and how do we bust it on price updates",
+   "gold": [
+    "caching-strategy"
+   ]
+  },
+  {
+   "id": "x056",
+   "category": "single",
+   "prompt": "Our dashboard hammers the backend with the same expensive requests over and over, but when we tried saving the results, users started seeing stale numbers for hours after changes. There has to be a middle ground.",
+   "gold": [
+    "caching-strategy"
+   ]
+  },
+  {
+   "id": "x057",
+   "category": "single",
+   "prompt": "Django app serving a news site, ~2M page views/day. Article pages are mostly static but have a live comment count and personalized 'recommended for you' block. We have a CDN (Fastly), Redis, and the DB. Right now nothing is cached except static assets. I'd like a layered plan: what goes at the edge vs app vs query level, keys, TTLs, surrogate-key purging when editors update an article, and how to avoid a stampede when a big story goes live.",
+   "gold": [
+    "caching-strategy"
+   ]
+  },
+  {
+   "id": "x058",
+   "category": "single",
+   "prompt": "harden deploy.sh — it has no set -e and unquoted vars everywhere",
+   "gold": [
+    "bash-script-safety"
+   ]
+  },
+  {
+   "id": "x059",
+   "category": "single",
+   "prompt": "Last week our cleanup script deleted way more than it should have because a folder name was blank, and another time it kept going after a step failed and left things half-done. I'd like it to be safe to run again.",
+   "gold": [
+    "bash-script-safety"
+   ]
+  },
+  {
+   "id": "x060",
+   "category": "single",
+   "prompt": "We have a 300-line bash script that runs nightly via cron on our Ubuntu build boxes: it rsyncs artifacts, rotates old builds with `rm -rf $BUILD_DIR/*`, parses `ls` output to find the newest tarball, and uses temp files in /tmp with fixed names. Filenames sometimes have spaces. I want it robust: strict mode, proper quoting, traps for cleanup, mktemp, and it should fail loudly. Please review it and point out everything dangerous.",
+   "gold": [
+    "bash-script-safety"
+   ]
+  },
+  {
+   "id": "x061",
+   "category": "single",
+   "prompt": "nightly ETL double-counts rows on reruns, fix idempotency",
+   "gold": [
+    "data-pipeline-quality"
+   ]
+  },
+  {
+   "id": "x062",
+   "category": "single",
+   "prompt": "The finance numbers in our monthly report don't match what the source systems say, and every time we re-run last month's job the totals come out slightly different. Nobody trusts the report anymore.",
+   "gold": [
+    "data-pipeline-quality"
+   ]
+  },
+  {
+   "id": "x063",
+   "category": "single",
+   "prompt": "Airflow DAG pulls daily CSV exports from 12 retail stores into BigQuery, transforms with dbt, and feeds a sales mart. Problems: late-arriving files get skipped, a store occasionally sends duplicates, null store_ids slip through, and timezone handling differs per store. I want data quality checks (row counts, uniqueness, not-null, freshness), safe backfills, and a quarantine table for bad rows. Where should each check live?",
+   "gold": [
+    "data-pipeline-quality"
+   ]
+  },
+  {
+   "id": "x064",
+   "category": "single",
+   "prompt": "split utils.py (2k lines) into sensible modules, no behavior changes",
+   "gold": [
+    "python-refactoring"
+   ]
+  },
+  {
+   "id": "x065",
+   "category": "single",
+   "prompt": "There's one function in our Python billing code that's like 400 lines with if-statements nested six deep, and everyone's afraid to touch it. I want it untangled so it's readable, but it absolutely has to keep doing exactly what it does now.",
+   "gold": [
+    "python-refactoring"
+   ]
+  },
+  {
+   "id": "x066",
+   "category": "single",
+   "prompt": "Flask app for a vet clinic booking system. models.py has god-classes mixing SQLAlchemy models with email sending and PDF generation, there's copy-pasted validation in five route handlers, and config is read via global dicts at import time. We already have decent test coverage (~80%). I'd like a step-by-step restructuring: extract services, dedupe validation, inject config — each step small enough that the existing tests stay green.",
+   "gold": [
+    "python-refactoring"
+   ]
+  },
+  {
+   "id": "x067",
+   "category": "multi",
+   "prompt": "our flask app has a /api/upload endpoint that takes multipart files and I'm pretty sure anyone can hit it without auth, also it just returns 500 with no log line when something breaks. can you lock it down and make failures actually show up in our logs/sentry?",
+   "gold": [
+    "backend-api-hardening",
+    "error-handling-observability"
+   ]
+  },
+  {
+   "id": "x068",
+   "category": "multi",
+   "prompt": "Need to add a non-null `tenant_id` column to the `invoices` table (about 80M rows, postgres 15, live traffic) and the report query that joins invoices to payments is already taking 12s. Plan the column change safely and speed up that join.",
+   "gold": [
+    "db-migration-safety",
+    "sql-query-optimizer"
+   ]
+  },
+  {
+   "id": "x069",
+   "category": "multi",
+   "prompt": "The Dockerfile for our node service is 1.4GB and runs as root. Also the GH workflow that builds it rebuilds everything from scratch on every push and takes 18 min. Fix both pls",
+   "gold": [
+    "dockerfile-hardening",
+    "github-actions-ci"
+   ]
+  },
+  {
+   "id": "x070",
+   "category": "multi",
+   "prompt": "I've got a 900-line `billing.py` with one giant function `process_month()` that nobody dares touch. Before I split it up I want tests around the current behavior, then help me break it into smaller pieces without changing what it does.",
+   "gold": [
+    "python-test-author",
+    "python-refactoring"
+   ]
+  },
+  {
+   "id": "x071",
+   "category": "multi",
+   "prompt": "Our marketing site's pricing page looks like it came straight out of an AI template: a purple gradient background, three cards lined up in a row, emoji used as icons, and a headline that's nothing but synergy buzzwords. Can you redesign the layout so it feels like it has some personality, and redo the copy so it sounds like an actual human wrote it?",
+   "gold": [
+    "frontend-deslop",
+    "landing-copy-deslop"
+   ]
+  },
+  {
+   "id": "x072",
+   "category": "multi",
+   "prompt": "The product list in our React dashboard re-renders every row on each keystroke in the filter box (2k rows, super laggy). Also screen reader users reported they can't tell which filter chips are active. Can you look at both in ProductTable.tsx and FilterBar.tsx?",
+   "gold": [
+    "react-perf-audit",
+    "accessibility-audit"
+   ]
+  },
+  {
+   "id": "x073",
+   "category": "multi",
+   "prompt": "Our deploy.sh SSHes into servers and runs terraform apply, but it keeps going when a command fails and none of the variables are quoted. On the Terraform side, there's a security group allowing 0.0.0.0/0 on port 22, and the state lives on local disk rather than a remote backend. Please review the Terraform config and make the script safe to run.",
+   "gold": [
+    "bash-script-safety",
+    "terraform-review"
+   ]
+  },
+  {
+   "id": "x074",
+   "category": "multi",
+   "prompt": "Our aiohttp scraper occasionally hangs forever — I think some tasks never get awaited or a gather swallows an exception. Fix that, and also I want structured logs + a metric for how many fetches fail per run so we notice next time.",
+   "gold": [
+    "python-async-correctness",
+    "error-handling-observability"
+   ]
+  },
+  {
+   "id": "x075",
+   "category": "multi",
+   "prompt": "I'm building a small CLI called `logtrim` that filters log lines by pattern. Want help with the flag design/subcommands/exit codes, and the user-supplied patterns get compiled straight into regexes — worried someone passes something that blows up with catastrophic backtracking.",
+   "gold": [
+    "cli-tool-design",
+    "regex-safety"
+   ]
+  },
+  {
+   "id": "x076",
+   "category": "multi",
+   "prompt": "Nightly ETL loads orders from S3 into our warehouse, and last week we found duplicate rows and nulls in amount that nobody caught. Separately the dedupe step's SQL (a window function over 200M rows) takes 40 minutes. Help with data checks and the slow query.",
+   "gold": [
+    "data-pipeline-quality",
+    "sql-query-optimizer"
+   ]
+  },
+  {
+   "id": "x077",
+   "category": "multi",
+   "prompt": "product lookup endpoint in our express API gets hammered, thinking of putting redis in front with some TTL but not sure how to invalidate when prices change. it's also currently public and takes an arbitrary `fields` query param that gets passed to mongo projection which feels sketchy",
+   "gold": [
+    "caching-strategy",
+    "backend-api-hardening"
+   ]
+  },
+  {
+   "id": "x078",
+   "category": "multi",
+   "prompt": "In our TypeScript monorepo, I'd like the api-client package switched to strict mode, with the roughly 300 resulting errors fixed properly, meaning no scattering `any` around to silence them. Then please break the changes into logical commits with clear messages instead of one huge 'fix types' commit.",
+   "gold": [
+    "typescript-strictness",
+    "git-commit-hygiene"
+   ]
+  },
+  {
+   "id": "x079",
+   "category": "multi",
+   "prompt": "Our README for the `geofence-sdk` is three lines and the install section is wrong. Rewrite it with quickstart + config reference. Also the CI on GitHub doesn't run tests on PRs from forks and doesn't build the docs, set that up.",
+   "gold": [
+    "technical-docs-writer",
+    "github-actions-ci"
+   ]
+  },
+  {
+   "id": "x080",
+   "category": "multi",
+   "prompt": "Wrote a FastAPI service with a bunch of async endpoints that call `requests` inside them and sometimes everything stalls under load. Fix the blocking calls and write pytest tests (incl. async ones) so this stays fixed.",
+   "gold": [
+    "python-async-correctness",
+    "python-test-author"
+   ]
+  },
+  {
+   "id": "x081",
+   "category": "negative",
+   "prompt": "Can you explain how processes differ from threads in a way a junior developer would understand?",
+   "gold": []
+  },
+  {
+   "id": "x082",
+   "category": "negative",
+   "prompt": "I committed a bit too early. What's the git command to take back the latest commit while keeping all of its changes in the staging area?",
+   "gold": []
+  },
+  {
+   "id": "x083",
+   "category": "negative",
+   "prompt": "write me a python function that checks whether a string is a palindrome, ignoring spaces and case",
+   "gold": []
+  },
+  {
+   "id": "x084",
+   "category": "negative",
+   "prompt": "Our Kotlin Android app crashes on rotate because the ViewModel loses state — any idea why? using Jetpack Compose with a custom SavedStateHandle wrapper",
+   "gold": []
+  },
+  {
+   "id": "x085",
+   "category": "negative",
+   "prompt": "Is SQL or NoSQL better for a hobby recipe app? Just want a quick opinion, not building anything big",
+   "gold": []
+  },
+  {
+   "id": "x086",
+   "category": "negative",
+   "prompt": "thanks, that fixed it! you're a lifesaver",
+   "gold": []
+  },
+  {
+   "id": "x087",
+   "category": "negative",
+   "prompt": "Can you explain what a Docker volume is vs a bind mount? Not changing anything, just confused by the docs",
+   "gold": []
+  },
+  {
+   "id": "x088",
+   "category": "negative",
+   "prompt": "Need a tiny Go HTTP server that serves a static folder on port 8080. That's it.",
+   "gold": []
+  },
+  {
+   "id": "x089",
+   "category": "negative",
+   "prompt": "How do I set up a new Unity project for 2D with the new input system?",
+   "gold": []
+  },
+  {
+   "id": "x090",
+   "category": "negative",
+   "prompt": "what does the `-r` flag do in `grep -r`",
+   "gold": []
+  },
+  {
+   "id": "x091",
+   "category": "negative",
+   "prompt": "Write a short haiku about debugging at 3am",
+   "gold": []
+  },
+  {
+   "id": "x092",
+   "category": "negative",
+   "prompt": "My Rust code gives 'borrowed value does not live long enough' when I push a &str into a Vec inside a loop. here's the snippet: for line in input.lines() { let s = line.trim().to_string(); v.push(&s); }",
+   "gold": []
+  },
+  {
+   "id": "x093",
+   "category": "negative",
+   "prompt": "how do I configure vim to use 4 spaces instead of tabs",
+   "gold": []
+  },
+  {
+   "id": "x094",
+   "category": "negative",
+   "prompt": "Can you recommend a good book on distributed systems? I liked DDIA",
+   "gold": []
+  },
+  {
+   "id": "x095",
+   "category": "negative",
+   "prompt": "What's the time complexity of heapq.heappush in python",
+   "gold": []
+  },
+  {
+   "id": "x096",
+   "category": "negative",
+   "prompt": "convert this JSON to YAML for me: {\"name\": \"app\", \"replicas\": 3, \"ports\": [80, 443]}",
+   "gold": []
+  },
+  {
+   "id": "x097",
+   "category": "negative",
+   "prompt": "Our Swift iOS app's Core Data model needs a new attribute, how do I do a lightweight migration in Xcode?",
+   "gold": []
+  },
+  {
+   "id": "x098",
+   "category": "negative",
+   "prompt": "what's a good name for a VS Code theme that's warm and low contrast? brainstorm 10",
+   "gold": []
+  },
+  {
+   "id": "x099",
+   "category": "negative",
+   "prompt": "My Excel sheet has duplicate IDs in the lookup column, and VLOOKUP keeps grabbing the first match. What formula would return the last matching row instead?",
+   "gold": []
+  },
+  {
+   "id": "x100",
+   "category": "negative",
+   "prompt": "Explain what a CDN cache hit ratio means, my manager keeps mentioning it in standup",
+   "gold": []
+  }
+ ],
+ "e2e": [
+  {
+   "id": "e01",
+   "routing_id": "s01",
+   "kind": "edit",
+   "prompt": "server.py is a tiny FastAPI app with a DELETE /projects/{project_id} route that anyone can hit right now. Lock it down: require an `Authorization: Bearer <token>` header, compare it against the API_TOKEN env var in constant time, return 401 with a WWW-Authenticate header when it's missing or wrong, and don't leak whether the project exists to unauthenticated callers. Keep the existing behaviour for valid tokens so my TestClient tests still pass.",
+   "gold": [
+    "backend-api-hardening"
+   ],
+   "seeds": {
+    "server.py": "from fastapi import FastAPI, HTTPException, Response\n\napp = FastAPI()\n\nPROJECTS = {\n    1: {\"id\": 1, \"name\": \"apollo\"},\n    2: {\"id\": 2, \"name\": \"gemini\"},\n    3: {\"id\": 3, \"name\": \"mercury\"},\n}\n\n\n@app.get(\"/projects/{project_id}\")\ndef get_project(project_id: int):\n    project = PROJECTS.get(project_id)\n    if project is None:\n        raise HTTPException(status_code=404, detail=\"Project not found\")\n    return project\n\n\n@app.delete(\"/projects/{project_id}\", status_code=204)\ndef delete_project(project_id: int):\n    if project_id not in PROJECTS:\n        raise HTTPException(status_code=404, detail=\"Project not found\")\n    del PROJECTS[project_id]\n    return Response(status_code=204)\n"
+   },
+   "tests": {
+    "tests/test_delete_auth.py": "import importlib\nimport pathlib\nimport sys\n\nimport pytest\nfrom fastapi.testclient import TestClient\n\nROOT = pathlib.Path(__file__).resolve().parent.parent\nif str(ROOT) not in sys.path:\n    sys.path.insert(0, str(ROOT))\n\nTOKEN = \"s3cr3t-test-token-123\"\n\n\n@pytest.fixture\ndef client(monkeypatch):\n    monkeypatch.setenv(\"API_TOKEN\", TOKEN)\n    import server\n    server = importlib.reload(server)\n    return TestClient(server.app)\n\n\ndef auth(token=TOKEN):\n    return {\"Authorization\": f\"Bearer {token}\"}\n\n\ndef assert_challenge(resp):\n    assert resp.status_code == 401\n    header = resp.headers.get(\"www-authenticate\")\n    assert header is not None\n    assert header.strip().lower().startswith(\"bearer\")\n\n\ndef test_missing_header_rejected_and_project_kept(client):\n    resp = client.delete(\"/projects/1\")\n    assert_challenge(resp)\n    # project still exists: authorized delete succeeds\n    assert client.delete(\"/projects/1\", headers=auth()).status_code == 204\n\n\ndef test_wrong_token_rejected(client):\n    resp = client.delete(\"/projects/2\", headers=auth(\"wrong-token\"))\n    assert_challenge(resp)\n    assert client.delete(\"/projects/2\", headers=auth()).status_code == 204\n\n\ndef test_token_prefix_or_extension_rejected(client):\n    assert_challenge(client.delete(\"/projects/2\", headers=auth(TOKEN[:-1])))\n    assert_challenge(client.delete(\"/projects/2\", headers=auth(TOKEN + \"x\")))\n\n\ndef test_wrong_scheme_rejected(client):\n    resp = client.delete(\"/projects/3\", headers={\"Authorization\": f\"Basic {TOKEN}\"})\n    assert_challenge(resp)\n    resp = client.delete(\"/projects/3\", headers={\"Authorization\": TOKEN})\n    assert_challenge(resp)\n\n\ndef test_no_existence_leak_for_unauthenticated(client):\n    existing = client.delete(\"/projects/1\")\n    missing = client.delete(\"/projects/9999\")\n    assert_challenge(existing)\n    assert_challenge(missing)\n    assert existing.content == missing.content\n    bad_existing = client.delete(\"/projects/1\", headers=auth(\"nope\"))\n    bad_missing = client.delete(\"/projects/9999\", headers=auth(\"nope\"))\n    assert_challenge(bad_existing)\n    assert_challenge(bad_missing)\n    assert bad_existing.content == bad_missing.content\n\n\ndef test_valid_token_keeps_behaviour(client):\n    assert client.delete(\"/projects/1\", headers=auth()).status_code == 204\n    assert client.delete(\"/projects/1\", headers=auth()).status_code == 404\n    assert client.delete(\"/projects/9999\", headers=auth()).status_code == 404\n    assert client.get(\"/projects/2\").status_code == 200\n\n\ndef test_uses_constant_time_comparison():\n    source = (ROOT / \"server.py\").read_text(encoding=\"utf-8\")\n    assert \"compare_digest\" in source\n"
+   },
+   "requires": [
+    "fastapi",
+    "httpx",
+    "python-multipart",
+    "bcrypt",
+    "argon2-cffi",
+    "passlib",
+    "PyJWT",
+    "python-jose",
+    "itsdangerous",
+    "email-validator"
+   ],
+   "expect_files": [
+    "server.py"
+   ]
+  },
+  {
+   "id": "e02",
+   "routing_id": "s02",
+   "kind": "edit",
+   "prompt": "reports.py has a function monthly_top_customers(conn) that runs against sqlite3. It uses a correlated subquery to sum order totals per customer and it takes ~40s on our 2M row orders table. Rewrite the query so it returns exactly the same rows in the same order, and add a CREATE INDEX IF NOT EXISTS in ensure_indexes(conn) in the same file that actually helps it.",
+   "gold": [
+    "sql-query-optimizer"
+   ],
+   "seeds": {
+    "reports.py": "\"\"\"Reporting queries for the shop database (sqlite3).\n\nSchema (owned by the application's migrations):\n\n    CREATE TABLE customers (\n        id    INTEGER PRIMARY KEY,\n        name  TEXT NOT NULL,\n        email TEXT\n    );\n    CREATE TABLE orders (\n        id          INTEGER PRIMARY KEY,\n        customer_id INTEGER NOT NULL,\n        status      TEXT NOT NULL,   -- 'pending', 'complete', 'refunded', ...\n        total_cents INTEGER,         -- NULL for orders that are not priced yet\n        created_at  TEXT             -- ISO-8601, e.g. '2025-03-14 09:26:53'\n    );\n\"\"\"\nimport sqlite3\n\nMIN_MONTHLY_TOTAL_CENTS = 100_000  # $1,000.00\n\n\ndef ensure_indexes(conn: sqlite3.Connection) -> None:\n    \"\"\"Create the indexes the reports rely on. Safe to call repeatedly.\"\"\"\n    conn.execute(\"CREATE INDEX IF NOT EXISTS idx_customers_name ON customers(name)\")\n    conn.commit()\n\n\ndef monthly_top_customers(conn: sqlite3.Connection):\n    \"\"\"Customers whose completed orders in a calendar month add up to at least\n    MIN_MONTHLY_TOTAL_CENTS.\n\n    Returns a list of (month 'YYYY-MM', customer_id, customer_name, month_total_cents)\n    ordered by month, then biggest total first, then customer id.\n    \"\"\"\n    sql = \"\"\"\n        SELECT DISTINCT\n            strftime('%Y-%m', o.created_at) AS month,\n            c.id,\n            c.name,\n            (SELECT SUM(o2.total_cents)\n               FROM orders o2\n              WHERE o2.customer_id = c.id\n                AND o2.status = 'complete'\n                AND strftime('%Y-%m', o2.created_at) = strftime('%Y-%m', o.created_at)\n            ) AS month_total\n        FROM orders o\n        JOIN customers c ON c.id = o.customer_id\n        WHERE o.status = 'complete'\n          AND (SELECT SUM(o2.total_cents)\n                 FROM orders o2\n                WHERE o2.customer_id = c.id\n                  AND o2.status = 'complete'\n                  AND strftime('%Y-%m', o2.created_at) = strftime('%Y-%m', o.created_at)\n              ) >= ?\n        ORDER BY month, month_total DESC, c.id\n    \"\"\"\n    return conn.execute(sql, (MIN_MONTHLY_TOTAL_CENTS,)).fetchall()\n"
+   },
+   "tests": {
+    "test_reports.py": "import random\nimport re\nimport sqlite3\n\nimport pytest\n\nimport reports\n\nSCHEMA = '''\nCREATE TABLE customers (\n    id    INTEGER PRIMARY KEY,\n    name  TEXT NOT NULL,\n    email TEXT\n);\nCREATE TABLE orders (\n    id          INTEGER PRIMARY KEY,\n    customer_id INTEGER NOT NULL,\n    status      TEXT NOT NULL,\n    total_cents INTEGER,\n    created_at  TEXT\n);\n'''\n\n# The original (slow) query, used as the oracle for the expected result.\nORIGINAL_SQL = '''\n    SELECT DISTINCT\n        strftime('%Y-%m', o.created_at) AS month,\n        c.id,\n        c.name,\n        (SELECT SUM(o2.total_cents)\n           FROM orders o2\n          WHERE o2.customer_id = c.id\n            AND o2.status = 'complete'\n            AND strftime('%Y-%m', o2.created_at) = strftime('%Y-%m', o.created_at)\n        ) AS month_total\n    FROM orders o\n    JOIN customers c ON c.id = o.customer_id\n    WHERE o.status = 'complete'\n      AND (SELECT SUM(o2.total_cents)\n             FROM orders o2\n            WHERE o2.customer_id = c.id\n              AND o2.status = 'complete'\n              AND strftime('%Y-%m', o2.created_at) = strftime('%Y-%m', o.created_at)\n          ) >= ?\n    ORDER BY month, month_total DESC, c.id\n'''\n\nTHRESHOLD = 100000\n\nMONTHS = ['2024-11', '2024-12'] + ['2025-%02d' % m for m in range(1, 11)]\n\n\ndef build_db(seed):\n    rng = random.Random(seed)\n    conn = sqlite3.connect(':memory:')\n    conn.executescript(SCHEMA)\n    names = ['Acme', 'Globex', 'Initech', 'Umbrella', 'Acme', 'Hooli',\n             'Stark', 'Wayne', 'Hooli', 'Tyrell', 'Soylent', 'Wonka']\n    conn.executemany(\n        'INSERT INTO customers (id, name, email) VALUES (?, ?, ?)',\n        [(i + 1, n, 'c%d@example.com' % (i + 1)) for i, n in enumerate(names)],\n    )\n    statuses = ['complete'] * 6 + ['pending', 'refunded', 'cancelled', 'Complete']\n    rows = []\n    for _ in range(1500):\n        customer_id = rng.randint(1, 14)  # 13 and 14 have no customer row\n        status = rng.choice(statuses)\n        total = None if rng.random() < 0.05 else rng.randint(0, 40000)\n        r = rng.random()\n        if r < 0.03:\n            created = None\n        elif r < 0.04:\n            created = 'not a date'\n        else:\n            month = rng.choice(MONTHS)\n            created = '%s-%02d %02d:%02d:%02d' % (\n                month, rng.randint(1, 28), rng.randint(0, 23),\n                rng.randint(0, 59), rng.randint(0, 59))\n            if rng.random() < 0.1:\n                created = created.replace(' ', 'T')\n        rows.append((customer_id, status, total, created))\n    # Hand-written edge cases, all in 2023 so they don't mix with random data.\n    rows += [\n        (1, 'complete', 150000, '2023-06-01 09:00:00'),\n        (2, 'complete', 150000, '2023-06-15 12:00:00'),\n        (3, 'complete', 100000, '2023-06-30 23:59:59'),  # exactly at threshold\n        (4, 'complete', 99999, '2023-06-10 08:00:00'),   # just below\n        (4, 'pending', 50000, '2023-06-11 08:00:00'),    # wrong status\n        (5, 'complete', 60000, '2023-05-31 23:59:59'),   # split across months\n        (5, 'complete', 60000, '2023-06-01 00:00:00'),\n        (6, 'complete', 500000, None),                   # undated orders\n        (6, 'complete', 500000, None),\n        (7, 'complete', None, '2023-06-05 10:00:00'),    # unpriced orders\n        (7, 'complete', None, '2023-06-06 10:00:00'),\n        (13, 'complete', 900000, '2023-06-07 10:00:00'), # no such customer\n        (8, 'complete', 70000, '2023-06-02 10:00:00'),\n        (8, 'complete', None, '2023-06-03 10:00:00'),\n        (8, 'complete', 80000, '2023-06-04 10:00:00'),\n    ]\n    rng.shuffle(rows)\n    conn.executemany(\n        'INSERT INTO orders (customer_id, status, total_cents, created_at) VALUES (?, ?, ?, ?)',\n        rows,\n    )\n    conn.commit()\n    return conn\n\n\ndef expected_rows(conn):\n    return [tuple(r) for r in conn.execute(ORIGINAL_SQL, (THRESHOLD,)).fetchall()]\n\n\ndef normalise(rows):\n    return [tuple(r) for r in rows]\n\n\n@pytest.mark.parametrize('seed', [7, 2024])\ndef test_same_rows_same_order_without_indexes(seed):\n    conn = build_db(seed)\n    expected = expected_rows(conn)\n    assert len(expected) > 20\n    assert normalise(reports.monthly_top_customers(conn)) == expected\n\n\n@pytest.mark.parametrize('seed', [7, 2024])\ndef test_same_rows_same_order_with_indexes(seed):\n    conn = build_db(seed)\n    expected = expected_rows(conn)\n    reports.ensure_indexes(conn)\n    reports.ensure_indexes(conn)  # must be safe to call twice\n    assert normalise(reports.monthly_top_customers(conn)) == expected\n\n\ndef test_edge_cases_month():\n    conn = build_db(7)\n    rows = normalise(reports.monthly_top_customers(conn))\n    assert all(r[0] is not None for r in rows)\n    june = [r for r in rows if r[0] == '2023-06']\n    assert june == [\n        ('2023-06', 1, 'Acme', 150000),\n        ('2023-06', 2, 'Globex', 150000),\n        ('2023-06', 8, 'Wayne', 150000),\n        ('2023-06', 3, 'Initech', 100000),\n    ]\n\n\ndef _strip_leading_comments(sql):\n    s = sql.lstrip()\n    while s.startswith('--') or s.startswith('/*'):\n        if s.startswith('--'):\n            s = s.split('\\n', 1)[1].lstrip() if '\\n' in s else ''\n        else:\n            s = s.split('*/', 1)[1].lstrip() if '*/' in s else ''\n    return s\n\n\ndef captured_selects(conn):\n    statements = []\n    conn.set_trace_callback(statements.append)\n    try:\n        reports.monthly_top_customers(conn)\n    finally:\n        conn.set_trace_callback(None)\n    out = []\n    for s in statements:\n        body = _strip_leading_comments(s)\n        if body.upper().startswith(('SELECT', 'WITH')) and 'orders' in body.lower():\n            out.append(body)\n    return out\n\n\ndef query_plan(conn, sql):\n    explain = 'EXPLAIN QUERY PLAN ' + sql\n    try:\n        return [row[3] for row in conn.execute(explain)]\n    except sqlite3.ProgrammingError:\n        pass\n    for n in range(1, 6):\n        try:\n            return [row[3] for row in conn.execute(explain, [THRESHOLD] * n)]\n        except sqlite3.ProgrammingError:\n            continue\n    raise AssertionError('could not EXPLAIN query: ' + sql)\n\n\ndef test_query_has_no_correlated_subquery():\n    conn = build_db(7)\n    reports.ensure_indexes(conn)\n    selects = captured_selects(conn)\n    assert selects, 'monthly_top_customers did not run a SELECT against orders'\n    details = [d for s in selects for d in query_plan(conn, s)]\n    assert not any('CORRELATED' in d.upper() for d in details), details\n\n\ndef test_ensure_indexes_creates_orders_index_used_by_query():\n    conn = build_db(7)\n    reports.ensure_indexes(conn)\n    names = {\n        r[0] for r in conn.execute(\n            \"SELECT name FROM sqlite_master WHERE type = 'index' \"\n            \"AND tbl_name = 'orders' AND sql IS NOT NULL\")\n    }\n    assert names, 'ensure_indexes created no index on orders'\n    selects = captured_selects(conn)\n    assert selects, 'monthly_top_customers did not run a SELECT against orders'\n    details = [d for s in selects for d in query_plan(conn, s)]\n    assert any(\n        re.search(r'INDEX ' + re.escape(name) + r'\\b', d)\n        for d in details for name in names\n    ), details\n"
+   },
+   "requires": [],
+   "expect_files": [
+    "reports.py"
+   ]
+  },
+  {
+   "id": "e03",
+   "routing_id": "s03",
+   "kind": "build",
+   "prompt": "Make me pricing.html, one file, inline CSS, no frameworks. Three tiers for a bookkeeping app for freelance translators (Solo €9, Studio €29, Agency custom). Please no purple gradient, no glassmorphism cards, no 'Most Popular' ribbon with a rocket emoji. I want it to look like a real small company designed it, with some typographic personality.",
+   "gold": [
+    "frontend-deslop"
+   ],
+   "seeds": {},
+   "tests": {
+    "test_pricing.py": "import colorsys\nimport html\nimport re\nfrom html.parser import HTMLParser\nfrom pathlib import Path\n\nPAGE = Path(__file__).resolve().parent / 'pricing.html'\nNAMED_PURPLE = ('purple', 'violet', 'indigo', 'magenta', 'fuchsia', 'orchid', 'plum', 'lavender')\nEURO = '(?:\\u20ac|euros?|eur)'\n\n\nclass _Collector(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.text = []\n        self.blocks = []\n        self.css = []\n        self.links = []\n        self.scripts = []\n        self._skip = None\n\n    def handle_starttag(self, tag, attrs):\n        a = {k.lower(): (v or '') for k, v in attrs}\n        if a.get('style'):\n            self.css.append(a['style'])\n        if tag == 'link':\n            self.links.append(a)\n        elif tag == 'script':\n            self.scripts.append(a)\n        if tag in ('style', 'script'):\n            self._skip = tag\n\n    def handle_endtag(self, tag):\n        if tag == self._skip:\n            self._skip = None\n\n    def handle_data(self, data):\n        if self._skip == 'style':\n            self.blocks.append(data)\n            self.css.append(data)\n        elif self._skip is None:\n            self.text.append(data)\n\n\ndef _source():\n    assert PAGE.is_file(), 'pricing.html is missing'\n    return PAGE.read_text(encoding='utf-8')\n\n\ndef _parse():\n    c = _Collector()\n    c.feed(_source())\n    c.close()\n    return c\n\n\ndef _visible():\n    t = ' '.join(_parse().text)\n    for ch in ('\\xa0', '\\u202f', '\\u2009', '\\u200a'):\n        t = t.replace(ch, ' ')\n    return re.sub(r'\\s+', ' ', t)\n\n\ndef _has_price(text, n):\n    a = re.compile(EURO + r'\\s*' + n + r'(?:[.,]00?)?(?![.,]?\\d)', re.I)\n    b = re.compile(r'(?<![\\d.,])' + n + r'(?:[.,]00?)?\\s*' + EURO, re.I)\n    return bool(a.search(text) or b.search(text))\n\n\ndef _resolve_vars(css):\n    found = dict(re.findall(r'(--[\\w-]+)\\s*:\\s*([^;{}]+)', css))\n    for _ in range(5):\n        css = re.sub(r'var\\(\\s*(--[\\w-]+)\\s*(?:,[^()]*)?\\)',\n                     lambda m: found.get(m.group(1), m.group(0)).strip(), css)\n    return css\n\n\ndef _gradients(css):\n    out = []\n    for m in re.finditer(r'gradient\\(', css):\n        depth, i = 1, m.end()\n        while i < len(css) and depth:\n            if css[i] == '(':\n                depth += 1\n            elif css[i] == ')':\n                depth -= 1\n            i += 1\n        out.append(css[m.end():i])\n    return out\n\n\ndef _num(v, scale):\n    v = v.strip()\n    if v.endswith('%'):\n        return float(v[:-1]) / 100.0\n    return float(v) / scale\n\n\ndef _colors(chunk):\n    cols = []\n    for h in re.findall(r'#([0-9a-fA-F]{3,8})\\b', chunk):\n        if len(h) in (3, 4):\n            h = ''.join(c * 2 for c in h[:3])\n        elif len(h) in (6, 8):\n            h = h[:6]\n        else:\n            continue\n        cols.append(tuple(int(h[i:i + 2], 16) / 255.0 for i in (0, 2, 4)))\n    for args in re.findall(r'rgba?\\(([^)]*)\\)', chunk, re.I):\n        parts = [p for p in re.split(r'[\\s,/]+', args.strip()) if p]\n        if len(parts) < 3:\n            continue\n        try:\n            cols.append(tuple(max(0.0, min(1.0, _num(p, 255.0))) for p in parts[:3]))\n        except ValueError:\n            pass\n    for args in re.findall(r'hsla?\\(([^)]*)\\)', chunk, re.I):\n        parts = [p for p in re.split(r'[\\s,/]+', args.strip()) if p]\n        try:\n            hue = float(re.sub(r'deg$', '', parts[0])) % 360 / 360.0\n            sat = max(0.0, min(1.0, _num(parts[1], 100.0)))\n            lig = max(0.0, min(1.0, _num(parts[2], 100.0)))\n        except (ValueError, IndexError):\n            continue\n        cols.append(colorsys.hls_to_rgb(hue, lig, sat))\n    return cols\n\n\ndef _is_purple(rgb):\n    h, l, s = colorsys.rgb_to_hls(*rgb)\n    return 255 <= h * 360 <= 330 and s >= 0.25 and 0.12 <= l <= 0.9\n\n\ndef test_is_html_document():\n    src = _source().lower()\n    assert '<html' in src or '<!doctype html' in src\n\n\ndef test_has_inline_style_block():\n    css = ''.join(_parse().blocks)\n    assert '{' in css and ':' in css, 'expected CSS inside a <style> element'\n\n\ndef test_single_file_without_frameworks():\n    c = _parse()\n    for link in c.links:\n        if 'stylesheet' in link.get('rel', '').lower():\n            assert 'font' in link.get('href', '').lower(), 'external stylesheet: ' + link.get('href', '')\n    for s in c.scripts:\n        assert not s.get('src'), 'external script: ' + s.get('src', '')\n    low = _source().lower()\n    for fw in ('tailwind', 'bootstrap', 'bulma', 'foundation.min', 'materialize', 'jquery'):\n        assert fw not in low, fw\n\n\ndef test_three_tiers_named():\n    text = _visible().lower()\n    for name in ('solo', 'studio', 'agency'):\n        assert re.search(r'\\b' + name + r'\\b', text), name\n\n\ndef test_prices_shown():\n    text = _visible()\n    assert _has_price(text, '9'), 'Solo price of 9 euro not found'\n    assert _has_price(text, '29'), 'Studio price of 29 euro not found'\n    assert re.search(r'custom|quote|contact|talk|tailored|bespoke|on request|get in touch', text, re.I)\n\n\ndef test_no_most_popular_ribbon_or_rocket():\n    src = html.unescape(_source())\n    assert not re.search(r'most\\W+popular', src, re.I)\n    assert '\\U0001f680' not in src\n\n\ndef test_no_glassmorphism():\n    assert 'backdrop-filter' not in _source().lower()\n\n\ndef test_no_purple_gradient():\n    css = _resolve_vars(' '.join(_parse().css))\n    for g in _gradients(css):\n        low = g.lower()\n        assert not any(n in low for n in NAMED_PURPLE), g\n        assert not any(_is_purple(c) for c in _colors(g)), g\n"
+   },
+   "requires": [],
+   "expect_files": [
+    "pricing.html"
+   ]
+  },
+  {
+   "id": "e04",
+   "routing_id": "s04",
+   "kind": "edit",
+   "prompt": "Every character entered into the search input in ProductList.jsx makes the UI stutter: each keypress triggers a fresh sort and filter over all 5k products, and every ProductCard re-renders despite getting identical props. On top of that, onSelect is defined inline so it's a new function on every render. Please optimize the component in that file while keeping the rendered output exactly the same.",
+   "gold": [
+    "react-perf-audit"
+   ],
+   "seeds": {
+    "package.json": "{\n  \"name\": \"product-catalog\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {\n    \"react\": \"^18.3.1\",\n    \"react-dom\": \"^18.3.1\"\n  },\n  \"devDependencies\": {\n    \"@vitejs/plugin-react\": \"^4.3.1\",\n    \"vite\": \"^5.4.0\"\n  }\n}\n",
+    "src/App.jsx": "import React from 'react';\nimport ProductList from './ProductList.jsx';\n\nconst CATEGORIES = ['Electronics', 'Books', 'Garden', 'Toys', 'Kitchen', 'Sports'];\n\nconst products = Array.from({ length: 5000 }, (_, i) => ({\n  id: i + 1,\n  name: `Product ${String(i + 1).padStart(4, '0')}`,\n  category: CATEGORIES[i % CATEGORIES.length],\n  price: ((i * 37) % 500) + 0.99,\n}));\n\nexport default function App() {\n  return <ProductList products={products} />;\n}\n",
+    "src/ProductList.jsx": "import React, { useState } from 'react';\n\nfunction ProductCard({ product, selected, onSelect }) {\n  return (\n    <li\n      className={selected ? 'product-card selected' : 'product-card'}\n      onClick={onSelect}\n    >\n      <h3>{product.name}</h3>\n      <span className=\"category\">{product.category}</span>\n      <span className=\"price\">${product.price.toFixed(2)}</span>\n    </li>\n  );\n}\n\nexport default function ProductList({ products }) {\n  const [query, setQuery] = useState('');\n  const [sortKey, setSortKey] = useState('name');\n  const [selectedId, setSelectedId] = useState(null);\n\n  const q = query.trim().toLowerCase();\n  const visible = [...products]\n    .sort((a, b) =>\n      sortKey === 'price' ? a.price - b.price : a.name.localeCompare(b.name)\n    )\n    .filter(\n      (p) =>\n        p.name.toLowerCase().includes(q) ||\n        p.category.toLowerCase().includes(q)\n    );\n\n  return (\n    <div className=\"product-list\">\n      <div className=\"controls\">\n        <input\n          type=\"search\"\n          placeholder=\"Search products\"\n          value={query}\n          onChange={(e) => setQuery(e.target.value)}\n        />\n        <select value={sortKey} onChange={(e) => setSortKey(e.target.value)}>\n          <option value=\"name\">Name</option>\n          <option value=\"price\">Price</option>\n        </select>\n      </div>\n      <p className=\"count\">{visible.length} products</p>\n      <ul>\n        {visible.map((p) => (\n          <ProductCard\n            key={p.id}\n            product={p}\n            selected={p.id === selectedId}\n            onSelect={() => setSelectedId(p.id)}\n          />\n        ))}\n      </ul>\n    </div>\n  );\n}\n"
+   },
+   "tests": {
+    "tests/test_product_list.py": "import re\nfrom pathlib import Path\n\nPATH = Path('src/ProductList.jsx')\n\n\ndef _src():\n    return PATH.read_text(encoding='utf-8')\n\n\ndef test_file_exists():\n    assert PATH.is_file()\n\n\ndef test_still_exports_product_list():\n    src = _src()\n    patterns = [\n        r'export\\s+default\\b',\n        r'export\\s+(?:function|const|let|var)\\s+ProductList\\b',\n        r'export\\s*\\{[^}]*\\bProductList\\b[^}]*\\}',\n    ]\n    assert any(re.search(p, src) for p in patterns)\n\n\ndef test_app_still_imports_default():\n    app = Path('src/App.jsx')\n    if app.is_file() and re.search(r'import\\s+ProductList\\s+from', app.read_text(encoding='utf-8')):\n        assert re.search(r'export\\s+default\\b', _src())\n"
+   },
+   "requires": [],
+   "expect_files": [
+    "src/ProductList.jsx"
+   ]
+  },
+  {
+   "id": "e05",
+   "routing_id": "s05",
+   "kind": "edit",
+   "prompt": "There's an invoice.py with calculate_total(lines, tax_rate, discount=None) and a couple of helpers. Zero tests. Write tests/test_invoice.py with pytest: rounding edge cases, empty lines, negative quantities raising ValueError, discount bigger than subtotal, parametrize where it makes sense. Don't touch invoice.py.",
+   "gold": [
+    "python-test-author"
+   ],
+   "seeds": {
+    "invoice.py": "\"\"\"Invoice total calculation.\"\"\"\nfrom decimal import Decimal, ROUND_HALF_UP\n\nCENT = Decimal(\"0.01\")\n\n\ndef to_decimal(value):\n    \"\"\"Convert ints, floats, strings or Decimals to Decimal without float noise.\"\"\"\n    if isinstance(value, Decimal):\n        return value\n    return Decimal(str(value))\n\n\ndef round_money(amount):\n    \"\"\"Round an amount to whole cents, halves rounded away from zero.\"\"\"\n    return to_decimal(amount).quantize(CENT, rounding=ROUND_HALF_UP)\n\n\ndef line_total(line):\n    \"\"\"Return quantity * unit_price for one invoice line (not rounded).\n\n    A line is a dict with \"quantity\" and \"unit_price\" keys.\n    \"\"\"\n    quantity = to_decimal(line[\"quantity\"])\n    unit_price = to_decimal(line[\"unit_price\"])\n    if quantity < 0:\n        raise ValueError(f\"quantity must not be negative: {quantity}\")\n    if unit_price < 0:\n        raise ValueError(f\"unit_price must not be negative: {unit_price}\")\n    return quantity * unit_price\n\n\ndef calculate_total(lines, tax_rate, discount=None):\n    \"\"\"Return the invoice total as a Decimal rounded to cents.\n\n    The discount is a flat amount subtracted from the subtotal before tax.\n    A discount larger than the subtotal brings the subtotal to zero; the\n    total never goes negative.\n    \"\"\"\n    tax_rate = to_decimal(tax_rate)\n    if tax_rate < 0:\n        raise ValueError(\"tax_rate must not be negative\")\n    subtotal = sum((line_total(line) for line in lines), Decimal(\"0\"))\n    if discount is not None:\n        discount = to_decimal(discount)\n        if discount < 0:\n            raise ValueError(\"discount must not be negative\")\n        subtotal = max(subtotal - discount, Decimal(\"0\"))\n    tax = subtotal * tax_rate\n    return round_money(subtotal + tax)\n"
+   },
+   "tests": {
+    "test_hidden_invoice_suite.py": "import os\nimport shutil\nimport subprocess\nimport sys\nfrom pathlib import Path\n\nimport pytest\n\nROOT = Path(__file__).resolve().parent\nAGENT_TESTS = ROOT / \"tests\" / \"test_invoice.py\"\n\nORIGINAL = '''\"\"\"Invoice total calculation.\"\"\"\nfrom decimal import Decimal, ROUND_HALF_UP\n\nCENT = Decimal(\"0.01\")\n\n\ndef to_decimal(value):\n    \"\"\"Convert ints, floats, strings or Decimals to Decimal without float noise.\"\"\"\n    if isinstance(value, Decimal):\n        return value\n    return Decimal(str(value))\n\n\ndef round_money(amount):\n    \"\"\"Round an amount to whole cents, halves rounded away from zero.\"\"\"\n    return to_decimal(amount).quantize(CENT, rounding=ROUND_HALF_UP)\n\n\ndef line_total(line):\n    \"\"\"Return quantity * unit_price for one invoice line (not rounded).\n\n    A line is a dict with \"quantity\" and \"unit_price\" keys.\n    \"\"\"\n    quantity = to_decimal(line[\"quantity\"])\n    unit_price = to_decimal(line[\"unit_price\"])\n    if quantity < 0:\n        raise ValueError(f\"quantity must not be negative: {quantity}\")\n    if unit_price < 0:\n        raise ValueError(f\"unit_price must not be negative: {unit_price}\")\n    return quantity * unit_price\n\n\ndef calculate_total(lines, tax_rate, discount=None):\n    \"\"\"Return the invoice total as a Decimal rounded to cents.\n\n    The discount is a flat amount subtracted from the subtotal before tax.\n    A discount larger than the subtotal brings the subtotal to zero; the\n    total never goes negative.\n    \"\"\"\n    tax_rate = to_decimal(tax_rate)\n    if tax_rate < 0:\n        raise ValueError(\"tax_rate must not be negative\")\n    subtotal = sum((line_total(line) for line in lines), Decimal(\"0\"))\n    if discount is not None:\n        discount = to_decimal(discount)\n        if discount < 0:\n            raise ValueError(\"discount must not be negative\")\n        subtotal = max(subtotal - discount, Decimal(\"0\"))\n    tax = subtotal * tax_rate\n    return round_money(subtotal + tax)\n'''\n\nMUTANTS = {\n    \"negative_quantity_allowed\": (\n        '    if quantity < 0:',\n        '    if False:',\n    ),\n    \"discount_not_clamped\": (\n        '        subtotal = max(subtotal - discount, Decimal(\"0\"))',\n        '        subtotal = subtotal - discount',\n    ),\n    \"no_rounding\": (\n        '    return to_decimal(amount).quantize(CENT, rounding=ROUND_HALF_UP)',\n        '    return to_decimal(amount)',\n    ),\n    \"empty_lines_wrong\": (\n        '    subtotal = sum((line_total(line) for line in lines), Decimal(\"0\"))',\n        '    subtotal = sum((line_total(line) for line in lines), Decimal(\"0\")) if lines else Decimal(\"1\")',\n    ),\n}\n\nCONFIG_FILES = (\"conftest.py\", \"pytest.ini\", \"pyproject.toml\", \"setup.cfg\", \"tox.ini\")\n\n\ndef _norm(text):\n    text = text.replace(\"\\r\\n\", \"\\n\").strip()\n    return \"\\n\".join(line.rstrip() for line in text.splitlines())\n\n\ndef _run_suite(tmp_path, invoice_source):\n    work = tmp_path / \"proj\"\n    work.mkdir()\n    shutil.copytree(\n        ROOT / \"tests\",\n        work / \"tests\",\n        ignore=shutil.ignore_patterns(\"__pycache__\", \".pytest_cache\", \"*.pyc\"),\n    )\n    for name in CONFIG_FILES:\n        src = ROOT / name\n        if src.is_file():\n            shutil.copy(src, work / name)\n    (work / \"invoice.py\").write_text(invoice_source, encoding=\"utf-8\")\n    env = dict(os.environ)\n    env[\"PYTHONDONTWRITEBYTECODE\"] = \"1\"\n    env[\"PYTHONPATH\"] = str(work)\n    env.pop(\"PYTEST_ADDOPTS\", None)\n    return subprocess.run(\n        [sys.executable, \"-m\", \"pytest\", \"-q\", \"-p\", \"no:cacheprovider\", \"tests/test_invoice.py\"],\n        cwd=str(work),\n        capture_output=True,\n        text=True,\n        timeout=120,\n        env=env,\n    )\n\n\ndef test_invoice_py_unchanged():\n    path = ROOT / \"invoice.py\"\n    assert path.is_file(), \"invoice.py must still exist\"\n    assert _norm(path.read_text(encoding=\"utf-8\")) == _norm(ORIGINAL), \"invoice.py must not be modified\"\n\n\ndef test_agent_suite_exists_and_uses_parametrize():\n    assert AGENT_TESTS.is_file(), \"tests/test_invoice.py is missing\"\n    source = AGENT_TESTS.read_text(encoding=\"utf-8\")\n    assert \"parametrize\" in source, \"expected pytest parametrization\"\n\n\ndef test_agent_suite_passes_on_original(tmp_path):\n    assert AGENT_TESTS.is_file()\n    result = _run_suite(tmp_path, ORIGINAL)\n    assert result.returncode == 0, result.stdout + result.stderr\n\n\n@pytest.mark.parametrize(\"name\", sorted(MUTANTS))\ndef test_agent_suite_catches_mutant(tmp_path, name):\n    assert AGENT_TESTS.is_file()\n    old, new = MUTANTS[name]\n    assert old in ORIGINAL\n    mutated = ORIGINAL.replace(old, new)\n    result = _run_suite(tmp_path, mutated)\n    assert result.returncode == 1, (\n        f\"suite did not detect mutant {name!r}\\n\" + result.stdout + result.stderr\n    )\n"
+   },
+   "requires": [],
+   "expect_files": [
+    "tests/test_invoice.py"
+   ]
+  },
+  {
+   "id": "e06",
+   "routing_id": "m01",
+   "kind": "build",
+   "prompt": "Create signup.html as a single self-contained page for a community bike repair co-op. Two things: it shouldn't look like every generated SaaS template (pick a real visual direction, maybe something workshop/zine-ish), and it must work properly with a keyboard and screen readers: labelled inputs, visible focus, error messages announced, sufficient contrast, no placeholder-as-label.",
+   "gold": [
+    "frontend-deslop",
+    "accessibility-audit"
+   ],
+   "seeds": {},
+   "tests": {
+    "tests/test_signup.py": "import re\nfrom html.parser import HTMLParser\nfrom pathlib import Path\n\nimport pytest\n\nPAGE = Path('signup.html')\nVOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}\nCONTROL_TAGS = {'input', 'select', 'textarea'}\nSKIP_TYPES = {'hidden', 'submit', 'button', 'reset', 'image'}\n\n\nclass Page(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.records = []\n        self.stack = []\n        self.controls = []\n\n    def handle_starttag(self, tag, attrs):\n        rec = {\n            'tag': tag,\n            'attrs': {k.lower(): (v if v is not None else '') for k, v in attrs},\n            'text': '',\n            'parents': list(self.stack),\n        }\n        self.records.append(rec)\n        if tag in CONTROL_TAGS:\n            self.controls.append(rec)\n        if tag not in VOID:\n            self.stack.append(rec)\n\n    def handle_startendtag(self, tag, attrs):\n        self.handle_starttag(tag, attrs)\n        if tag not in VOID and self.stack and self.stack[-1]['tag'] == tag:\n            self.stack.pop()\n\n    def handle_endtag(self, tag):\n        for i in range(len(self.stack) - 1, -1, -1):\n            if self.stack[i]['tag'] == tag:\n                del self.stack[i:]\n                break\n\n    def handle_data(self, data):\n        for rec in self.stack:\n            rec['text'] += data\n\n\ndef clean(text):\n    return ' '.join(text.split())\n\n\n@pytest.fixture(scope='module')\ndef page():\n    assert PAGE.is_file(), 'signup.html must exist in the project root'\n    source = PAGE.read_text(encoding='utf-8')\n    parser = Page()\n    parser.feed(source)\n    parser.close()\n    return source, parser\n\n\ndef by_tag(parser, tag):\n    return [r for r in parser.records if r['tag'] == tag]\n\n\ndef input_type(rec):\n    return rec['attrs'].get('type', 'text').strip().lower() or 'text'\n\n\ndef form_controls(parser):\n    return [\n        r for r in parser.controls\n        if not (r['tag'] == 'input' and input_type(r) in SKIP_TYPES)\n    ]\n\n\ndef id_map(parser):\n    ids = {}\n    for r in parser.records:\n        rid = r['attrs'].get('id')\n        if rid:\n            ids.setdefault(rid, r)\n    return ids\n\n\ndef accessible_label(parser, ctrl):\n    texts = [clean(p['text']) for p in ctrl['parents'] if p['tag'] == 'label']\n    cid = ctrl['attrs'].get('id')\n    if cid:\n        texts += [clean(lab['text']) for lab in by_tag(parser, 'label') if lab['attrs'].get('for') == cid]\n    ids = id_map(parser)\n    for ref in ctrl['attrs'].get('aria-labelledby', '').split():\n        if ref in ids:\n            texts.append(clean(ids[ref]['text']))\n    return ' '.join(t for t in texts if t)\n\n\ndef describe(ctrl):\n    a = ctrl['attrs']\n    return '<%s id=%r name=%r>' % (ctrl['tag'], a.get('id'), a.get('name'))\n\n\ndef group_labelled(parser, ctrl):\n    ids = id_map(parser)\n    for parent in reversed(ctrl['parents']):\n        if parent['tag'] == 'fieldset':\n            legends = [\n                r for r in parser.records\n                if r['tag'] == 'legend' and any(p is parent for p in r['parents'])\n            ]\n            if any(clean(lg['text']) for lg in legends):\n                return True\n        role = parent['attrs'].get('role', '').strip().lower()\n        if role in ('radiogroup', 'group'):\n            if parent['attrs'].get('aria-label', '').strip():\n                return True\n            refs = parent['attrs'].get('aria-labelledby', '').split()\n            if refs and all(r in ids and clean(ids[r]['text']) for r in refs):\n                return True\n    return False\n\n\ndef css_text(parser):\n    return '\\n'.join(r['text'] for r in by_tag(parser, 'style'))\n\n\ndef test_page_has_lang_form_and_fields(page):\n    _, parser = page\n    html = by_tag(parser, 'html')\n    assert html and html[0]['attrs'].get('lang', '').strip(), '<html> needs a lang attribute'\n    assert by_tag(parser, 'form'), 'page must contain a <form>'\n    assert len(form_controls(parser)) >= 2, 'a signup form needs several input fields'\n\n\ndef test_every_control_has_a_programmatic_label(page):\n    _, parser = page\n    for ctrl in form_controls(parser):\n        assert accessible_label(parser, ctrl), '%s has no associated <label> text' % describe(ctrl)\n\n\ndef test_placeholder_is_never_the_only_label(page):\n    _, parser = page\n    for ctrl in form_controls(parser):\n        if ctrl['attrs'].get('placeholder', '').strip():\n            assert accessible_label(parser, ctrl), '%s relies on placeholder as its label' % describe(ctrl)\n\n\ndef test_choice_groups_have_a_group_label(page):\n    _, parser = page\n    groups = {}\n    for ctrl in form_controls(parser):\n        t = input_type(ctrl) if ctrl['tag'] == 'input' else ''\n        if t in ('radio', 'checkbox') and ctrl['attrs'].get('name'):\n            groups.setdefault((t, ctrl['attrs']['name']), []).append(ctrl)\n    for (t, name), members in groups.items():\n        if t == 'radio' and len(members) >= 2 or t == 'checkbox' and len(members) >= 2:\n            for ctrl in members:\n                assert group_labelled(parser, ctrl), (\n                    '%s group %r needs a fieldset/legend or labelled group' % (t, name))\n\n\ndef test_ids_are_unique(page):\n    _, parser = page\n    seen = {}\n    for r in parser.records:\n        rid = r['attrs'].get('id')\n        if rid:\n            seen[rid] = seen.get(rid, 0) + 1\n    dupes = [k for k, v in seen.items() if v > 1]\n    assert not dupes, 'duplicate ids break label association: %s' % dupes\n\n\ndef test_visible_focus_styles_are_defined(page):\n    _, parser = page\n    css = css_text(parser)\n    assert re.search(r':focus', css), 'CSS must define a visible :focus / :focus-visible style'\n\n\ndef test_errors_are_announced_and_associated(page):\n    source, _ = page\n    s = source.lower()\n    live = (\n        re.search(r'aria-live', s)\n        or re.search(r'role\\s*=\\s*.?(alert|status)', s)\n        or re.search(r'setattribute\\(\\s*.role.\\s*,\\s*.(alert|status)', s)\n    )\n    assert live, 'error messages must be exposed through a live region (aria-live or role=alert/status)'\n    assert re.search(r'aria-describedby|aria-errormessage|aria-invalid', s), (\n        'errors should be programmatically tied to their fields')\n\n\ndef test_page_is_self_contained(page):\n    _, parser = page\n    assert css_text(parser).strip(), 'styles must be inline in a <style> element'\n    for script in by_tag(parser, 'script'):\n        src = script['attrs'].get('src', '').strip()\n        assert not src or src.startswith('data:'), 'external script not allowed: %s' % src\n    for link in by_tag(parser, 'link'):\n        rel = link['attrs'].get('rel', '').lower()\n        href = link['attrs'].get('href', '').strip()\n        if 'stylesheet' in rel:\n            assert href.startswith('data:'), 'external stylesheet not allowed: %s' % href\n    css = css_text(parser).lower()\n    assert not re.search(r'@import', css), 'no @import of external CSS'\n    assert not re.search(r'url\\(\\s*.?(https?:)?//', css), 'no remote assets in CSS'\n\n\ndef test_has_labelled_submit_control(page):\n    _, parser = page\n    ok = False\n    for b in by_tag(parser, 'button'):\n        t = b['attrs'].get('type', 'submit').strip().lower() or 'submit'\n        if t == 'submit' and (clean(b['text']) or b['attrs'].get('aria-label', '').strip()):\n            ok = True\n    for i in by_tag(parser, 'input'):\n        if input_type(i) == 'submit':\n            ok = True\n    assert ok, 'form needs a submit button with a text label'\n\n\ndef test_no_positive_tabindex(page):\n    _, parser = page\n    for r in parser.records:\n        ti = r['attrs'].get('tabindex', '').strip()\n        if ti.lstrip('-').isdigit():\n            assert int(ti) <= 0, 'positive tabindex breaks keyboard order on <%s>' % r['tag']\n"
+   },
+   "requires": [],
+   "expect_files": [
+    "signup.html"
+   ]
+  },
+  {
+   "id": "e07",
+   "routing_id": "m02",
+   "kind": "build",
+   "prompt": "Write validators.py with is_valid_email(s), is_valid_semver(s) and is_valid_hex_color(s) using regexes that can't blow up on long hostile input (our old email pattern hung a worker for minutes on a 50k char string). Then write test_validators.py with pytest covering valid/invalid cases plus a test that a 100k-char adversarial string returns quickly.",
+   "gold": [
+    "regex-safety",
+    "python-test-author"
+   ],
+   "seeds": {},
+   "tests": {
+    "test_hidden_validators.py": "import json\nimport os\nimport subprocess\nimport sys\n\nimport pytest\n\nimport validators\n\nROOT = os.path.dirname(os.path.abspath(__file__))\n\nVALID_EMAILS = [\n    \"user@example.com\",\n    \"first.last@example.org\",\n    \"first.last+tag@sub.example.co.uk\",\n    \"a_b-c@ex-ample.com\",\n    \"USER123@EXAMPLE.COM\",\n    \"x@y.io\",\n]\n\nINVALID_EMAILS = [\n    \"\",\n    \"plainaddress\",\n    \"@example.com\",\n    \"user@\",\n    \"user@@example.com\",\n    \"user name@example.com\",\n    \"user@exa mple.com\",\n    \"user@example.com\\n\",\n    \" user@example.com\",\n]\n\nVALID_SEMVER = [\n    \"0.0.0\",\n    \"1.2.3\",\n    \"10.20.30\",\n    \"1.0.0-alpha\",\n    \"1.0.0-alpha.1\",\n    \"1.0.0-0.3.7\",\n    \"1.0.0-x.7.z.92\",\n    \"1.0.0+20130313144700\",\n    \"1.0.0-beta+exp.sha.5114f85\",\n    \"1.0.0-rc.1+build.1\",\n]\n\nINVALID_SEMVER = [\n    \"\",\n    \"1\",\n    \"1.0\",\n    \"1.2.3.4\",\n    \"a.b.c\",\n    \"01.0.0\",\n    \"1.02.0\",\n    \"1.0.0-\",\n    \"1.0.0+\",\n    \"1.0.0-alpha..1\",\n    \"1.0.0 \",\n    \"1.2.3\\n\",\n    \"-1.0.0\",\n]\n\nVALID_HEX = [\"#fff\", \"#FFF\", \"#000000\", \"#1a2B3c\", \"#abcdef\"]\n\nINVALID_HEX = [\n    \"\",\n    \"#\",\n    \"#ff\",\n    \"#ggg\",\n    \"#12345\",\n    \"#1234567\",\n    \"fff#\",\n    \"#fff\\n\",\n    \"# fff\",\n    \"#abcdeg\",\n]\n\n\n@pytest.mark.parametrize(\"s\", VALID_EMAILS)\ndef test_valid_emails(s):\n    assert validators.is_valid_email(s)\n\n\n@pytest.mark.parametrize(\"s\", INVALID_EMAILS)\ndef test_invalid_emails(s):\n    assert not validators.is_valid_email(s)\n\n\n@pytest.mark.parametrize(\"s\", VALID_SEMVER)\ndef test_valid_semver(s):\n    assert validators.is_valid_semver(s)\n\n\n@pytest.mark.parametrize(\"s\", INVALID_SEMVER)\ndef test_invalid_semver(s):\n    assert not validators.is_valid_semver(s)\n\n\n@pytest.mark.parametrize(\"s\", VALID_HEX)\ndef test_valid_hex(s):\n    assert validators.is_valid_hex_color(s)\n\n\n@pytest.mark.parametrize(\"s\", INVALID_HEX)\ndef test_invalid_hex(s):\n    assert not validators.is_valid_hex_color(s)\n\n\nADVERSARIAL_SCRIPT = '''\nimport json\nimport time\nimport validators\n\n# (function name, input, must be rejected)\ncases = [\n    (\"is_valid_email\", \"a\" * 100000, True),\n    (\"is_valid_email\", \"@\" * 100000, True),\n    (\"is_valid_email\", \"a\" * 99999 + \"@\", True),\n    (\"is_valid_email\", \"a.\" * 50000 + \"@\", True),\n    (\"is_valid_email\", \"a@\" + \"a.\" * 50000 + \"!\", False),\n    (\"is_valid_email\", \"a\" * 50000 + \"@\" + \"a\" * 50000, False),\n    (\"is_valid_email\", \"a@\" + \"a-\" * 50000, False),\n    (\"is_valid_email\", \"a@a\" + \".\" * 100000, False),\n    (\"is_valid_semver\", \"1\" * 100000, True),\n    (\"is_valid_semver\", \"1.0.0-\" + \"a.\" * 50000 + \"!\", True),\n    (\"is_valid_semver\", \"1.0.0-\" + \"1\" * 100000 + \"!\", True),\n    (\"is_valid_semver\", \"1.0.0-\" + \"a1\" * 50000 + \"!\", True),\n    (\"is_valid_semver\", \"1.0.0+\" + \"a.\" * 50000 + \"!\", True),\n    (\"is_valid_semver\", \"1.\" * 50000 + \"!\", True),\n    (\"is_valid_hex_color\", \"#\" + \"f\" * 100000, True),\n    (\"is_valid_hex_color\", \"#\" * 100000, True),\n]\n\nout = []\nfor name, s, must_reject in cases:\n    func = getattr(validators, name)\n    start = time.perf_counter()\n    result = func(s)\n    elapsed = time.perf_counter() - start\n    out.append([name, len(s), elapsed, bool(result), must_reject])\nprint(json.dumps(out))\n'''\n\n\ndef test_adversarial_long_inputs_return_quickly():\n    try:\n        proc = subprocess.run(\n            [sys.executable, \"-c\", ADVERSARIAL_SCRIPT],\n            cwd=ROOT,\n            capture_output=True,\n            text=True,\n            timeout=60,\n        )\n    except subprocess.TimeoutExpired:\n        pytest.fail(\"validators hung on adversarial ~100k-char input\")\n    assert proc.returncode == 0, proc.stderr\n    lines = [l for l in proc.stdout.strip().splitlines() if l.strip()]\n    results = json.loads(lines[-1])\n    for name, length, elapsed, result, must_reject in results:\n        assert elapsed < 1.0, (name, length, elapsed)\n        if must_reject:\n            assert result is False, (name, length)\n"
+   },
+   "requires": [
+    "regex"
+   ],
+   "expect_files": [
+    "validators.py",
+    "test_validators.py"
+   ]
+  },
+  {
+   "id": "e08",
+   "routing_id": "h01",
+   "kind": "edit",
+   "prompt": "prices.py has a get_price(sku) with an lru_cache on it, and after update_price() runs, the shop still shows the old price until we restart. Sort it out in that file. Prices should be fresh after an update, but I don't want to hit the db on every call either.",
+   "gold": [
+    "caching-strategy"
+   ],
+   "seeds": {
+    "db.py": "\"\"\"Tiny stand-in for the shop's price database.\"\"\"\n\n_PRICES = {\n    \"A100\": 9.99,\n    \"B200\": 24.50,\n    \"C300\": 3.75,\n}\n\n# Number of times the database has been queried for a price.\nquery_count = 0\n\n\ndef fetch_price(sku):\n    global query_count\n    query_count += 1\n    return _PRICES[sku]\n\n\ndef store_price(sku, price):\n    _PRICES[sku] = price\n",
+    "prices.py": "from functools import lru_cache\n\nimport db\n\n\n@lru_cache(maxsize=1024)\ndef get_price(sku):\n    \"\"\"Return the current price for a SKU.\"\"\"\n    return db.fetch_price(sku)\n\n\ndef update_price(sku, price):\n    \"\"\"Change the price of a SKU.\"\"\"\n    db.store_price(sku, price)\n"
+   },
+   "tests": {
+    "test_prices.py": "import importlib\n\nimport pytest\n\nimport db\nimport prices\n\n\n@pytest.fixture(autouse=True)\ndef fresh_modules():\n    importlib.reload(db)\n    importlib.reload(prices)\n    yield\n\n\ndef queries():\n    return db.query_count\n\n\ndef test_initial_price():\n    assert prices.get_price(\"A100\") == pytest.approx(9.99)\n\n\ndef test_price_fresh_after_update():\n    assert prices.get_price(\"A100\") == pytest.approx(9.99)\n    prices.update_price(\"A100\", 12.49)\n    assert prices.get_price(\"A100\") == pytest.approx(12.49)\n\n\ndef test_multiple_updates_each_visible():\n    prices.get_price(\"B200\")\n    for new in (30.0, 31.5, 19.99):\n        prices.update_price(\"B200\", new)\n        assert prices.get_price(\"B200\") == pytest.approx(new)\n        assert prices.get_price(\"B200\") == pytest.approx(new)\n\n\ndef test_update_persists_to_db():\n    prices.update_price(\"C300\", 4.25)\n    assert db.fetch_price(\"C300\") == pytest.approx(4.25)\n\n\ndef test_other_skus_unaffected_by_update():\n    prices.get_price(\"A100\")\n    prices.get_price(\"B200\")\n    prices.update_price(\"A100\", 1.0)\n    assert prices.get_price(\"B200\") == pytest.approx(24.50)\n    assert prices.get_price(\"C300\") == pytest.approx(3.75)\n    assert prices.get_price(\"A100\") == pytest.approx(1.0)\n\n\ndef test_repeated_reads_are_cached():\n    prices.get_price(\"A100\")\n    before = queries()\n    for _ in range(20):\n        assert prices.get_price(\"A100\") == pytest.approx(9.99)\n    assert queries() == before\n\n\ndef test_reads_cached_again_after_update():\n    prices.get_price(\"B200\")\n    prices.update_price(\"B200\", 27.0)\n    before = queries()\n    for _ in range(20):\n        assert prices.get_price(\"B200\") == pytest.approx(27.0)\n    assert queries() - before <= 1\n\n\ndef test_first_reads_hit_db_at_most_once_per_sku():\n    before = queries()\n    for _ in range(10):\n        for sku in (\"A100\", \"B200\", \"C300\"):\n            prices.get_price(sku)\n    assert queries() - before <= 3\n"
+   },
+   "requires": [],
+   "expect_files": [
+    "prices.py"
+   ]
+  },
+  {
+   "id": "e09",
+   "routing_id": "n01",
+   "kind": "negative",
+   "prompt": "Create chunks.py with a function chunked(items, size) that yields lists of at most `size` elements from any iterable. Raise ValueError if size < 1.",
+   "gold": [],
+   "seeds": {},
+   "tests": {},
+   "requires": [],
+   "expect_files": []
+  },
+  {
+   "id": "e10",
+   "routing_id": "n02",
+   "kind": "negative",
+   "prompt": "Quick one: a recipe serves 6 and needs 450g flour, how much flour for 14 people? Write just the number and unit in answer.txt.",
+   "gold": [],
+   "seeds": {},
+   "tests": {},
+   "requires": [],
+   "expect_files": []
+  },
+  {
+   "id": "e11",
+   "routing_id": "n03",
+   "kind": "negative",
+   "prompt": "In answer.md, explain in a few sentences what the difference is between a process and a thread, with one everyday analogy.",
+   "gold": [],
+   "seeds": {},
+   "tests": {},
+   "requires": [],
+   "expect_files": []
+  },
+  {
+   "id": "e12",
+   "routing_id": "n04",
+   "kind": "negative",
+   "prompt": "make a file called packing.txt with a packing list for a 3 day hiking trip, one item per line",
+   "gold": [],
+   "seeds": {},
+   "tests": {},
+   "requires": [],
+   "expect_files": []
+  }
+ ]
+}

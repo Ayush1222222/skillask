@@ -1,0 +1,7 @@
+1. **Two calls per app.** In the pilot (pilot.json) `simple` and `bold` both hit 120 seconds with no file written. Every option now makes the server in one call and the page in a second call, each limited to 120 seconds. This was decided before any app had been tested.
+2. **One unfair check loosened.** For an id that is not a number, both 400 and 404 now count as right, because the request can be read either way. All pilot apps were graded again.
+3. **The task-scoring idea is tested as candidate b.** Candidate a has much the same rules without the scoring line, so a against b takes the place of a separate with-and-without run.
+4. **"Full supper" check loosened.** The page may refuse a full supper with a message instead of a disabled button. All apps graded again.
+5. **New check, `opens_clean`:** with a healthy server the page opens without a script error or a false error message. Added after one app (cand_a) was seen doing this. Applied to every option.
+6. **A second round, by hand.** The pictures showed that the skill-maker's rule "text on a gradient goes inside a panel" and its short page limit weakened the look the user scored highest. cand_d keeps the opening bold and was written by me with the results of a, b and c in view, so on `supper` and `tools` it has an advantage over them. `ideas` is still unseen.
+7. **Two finalists on the unseen app.** By the rule in the plan, cand_b is the choice before the vote (6 of 6 runs fully right). cand_d also runs on `ideas`, because the user judges looks and it is closest to the look they scored highest.

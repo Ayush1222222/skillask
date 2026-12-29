@@ -1,0 +1,22 @@
+[
+ {"prompt": "make me a website for my mom's bakery, it should wow people", "skill": "bold-full-build"},
+ {"prompt": "build a landing page for my saas", "skill": "bold-full-build"},
+ {"prompt": "I need a full booking app for a barber shop with a page and a backend that saves the bookings", "skill": "bold-full-build"},
+ {"prompt": "can u build a dashboard where i can see my orders and it looks really good", "skill": "bold-full-build"},
+ {"prompt": "create a portfolio site for a photographer with smooth animations and gradients", "skill": "bold-full-build"},
+ {"prompt": "build a small full stack app: people suggest ideas and vote, save it in sqlite, make it beautiful", "skill": "bold-full-build"},
+ {"prompt": "design a catchy homepage for our gym with pricing cards and a sign up button", "skill": "bold-full-build"},
+ {"prompt": "make a web app for splitting trip costs with friends", "skill": "bold-full-build"},
+ {"prompt": "my site looks like every other AI made site, make it less generic", "skill": "frontend-deslop"},
+ {"prompt": "restyle this page so it stops looking machine generated, drop the purple gradients", "skill": "frontend-deslop"},
+ {"prompt": "the hero section feels like a template. give it a calmer more distinctive look", "skill": "frontend-deslop"},
+ {"prompt": "rewrite the headline on our landing page, it sounds like a robot", "skill": "landing-copy-deslop"},
+ {"prompt": "check the signup page works with a screen reader and keyboard only", "skill": "accessibility-audit"},
+ {"prompt": "add rate limiting and safe password hashing to our login endpoint", "skill": "backend-api-hardening"},
+ {"prompt": "the product list re-renders on every keystroke and typing lags, it's React", "skill": "react-perf-audit"},
+ {"prompt": "should i sell websites or apps, what makes more money", "skill": null},
+ {"prompt": "wow that page is too good, i like the purple one", "skill": null},
+ {"prompt": "how long did it take to build the website last night", "skill": null},
+ {"prompt": "which skill made the landing page i liked", "skill": null},
+ {"prompt": "ok open the dashboard and tell me what the numbers mean", "skill": null}
+]

@@ -1,0 +1,202 @@
+[
+ {
+  "prompt": "build me a landing page for my dog grooming business in austin, need booking form and prices",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "make a site for my pottery studio. shop + class signup. not too corporate pls, think handmade",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "I need a dashboard that shows my crypto portfolio from an api, charts, dark mode",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "small web app where people can log their climbing sessions and grades, with a login",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "Create a one-page website for a local bakery called Mill & Crumb. Include a menu section, hours, a map embed placeholder, and a contact form. Keep the copy warm and simple.",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "ok so my friend runs a bike repair shop and wants a site, theres a service menu w prices and a 'book a repair' thing. can u make it",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "build a React app with a backend to track freelance invoices, clients, and due dates. Postgres please.",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "website for my nonprofit that helps refugees learn english online. donate button, volunteer signup, and a page listing upcoming classes. accessible colors matter to us.",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "make me a personal portfolio for a food photographer. gallery grid, about, contact.",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "need a simple web tool for my board game café to show table availability tonight. staff updates it from a tablet",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "Please build a small site for an independent record label, with a roster of artists, upcoming releases, and a streaming links section.",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "i wanna make a web app where u can enter ur houseplants and it reminds u when to water them. sqlite is fine",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "Build an event landing page for a 3-day beekeeping workshop in Vermont in March. Registration with a ticket tier selector, a schedule, and speaker bios.",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "yo make a tiny site for my tattoo studio, portfolio + booking request form. nothing too fancy",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "dashboard for our warehouse team to see incoming shipments and mark them received. login required, two roles: admin and staff.",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "I'd like a website for my local running club, with a weekly route calendar, membership signup, and a results archive page that I can update with a simple admin page.",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "make a landing page for an app that helps people split restaurant bills. kinda like a product page, waitlist email field",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "build a site for my grandma's quilting circle so members can see the next meeting and sign up to bring snacks",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "need a web app for a small vet clinic: appointment requests and a page with staff bios and services",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "Create a bilingual (English/Spanish) site for a family-owned taquería. Menu with prices, catering request form, and location info.",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "help me build a personal finance tracker web app with charts, categories, CSV import, and a way to set monthly budgets per category.",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "my astronomy club wants a website. events page for star parties, a sky conditions widget pulling from a weather api, and a membership form.",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "landing page for a SaaS tool that generates alt text for images. pricing with three tiers and a free trial signup",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "Build a small web app for a volunteer fire department to post training schedules and let members RSVP. Needs an admin login and email notifications.",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "make a site for my indie video game. press kit page, trailer embed, wishlist button linking to steam, devlog section",
+  "skill": "bold-full-build"
+ },
+ {
+  "prompt": "how much does the vercel pro plan cost per month for my site?",
+  "skill": null
+ },
+ {
+  "prompt": "is the landing page we made actually good or nah, be honest",
+  "skill": null
+ },
+ {
+  "prompt": "thx for fixing the dashboard earlier, it works now!",
+  "skill": null
+ },
+ {
+  "prompt": "any update on the website stuff yet?",
+  "skill": null
+ },
+ {
+  "prompt": "lol the app looks kinda ugly tbh",
+  "skill": null
+ },
+ {
+  "prompt": "hey can u wait a sec, im checking the page on my phone",
+  "skill": null
+ },
+ {
+  "prompt": "what does the 'hydration mismatch' warning on the web page mean?",
+  "skill": null
+ },
+ {
+  "prompt": "Could you please explain what the dashboard's 'stale-while-revalidate' setting does before we change anything?",
+  "skill": null
+ },
+ {
+  "prompt": "ok so do we still need the old landing page or can we just delete it",
+  "skill": null
+ },
+ {
+  "prompt": "how's it going today",
+  "skill": null
+ },
+ {
+  "prompt": "what's the difference between the free and paid tier on that app hosting thing",
+  "skill": null
+ },
+ {
+  "prompt": "open the app in the browser pls",
+  "skill": null
+ },
+ {
+  "prompt": "is the dashboard supposed to load this slow? feels like 8 seconds",
+  "skill": null
+ },
+ {
+  "prompt": "my site got like 3 visitors today, is that normal for a new website",
+  "skill": null
+ },
+ {
+  "prompt": "run the web app so i can see it",
+  "skill": null
+ },
+ {
+  "prompt": "wait, don't touch the homepage yet, my teammate is looking at it",
+  "skill": null
+ },
+ {
+  "prompt": "Thanks so much for explaining the login page flow, that really cleared things up for me.",
+  "skill": null
+ },
+ {
+  "prompt": "what's a CDN and does our website need one",
+  "skill": null
+ },
+ {
+  "prompt": "is the admin dashboard secure enough for like 20 users",
+  "skill": null
+ },
+ {
+  "prompt": "the webpage keeps showing a blank screen when i refresh, what's up with that",
+  "skill": null
+ },
+ {
+  "prompt": "good morning! hope ur doing well",
+  "skill": null
+ },
+ {
+  "prompt": "do u think the new UI on the app looks professional or too busy",
+  "skill": null
+ },
+ {
+  "prompt": "can you start the dev server so i can check the website locally",
+  "skill": null
+ },
+ {
+  "prompt": "I would appreciate it if you could hold off on any changes to the web app until I've reviewed the current build, thank you.",
+  "skill": null
+ },
+ {
+  "prompt": "idk what the 'localhost:3000 refused to connect' thing on my app means, help",
+  "skill": null
+ }
+]

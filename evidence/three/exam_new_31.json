@@ -1,0 +1,2902 @@
+[
+ {
+  "n": 0,
+  "want": "error-handling-observability",
+  "kind": "need",
+  "got": [
+   "error-handling-observability"
+  ],
+  "hint": null,
+  "top": [
+   "error-handling-observability",
+   "backend-api-hardening",
+   "caching-strategy",
+   "python-async-correctness",
+   "bash-script-safety"
+  ],
+  "by": "local_hybrid",
+  "ms": 10118.56,
+  "steps": false
+ },
+ {
+  "n": 1,
+  "want": "data-pipeline-quality",
+  "kind": "need",
+  "got": [
+   "data-pipeline-quality"
+  ],
+  "hint": null,
+  "top": [
+   "data-pipeline-quality",
+   "python-refactoring",
+   "technical-docs-writer",
+   "bash-script-safety",
+   "regex-safety"
+  ],
+  "by": "local_hybrid",
+  "ms": 2875.04,
+  "steps": false
+ },
+ {
+  "n": 2,
+  "want": null,
+  "kind": "ramble",
+  "got": [],
+  "hint": null,
+  "top": [
+   "landing-copy-deslop",
+   "bold-full-build",
+   "sql-query-optimizer",
+   "error-handling-observability",
+   "frontend-deslop"
+  ],
+  "by": "local_hybrid",
+  "ms": 5276.72,
+  "steps": false
+ },
+ {
+  "n": 3,
+  "want": "backend-api-hardening",
+  "kind": "need",
+  "got": [
+   "backend-api-hardening"
+  ],
+  "hint": null,
+  "top": [
+   "backend-api-hardening",
+   "bold-full-build",
+   "github-actions-ci",
+   "api-helper",
+   "regex-safety"
+  ],
+  "by": "local_hybrid",
+  "ms": 2960.88,
+  "steps": false
+ },
+ {
+  "n": 4,
+  "want": null,
+  "kind": "near",
+  "got": [],
+  "hint": null,
+  "top": [
+   "github-actions-ci",
+   "sql-query-optimizer",
+   "react-perf-audit",
+   "python-async-correctness",
+   "error-handling-observability"
+  ],
+  "by": "local_hybrid",
+  "ms": 2783.58,
+  "steps": false
+ },
+ {
+  "n": 5,
+  "want": null,
+  "kind": "near",
+  "got": [],
+  "hint": "python-test-author",
+  "top": [
+   "python-test-author",
+   "github-actions-ci",
+   "python-async-correctness",
+   "python-refactoring",
+   "accessibility-audit"
+  ],
+  "by": "local_hybrid",
+  "ms": 2741.67,
+  "steps": false
+ },
+ {
+  "n": 6,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "data-pipeline-quality",
+   "db-migration-safety",
+   "sql-query-optimizer",
+   "database-helper",
+   "frontend-deslop"
+  ],
+  "by": "local_hybrid",
+  "ms": 2980.49,
+  "steps": false
+ },
+ {
+  "n": 7,
+  "want": "git-commit-hygiene",
+  "kind": "need",
+  "got": [],
+  "hint": null,
+  "top": [
+   "github-actions-ci",
+   "git-commit-hygiene",
+   "bold-full-build",
+   "caching-strategy",
+   "terraform-review"
+  ],
+  "by": "local_hybrid",
+  "ms": 2879.03,
+  "steps": false
+ },
+ {
+  "n": 8,
+  "want": null,
+  "kind": "near",
+  "got": [],
+  "hint": null,
+  "top": [
+   "terraform-review",
+   "db-migration-safety",
+   "python-test-author",
+   "github-actions-ci",
+   "bash-script-safety"
+  ],
+  "by": "local_hybrid",
+  "ms": 2852.26,
+  "steps": false
+ },
+ {
+  "n": 9,
+  "want": "bash-script-safety",
+  "kind": "need",
+  "got": [
+   "bash-script-safety"
+  ],
+  "hint": null,
+  "top": [
+   "bash-script-safety",
+   "github-actions-ci",
+   "regex-safety",
+   "cli-tool-design",
+   "landing-copy-deslop"
+  ],
+  "by": "local_hybrid",
+  "ms": 5003.66,
+  "steps": false
+ },
+ {
+  "n": 10,
+  "want": "landing-copy-deslop",
+  "kind": "need",
+  "got": [
+   "landing-copy-deslop"
+  ],
+  "hint": null,
+  "top": [
+   "landing-copy-deslop",
+   "frontend-deslop",
+   "writing-assistant",
+   "bold-full-build",
+   "github-actions-ci"
+  ],
+  "by": "local_hybrid",
+  "ms": 3141.59,
+  "steps": false
+ },
+ {
+  "n": 11,
+  "want": "bash-script-safety",
+  "kind": "need",
+  "got": [
+   "bash-script-safety"
+  ],
+  "hint": null,
+  "top": [
+   "bash-script-safety",
+   "cli-tool-design",
+   "git-commit-hygiene",
+   "data-pipeline-quality",
+   "regex-safety"
+  ],
+  "by": "local_hybrid",
+  "ms": 2970.93,
+  "steps": false
+ },
+ {
+  "n": 12,
+  "want": "git-commit-hygiene",
+  "kind": "need",
+  "got": [
+   "git-commit-hygiene"
+  ],
+  "hint": null,
+  "top": [
+   "git-commit-hygiene",
+   "github-actions-ci",
+   "terraform-review",
+   "caching-strategy",
+   "react-perf-audit"
+  ],
+  "by": "local_hybrid",
+  "ms": 2963.44,
+  "steps": false
+ },
+ {
+  "n": 13,
+  "want": "frontend-deslop",
+  "kind": "need",
+  "got": [
+   "frontend-deslop"
+  ],
+  "hint": null,
+  "top": [
+   "frontend-deslop",
+   "bold-full-build",
+   "react-perf-audit",
+   "landing-copy-deslop",
+   "accessibility-audit"
+  ],
+  "by": "local_hybrid",
+  "ms": 7249.77,
+  "steps": false
+ },
+ {
+  "n": 14,
+  "want": "python-test-author",
+  "kind": "need",
+  "got": [
+   "python-test-author"
+  ],
+  "hint": null,
+  "top": [
+   "python-test-author",
+   "db-migration-safety",
+   "sql-query-optimizer",
+   "github-actions-ci",
+   "database-helper"
+  ],
+  "by": "local_hybrid",
+  "ms": 3657.97,
+  "steps": false
+ },
+ {
+  "n": 15,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "python-refactoring",
+   "error-handling-observability",
+   "technical-docs-writer",
+   "bash-script-safety",
+   "frontend-deslop"
+  ],
+  "by": "local_hybrid",
+  "ms": 4526.83,
+  "steps": false
+ },
+ {
+  "n": 16,
+  "want": null,
+  "kind": "ramble",
+  "got": [],
+  "hint": null,
+  "top": [
+   "bold-full-build",
+   "landing-copy-deslop",
+   "github-actions-ci",
+   "terraform-review",
+   "accessibility-audit"
+  ],
+  "by": "local_hybrid",
+  "ms": 6553.15,
+  "steps": false
+ },
+ {
+  "n": 17,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "python-async-correctness",
+   "regex-safety",
+   "react-perf-audit",
+   "landing-copy-deslop",
+   "terraform-review"
+  ],
+  "by": "local_hybrid",
+  "ms": 4105.35,
+  "steps": false
+ },
+ {
+  "n": 18,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "api-helper",
+   "css-helper",
+   "database-helper",
+   "writing-assistant",
+   "project-helper"
+  ],
+  "by": "local_hybrid",
+  "ms": 4503.73,
+  "steps": false
+ },
+ {
+  "n": 19,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "react-perf-audit",
+   "python-refactoring",
+   "git-commit-hygiene",
+   "python-async-correctness",
+   "terraform-review"
+  ],
+  "by": "local_hybrid",
+  "ms": 4196.29,
+  "steps": false
+ },
+ {
+  "n": 20,
+  "want": "git-commit-hygiene",
+  "kind": "need",
+  "got": [
+   "git-commit-hygiene"
+  ],
+  "hint": null,
+  "top": [
+   "git-commit-hygiene",
+   "github-actions-ci",
+   "bash-script-safety",
+   "regex-safety",
+   "bold-full-build"
+  ],
+  "by": "local_hybrid",
+  "ms": 3321.94,
+  "steps": false
+ },
+ {
+  "n": 21,
+  "want": "python-async-correctness",
+  "kind": "need",
+  "got": [
+   "python-async-correctness"
+  ],
+  "hint": null,
+  "top": [
+   "python-async-correctness",
+   "error-handling-observability",
+   "accessibility-audit",
+   "react-perf-audit",
+   "landing-copy-deslop"
+  ],
+  "by": "local_hybrid",
+  "ms": 3162.19,
+  "steps": false
+ },
+ {
+  "n": 22,
+  "want": "terraform-review",
+  "kind": "need",
+  "got": [
+   "terraform-review",
+   "backend-api-hardening"
+  ],
+  "hint": null,
+  "top": [
+   "terraform-review",
+   "backend-api-hardening",
+   "db-migration-safety",
+   "regex-safety",
+   "bash-script-safety"
+  ],
+  "by": "local_hybrid",
+  "ms": 1436.55,
+  "steps": false
+ },
+ {
+  "n": 23,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "landing-copy-deslop",
+   "bold-full-build",
+   "react-perf-audit",
+   "cli-tool-design",
+   "dockerfile-hardening"
+  ],
+  "by": "local_hybrid",
+  "ms": 521.91,
+  "steps": false
+ },
+ {
+  "n": 24,
+  "want": "data-pipeline-quality",
+  "kind": "need",
+  "got": [
+   "data-pipeline-quality"
+  ],
+  "hint": null,
+  "top": [
+   "data-pipeline-quality",
+   "regex-safety",
+   "backend-api-hardening",
+   "sql-query-optimizer",
+   "caching-strategy"
+  ],
+  "by": "local_hybrid",
+  "ms": 1315.1,
+  "steps": false
+ },
+ {
+  "n": 25,
+  "want": "landing-copy-deslop",
+  "kind": "need",
+  "got": [
+   "frontend-deslop"
+  ],
+  "hint": null,
+  "top": [
+   "frontend-deslop",
+   "landing-copy-deslop",
+   "bold-full-build",
+   "accessibility-audit",
+   "writing-assistant"
+  ],
+  "by": "local_hybrid",
+  "ms": 757.84,
+  "steps": false
+ },
+ {
+  "n": 26,
+  "want": "regex-safety",
+  "kind": "need",
+  "got": [
+   "regex-safety"
+  ],
+  "hint": null,
+  "top": [
+   "regex-safety",
+   "error-handling-observability",
+   "accessibility-audit",
+   "data-pipeline-quality",
+   "terraform-review"
+  ],
+  "by": "local_hybrid",
+  "ms": 475.29,
+  "steps": false
+ },
+ {
+  "n": 27,
+  "want": null,
+  "kind": "near",
+  "got": [
+   "terraform-review"
+  ],
+  "hint": null,
+  "top": [
+   "terraform-review",
+   "technical-docs-writer",
+   "cli-tool-design",
+   "github-actions-ci",
+   "bash-script-safety"
+  ],
+  "by": "local_hybrid",
+  "ms": 395.98,
+  "steps": false
+ },
+ {
+  "n": 28,
+  "want": "technical-docs-writer",
+  "kind": "need",
+  "got": [
+   "technical-docs-writer"
+  ],
+  "hint": null,
+  "top": [
+   "technical-docs-writer",
+   "bold-full-build",
+   "terraform-review",
+   "data-pipeline-quality",
+   "github-actions-ci"
+  ],
+  "by": "local_hybrid",
+  "ms": 586.7,
+  "steps": false
+ },
+ {
+  "n": 29,
+  "want": "dockerfile-hardening",
+  "kind": "need",
+  "got": [
+   "dockerfile-hardening"
+  ],
+  "hint": null,
+  "top": [
+   "dockerfile-hardening",
+   "bash-script-safety",
+   "python-async-correctness",
+   "github-actions-ci",
+   "cli-tool-design"
+  ],
+  "by": "local_hybrid",
+  "ms": 341.02,
+  "steps": false
+ },
+ {
+  "n": 30,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "technical-docs-writer",
+   "css-helper",
+   "frontend-deslop",
+   "data-pipeline-quality",
+   "caching-strategy"
+  ],
+  "by": "local_hybrid",
+  "ms": 338.64,
+  "steps": false
+ },
+ {
+  "n": 31,
+  "want": "backend-api-hardening",
+  "kind": "need",
+  "got": [
+   "backend-api-hardening"
+  ],
+  "hint": null,
+  "top": [
+   "backend-api-hardening",
+   "api-helper",
+   "python-async-correctness",
+   "typescript-strictness",
+   "technical-docs-writer"
+  ],
+  "by": "local_hybrid",
+  "ms": 365.23,
+  "steps": false
+ },
+ {
+  "n": 32,
+  "want": null,
+  "kind": "near",
+  "got": [
+   "python-refactoring",
+   "python-test-author"
+  ],
+  "hint": null,
+  "top": [
+   "python-refactoring",
+   "github-actions-ci",
+   "python-test-author",
+   "python-async-correctness",
+   "python-helper"
+  ],
+  "by": "local_hybrid",
+  "ms": 323.41,
+  "steps": false
+ },
+ {
+  "n": 33,
+  "want": "db-migration-safety",
+  "kind": "need",
+  "got": [],
+  "hint": "db-migration-safety",
+  "top": [
+   "db-migration-safety",
+   "sql-query-optimizer",
+   "database-helper",
+   "regex-safety",
+   "bold-full-build"
+  ],
+  "by": "local_hybrid",
+  "ms": 314.39,
+  "steps": false
+ },
+ {
+  "n": 34,
+  "want": null,
+  "kind": "near",
+  "got": [],
+  "hint": null,
+  "top": [
+   "cli-tool-design",
+   "python-test-author",
+   "python-refactoring",
+   "python-async-correctness",
+   "sql-query-optimizer"
+  ],
+  "by": "local_hybrid",
+  "ms": 398.75,
+  "steps": false
+ },
+ {
+  "n": 35,
+  "want": null,
+  "kind": "near",
+  "got": [],
+  "hint": "error-handling-observability",
+  "top": [
+   "error-handling-observability",
+   "regex-safety",
+   "backend-api-hardening",
+   "data-pipeline-quality",
+   "bash-script-safety"
+  ],
+  "by": "local_hybrid",
+  "ms": 312.86,
+  "steps": false
+ },
+ {
+  "n": 36,
+  "want": "backend-api-hardening",
+  "kind": "need",
+  "got": [
+   "backend-api-hardening"
+  ],
+  "hint": null,
+  "top": [
+   "backend-api-hardening",
+   "api-helper",
+   "python-async-correctness",
+   "github-actions-ci",
+   "typescript-strictness"
+  ],
+  "by": "local_hybrid",
+  "ms": 536.88,
+  "steps": false
+ },
+ {
+  "n": 37,
+  "want": "data-pipeline-quality",
+  "kind": "need",
+  "got": [],
+  "hint": "data-pipeline-quality",
+  "top": [
+   "data-pipeline-quality",
+   "python-async-correctness",
+   "error-handling-observability",
+   "react-perf-audit",
+   "sql-query-optimizer"
+  ],
+  "by": "local_hybrid",
+  "ms": 336.59,
+  "steps": false
+ },
+ {
+  "n": 38,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "frontend-deslop",
+   "cli-tool-design",
+   "dockerfile-hardening",
+   "technical-docs-writer",
+   "landing-copy-deslop"
+  ],
+  "by": "local_hybrid",
+  "ms": 387.1,
+  "steps": false
+ },
+ {
+  "n": 39,
+  "want": "db-migration-safety",
+  "kind": "need",
+  "got": [
+   "db-migration-safety",
+   "sql-query-optimizer"
+  ],
+  "hint": null,
+  "top": [
+   "db-migration-safety",
+   "sql-query-optimizer",
+   "backend-api-hardening",
+   "react-perf-audit",
+   "data-pipeline-quality"
+  ],
+  "by": "local_hybrid",
+  "ms": 963.14,
+  "steps": false
+ },
+ {
+  "n": 40,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "backend-api-hardening",
+   "terraform-review",
+   "python-async-correctness",
+   "landing-copy-deslop",
+   "api-helper"
+  ],
+  "by": "local_hybrid",
+  "ms": 502.24,
+  "steps": false
+ },
+ {
+  "n": 41,
+  "want": "terraform-review",
+  "kind": "need",
+  "got": [
+   "terraform-review"
+  ],
+  "hint": null,
+  "top": [
+   "terraform-review",
+   "backend-api-hardening",
+   "github-actions-ci",
+   "python-async-correctness",
+   "data-pipeline-quality"
+  ],
+  "by": "local_hybrid",
+  "ms": 485.8,
+  "steps": false
+ },
+ {
+  "n": 42,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "db-migration-safety",
+   "terraform-review",
+   "github-actions-ci",
+   "technical-docs-writer",
+   "dockerfile-hardening"
+  ],
+  "by": "local_hybrid",
+  "ms": 472.84,
+  "steps": false
+ },
+ {
+  "n": 43,
+  "want": "python-async-correctness",
+  "kind": "need",
+  "got": [],
+  "hint": "python-async-correctness",
+  "top": [
+   "python-async-correctness",
+   "react-perf-audit",
+   "dockerfile-hardening",
+   "landing-copy-deslop",
+   "terraform-review"
+  ],
+  "by": "local_hybrid",
+  "ms": 441.3,
+  "steps": false
+ },
+ {
+  "n": 44,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "landing-copy-deslop",
+   "bold-full-build",
+   "technical-docs-writer",
+   "caching-strategy",
+   "git-commit-hygiene"
+  ],
+  "by": "local_hybrid",
+  "ms": 368.41,
+  "steps": false
+ },
+ {
+  "n": 45,
+  "want": "accessibility-audit",
+  "kind": "need",
+  "got": [
+   "accessibility-audit"
+  ],
+  "hint": null,
+  "top": [
+   "accessibility-audit",
+   "bold-full-build",
+   "frontend-deslop",
+   "landing-copy-deslop",
+   "technical-docs-writer"
+  ],
+  "by": "local_hybrid",
+  "ms": 359.45,
+  "steps": false
+ },
+ {
+  "n": 46,
+  "want": "cli-tool-design",
+  "kind": "need",
+  "got": [
+   "cli-tool-design"
+  ],
+  "hint": null,
+  "top": [
+   "cli-tool-design",
+   "regex-safety",
+   "db-migration-safety",
+   "bash-script-safety",
+   "git-commit-hygiene"
+  ],
+  "by": "local_hybrid",
+  "ms": 263.07,
+  "steps": false
+ },
+ {
+  "n": 47,
+  "want": null,
+  "kind": "near",
+  "got": [
+   "dockerfile-hardening"
+  ],
+  "hint": null,
+  "top": [
+   "dockerfile-hardening",
+   "api-helper",
+   "backend-api-hardening",
+   "typescript-strictness",
+   "python-async-correctness"
+  ],
+  "by": "local_hybrid",
+  "ms": 343.39,
+  "steps": false
+ },
+ {
+  "n": 48,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "landing-copy-deslop",
+   "git-commit-hygiene",
+   "technical-docs-writer",
+   "code-assistant",
+   "bash-script-safety"
+  ],
+  "by": "local_hybrid",
+  "ms": 479.12,
+  "steps": false
+ },
+ {
+  "n": 49,
+  "want": null,
+  "kind": "near",
+  "got": [],
+  "hint": null,
+  "top": [
+   "technical-docs-writer",
+   "data-pipeline-quality",
+   "frontend-deslop",
+   "css-helper",
+   "writing-assistant"
+  ],
+  "by": "local_hybrid",
+  "ms": 293.0,
+  "steps": false
+ },
+ {
+  "n": 50,
+  "want": "python-refactoring",
+  "kind": "need",
+  "got": [
+   "python-refactoring"
+  ],
+  "hint": null,
+  "top": [
+   "python-refactoring",
+   "python-test-author",
+   "github-actions-ci",
+   "python-async-correctness",
+   "react-perf-audit"
+  ],
+  "by": "local_hybrid",
+  "ms": 715.85,
+  "steps": false
+ },
+ {
+  "n": 51,
+  "want": null,
+  "kind": "ramble",
+  "got": [],
+  "hint": null,
+  "top": [
+   "technical-docs-writer",
+   "sql-query-optimizer",
+   "terraform-review",
+   "caching-strategy",
+   "react-perf-audit"
+  ],
+  "by": "local_hybrid",
+  "ms": 876.01,
+  "steps": false
+ },
+ {
+  "n": 52,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "terraform-review",
+   "db-migration-safety",
+   "python-refactoring",
+   "github-actions-ci",
+   "bash-script-safety"
+  ],
+  "by": "local_hybrid",
+  "ms": 500.41,
+  "steps": false
+ },
+ {
+  "n": 53,
+  "want": null,
+  "kind": "near",
+  "got": [
+   "typescript-strictness"
+  ],
+  "hint": null,
+  "top": [
+   "typescript-strictness",
+   "landing-copy-deslop",
+   "frontend-deslop",
+   "python-refactoring",
+   "error-handling-observability"
+  ],
+  "by": "local_hybrid",
+  "ms": 391.22,
+  "steps": false
+ },
+ {
+  "n": 54,
+  "want": "python-refactoring",
+  "kind": "need",
+  "got": [
+   "python-refactoring"
+  ],
+  "hint": null,
+  "top": [
+   "python-refactoring",
+   "typescript-strictness",
+   "data-pipeline-quality",
+   "db-migration-safety",
+   "git-commit-hygiene"
+  ],
+  "by": "local_hybrid",
+  "ms": 288.42,
+  "steps": false
+ },
+ {
+  "n": 55,
+  "want": "technical-docs-writer",
+  "kind": "need",
+  "got": [
+   "api-helper",
+   "backend-api-hardening"
+  ],
+  "hint": null,
+  "top": [
+   "api-helper",
+   "backend-api-hardening",
+   "technical-docs-writer",
+   "typescript-strictness",
+   "dockerfile-hardening"
+  ],
+  "by": "local_hybrid",
+  "ms": 282.17,
+  "steps": false
+ },
+ {
+  "n": 56,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "python-helper",
+   "github-actions-ci",
+   "python-test-author",
+   "python-refactoring",
+   "python-async-correctness"
+  ],
+  "by": "local_hybrid",
+  "ms": 419.89,
+  "steps": false
+ },
+ {
+  "n": 57,
+  "want": null,
+  "kind": "ramble",
+  "got": [
+   "writing-assistant"
+  ],
+  "hint": null,
+  "top": [
+   "writing-assistant",
+   "project-helper",
+   "technical-docs-writer",
+   "data-pipeline-quality",
+   "bold-full-build"
+  ],
+  "by": "local_hybrid",
+  "ms": 637.73,
+  "steps": false
+ },
+ {
+  "n": 58,
+  "want": "regex-safety",
+  "kind": "need",
+  "got": [
+   "regex-safety"
+  ],
+  "hint": null,
+  "top": [
+   "regex-safety",
+   "error-handling-observability",
+   "data-pipeline-quality",
+   "writing-assistant",
+   "terraform-review"
+  ],
+  "by": "local_hybrid",
+  "ms": 268.26,
+  "steps": false
+ },
+ {
+  "n": 59,
+  "want": "caching-strategy",
+  "kind": "need",
+  "got": [
+   "caching-strategy",
+   "backend-api-hardening"
+  ],
+  "hint": null,
+  "top": [
+   "caching-strategy",
+   "backend-api-hardening",
+   "api-helper",
+   "typescript-strictness",
+   "dockerfile-hardening"
+  ],
+  "by": "local_hybrid",
+  "ms": 237.94,
+  "steps": false
+ },
+ {
+  "n": 60,
+  "want": "react-perf-audit",
+  "kind": "need",
+  "got": [
+   "react-perf-audit"
+  ],
+  "hint": null,
+  "top": [
+   "react-perf-audit",
+   "sql-query-optimizer",
+   "github-actions-ci",
+   "backend-api-hardening",
+   "landing-copy-deslop"
+  ],
+  "by": "local_hybrid",
+  "ms": 349.95,
+  "steps": false
+ },
+ {
+  "n": 61,
+  "want": "landing-copy-deslop",
+  "kind": "need",
+  "got": [
+   "landing-copy-deslop"
+  ],
+  "hint": null,
+  "top": [
+   "landing-copy-deslop",
+   "bold-full-build",
+   "github-actions-ci",
+   "frontend-deslop",
+   "technical-docs-writer"
+  ],
+  "by": "local_hybrid",
+  "ms": 631.43,
+  "steps": false
+ },
+ {
+  "n": 62,
+  "want": "db-migration-safety",
+  "kind": "need",
+  "got": [
+   "db-migration-safety"
+  ],
+  "hint": null,
+  "top": [
+   "db-migration-safety",
+   "sql-query-optimizer",
+   "database-helper",
+   "data-pipeline-quality",
+   "terraform-review"
+  ],
+  "by": "local_hybrid",
+  "ms": 327.96,
+  "steps": false
+ },
+ {
+  "n": 63,
+  "want": "caching-strategy",
+  "kind": "need",
+  "got": [
+   "caching-strategy"
+  ],
+  "hint": null,
+  "top": [
+   "caching-strategy",
+   "github-actions-ci",
+   "dockerfile-hardening",
+   "sql-query-optimizer",
+   "bold-full-build"
+  ],
+  "by": "local_hybrid",
+  "ms": 263.71,
+  "steps": false
+ },
+ {
+  "n": 64,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "accessibility-audit",
+   "technical-docs-writer",
+   "frontend-deslop",
+   "cli-tool-design",
+   "typescript-strictness"
+  ],
+  "by": "local_hybrid",
+  "ms": 307.33,
+  "steps": false
+ },
+ {
+  "n": 65,
+  "want": "bash-script-safety",
+  "kind": "need",
+  "got": [
+   "bash-script-safety"
+  ],
+  "hint": null,
+  "top": [
+   "bash-script-safety",
+   "landing-copy-deslop",
+   "github-actions-ci",
+   "python-refactoring",
+   "caching-strategy"
+  ],
+  "by": "local_hybrid",
+  "ms": 511.03,
+  "steps": false
+ },
+ {
+  "n": 66,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "accessibility-audit",
+   "frontend-deslop",
+   "github-actions-ci",
+   "data-pipeline-quality",
+   "bash-script-safety"
+  ],
+  "by": "local_hybrid",
+  "ms": 266.77,
+  "steps": false
+ },
+ {
+  "n": 67,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "data-pipeline-quality",
+   "accessibility-audit",
+   "api-helper",
+   "git-commit-hygiene",
+   "regex-safety"
+  ],
+  "by": "local_hybrid",
+  "ms": 267.12,
+  "steps": false
+ },
+ {
+  "n": 68,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "landing-copy-deslop",
+   "sql-query-optimizer",
+   "frontend-deslop",
+   "git-commit-hygiene",
+   "terraform-review"
+  ],
+  "by": "local_hybrid",
+  "ms": 413.32,
+  "steps": false
+ },
+ {
+  "n": 69,
+  "want": null,
+  "kind": "near",
+  "got": [
+   "git-commit-hygiene"
+  ],
+  "hint": null,
+  "top": [
+   "git-commit-hygiene",
+   "github-actions-ci",
+   "react-perf-audit",
+   "bold-full-build",
+   "technical-docs-writer"
+  ],
+  "by": "local_hybrid",
+  "ms": 280.65,
+  "steps": false
+ },
+ {
+  "n": 70,
+  "want": "accessibility-audit",
+  "kind": "need",
+  "got": [
+   "accessibility-audit"
+  ],
+  "hint": null,
+  "top": [
+   "accessibility-audit",
+   "react-perf-audit",
+   "backend-api-hardening",
+   "terraform-review",
+   "landing-copy-deslop"
+  ],
+  "by": "local_hybrid",
+  "ms": 240.04,
+  "steps": false
+ },
+ {
+  "n": 71,
+  "want": "error-handling-observability",
+  "kind": "need",
+  "got": [
+   "error-handling-observability"
+  ],
+  "hint": null,
+  "top": [
+   "error-handling-observability",
+   "python-refactoring",
+   "python-async-correctness",
+   "backend-api-hardening",
+   "cli-tool-design"
+  ],
+  "by": "local_hybrid",
+  "ms": 179.59,
+  "steps": false
+ },
+ {
+  "n": 72,
+  "want": null,
+  "kind": "ramble",
+  "got": [],
+  "hint": "landing-copy-deslop",
+  "top": [
+   "landing-copy-deslop",
+   "git-commit-hygiene",
+   "data-pipeline-quality",
+   "frontend-deslop",
+   "python-test-author"
+  ],
+  "by": "local_hybrid",
+  "ms": 481.12,
+  "steps": false
+ },
+ {
+  "n": 73,
+  "want": null,
+  "kind": "ramble",
+  "got": [],
+  "hint": null,
+  "top": [
+   "bold-full-build",
+   "python-async-correctness",
+   "sql-query-optimizer",
+   "python-test-author",
+   "database-helper"
+  ],
+  "by": "local_hybrid",
+  "ms": 557.6,
+  "steps": false
+ },
+ {
+  "n": 74,
+  "want": null,
+  "kind": "ramble",
+  "got": [],
+  "hint": null,
+  "top": [
+   "frontend-deslop",
+   "technical-docs-writer",
+   "landing-copy-deslop",
+   "github-actions-ci",
+   "web-helper"
+  ],
+  "by": "local_hybrid",
+  "ms": 483.4,
+  "steps": false
+ },
+ {
+  "n": 75,
+  "want": null,
+  "kind": "ramble",
+  "got": [],
+  "hint": "landing-copy-deslop",
+  "top": [
+   "landing-copy-deslop",
+   "bold-full-build",
+   "git-commit-hygiene",
+   "database-helper",
+   "sql-query-optimizer"
+  ],
+  "by": "local_hybrid",
+  "ms": 428.83,
+  "steps": false
+ },
+ {
+  "n": 76,
+  "want": "caching-strategy",
+  "kind": "need",
+  "got": [
+   "caching-strategy"
+  ],
+  "hint": null,
+  "top": [
+   "caching-strategy",
+   "sql-query-optimizer",
+   "backend-api-hardening",
+   "github-actions-ci",
+   "landing-copy-deslop"
+  ],
+  "by": "local_hybrid",
+  "ms": 405.3,
+  "steps": false
+ },
+ {
+  "n": 77,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "backend-api-hardening",
+   "git-commit-hygiene",
+   "regex-safety",
+   "data-pipeline-quality",
+   "caching-strategy"
+  ],
+  "by": "local_hybrid",
+  "ms": 294.94,
+  "steps": false
+ },
+ {
+  "n": 78,
+  "want": "bash-script-safety",
+  "kind": "need",
+  "got": [
+   "bash-script-safety"
+  ],
+  "hint": null,
+  "top": [
+   "bash-script-safety",
+   "caching-strategy",
+   "cli-tool-design",
+   "python-refactoring",
+   "project-helper"
+  ],
+  "by": "local_hybrid",
+  "ms": 250.63,
+  "steps": false
+ },
+ {
+  "n": 79,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "data-pipeline-quality",
+   "sql-query-optimizer",
+   "technical-docs-writer",
+   "react-perf-audit",
+   "frontend-deslop"
+  ],
+  "by": "local_hybrid",
+  "ms": 270.83,
+  "steps": false
+ },
+ {
+  "n": 80,
+  "want": "terraform-review",
+  "kind": "need",
+  "got": [],
+  "hint": null,
+  "top": [
+   "terraform-review",
+   "api-helper",
+   "python-async-correctness",
+   "css-helper",
+   "writing-assistant"
+  ],
+  "by": "local_hybrid",
+  "ms": 292.16,
+  "steps": false
+ },
+ {
+  "n": 81,
+  "want": null,
+  "kind": "ramble",
+  "got": [
+   "api-helper"
+  ],
+  "hint": null,
+  "top": [
+   "api-helper",
+   "technical-docs-writer",
+   "python-async-correctness",
+   "backend-api-hardening",
+   "accessibility-audit"
+  ],
+  "by": "local_hybrid",
+  "ms": 442.57,
+  "steps": false
+ },
+ {
+  "n": 82,
+  "want": "caching-strategy",
+  "kind": "need",
+  "got": [
+   "caching-strategy"
+  ],
+  "hint": null,
+  "top": [
+   "caching-strategy",
+   "bold-full-build",
+   "react-perf-audit",
+   "landing-copy-deslop",
+   "sql-query-optimizer"
+  ],
+  "by": "local_hybrid",
+  "ms": 496.03,
+  "steps": false
+ },
+ {
+  "n": 83,
+  "want": "technical-docs-writer",
+  "kind": "need",
+  "got": [
+   "technical-docs-writer"
+  ],
+  "hint": null,
+  "top": [
+   "technical-docs-writer",
+   "python-async-correctness",
+   "bash-script-safety",
+   "backend-api-hardening",
+   "error-handling-observability"
+  ],
+  "by": "local_hybrid",
+  "ms": 541.55,
+  "steps": false
+ },
+ {
+  "n": 84,
+  "want": "sql-query-optimizer",
+  "kind": "need",
+  "got": [
+   "sql-query-optimizer"
+  ],
+  "hint": null,
+  "top": [
+   "sql-query-optimizer",
+   "caching-strategy",
+   "github-actions-ci",
+   "db-migration-safety",
+   "database-helper"
+  ],
+  "by": "local_hybrid",
+  "ms": 238.94,
+  "steps": false
+ },
+ {
+  "n": 85,
+  "want": "cli-tool-design",
+  "kind": "need",
+  "got": [
+   "cli-tool-design"
+  ],
+  "hint": null,
+  "top": [
+   "cli-tool-design",
+   "bash-script-safety",
+   "technical-docs-writer",
+   "frontend-deslop",
+   "git-commit-hygiene"
+  ],
+  "by": "local_hybrid",
+  "ms": 539.5,
+  "steps": false
+ },
+ {
+  "n": 86,
+  "want": "typescript-strictness",
+  "kind": "need",
+  "got": [
+   "typescript-strictness"
+  ],
+  "hint": null,
+  "top": [
+   "typescript-strictness",
+   "terraform-review",
+   "python-refactoring",
+   "react-perf-audit",
+   "frontend-deslop"
+  ],
+  "by": "local_hybrid",
+  "ms": 183.88,
+  "steps": false
+ },
+ {
+  "n": 87,
+  "want": "accessibility-audit",
+  "kind": "need",
+  "got": [],
+  "hint": "accessibility-audit",
+  "top": [
+   "accessibility-audit",
+   "bold-full-build",
+   "cli-tool-design",
+   "frontend-deslop",
+   "db-migration-safety"
+  ],
+  "by": "local_hybrid",
+  "ms": 282.1,
+  "steps": false
+ },
+ {
+  "n": 88,
+  "want": null,
+  "kind": "ramble",
+  "got": [
+   "dockerfile-hardening"
+  ],
+  "hint": null,
+  "top": [
+   "dockerfile-hardening",
+   "github-actions-ci",
+   "caching-strategy",
+   "sql-query-optimizer",
+   "frontend-deslop"
+  ],
+  "by": "local_hybrid",
+  "ms": 556.07,
+  "steps": false
+ },
+ {
+  "n": 89,
+  "want": "python-async-correctness",
+  "kind": "need",
+  "got": [
+   "python-async-correctness"
+  ],
+  "hint": null,
+  "top": [
+   "python-async-correctness",
+   "bash-script-safety",
+   "project-helper",
+   "db-migration-safety",
+   "error-handling-observability"
+  ],
+  "by": "local_hybrid",
+  "ms": 369.83,
+  "steps": false
+ },
+ {
+  "n": 90,
+  "want": "python-refactoring",
+  "kind": "need",
+  "got": [
+   "python-refactoring",
+   "python-test-author"
+  ],
+  "hint": null,
+  "top": [
+   "python-refactoring",
+   "python-test-author",
+   "python-async-correctness",
+   "python-helper",
+   "typescript-strictness"
+  ],
+  "by": "local_hybrid",
+  "ms": 406.67,
+  "steps": false
+ },
+ {
+  "n": 91,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "writing-assistant",
+   "regex-safety",
+   "python-test-author",
+   "landing-copy-deslop",
+   "css-helper"
+  ],
+  "by": "local_hybrid",
+  "ms": 288.18,
+  "steps": false
+ },
+ {
+  "n": 92,
+  "want": null,
+  "kind": "near",
+  "got": [],
+  "hint": null,
+  "top": [
+   "github-actions-ci",
+   "terraform-review",
+   "technical-docs-writer",
+   "python-refactoring",
+   "caching-strategy"
+  ],
+  "by": "local_hybrid",
+  "ms": 184.5,
+  "steps": false
+ },
+ {
+  "n": 93,
+  "want": "github-actions-ci",
+  "kind": "need",
+  "got": [
+   "github-actions-ci"
+  ],
+  "hint": null,
+  "top": [
+   "github-actions-ci",
+   "caching-strategy",
+   "dockerfile-hardening",
+   "bash-script-safety",
+   "error-handling-observability"
+  ],
+  "by": "local_hybrid",
+  "ms": 193.08,
+  "steps": false
+ },
+ {
+  "n": 94,
+  "want": null,
+  "kind": "ramble",
+  "got": [
+   "landing-copy-deslop"
+  ],
+  "hint": null,
+  "top": [
+   "landing-copy-deslop",
+   "github-actions-ci",
+   "data-pipeline-quality",
+   "git-commit-hygiene",
+   "accessibility-audit"
+  ],
+  "by": "local_hybrid",
+  "ms": 599.14,
+  "steps": false
+ },
+ {
+  "n": 95,
+  "want": "error-handling-observability",
+  "kind": "need",
+  "got": [
+   "error-handling-observability"
+  ],
+  "hint": null,
+  "top": [
+   "error-handling-observability",
+   "bold-full-build",
+   "sql-query-optimizer",
+   "landing-copy-deslop",
+   "python-async-correctness"
+  ],
+  "by": "local_hybrid",
+  "ms": 564.03,
+  "steps": false
+ },
+ {
+  "n": 96,
+  "want": "regex-safety",
+  "kind": "need",
+  "got": [
+   "regex-safety"
+  ],
+  "hint": null,
+  "top": [
+   "regex-safety",
+   "python-async-correctness",
+   "sql-query-optimizer",
+   "python-test-author",
+   "data-pipeline-quality"
+  ],
+  "by": "local_hybrid",
+  "ms": 542.65,
+  "steps": false
+ },
+ {
+  "n": 97,
+  "want": null,
+  "kind": "near",
+  "got": [],
+  "hint": "backend-api-hardening",
+  "top": [
+   "backend-api-hardening",
+   "typescript-strictness",
+   "python-async-correctness",
+   "api-helper",
+   "bold-full-build"
+  ],
+  "by": "local_hybrid",
+  "ms": 431.36,
+  "steps": false
+ },
+ {
+  "n": 98,
+  "want": null,
+  "kind": "near",
+  "got": [
+   "github-actions-ci"
+  ],
+  "hint": null,
+  "top": [
+   "github-actions-ci",
+   "sql-query-optimizer",
+   "react-perf-audit",
+   "python-async-correctness",
+   "error-handling-observability"
+  ],
+  "by": "local_hybrid",
+  "ms": 295.04,
+  "steps": false
+ },
+ {
+  "n": 99,
+  "want": "db-migration-safety",
+  "kind": "need",
+  "got": [
+   "db-migration-safety"
+  ],
+  "hint": null,
+  "top": [
+   "db-migration-safety",
+   "bash-script-safety",
+   "data-pipeline-quality",
+   "github-actions-ci",
+   "react-perf-audit"
+  ],
+  "by": "local_hybrid",
+  "ms": 186.93,
+  "steps": false
+ },
+ {
+  "n": 100,
+  "want": "typescript-strictness",
+  "kind": "need",
+  "got": [
+   "typescript-strictness"
+  ],
+  "hint": null,
+  "top": [
+   "typescript-strictness",
+   "terraform-review",
+   "python-refactoring",
+   "react-perf-audit",
+   "frontend-deslop"
+  ],
+  "by": "local_hybrid",
+  "ms": 434.06,
+  "steps": false
+ },
+ {
+  "n": 101,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "bold-full-build",
+   "backend-api-hardening",
+   "db-migration-safety",
+   "api-helper",
+   "python-async-correctness"
+  ],
+  "by": "local_hybrid",
+  "ms": 447.54,
+  "steps": false
+ },
+ {
+  "n": 102,
+  "want": "github-actions-ci",
+  "kind": "need",
+  "got": [
+   "github-actions-ci"
+  ],
+  "hint": null,
+  "top": [
+   "github-actions-ci",
+   "error-handling-observability",
+   "bash-script-safety",
+   "backend-api-hardening",
+   "git-commit-hygiene"
+  ],
+  "by": "local_hybrid",
+  "ms": 212.78,
+  "steps": false
+ },
+ {
+  "n": 103,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "terraform-review",
+   "bold-full-build",
+   "python-async-correctness",
+   "github-actions-ci",
+   "db-migration-safety"
+  ],
+  "by": "local_hybrid",
+  "ms": 340.32,
+  "steps": false
+ },
+ {
+  "n": 104,
+  "want": "error-handling-observability",
+  "kind": "need",
+  "got": [
+   "error-handling-observability"
+  ],
+  "hint": null,
+  "top": [
+   "error-handling-observability",
+   "regex-safety",
+   "github-actions-ci",
+   "python-test-author",
+   "bash-script-safety"
+  ],
+  "by": "local_hybrid",
+  "ms": 367.34,
+  "steps": false
+ },
+ {
+  "n": 105,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": "bash-script-safety",
+  "top": [
+   "bash-script-safety",
+   "frontend-deslop",
+   "landing-copy-deslop",
+   "caching-strategy",
+   "project-helper"
+  ],
+  "by": "local_hybrid",
+  "ms": 271.25,
+  "steps": false
+ },
+ {
+  "n": 106,
+  "want": "landing-copy-deslop",
+  "kind": "need",
+  "got": [
+   "landing-copy-deslop"
+  ],
+  "hint": null,
+  "top": [
+   "landing-copy-deslop",
+   "writing-assistant",
+   "bold-full-build",
+   "frontend-deslop",
+   "github-actions-ci"
+  ],
+  "by": "local_hybrid",
+  "ms": 736.06,
+  "steps": false
+ },
+ {
+  "n": 107,
+  "want": "backend-api-hardening",
+  "kind": "need",
+  "got": [],
+  "hint": "backend-api-hardening",
+  "top": [
+   "backend-api-hardening",
+   "error-handling-observability",
+   "github-actions-ci",
+   "bold-full-build",
+   "api-helper"
+  ],
+  "by": "local_hybrid",
+  "ms": 185.99,
+  "steps": false
+ },
+ {
+  "n": 108,
+  "want": "sql-query-optimizer",
+  "kind": "need",
+  "got": [
+   "sql-query-optimizer"
+  ],
+  "hint": null,
+  "top": [
+   "sql-query-optimizer",
+   "db-migration-safety",
+   "database-helper",
+   "terraform-review",
+   "react-perf-audit"
+  ],
+  "by": "local_hybrid",
+  "ms": 388.25,
+  "steps": false
+ },
+ {
+  "n": 109,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "bold-full-build",
+   "db-migration-safety",
+   "dockerfile-hardening",
+   "caching-strategy",
+   "data-pipeline-quality"
+  ],
+  "by": "local_hybrid",
+  "ms": 255.22,
+  "steps": false
+ },
+ {
+  "n": 110,
+  "want": null,
+  "kind": "near",
+  "got": [
+   "bash-script-safety"
+  ],
+  "hint": null,
+  "top": [
+   "bash-script-safety",
+   "github-actions-ci",
+   "cli-tool-design",
+   "backend-api-hardening",
+   "technical-docs-writer"
+  ],
+  "by": "local_hybrid",
+  "ms": 297.51,
+  "steps": false
+ },
+ {
+  "n": 111,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "terraform-review",
+   "data-pipeline-quality",
+   "github-actions-ci",
+   "python-async-correctness",
+   "python-test-author"
+  ],
+  "by": "local_hybrid",
+  "ms": 281.4,
+  "steps": false
+ },
+ {
+  "n": 112,
+  "want": "python-async-correctness",
+  "kind": "need",
+  "got": [
+   "python-async-correctness"
+  ],
+  "hint": null,
+  "top": [
+   "python-async-correctness",
+   "backend-api-hardening",
+   "github-actions-ci",
+   "technical-docs-writer",
+   "data-pipeline-quality"
+  ],
+  "by": "local_hybrid",
+  "ms": 438.06,
+  "steps": false
+ },
+ {
+  "n": 113,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "github-actions-ci",
+   "bold-full-build",
+   "cli-tool-design",
+   "typescript-strictness",
+   "bash-script-safety"
+  ],
+  "by": "local_hybrid",
+  "ms": 278.56,
+  "steps": false
+ },
+ {
+  "n": 114,
+  "want": "data-pipeline-quality",
+  "kind": "need",
+  "got": [
+   "data-pipeline-quality"
+  ],
+  "hint": null,
+  "top": [
+   "data-pipeline-quality",
+   "sql-query-optimizer",
+   "react-perf-audit",
+   "frontend-deslop",
+   "caching-strategy"
+  ],
+  "by": "local_hybrid",
+  "ms": 174.85,
+  "steps": false
+ },
+ {
+  "n": 115,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "python-test-author",
+   "bold-full-build",
+   "python-async-correctness",
+   "landing-copy-deslop",
+   "frontend-deslop"
+  ],
+  "by": "local_hybrid",
+  "ms": 284.97,
+  "steps": false
+ },
+ {
+  "n": 116,
+  "want": "react-perf-audit",
+  "kind": "need",
+  "got": [
+   "react-perf-audit"
+  ],
+  "hint": null,
+  "top": [
+   "react-perf-audit",
+   "sql-query-optimizer",
+   "bold-full-build",
+   "frontend-deslop",
+   "github-actions-ci"
+  ],
+  "by": "local_hybrid",
+  "ms": 327.12,
+  "steps": false
+ },
+ {
+  "n": 117,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "db-migration-safety",
+   "landing-copy-deslop",
+   "python-refactoring",
+   "python-async-correctness",
+   "react-perf-audit"
+  ],
+  "by": "local_hybrid",
+  "ms": 267.01,
+  "steps": false
+ },
+ {
+  "n": 118,
+  "want": "react-perf-audit",
+  "kind": "need",
+  "got": [
+   "react-perf-audit"
+  ],
+  "hint": null,
+  "top": [
+   "react-perf-audit",
+   "frontend-deslop",
+   "accessibility-audit",
+   "github-actions-ci",
+   "typescript-strictness"
+  ],
+  "by": "local_hybrid",
+  "ms": 304.17,
+  "steps": false
+ },
+ {
+  "n": 119,
+  "want": null,
+  "kind": "ramble",
+  "got": [],
+  "hint": null,
+  "top": [
+   "dockerfile-hardening",
+   "landing-copy-deslop",
+   "accessibility-audit",
+   "technical-docs-writer",
+   "caching-strategy"
+  ],
+  "by": "local_hybrid",
+  "ms": 658.54,
+  "steps": false
+ },
+ {
+  "n": 120,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "terraform-review",
+   "sql-query-optimizer",
+   "db-migration-safety",
+   "data-pipeline-quality",
+   "project-helper"
+  ],
+  "by": "local_hybrid",
+  "ms": 310.35,
+  "steps": false
+ },
+ {
+  "n": 121,
+  "want": null,
+  "kind": "ramble",
+  "got": [],
+  "hint": "landing-copy-deslop",
+  "top": [
+   "landing-copy-deslop",
+   "git-commit-hygiene",
+   "backend-api-hardening",
+   "frontend-deslop",
+   "bash-script-safety"
+  ],
+  "by": "local_hybrid",
+  "ms": 656.49,
+  "steps": false
+ },
+ {
+  "n": 122,
+  "want": null,
+  "kind": "near",
+  "got": [
+   "react-perf-audit"
+  ],
+  "hint": null,
+  "top": [
+   "react-perf-audit",
+   "cli-tool-design",
+   "dockerfile-hardening",
+   "bold-full-build",
+   "regex-safety"
+  ],
+  "by": "local_hybrid",
+  "ms": 206.03,
+  "steps": false
+ },
+ {
+  "n": 123,
+  "want": "cli-tool-design",
+  "kind": "need",
+  "got": [
+   "cli-tool-design"
+  ],
+  "hint": null,
+  "top": [
+   "cli-tool-design",
+   "bash-script-safety",
+   "python-async-correctness",
+   "backend-api-hardening",
+   "regex-safety"
+  ],
+  "by": "local_hybrid",
+  "ms": 225.08,
+  "steps": false
+ },
+ {
+  "n": 124,
+  "want": null,
+  "kind": "ramble",
+  "got": [],
+  "hint": null,
+  "top": [
+   "frontend-deslop",
+   "landing-copy-deslop",
+   "data-pipeline-quality",
+   "db-migration-safety",
+   "writing-assistant"
+  ],
+  "by": "local_hybrid",
+  "ms": 443.61,
+  "steps": false
+ },
+ {
+  "n": 125,
+  "want": "dockerfile-hardening",
+  "kind": "need",
+  "got": [
+   "dockerfile-hardening"
+  ],
+  "hint": null,
+  "top": [
+   "dockerfile-hardening",
+   "github-actions-ci",
+   "python-async-correctness",
+   "caching-strategy",
+   "python-refactoring"
+  ],
+  "by": "local_hybrid",
+  "ms": 379.33,
+  "steps": false
+ },
+ {
+  "n": 126,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "dockerfile-hardening",
+   "terraform-review",
+   "cli-tool-design",
+   "bold-full-build",
+   "bash-script-safety"
+  ],
+  "by": "local_hybrid",
+  "ms": 226.13,
+  "steps": false
+ },
+ {
+  "n": 127,
+  "want": null,
+  "kind": "near",
+  "got": [
+   "dockerfile-hardening"
+  ],
+  "hint": null,
+  "top": [
+   "dockerfile-hardening",
+   "technical-docs-writer",
+   "python-async-correctness",
+   "db-migration-safety",
+   "bash-script-safety"
+  ],
+  "by": "local_hybrid",
+  "ms": 247.75,
+  "steps": false
+ },
+ {
+  "n": 128,
+  "want": "typescript-strictness",
+  "kind": "need",
+  "got": [
+   "typescript-strictness"
+  ],
+  "hint": null,
+  "top": [
+   "typescript-strictness",
+   "python-async-correctness",
+   "backend-api-hardening",
+   "terraform-review",
+   "github-actions-ci"
+  ],
+  "by": "local_hybrid",
+  "ms": 253.23,
+  "steps": false
+ },
+ {
+  "n": 129,
+  "want": "github-actions-ci",
+  "kind": "need",
+  "got": [
+   "github-actions-ci"
+  ],
+  "hint": null,
+  "top": [
+   "github-actions-ci",
+   "terraform-review",
+   "backend-api-hardening",
+   "landing-copy-deslop",
+   "dockerfile-hardening"
+  ],
+  "by": "local_hybrid",
+  "ms": 256.55,
+  "steps": false
+ },
+ {
+  "n": 130,
+  "want": "frontend-deslop",
+  "kind": "need",
+  "got": [
+   "frontend-deslop"
+  ],
+  "hint": null,
+  "top": [
+   "frontend-deslop",
+   "landing-copy-deslop",
+   "typescript-strictness",
+   "bold-full-build",
+   "react-perf-audit"
+  ],
+  "by": "local_hybrid",
+  "ms": 241.61,
+  "steps": false
+ },
+ {
+  "n": 131,
+  "want": null,
+  "kind": "ramble",
+  "got": [],
+  "hint": "bold-full-build",
+  "top": [
+   "bold-full-build",
+   "landing-copy-deslop",
+   "data-pipeline-quality",
+   "accessibility-audit",
+   "technical-docs-writer"
+  ],
+  "by": "local_hybrid",
+  "ms": 426.87,
+  "steps": false
+ },
+ {
+  "n": 132,
+  "want": null,
+  "kind": "near",
+  "got": [],
+  "hint": null,
+  "top": [
+   "accessibility-audit",
+   "technical-docs-writer",
+   "github-actions-ci",
+   "frontend-deslop",
+   "caching-strategy"
+  ],
+  "by": "local_hybrid",
+  "ms": 228.88,
+  "steps": false
+ },
+ {
+  "n": 133,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "landing-copy-deslop",
+   "writing-assistant",
+   "bash-script-safety",
+   "regex-safety",
+   "data-pipeline-quality"
+  ],
+  "by": "local_hybrid",
+  "ms": 308.92,
+  "steps": false
+ },
+ {
+  "n": 134,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "error-handling-observability",
+   "react-perf-audit",
+   "sql-query-optimizer",
+   "python-refactoring",
+   "accessibility-audit"
+  ],
+  "by": "local_hybrid",
+  "ms": 207.23,
+  "steps": false
+ },
+ {
+  "n": 135,
+  "want": "sql-query-optimizer",
+  "kind": "need",
+  "got": [
+   "sql-query-optimizer"
+  ],
+  "hint": null,
+  "top": [
+   "sql-query-optimizer",
+   "db-migration-safety",
+   "database-helper",
+   "terraform-review",
+   "landing-copy-deslop"
+  ],
+  "by": "local_hybrid",
+  "ms": 282.36,
+  "steps": false
+ },
+ {
+  "n": 136,
+  "want": "dockerfile-hardening",
+  "kind": "need",
+  "got": [
+   "dockerfile-hardening"
+  ],
+  "hint": null,
+  "top": [
+   "dockerfile-hardening",
+   "backend-api-hardening",
+   "react-perf-audit",
+   "python-async-correctness",
+   "api-helper"
+  ],
+  "by": "local_hybrid",
+  "ms": 235.86,
+  "steps": false
+ },
+ {
+  "n": 137,
+  "want": "python-test-author",
+  "kind": "need",
+  "got": [
+   "python-test-author"
+  ],
+  "hint": null,
+  "top": [
+   "python-test-author",
+   "github-actions-ci",
+   "data-pipeline-quality",
+   "react-perf-audit",
+   "cli-tool-design"
+  ],
+  "by": "local_hybrid",
+  "ms": 224.71,
+  "steps": false
+ },
+ {
+  "n": 138,
+  "want": null,
+  "kind": "ramble",
+  "got": [],
+  "hint": null,
+  "top": [
+   "landing-copy-deslop",
+   "git-commit-hygiene",
+   "technical-docs-writer",
+   "backend-api-hardening",
+   "frontend-deslop"
+  ],
+  "by": "local_hybrid",
+  "ms": 392.11,
+  "steps": false
+ },
+ {
+  "n": 139,
+  "want": null,
+  "kind": "ramble",
+  "got": [],
+  "hint": "data-pipeline-quality",
+  "top": [
+   "data-pipeline-quality",
+   "frontend-deslop",
+   "sql-query-optimizer",
+   "python-test-author",
+   "dockerfile-hardening"
+  ],
+  "by": "local_hybrid",
+  "ms": 458.66,
+  "steps": false
+ },
+ {
+  "n": 140,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "data-pipeline-quality",
+   "sql-query-optimizer",
+   "bold-full-build",
+   "python-async-correctness",
+   "accessibility-audit"
+  ],
+  "by": "local_hybrid",
+  "ms": 234.72,
+  "steps": false
+ },
+ {
+  "n": 141,
+  "want": null,
+  "kind": "near",
+  "got": [
+   "caching-strategy"
+  ],
+  "hint": null,
+  "top": [
+   "caching-strategy",
+   "dockerfile-hardening",
+   "github-actions-ci",
+   "react-perf-audit",
+   "frontend-deslop"
+  ],
+  "by": "local_hybrid",
+  "ms": 261.95,
+  "steps": false
+ },
+ {
+  "n": 142,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "data-pipeline-quality",
+   "dockerfile-hardening",
+   "technical-docs-writer",
+   "bash-script-safety",
+   "sql-query-optimizer"
+  ],
+  "by": "local_hybrid",
+  "ms": 184.15,
+  "steps": false
+ },
+ {
+  "n": 143,
+  "want": null,
+  "kind": "near",
+  "got": [
+   "python-async-correctness"
+  ],
+  "hint": null,
+  "top": [
+   "python-async-correctness",
+   "caching-strategy",
+   "git-commit-hygiene",
+   "sql-query-optimizer",
+   "regex-safety"
+  ],
+  "by": "local_hybrid",
+  "ms": 257.59,
+  "steps": false
+ },
+ {
+  "n": 144,
+  "want": "frontend-deslop",
+  "kind": "need",
+  "got": [
+   "frontend-deslop"
+  ],
+  "hint": null,
+  "top": [
+   "frontend-deslop",
+   "bold-full-build",
+   "css-helper",
+   "landing-copy-deslop",
+   "react-perf-audit"
+  ],
+  "by": "local_hybrid",
+  "ms": 345.49,
+  "steps": false
+ },
+ {
+  "n": 145,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "db-migration-safety",
+   "data-pipeline-quality",
+   "terraform-review",
+   "bash-script-safety",
+   "sql-query-optimizer"
+  ],
+  "by": "local_hybrid",
+  "ms": 243.33,
+  "steps": false
+ },
+ {
+  "n": 146,
+  "want": "git-commit-hygiene",
+  "kind": "need",
+  "got": [
+   "git-commit-hygiene"
+  ],
+  "hint": null,
+  "top": [
+   "git-commit-hygiene",
+   "terraform-review",
+   "python-refactoring",
+   "frontend-deslop",
+   "landing-copy-deslop"
+  ],
+  "by": "local_hybrid",
+  "ms": 414.3,
+  "steps": false
+ },
+ {
+  "n": 147,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "dockerfile-hardening",
+   "terraform-review",
+   "sql-query-optimizer",
+   "db-migration-safety",
+   "project-helper"
+  ],
+  "by": "local_hybrid",
+  "ms": 291.53,
+  "steps": false
+ },
+ {
+  "n": 148,
+  "want": "python-test-author",
+  "kind": "need",
+  "got": [],
+  "hint": "python-test-author",
+  "top": [
+   "python-test-author",
+   "github-actions-ci",
+   "data-pipeline-quality",
+   "git-commit-hygiene",
+   "cli-tool-design"
+  ],
+  "by": "local_hybrid",
+  "ms": 438.7,
+  "steps": false
+ },
+ {
+  "n": 149,
+  "want": null,
+  "kind": "other",
+  "got": [],
+  "hint": null,
+  "top": [
+   "db-migration-safety",
+   "python-refactoring",
+   "data-pipeline-quality",
+   "cli-tool-design",
+   "dockerfile-hardening"
+  ],
+  "by": "local_hybrid",
+  "ms": 393.02,
+  "steps": false
+ },
+ {
+  "n": 150,
+  "want": "cli-tool-design",
+  "kind": "need",
+  "got": [
+   "cli-tool-design"
+  ],
+  "hint": null,
+  "top": [
+   "cli-tool-design",
+   "error-handling-observability",
+   "python-refactoring",
+   "bash-script-safety",
+   "frontend-deslop"
+  ],
+  "by": "local_hybrid",
+  "ms": 365.89,
+  "steps": false
+ },
+ {
+  "n": 151,
+  "want": null,
+  "kind": "ramble",
+  "got": [],
+  "hint": null,
+  "top": [
+   "python-test-author",
+   "landing-copy-deslop",
+   "react-perf-audit",
+   "css-helper",
+   "writing-assistant"
+  ],
+  "by": "local_hybrid",
+  "ms": 642.23,
+  "steps": false
+ },
+ {
+  "n": 152,
+  "want": "accessibility-audit",
+  "kind": "need",
+  "got": [
+   "accessibility-audit"
+  ],
+  "hint": null,
+  "top": [
+   "accessibility-audit",
+   "backend-api-hardening",
+   "frontend-deslop",
+   "landing-copy-deslop",
+   "git-commit-hygiene"
+  ],
+  "by": "local_hybrid",
+  "ms": 504.17,
+  "steps": false
+ },
+ {
+  "n": 153,
+  "want": null,
+  "kind": "ramble",
+  "got": [],
+  "hint": null,
+  "top": [
+   "data-pipeline-quality",
+   "technical-docs-writer",
+   "bash-script-safety",
+   "python-async-correctness",
+   "sql-query-optimizer"
+  ],
+  "by": "local_hybrid",
+  "ms": 505.22,
+  "steps": false
+ },
+ {
+  "n": 154,
+  "want": "github-actions-ci",
+  "kind": "need",
+  "got": [
+   "github-actions-ci"
+  ],
+  "hint": null,
+  "top": [
+   "github-actions-ci",
+   "backend-api-hardening",
+   "dockerfile-hardening",
+   "python-helper",
+   "data-pipeline-quality"
+  ],
+  "by": "local_hybrid",
+  "ms": 488.82,
+  "steps": false
+ },
+ {
+  "n": 155,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "cli-tool-design",
+   "regex-safety",
+   "git-commit-hygiene",
+   "python-test-author",
+   "data-pipeline-quality"
+  ],
+  "by": "local_hybrid",
+  "ms": 346.59,
+  "steps": false
+ },
+ {
+  "n": 156,
+  "want": null,
+  "kind": "ramble",
+  "got": [],
+  "hint": "landing-copy-deslop",
+  "top": [
+   "landing-copy-deslop",
+   "github-actions-ci",
+   "technical-docs-writer",
+   "git-commit-hygiene",
+   "typescript-strictness"
+  ],
+  "by": "local_hybrid",
+  "ms": 328.23,
+  "steps": false
+ },
+ {
+  "n": 157,
+  "want": "frontend-deslop",
+  "kind": "need",
+  "got": [
+   "frontend-deslop"
+  ],
+  "hint": null,
+  "top": [
+   "frontend-deslop",
+   "bold-full-build",
+   "landing-copy-deslop",
+   "react-perf-audit",
+   "error-handling-observability"
+  ],
+  "by": "local_hybrid",
+  "ms": 129.04,
+  "steps": false
+ },
+ {
+  "n": 158,
+  "want": "dockerfile-hardening",
+  "kind": "need",
+  "got": [
+   "dockerfile-hardening"
+  ],
+  "hint": null,
+  "top": [
+   "dockerfile-hardening",
+   "react-perf-audit",
+   "sql-query-optimizer",
+   "technical-docs-writer",
+   "backend-api-hardening"
+  ],
+  "by": "local_hybrid",
+  "ms": 234.28,
+  "steps": false
+ },
+ {
+  "n": 159,
+  "want": null,
+  "kind": "chat",
+  "got": [],
+  "hint": null,
+  "top": [
+   "github-actions-ci",
+   "bash-script-safety",
+   "caching-strategy",
+   "python-async-correctness",
+   "dockerfile-hardening"
+  ],
+  "by": "local_hybrid",
+  "ms": 133.52,
+  "steps": false
+ }
+]

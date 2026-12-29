@@ -1,0 +1,42 @@
+{
+ "6272": {
+  "key": "sensor/hard/4/E",
+  "right": 6
+ },
+ "4F55": {
+  "key": "sensor/hard/1/B",
+  "right": 5
+ },
+ "6F83": {
+  "key": "sensor/hard/1/C",
+  "right": 3
+ },
+ "B370": {
+  "key": "sensor/hard/1/A",
+  "right": 3
+ },
+ "52A5": {
+  "key": "leaflets/hard/3/D",
+  "right": 6
+ },
+ "3519": {
+  "key": "leaflets/hard/1/C",
+  "right": 3
+ },
+ "C561": {
+  "key": "leaflets/hard/2/B",
+  "right": 6
+ },
+ "F09C": {
+  "key": "leaflets/hard/3/B",
+  "right": 3
+ },
+ "4BDF": {
+  "key": "leaflets/hard/4/D",
+  "right": 5
+ },
+ "56E1": {
+  "key": "leaflets/hard/4/C",
+  "right": 3
+ }
+}

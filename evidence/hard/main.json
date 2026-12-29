@@ -1,0 +1,3264 @@
+[
+ {
+  "key": "leaflets/hard/1/C",
+  "family": "leaflets",
+  "version": "hard",
+  "seed": 1,
+  "style": "C",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0"
+  ],
+  "wall_s": [
+   40.6,
+   20.7
+  ],
+  "charged_usd": 0.022149130000000003,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 40.6,
+    "cost_known": true,
+    "charged_usd": 0.012474690000000002,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 40291,
+     "cache_read_tokens": 48439,
+     "total_input_tokens": 88736,
+     "output_tokens": 7863,
+     "cost_usd": 0.012474690000000002,
+     "turns": 4,
+     "duration_ms": 37944
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 20.7,
+    "cost_known": true,
+    "charged_usd": 0.009674440000000001,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 37270,
+     "cache_read_tokens": 54934,
+     "total_input_tokens": 92210,
+     "output_tokens": 3341,
+     "cost_usd": 0.009674440000000001,
+     "turns": 7,
+     "duration_ms": 18293
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "leaflets/hard/1/B",
+  "family": "leaflets",
+  "version": "hard",
+  "seed": 1,
+  "style": "B",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0",
+   "exit 0"
+  ],
+  "wall_s": [
+   100.2,
+   32.9,
+   17.5
+  ],
+  "charged_usd": 0.03925299,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 100.2,
+    "cost_known": true,
+    "charged_usd": 0.02233722,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 53961,
+     "cache_read_tokens": 48142,
+     "total_input_tokens": 102109,
+     "output_tokens": 22126,
+     "cost_usd": 0.02233722,
+     "turns": 4,
+     "duration_ms": 97675
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 32.9,
+    "cost_known": true,
+    "charged_usd": 0.012582330000000001,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 43870,
+     "cache_read_tokens": 58673,
+     "total_input_tokens": 102549,
+     "output_tokens": 6442,
+     "cost_usd": 0.012582330000000001,
+     "turns": 5,
+     "duration_ms": 31985
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 17.5,
+    "cost_known": true,
+    "charged_usd": 0.004333440000000001,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 12038,
+     "cache_read_tokens": 29624,
+     "total_input_tokens": 41668,
+     "output_tokens": 3258,
+     "cost_usd": 0.004333440000000001,
+     "turns": 6,
+     "duration_ms": 16411
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "sensor/hard/1/A",
+  "family": "sensor",
+  "version": "hard",
+  "seed": 1,
+  "style": "A",
+  "status": "timeout",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0"
+  ],
+  "wall_s": [
+   47.4,
+   120.3,
+   53.4
+  ],
+  "charged_usd": 0.17044121,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 47.4,
+    "cost_known": true,
+    "charged_usd": 0.009521960000000001,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 23538,
+     "cache_read_tokens": 40406,
+     "total_input_tokens": 63952,
+     "output_tokens": 8819,
+     "cost_usd": 0.009521960000000001,
+     "turns": 5,
+     "duration_ms": 44796
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "timeout",
+    "infra": null,
+    "wall_s": 120.3,
+    "cost_known": false,
+    "charged_usd": 0.15,
+    "usage": {},
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 53.4,
+    "cost_known": true,
+    "charged_usd": 0.01091925,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 27163,
+     "cache_read_tokens": 51285,
+     "total_input_tokens": 78456,
+     "output_tokens": 9946,
+     "cost_usd": 0.01091925,
+     "turns": 7,
+     "duration_ms": 52565
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "sensor/hard/1/E",
+  "family": "sensor",
+  "version": "hard",
+  "seed": 1,
+  "style": "E",
+  "status": "timeout",
+  "made": [
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "missing"
+  ],
+  "wall_s": [
+   120.8,
+   120.3,
+   30.8
+  ],
+  "charged_usd": 0.30674337,
+  "calls": [
+   {
+    "status": "timeout",
+    "infra": null,
+    "wall_s": 120.8,
+    "cost_known": false,
+    "charged_usd": 0.15,
+    "usage": {},
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "timeout",
+    "infra": null,
+    "wall_s": 120.3,
+    "cost_known": false,
+    "charged_usd": 0.15,
+    "usage": {},
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 30.8,
+    "cost_known": true,
+    "charged_usd": 0.00674337,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 18237,
+     "cache_read_tokens": 41967,
+     "total_input_tokens": 60212,
+     "output_tokens": 5351,
+     "cost_usd": 0.00674337,
+     "turns": 6,
+     "duration_ms": 30016
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "sensor/hard/1/B",
+  "family": "sensor",
+  "version": "hard",
+  "seed": 1,
+  "style": "B",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0",
+   "exit 0"
+  ],
+  "wall_s": [
+   84.2,
+   82.3,
+   68.8
+  ],
+  "charged_usd": 0.04222331,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 84.2,
+    "cost_known": true,
+    "charged_usd": 0.015148829999999999,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 32205,
+     "cache_read_tokens": 40703,
+     "total_input_tokens": 72916,
+     "output_tokens": 16600,
+     "cost_usd": 0.015148829999999999,
+     "turns": 5,
+     "duration_ms": 81821
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 82.3,
+    "cost_known": true,
+    "charged_usd": 0.01604803,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 33656,
+     "cache_read_tokens": 36773,
+     "total_input_tokens": 70435,
+     "output_tokens": 17897,
+     "cost_usd": 0.01604803,
+     "turns": 5,
+     "duration_ms": 81064
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 68.8,
+    "cost_known": true,
+    "charged_usd": 0.01102645,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 19076,
+     "cache_read_tokens": 33945,
+     "total_input_tokens": 53029,
+     "output_tokens": 13742,
+     "cost_usd": 0.01102645,
+     "turns": 7,
+     "duration_ms": 67995
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "sensor/hard/1/C",
+  "family": "sensor",
+  "version": "hard",
+  "seed": 1,
+  "style": "C",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 1",
+   "exit 0"
+  ],
+  "wall_s": [
+   47.9,
+   10.2,
+   37.2
+  ],
+  "charged_usd": 0.017304220000000002,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 47.9,
+    "cost_known": true,
+    "charged_usd": 0.008140310000000001,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 13706,
+     "cache_read_tokens": 35431,
+     "total_input_tokens": 49145,
+     "output_tokens": 10088,
+     "cost_usd": 0.008140310000000001,
+     "turns": 5,
+     "duration_ms": 47126
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 10.2,
+    "cost_known": true,
+    "charged_usd": 0.00232637,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 6302,
+     "cache_read_tokens": 25787,
+     "total_input_tokens": 32095,
+     "output_tokens": 1615,
+     "cost_usd": 0.00232637,
+     "turns": 5,
+     "duration_ms": 9266
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 37.2,
+    "cost_known": true,
+    "charged_usd": 0.00683754,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 15032,
+     "cache_read_tokens": 41234,
+     "total_input_tokens": 56274,
+     "output_tokens": 6836,
+     "cost_usd": 0.00683754,
+     "turns": 7,
+     "duration_ms": 36490
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "leaflets/hard/1/D",
+  "family": "leaflets",
+  "version": "hard",
+  "seed": 1,
+  "style": "D",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0",
+   "exit 0"
+  ],
+  "wall_s": [
+   87.6,
+   42.2,
+   24.5
+  ],
+  "charged_usd": 0.047522709999999996,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 87.6,
+    "cost_known": true,
+    "charged_usd": 0.02038852,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 51257,
+     "cache_read_tokens": 48202,
+     "total_input_tokens": 99465,
+     "output_tokens": 19309,
+     "cost_usd": 0.02038852,
+     "turns": 4,
+     "duration_ms": 86775
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 42.2,
+    "cost_known": true,
+    "charged_usd": 0.01538237,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 47855,
+     "cache_read_tokens": 58827,
+     "total_input_tokens": 106688,
+     "output_tokens": 10445,
+     "cost_usd": 0.01538237,
+     "turns": 6,
+     "duration_ms": 41394
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 24.5,
+    "cost_known": true,
+    "charged_usd": 0.01175182,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 42773,
+     "cache_read_tokens": 96292,
+     "total_input_tokens": 139073,
+     "output_tokens": 4467,
+     "cost_usd": 0.01175182,
+     "turns": 7,
+     "duration_ms": 23710
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "leaflets/hard/1/A",
+  "family": "leaflets",
+  "version": "hard",
+  "seed": 1,
+  "style": "A",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0",
+   "exit 0"
+  ],
+  "wall_s": [
+   31.3,
+   45.5,
+   21.3
+  ],
+  "charged_usd": 0.03796949,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 31.3,
+    "cost_known": true,
+    "charged_usd": 0.01156426,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 38917,
+     "cache_read_tokens": 48376,
+     "total_input_tokens": 87299,
+     "output_tokens": 6593,
+     "cost_usd": 0.01156426,
+     "turns": 4,
+     "duration_ms": 30457
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 45.5,
+    "cost_known": true,
+    "charged_usd": 0.01532961,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 48399,
+     "cache_read_tokens": 59171,
+     "total_input_tokens": 107576,
+     "output_tokens": 10115,
+     "cost_usd": 0.01532961,
+     "turns": 5,
+     "duration_ms": 44773
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 21.3,
+    "cost_known": true,
+    "charged_usd": 0.01107562,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 42214,
+     "cache_read_tokens": 59022,
+     "total_input_tokens": 101242,
+     "output_tokens": 4084,
+     "cost_usd": 0.01107562,
+     "turns": 7,
+     "duration_ms": 20497
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "leaflets/hard/1/E",
+  "family": "leaflets",
+  "version": "hard",
+  "seed": 1,
+  "style": "E",
+  "status": "timeout",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "missing",
+   "exit 0"
+  ],
+  "wall_s": [
+   120.3,
+   70.8,
+   66.7
+  ],
+  "charged_usd": 0.18811651,
+  "calls": [
+   {
+    "status": "timeout",
+    "infra": null,
+    "wall_s": 120.3,
+    "cost_known": false,
+    "charged_usd": 0.15,
+    "usage": {},
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 70.8,
+    "cost_known": true,
+    "charged_usd": 0.01763455,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 45729,
+     "cache_read_tokens": 59295,
+     "total_input_tokens": 105032,
+     "output_tokens": 15790,
+     "cost_usd": 0.01763455,
+     "turns": 5,
+     "duration_ms": 70052
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 66.7,
+    "cost_known": true,
+    "charged_usd": 0.02048196,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 57218,
+     "cache_read_tokens": 185036,
+     "total_input_tokens": 242264,
+     "output_tokens": 14374,
+     "cost_usd": 0.02048196,
+     "turns": 9,
+     "duration_ms": 65961
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "leaflets/hard/2/B",
+  "family": "leaflets",
+  "version": "hard",
+  "seed": 2,
+  "style": "B",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0",
+   "exit 0"
+  ],
+  "wall_s": [
+   62.8,
+   23.5,
+   28.6
+  ],
+  "charged_usd": 0.03826495,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 62.8,
+    "cost_known": true,
+    "charged_usd": 0.01629204,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 45526,
+     "cache_read_tokens": 48124,
+     "total_input_tokens": 93656,
+     "output_tokens": 13410,
+     "cost_usd": 0.01629204,
+     "turns": 4,
+     "duration_ms": 62026
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 23.5,
+    "cost_known": true,
+    "charged_usd": 0.01048525,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 39161,
+     "cache_read_tokens": 55895,
+     "total_input_tokens": 95062,
+     "output_tokens": 4187,
+     "cost_usd": 0.01048525,
+     "turns": 6,
+     "duration_ms": 22653
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 28.6,
+    "cost_known": true,
+    "charged_usd": 0.01148766,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 40522,
+     "cache_read_tokens": 56116,
+     "total_input_tokens": 96644,
+     "output_tokens": 5643,
+     "cost_usd": 0.01148766,
+     "turns": 7,
+     "duration_ms": 27807
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "sensor/hard/1/D",
+  "family": "sensor",
+  "version": "hard",
+  "seed": 1,
+  "style": "D",
+  "status": "timeout",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "missing",
+   "exit 0"
+  ],
+  "wall_s": [
+   120.5,
+   97.0,
+   101.5
+  ],
+  "charged_usd": 0.18672751999999998,
+  "calls": [
+   {
+    "status": "timeout",
+    "infra": null,
+    "wall_s": 120.5,
+    "cost_known": false,
+    "charged_usd": 0.15,
+    "usage": {},
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 97.0,
+    "cost_known": true,
+    "charged_usd": 0.01810271,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 34440,
+     "cache_read_tokens": 52071,
+     "total_input_tokens": 86521,
+     "output_tokens": 21386,
+     "cost_usd": 0.01810271,
+     "turns": 8,
+     "duration_ms": 96227
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 101.5,
+    "cost_known": true,
+    "charged_usd": 0.01862481,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 39382,
+     "cache_read_tokens": 58211,
+     "total_input_tokens": 97601,
+     "output_tokens": 20331,
+     "cost_usd": 0.01862481,
+     "turns": 8,
+     "duration_ms": 100675
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "sensor/hard/2/B",
+  "family": "sensor",
+  "version": "hard",
+  "seed": 2,
+  "style": "B",
+  "status": "timeout",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "missing",
+   "exit 0"
+  ],
+  "wall_s": [
+   120.3,
+   38.5,
+   113.6
+  ],
+  "charged_usd": 0.17620950999999999,
+  "calls": [
+   {
+    "status": "timeout",
+    "infra": null,
+    "wall_s": 120.3,
+    "cost_known": false,
+    "charged_usd": 0.15,
+    "usage": {},
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 38.5,
+    "cost_known": true,
+    "charged_usd": 0.00597554,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 9010,
+     "cache_read_tokens": 31074,
+     "total_input_tokens": 40092,
+     "output_tokens": 7724,
+     "cost_usd": 0.00597554,
+     "turns": 8,
+     "duration_ms": 37777
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 113.6,
+    "cost_known": true,
+    "charged_usd": 0.02023397,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 40083,
+     "cache_read_tokens": 52307,
+     "total_input_tokens": 92398,
+     "output_tokens": 23387,
+     "cost_usd": 0.02023397,
+     "turns": 7,
+     "duration_ms": 112815
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "leaflets/hard/2/E",
+  "family": "leaflets",
+  "version": "hard",
+  "seed": 2,
+  "style": "E",
+  "status": "timeout",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "missing",
+   "exit 0"
+  ],
+  "wall_s": [
+   120.3,
+   89.4,
+   72.1
+  ],
+  "charged_usd": 0.19293595,
+  "calls": [
+   {
+    "status": "timeout",
+    "infra": null,
+    "wall_s": 120.3,
+    "cost_known": false,
+    "charged_usd": 0.15,
+    "usage": {},
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 89.4,
+    "cost_known": true,
+    "charged_usd": 0.020620040000000003,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 49916,
+     "cache_read_tokens": 59254,
+     "total_input_tokens": 109178,
+     "output_tokens": 20087,
+     "cost_usd": 0.020620040000000003,
+     "turns": 5,
+     "duration_ms": 88555
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 72.1,
+    "cost_known": true,
+    "charged_usd": 0.02231591,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 67183,
+     "cache_read_tokens": 80351,
+     "total_input_tokens": 147542,
+     "output_tokens": 16150,
+     "cost_usd": 0.02231591,
+     "turns": 7,
+     "duration_ms": 71136
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "sensor/hard/2/D",
+  "family": "sensor",
+  "version": "hard",
+  "seed": 2,
+  "style": "D",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0",
+   "exit 0"
+  ],
+  "wall_s": [
+   93.0,
+   117.6,
+   84.5
+  ],
+  "charged_usd": 0.05407349,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 93.0,
+    "cost_known": true,
+    "charged_usd": 0.01740777,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 35206,
+     "cache_read_tokens": 39827,
+     "total_input_tokens": 75041,
+     "output_tokens": 19935,
+     "cost_usd": 0.01740777,
+     "turns": 5,
+     "duration_ms": 92167
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 117.6,
+    "cost_known": true,
+    "charged_usd": 0.020489019999999997,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 35628,
+     "cache_read_tokens": 57692,
+     "total_input_tokens": 93330,
+     "output_tokens": 25571,
+     "cost_usd": 0.020489019999999997,
+     "turns": 8,
+     "duration_ms": 116736
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 84.5,
+    "cost_known": true,
+    "charged_usd": 0.016176700000000002,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 36638,
+     "cache_read_tokens": 74060,
+     "total_input_tokens": 110708,
+     "output_tokens": 16215,
+     "cost_usd": 0.016176700000000002,
+     "turns": 8,
+     "duration_ms": 83160
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "leaflets/hard/2/C",
+  "family": "leaflets",
+  "version": "hard",
+  "seed": 2,
+  "style": "C",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0"
+  ],
+  "wall_s": [
+   33.9,
+   30.0
+  ],
+  "charged_usd": 0.017026375,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 33.9,
+    "cost_known": true,
+    "charged_usd": 0.008621855,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 38285,
+     "cache_read_tokens": 47413,
+     "total_input_tokens": 85704,
+     "output_tokens": 6723,
+     "cost_usd": 0.008621855,
+     "turns": 4,
+     "duration_ms": 31000
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 30.0,
+    "cost_known": true,
+    "charged_usd": 0.00840452,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 39344,
+     "cache_read_tokens": 90872,
+     "total_input_tokens": 130224,
+     "output_tokens": 5154,
+     "cost_usd": 0.00840452,
+     "turns": 7,
+     "duration_ms": 26812
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "leaflets/hard/2/A",
+  "family": "leaflets",
+  "version": "hard",
+  "seed": 2,
+  "style": "A",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0",
+   "exit 0"
+  ],
+  "wall_s": [
+   31.7,
+   38.2,
+   22.0
+  ],
+  "charged_usd": 0.025681245,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 31.7,
+    "cost_known": true,
+    "charged_usd": 0.008224215,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 37775,
+     "cache_read_tokens": 47324,
+     "total_input_tokens": 85105,
+     "output_tokens": 6057,
+     "cost_usd": 0.008224215,
+     "turns": 4,
+     "duration_ms": 29852
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 38.2,
+    "cost_known": true,
+    "charged_usd": 0.009957045,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 41995,
+     "cache_read_tokens": 53857,
+     "total_input_tokens": 95858,
+     "output_tokens": 8337,
+     "cost_usd": 0.009957045,
+     "turns": 5,
+     "duration_ms": 36121
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 22.0,
+    "cost_known": true,
+    "charged_usd": 0.007499985,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 39793,
+     "cache_read_tokens": 63406,
+     "total_input_tokens": 103207,
+     "output_tokens": 3782,
+     "cost_usd": 0.007499985,
+     "turns": 7,
+     "duration_ms": 20201
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "sensor/hard/2/A",
+  "family": "sensor",
+  "version": "hard",
+  "seed": 2,
+  "style": "A",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0"
+  ],
+  "wall_s": [
+   101.2,
+   55.4
+  ],
+  "charged_usd": 0.024669129999999997,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 101.2,
+    "cost_known": true,
+    "charged_usd": 0.01520421,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 35438,
+     "cache_read_tokens": 39116,
+     "total_input_tokens": 74562,
+     "output_tokens": 20765,
+     "cost_usd": 0.01520421,
+     "turns": 6,
+     "duration_ms": 98904
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 55.4,
+    "cost_known": true,
+    "charged_usd": 0.009464919999999998,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 27176,
+     "cache_read_tokens": 80492,
+     "total_input_tokens": 107678,
+     "output_tokens": 10524,
+     "cost_usd": 0.009464919999999998,
+     "turns": 9,
+     "duration_ms": 53953
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "sensor/hard/2/C",
+  "family": "sensor",
+  "version": "hard",
+  "seed": 2,
+  "style": "C",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0",
+   "exit 0"
+  ],
+  "wall_s": [
+   55.0,
+   33.7,
+   57.6
+  ],
+  "charged_usd": 0.02456305,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 55.0,
+    "cost_known": true,
+    "charged_usd": 0.00811706,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 14986,
+     "cache_read_tokens": 35151,
+     "total_input_tokens": 50145,
+     "output_tokens": 11783,
+     "cost_usd": 0.00811706,
+     "turns": 6,
+     "duration_ms": 53524
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 33.7,
+    "cost_known": true,
+    "charged_usd": 0.006508575,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 22683,
+     "cache_read_tokens": 62420,
+     "total_input_tokens": 85113,
+     "output_tokens": 6096,
+     "cost_usd": 0.006508575,
+     "turns": 9,
+     "duration_ms": 31448
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 57.6,
+    "cost_known": true,
+    "charged_usd": 0.009937415,
+    "usage": {
+     "input_tokens": 16,
+     "cache_creation_tokens": 27629,
+     "cache_read_tokens": 153369,
+     "total_input_tokens": 181014,
+     "output_tokens": 9897,
+     "cost_usd": 0.009937415,
+     "turns": 10,
+     "duration_ms": 56081
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "sensor/hard/2/E",
+  "family": "sensor",
+  "version": "hard",
+  "seed": 2,
+  "style": "E",
+  "status": "timeout",
+  "made": [
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "missing"
+  ],
+  "wall_s": [
+   120.3,
+   71.6
+  ],
+  "charged_usd": 0.16056905,
+  "calls": [
+   {
+    "status": "timeout",
+    "infra": null,
+    "wall_s": 120.3,
+    "cost_known": false,
+    "charged_usd": 0.15,
+    "usage": {},
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 71.6,
+    "cost_known": true,
+    "charged_usd": 0.01056905,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 26324,
+     "cache_read_tokens": 61955,
+     "total_input_tokens": 88289,
+     "output_tokens": 13316,
+     "cost_usd": 0.01056905,
+     "turns": 8,
+     "duration_ms": 68030
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "leaflets/hard/2/D",
+  "family": "leaflets",
+  "version": "hard",
+  "seed": 2,
+  "style": "D",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0",
+   "exit 0"
+  ],
+  "wall_s": [
+   43.6,
+   48.2,
+   22.3
+  ],
+  "charged_usd": 0.02980948,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 43.6,
+    "cost_known": true,
+    "charged_usd": 0.010205585,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 40927,
+     "cache_read_tokens": 47461,
+     "total_input_tokens": 88394,
+     "output_tokens": 9229,
+     "cost_usd": 0.010205585,
+     "turns": 4,
+     "duration_ms": 41959
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 48.2,
+    "cost_known": true,
+    "charged_usd": 0.012036415,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 46101,
+     "cache_read_tokens": 62849,
+     "total_input_tokens": 108958,
+     "output_tokens": 11289,
+     "cost_usd": 0.012036415,
+     "turns": 6,
+     "duration_ms": 46775
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 22.3,
+    "cost_known": true,
+    "charged_usd": 0.00756748,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 40216,
+     "cache_read_tokens": 64068,
+     "total_input_tokens": 104292,
+     "output_tokens": 3798,
+     "cost_usd": 0.00756748,
+     "turns": 7,
+     "duration_ms": 19832
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "leaflets/hard/3/C",
+  "family": "leaflets",
+  "version": "hard",
+  "seed": 3,
+  "style": "C",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0",
+   "exit 0"
+  ],
+  "wall_s": [
+   26.7,
+   25.6,
+   19.3
+  ],
+  "charged_usd": 0.02204498,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 26.7,
+    "cost_known": true,
+    "charged_usd": 0.007745205000000001,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 37139,
+     "cache_read_tokens": 47423,
+     "total_input_tokens": 84568,
+     "output_tokens": 5256,
+     "cost_usd": 0.007745205000000001,
+     "turns": 4,
+     "duration_ms": 23433
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 25.6,
+    "cost_known": true,
+    "charged_usd": 0.0073928,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 36894,
+     "cache_read_tokens": 52895,
+     "total_input_tokens": 89795,
+     "output_tokens": 4503,
+     "cost_usd": 0.0073928,
+     "turns": 6,
+     "duration_ms": 22620
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 19.3,
+    "cost_known": true,
+    "charged_usd": 0.006906975,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 37321,
+     "cache_read_tokens": 61655,
+     "total_input_tokens": 98984,
+     "output_tokens": 3249,
+     "cost_usd": 0.006906975,
+     "turns": 7,
+     "duration_ms": 17119
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "leaflets/hard/3/A",
+  "family": "leaflets",
+  "version": "hard",
+  "seed": 3,
+  "style": "A",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0",
+   "exit 0"
+  ],
+  "wall_s": [
+   26.6,
+   16.1,
+   22.5
+  ],
+  "charged_usd": 0.02121938,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 26.6,
+    "cost_known": true,
+    "charged_usd": 0.0075115500000000005,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 36580,
+     "cache_read_tokens": 47195,
+     "total_input_tokens": 83781,
+     "output_tokens": 4933,
+     "cost_usd": 0.0075115500000000005,
+     "turns": 3,
+     "duration_ms": 24372
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 16.1,
+    "cost_known": true,
+    "charged_usd": 0.006271309999999999,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 35478,
+     "cache_read_tokens": 53046,
+     "total_input_tokens": 88530,
+     "output_tokens": 2611,
+     "cost_usd": 0.006271309999999999,
+     "turns": 5,
+     "duration_ms": 13736
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 22.5,
+    "cost_known": true,
+    "charged_usd": 0.007436519999999999,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 38492,
+     "cache_read_tokens": 61872,
+     "total_input_tokens": 100372,
+     "output_tokens": 4011,
+     "cost_usd": 0.007436519999999999,
+     "turns": 7,
+     "duration_ms": 20523
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "sensor/hard/3/A",
+  "family": "sensor",
+  "version": "hard",
+  "seed": 3,
+  "style": "A",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0",
+   "exit 0"
+  ],
+  "wall_s": [
+   81.8,
+   57.7,
+   20.2
+  ],
+  "charged_usd": 0.023992444999999998,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 81.8,
+    "cost_known": true,
+    "charged_usd": 0.012405059999999999,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 31058,
+     "cache_read_tokens": 38951,
+     "total_input_tokens": 70017,
+     "output_tokens": 16265,
+     "cost_usd": 0.012405059999999999,
+     "turns": 5,
+     "duration_ms": 78276
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 57.7,
+    "cost_known": true,
+    "charged_usd": 0.008497735,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 16475,
+     "cache_read_tokens": 36656,
+     "total_input_tokens": 53139,
+     "output_tokens": 12142,
+     "cost_usd": 0.008497735,
+     "turns": 7,
+     "duration_ms": 55833
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 20.2,
+    "cost_known": true,
+    "charged_usd": 0.00308965,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 8310,
+     "cache_read_tokens": 38410,
+     "total_input_tokens": 46728,
+     "output_tokens": 3332,
+     "cost_usd": 0.00308965,
+     "turns": 7,
+     "duration_ms": 18194
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "sensor/hard/3/D",
+  "family": "sensor",
+  "version": "hard",
+  "seed": 3,
+  "style": "D",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0",
+   "exit 0"
+  ],
+  "wall_s": [
+   96.2,
+   78.4,
+   95.1
+  ],
+  "charged_usd": 0.043698055,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 96.2,
+    "cost_known": true,
+    "charged_usd": 0.015635905000000002,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 36891,
+     "cache_read_tokens": 49653,
+     "total_input_tokens": 86554,
+     "output_tokens": 21054,
+     "cost_usd": 0.015635905000000002,
+     "turns": 6,
+     "duration_ms": 94085
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 78.4,
+    "cost_known": true,
+    "charged_usd": 0.012973405,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 29229,
+     "cache_read_tokens": 31818,
+     "total_input_tokens": 61053,
+     "output_tokens": 18002,
+     "cost_usd": 0.012973405,
+     "turns": 6,
+     "duration_ms": 76311
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 95.1,
+    "cost_known": true,
+    "charged_usd": 0.015088745,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 40517,
+     "cache_read_tokens": 70512,
+     "total_input_tokens": 111039,
+     "output_tokens": 18636,
+     "cost_usd": 0.015088745,
+     "turns": 8,
+     "duration_ms": 92752
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "sensor/hard/3/B",
+  "family": "sensor",
+  "version": "hard",
+  "seed": 3,
+  "style": "B",
+  "status": "timeout",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0"
+  ],
+  "wall_s": [
+   109.8,
+   120.5,
+   119.5
+  ],
+  "charged_usd": 0.1833744,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 109.8,
+    "cost_known": true,
+    "charged_usd": 0.0161486,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 37024,
+     "cache_read_tokens": 38530,
+     "total_input_tokens": 75562,
+     "output_tokens": 22269,
+     "cost_usd": 0.0161486,
+     "turns": 5,
+     "duration_ms": 108336
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "timeout",
+    "infra": null,
+    "wall_s": 120.5,
+    "cost_known": false,
+    "charged_usd": 0.15,
+    "usage": {},
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 119.5,
+    "cost_known": true,
+    "charged_usd": 0.0172258,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 40140,
+     "cache_read_tokens": 48850,
+     "total_input_tokens": 88998,
+     "output_tokens": 23438,
+     "cost_usd": 0.0172258,
+     "turns": 7,
+     "duration_ms": 116936
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "leaflets/hard/3/D",
+  "family": "leaflets",
+  "version": "hard",
+  "seed": 3,
+  "style": "D",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0",
+   "exit 0"
+  ],
+  "wall_s": [
+   49.1,
+   34.5,
+   29.8
+  ],
+  "charged_usd": 0.029656830000000002,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 49.1,
+    "cost_known": true,
+    "charged_usd": 0.01106002,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 42384,
+     "cache_read_tokens": 47492,
+     "total_input_tokens": 89882,
+     "output_tokens": 10573,
+     "cost_usd": 0.01106002,
+     "turns": 4,
+     "duration_ms": 46842
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 34.5,
+    "cost_known": true,
+    "charged_usd": 0.010012449999999999,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 43974,
+     "cache_read_tokens": 64140,
+     "total_input_tokens": 108122,
+     "output_tokens": 7747,
+     "cost_usd": 0.010012449999999999,
+     "turns": 6,
+     "duration_ms": 32301
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 29.8,
+    "cost_known": true,
+    "charged_usd": 0.008584360000000001,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 42778,
+     "cache_read_tokens": 65381,
+     "total_input_tokens": 108167,
+     "output_tokens": 5165,
+     "cost_usd": 0.008584360000000001,
+     "turns": 7,
+     "duration_ms": 27589
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "sensor/hard/3/E",
+  "family": "sensor",
+  "version": "hard",
+  "seed": 3,
+  "style": "E",
+  "status": "timeout",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "missing",
+   "exit 0"
+  ],
+  "wall_s": [
+   120.4,
+   79.2,
+   84.2
+  ],
+  "charged_usd": 0.173976735,
+  "calls": [
+   {
+    "status": "timeout",
+    "infra": null,
+    "wall_s": 120.4,
+    "cost_known": false,
+    "charged_usd": 0.15,
+    "usage": {},
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 79.2,
+    "cost_known": true,
+    "charged_usd": 0.012620590000000001,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 29618,
+     "cache_read_tokens": 33274,
+     "total_input_tokens": 62898,
+     "output_tokens": 17170,
+     "cost_usd": 0.012620590000000001,
+     "turns": 6,
+     "duration_ms": 76936
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 84.2,
+    "cost_known": true,
+    "charged_usd": 0.011356145,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 25531,
+     "cache_read_tokens": 37847,
+     "total_input_tokens": 63386,
+     "output_tokens": 15571,
+     "cost_usd": 0.011356145,
+     "turns": 7,
+     "duration_ms": 82120
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "leaflets/hard/3/E",
+  "family": "leaflets",
+  "version": "hard",
+  "seed": 3,
+  "style": "E",
+  "status": "timeout",
+  "made": [
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "missing"
+  ],
+  "wall_s": [
+   120.5,
+   120.3,
+   23.6
+  ],
+  "charged_usd": 0.306941185,
+  "calls": [
+   {
+    "status": "timeout",
+    "infra": null,
+    "wall_s": 120.5,
+    "cost_known": false,
+    "charged_usd": 0.15,
+    "usage": {},
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "timeout",
+    "infra": null,
+    "wall_s": 120.3,
+    "cost_known": false,
+    "charged_usd": 0.15,
+    "usage": {},
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 23.6,
+    "cost_known": true,
+    "charged_usd": 0.006941185,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 34293,
+     "cache_read_tokens": 58476,
+     "total_input_tokens": 92777,
+     "output_tokens": 4138,
+     "cost_usd": 0.006941185,
+     "turns": 7,
+     "duration_ms": 21240
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "leaflets/hard/3/B",
+  "family": "leaflets",
+  "version": "hard",
+  "seed": 3,
+  "style": "B",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0",
+   "exit 0"
+  ],
+  "wall_s": [
+   61.9,
+   43.6,
+   33.3
+  ],
+  "charged_usd": 0.03333697,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 61.9,
+    "cost_known": true,
+    "charged_usd": 0.012547545,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 44379,
+     "cache_read_tokens": 47407,
+     "total_input_tokens": 91792,
+     "output_tokens": 13051,
+     "cost_usd": 0.012547545,
+     "turns": 4,
+     "duration_ms": 58480
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 43.6,
+    "cost_known": true,
+    "charged_usd": 0.01107564,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 43906,
+     "cache_read_tokens": 91659,
+     "total_input_tokens": 135573,
+     "output_tokens": 9340,
+     "cost_usd": 0.01107564,
+     "turns": 6,
+     "duration_ms": 40726
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 33.3,
+    "cost_known": true,
+    "charged_usd": 0.009713784999999999,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 42297,
+     "cache_read_tokens": 139316,
+     "total_input_tokens": 181623,
+     "output_tokens": 6065,
+     "cost_usd": 0.009713784999999999,
+     "turns": 8,
+     "duration_ms": 31217
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "sensor/hard/3/C",
+  "family": "sensor",
+  "version": "hard",
+  "seed": 3,
+  "style": "C",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 1",
+   "exit 0"
+  ],
+  "wall_s": [
+   57.5,
+   32.1,
+   33.5
+  ],
+  "charged_usd": 0.01778583,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 57.5,
+    "cost_known": true,
+    "charged_usd": 0.008044235,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 15673,
+     "cache_read_tokens": 46961,
+     "total_input_tokens": 62644,
+     "output_tokens": 11229,
+     "cost_usd": 0.008044235,
+     "turns": 7,
+     "duration_ms": 55102
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 32.1,
+    "cost_known": true,
+    "charged_usd": 0.00492428,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 11652,
+     "cache_read_tokens": 42098,
+     "total_input_tokens": 53758,
+     "output_tokens": 6092,
+     "cost_usd": 0.00492428,
+     "turns": 8,
+     "duration_ms": 30658
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 33.5,
+    "cost_known": true,
+    "charged_usd": 0.004817315,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 12065,
+     "cache_read_tokens": 50919,
+     "total_input_tokens": 62994,
+     "output_tokens": 5598,
+     "cost_usd": 0.004817315,
+     "turns": 8,
+     "duration_ms": 31671
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "leaflets/hard/4/D",
+  "family": "leaflets",
+  "version": "hard",
+  "seed": 4,
+  "style": "D",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0",
+   "exit 0"
+  ],
+  "wall_s": [
+   48.7,
+   55.3,
+   25.8
+  ],
+  "charged_usd": 0.032670705,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 48.7,
+    "cost_known": true,
+    "charged_usd": 0.011199865,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 42335,
+     "cache_read_tokens": 47439,
+     "total_input_tokens": 89780,
+     "output_tokens": 10866,
+     "cost_usd": 0.011199865,
+     "turns": 4,
+     "duration_ms": 46344
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 55.3,
+    "cost_known": true,
+    "charged_usd": 0.012824580000000002,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 48086,
+     "cache_read_tokens": 93453,
+     "total_input_tokens": 141547,
+     "output_tokens": 11757,
+     "cost_usd": 0.012824580000000002,
+     "turns": 6,
+     "duration_ms": 53354
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 25.8,
+    "cost_known": true,
+    "charged_usd": 0.00864626,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 42738,
+     "cache_read_tokens": 94921,
+     "total_input_tokens": 137667,
+     "output_tokens": 4708,
+     "cost_usd": 0.00864626,
+     "turns": 7,
+     "duration_ms": 24193
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "sensor/hard/4/C",
+  "family": "sensor",
+  "version": "hard",
+  "seed": 4,
+  "style": "C",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0",
+   "exit 0"
+  ],
+  "wall_s": [
+   39.5,
+   34.4,
+   55.9
+  ],
+  "charged_usd": 0.020993474999999998,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 39.5,
+    "cost_known": true,
+    "charged_usd": 0.0056260749999999995,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 10923,
+     "cache_read_tokens": 18760,
+     "total_input_tokens": 29689,
+     "output_tokens": 8145,
+     "cost_usd": 0.0056260749999999995,
+     "turns": 4,
+     "duration_ms": 37750
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 34.4,
+    "cost_known": true,
+    "charged_usd": 0.0067968,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 24310,
+     "cache_read_tokens": 68155,
+     "total_input_tokens": 92475,
+     "output_tokens": 6151,
+     "cost_usd": 0.0067968,
+     "turns": 8,
+     "duration_ms": 31568
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 55.9,
+    "cost_known": true,
+    "charged_usd": 0.0085706,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 18842,
+     "cache_read_tokens": 27125,
+     "total_input_tokens": 45973,
+     "output_tokens": 11887,
+     "cost_usd": 0.0085706,
+     "turns": 6,
+     "duration_ms": 54536
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "sensor/hard/4/B",
+  "family": "sensor",
+  "version": "hard",
+  "seed": 4,
+  "style": "B",
+  "status": "timeout",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0"
+  ],
+  "wall_s": [
+   75.0,
+   120.6,
+   64.5
+  ],
+  "charged_usd": 0.171105225,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 75.0,
+    "cost_known": true,
+    "charged_usd": 0.011721989999999998,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 30102,
+     "cache_read_tokens": 38494,
+     "total_input_tokens": 68604,
+     "output_tokens": 15147,
+     "cost_usd": 0.011721989999999998,
+     "turns": 5,
+     "duration_ms": 73118
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "timeout",
+    "infra": null,
+    "wall_s": 120.6,
+    "cost_known": false,
+    "charged_usd": 0.15,
+    "usage": {},
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 64.5,
+    "cost_known": true,
+    "charged_usd": 0.009383235000000002,
+    "usage": {
+     "input_tokens": 14,
+     "cache_creation_tokens": 18821,
+     "cache_read_tokens": 90521,
+     "total_input_tokens": 109356,
+     "output_tokens": 12248,
+     "cost_usd": 0.009383235000000002,
+     "turns": 10,
+     "duration_ms": 59546
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "leaflets/hard/4/E",
+  "family": "leaflets",
+  "version": "hard",
+  "seed": 4,
+  "style": "E",
+  "status": "timeout",
+  "made": [
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "missing"
+  ],
+  "wall_s": [
+   120.7,
+   120.6,
+   31.9
+  ],
+  "charged_usd": 0.30803136999999997,
+  "calls": [
+   {
+    "status": "timeout",
+    "infra": null,
+    "wall_s": 120.7,
+    "cost_known": false,
+    "charged_usd": 0.15,
+    "usage": {},
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "timeout",
+    "infra": null,
+    "wall_s": 120.6,
+    "cost_known": false,
+    "charged_usd": 0.15,
+    "usage": {},
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 31.9,
+    "cost_known": true,
+    "charged_usd": 0.008031370000000001,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 35442,
+     "cache_read_tokens": 99112,
+     "total_input_tokens": 134564,
+     "output_tokens": 5218,
+     "cost_usd": 0.008031370000000001,
+     "turns": 9,
+     "duration_ms": 28664
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "sensor/hard/4/A",
+  "family": "sensor",
+  "version": "hard",
+  "seed": 4,
+  "style": "A",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0",
+   "exit 0"
+  ],
+  "wall_s": [
+   41.0,
+   107.1,
+   68.1
+  ],
+  "charged_usd": 0.034685105,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 41.0,
+    "cost_known": true,
+    "charged_usd": 0.006112235,
+    "usage": {
+     "input_tokens": 12,
+     "cache_creation_tokens": 12819,
+     "cache_read_tokens": 49466,
+     "total_input_tokens": 62297,
+     "output_tokens": 8028,
+     "cost_usd": 0.006112235,
+     "turns": 9,
+     "duration_ms": 38900
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 107.1,
+    "cost_known": true,
+    "charged_usd": 0.016645975,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 39181,
+     "cache_read_tokens": 50605,
+     "total_input_tokens": 89794,
+     "output_tokens": 22483,
+     "cost_usd": 0.016645975,
+     "turns": 6,
+     "duration_ms": 104838
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 68.1,
+    "cost_known": true,
+    "charged_usd": 0.011926895,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 34747,
+     "cache_read_tokens": 67302,
+     "total_input_tokens": 102059,
+     "output_tokens": 13819,
+     "cost_usd": 0.011926895,
+     "turns": 9,
+     "duration_ms": 65569
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "sensor/hard/4/D",
+  "family": "sensor",
+  "version": "hard",
+  "seed": 4,
+  "style": "D",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 1",
+   "exit 0"
+  ],
+  "wall_s": [
+   71.7,
+   45.5,
+   110.6
+  ],
+  "charged_usd": 0.03818514,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 71.7,
+    "cost_known": true,
+    "charged_usd": 0.011772914999999998,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 29719,
+     "cache_read_tokens": 73204,
+     "total_input_tokens": 102933,
+     "output_tokens": 14650,
+     "cost_usd": 0.011772914999999998,
+     "turns": 6,
+     "duration_ms": 69711
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 45.5,
+    "cost_known": true,
+    "charged_usd": 0.008102409999999999,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 25984,
+     "cache_read_tokens": 51311,
+     "total_input_tokens": 77303,
+     "output_tokens": 8681,
+     "cost_usd": 0.008102409999999999,
+     "turns": 6,
+     "duration_ms": 42970
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 110.6,
+    "cost_known": true,
+    "charged_usd": 0.018309815,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 45679,
+     "cache_read_tokens": 70044,
+     "total_input_tokens": 115733,
+     "output_tokens": 23797,
+     "cost_usd": 0.018309815,
+     "turns": 8,
+     "duration_ms": 107505
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "leaflets/hard/4/C",
+  "family": "leaflets",
+  "version": "hard",
+  "seed": 4,
+  "style": "C",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 0",
+   "exit 0"
+  ],
+  "wall_s": [
+   32.7,
+   44.2,
+   21.7
+  ],
+  "charged_usd": 0.02679105,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 32.7,
+    "cost_known": true,
+    "charged_usd": 0.008328225,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 37897,
+     "cache_read_tokens": 47400,
+     "total_input_tokens": 85303,
+     "output_tokens": 6233,
+     "cost_usd": 0.008328225,
+     "turns": 4,
+     "duration_ms": 29418
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 44.2,
+    "cost_known": true,
+    "charged_usd": 0.011164275000000001,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 45011,
+     "cache_read_tokens": 63260,
+     "total_input_tokens": 108279,
+     "output_tokens": 9809,
+     "cost_usd": 0.011164275000000001,
+     "turns": 6,
+     "duration_ms": 42722
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 21.7,
+    "cost_known": true,
+    "charged_usd": 0.00729855,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 39518,
+     "cache_read_tokens": 63650,
+     "total_input_tokens": 103176,
+     "output_tokens": 3443,
+     "cost_usd": 0.00729855,
+     "turns": 7,
+     "duration_ms": 18516
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "leaflets/hard/4/A",
+  "family": "leaflets",
+  "version": "hard",
+  "seed": 4,
+  "style": "A",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "exit 1",
+   "exit 0"
+  ],
+  "wall_s": [
+   32.8,
+   13.9,
+   24.5
+  ],
+  "charged_usd": 0.02220445,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 32.8,
+    "cost_known": true,
+    "charged_usd": 0.008288375,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 37833,
+     "cache_read_tokens": 47315,
+     "total_input_tokens": 85154,
+     "output_tokens": 6171,
+     "cost_usd": 0.008288375,
+     "turns": 4,
+     "duration_ms": 30398
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 13.9,
+    "cost_known": true,
+    "charged_usd": 0.00575598,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 34178,
+     "cache_read_tokens": 52513,
+     "total_input_tokens": 86697,
+     "output_tokens": 1916,
+     "cost_usd": 0.00575598,
+     "turns": 5,
+     "duration_ms": 10691
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 24.5,
+    "cost_known": true,
+    "charged_usd": 0.008160095,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 37647,
+     "cache_read_tokens": 132722,
+     "total_input_tokens": 170379,
+     "output_tokens": 4252,
+     "cost_usd": 0.008160095,
+     "turns": 8,
+     "duration_ms": 22404
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "sensor/hard/4/E",
+  "family": "sensor",
+  "version": "hard",
+  "seed": 4,
+  "style": "E",
+  "status": "timeout",
+  "made": [
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "missing"
+  ],
+  "wall_s": [
+   120.6,
+   121.1,
+   79.8
+  ],
+  "charged_usd": 0.31124025499999997,
+  "calls": [
+   {
+    "status": "timeout",
+    "infra": null,
+    "wall_s": 120.6,
+    "cost_known": false,
+    "charged_usd": 0.15,
+    "usage": {},
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "timeout",
+    "infra": null,
+    "wall_s": 121.1,
+    "cost_known": false,
+    "charged_usd": 0.15,
+    "usage": {},
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 79.8,
+    "cost_known": true,
+    "charged_usd": 0.011240255,
+    "usage": {
+     "input_tokens": 12,
+     "cache_creation_tokens": 27531,
+     "cache_read_tokens": 100468,
+     "total_input_tokens": 128011,
+     "output_tokens": 13586,
+     "cost_usd": 0.011240255,
+     "turns": 11,
+     "duration_ms": 76300
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "leaflets/hard/4/B",
+  "family": "leaflets",
+  "version": "hard",
+  "seed": 4,
+  "style": "B",
+  "status": "ok",
+  "made": [
+   "analysis.py",
+   "output.txt",
+   "answer.json",
+   "report.md"
+  ],
+  "scripts": [
+   "timeout",
+   "exit 0"
+  ],
+  "wall_s": [
+   75.5,
+   59.4,
+   56.5
+  ],
+  "charged_usd": 0.039369295,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 75.5,
+    "cost_known": true,
+    "charged_usd": 0.014675605000000001,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 48311,
+     "cache_read_tokens": 47363,
+     "total_input_tokens": 95680,
+     "output_tokens": 16325,
+     "cost_usd": 0.014675605000000001,
+     "turns": 4,
+     "duration_ms": 72397
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 59.4,
+    "cost_known": true,
+    "charged_usd": 0.013049694999999998,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 46413,
+     "cache_read_tokens": 53297,
+     "total_input_tokens": 99716,
+     "output_tokens": 13429,
+     "cost_usd": 0.013049694999999998,
+     "turns": 5,
+     "duration_ms": 56694
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 56.5,
+    "cost_known": true,
+    "charged_usd": 0.011643995,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 47275,
+     "cache_read_tokens": 64682,
+     "total_input_tokens": 111965,
+     "output_tokens": 10174,
+     "cost_usd": 0.011643995,
+     "turns": 7,
+     "duration_ms": 50212
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ }
+]

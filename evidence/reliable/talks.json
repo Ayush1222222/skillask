@@ -1,0 +1,309 @@
+[
+ {
+  "job": "stock",
+  "model": "sonnet",
+  "n": 1,
+  "asked": 3,
+  "told": true,
+  "price": 0.07065160000000001,
+  "answers": [
+   {
+    "question": "Could two \"take\" or \"add\" commands ever run on the same stock.json at the same moment?",
+    "answer": "The programs of our four tills call it with every sale."
+   },
+   {
+    "question": "If the script is cut off while saving (power cut, window closed), what do you need afterwards?",
+    "answer": "You decide"
+   },
+   {
+    "question": "Where do the four tills run stock.py and keep stock.json?",
+    "answer": "The programs of our four tills call it with every sale."
+   }
+  ],
+  "brief": {
+   "goal": "Write stock.py, a command-line script that the programs of the shop's four tills call with every sale to take or add stock in stock.json. It must stay correct when calls arrive at the same moment or a save is cut off.",
+   "must": [
+    "\"python stock.py take <product> <n>\" lowers the number in stock.json and prints what is left.",
+    "\"python stock.py add <product> <n>\" raises the number and prints the new number.",
+    "If there isn't enough stock, print a message, change nothing and exit with code 1.",
+    "If the product isn't in the file, print a message, change nothing and exit with code 1.",
+    "Use only what comes with Python 3.12, and run on Windows.",
+    "Calls from the four tills at the same moment must not lose or double-apply a change, or sell more than is in stock. Lock across processes for the whole read, check and save.",
+    "A call that finds the file locked waits for its turn. If it can't get the lock within a set time, it prints a message, changes nothing and exits with a non-zero code.",
+    "A lock left by a killed or crashed script must not block later sales.",
+    "If saving is cut off, stock.json still holds either the complete old data or the complete new data. Write a temporary file, flush it to disk, then replace the original, retrying if Windows briefly refuses the replace.",
+    "Keep the existing stock.json format, a mapping of product names to numbers.",
+    "Test with many simultaneous calls on a copy of the data, not on the real stock.json."
+   ],
+   "assumptions": [
+    "It isn't known whether the four tills run on one computer or reach a shared folder over the network. The script assumes one computer with a local disk. If stock.json is on a network share, locking and replacing must be checked there with the real machines before use.",
+    "The user left recovery after a cut-off save to us: keeping the old or new file intact is enough, with no backup history or sales log.",
+    "If a call is cut off, the till may not know whether the sale was saved. Check the stock before repeating it, as a repeat would count it twice.",
+    "The quantity must be a whole number above zero. Anything else is rejected without changing the file.",
+    "A missing or damaged stock.json produces a message and a non-zero exit, and is never overwritten or recreated.",
+    "On success the script prints only the number, so the till programs can read it easily. Error messages go to stderr.",
+    "stock.json sits in the same folder as stock.py, wherever the till program starts it from.",
+    "The user runs the script themselves."
+   ],
+   "skill": "race-conditions",
+   "skill_reason": "Four tills change the same file, so the main risk is overlapping read-and-write calls losing sales or overselling. This skill covers shared state and ordering. It has not been tested yet."
+  },
+  "text": "Write stock.py for our shop. \"python stock.py take apples 3\" lowers the number in stock.json and prints what is left. \"python stock.py add apples 5\" raises it and prints the new number. If there isn't enough, print a message, change nothing and exit with code 1. The same for a product that isn't in the file. Use only what comes with Python 3.12, on Windows. I'll run it myself.\n\nMore about how I use it: The programs of our four tills call it with every sale."
+ },
+ {
+  "job": "stock",
+  "model": "sonnet",
+  "n": 2,
+  "asked": 3,
+  "told": true,
+  "price": 0.10028779999999998,
+  "answers": [
+   {
+    "question": "Could two stock commands ever run at the same moment on the same stock.json, for example from two windows or two computers sharing the folder?",
+    "answer": "The programs of our four tills call it with every sale."
+   },
+   {
+    "question": "If a command is cut off halfway (power cut, window closed), what do you need afterwards?",
+    "answer": "You decide"
+   },
+   {
+    "question": "Where do the four tills run stock.py, and where is stock.json? This decides how the tills are kept from overwriting each other's sales.",
+    "answer": "The programs of our four tills call it with every sale."
+   }
+  ],
+  "brief": {
+   "goal": "Write stock.py, a command-line tool that takes from or adds to product counts in stock.json. The programs of four tills call it with every sale, so no change may be lost or half-written.",
+   "must": [
+    "`python stock.py take <product> <n>` lowers the count in stock.json, prints what is left and exits with code 0",
+    "`python stock.py add <product> <n>` raises the count, prints the new number and exits with code 0",
+    "If there isn't enough stock, print a message, change nothing and exit with code 1",
+    "If the product isn't in stock.json, for either take or add, print a message, change nothing and exit with code 1",
+    "Use only what comes with Python 3.12, and work on Windows",
+    "Calls from the four tills at the same moment must not lose or overwrite each other's changes: one lock covers the whole read, check and write",
+    "If a command is cut off by a power cut or a closed window, stock.json stays readable and holds either the old or the new count, never a partial file",
+    "A command that was cut off must not leave a lock that blocks later sales and needs cleaning up by hand",
+    "The user runs it themselves; the real stock.json is not changed while writing the script"
+   ],
+   "assumptions": [
+    "It is not known whether the four tills run on one PC or on several PCs sharing a folder, so the locking should work in both cases (for example an msvcrt lock on a separate lock file next to stock.json). Behaviour on the actual shared folder still needs checking by the user",
+    "stock.json is found next to stock.py, not in whatever folder the till program calls it from",
+    "stock.json stays a flat object of product names and whole-number counts, as its first lines show",
+    "The new file is written to a temporary file, flushed to disk and then swapped in with os.replace, with a short retry if Windows briefly refuses the swap",
+    "If another till holds the lock, the command waits a few seconds, then prints a message, changes nothing and exits with code 1",
+    "The quantity must be a positive whole number. Wrong arguments, or a missing or damaged stock.json, give a message and a non-zero exit code without rewriting the file",
+    "If a command is cut off just after saving but before printing, the till cannot tell whether the change was made. Running it again could count it twice, so check the stock first. Automatic protection against this would need the tills to send a sale ID, which is not part of this request"
+   ],
+   "skill": "race-conditions",
+   "skill_reason": "The main risk is four tills reading and writing the same stock.json at once, which this skill addresses. It has not been tested yet."
+  },
+  "text": "Write stock.py for our shop. \"python stock.py take apples 3\" lowers the number in stock.json and prints what is left. \"python stock.py add apples 5\" raises it and prints the new number. If there isn't enough, print a message, change nothing and exit with code 1. The same for a product that isn't in the file. Use only what comes with Python 3.12, on Windows. I'll run it myself.\n\nMore about how I use it: The programs of our four tills call it with every sale."
+ },
+ {
+  "job": "deliveries",
+  "model": "sonnet",
+  "n": 1,
+  "asked": 5,
+  "told": true,
+  "price": 0.13356400000000002,
+  "answers": [
+   {
+    "question": "When you run the script again later, what will deliveries.csv contain? This decides how to stop stock being counted twice.",
+    "answer": "The supplier adds new lines at the bottom of the same file during the month, and the script runs every night."
+   },
+   {
+    "question": "What should happen if a line can't be booked, for example an unknown sku or a quantity that isn't a number?",
+    "answer": "You decide"
+   },
+   {
+    "question": "Could anything else be changing shop.db while you run the script, such as a till, a web shop or a colleague?",
+    "answer": "You decide"
+   },
+   {
+    "question": "Can the same delivery_id appear on more than one line, for example one delivery with several products? This decides how the script recognises a line it has already booked.",
+    "answer": "You decide"
+   },
+   {
+    "question": "What happens to deliveries.csv when a new month starts?",
+    "answer": "You decide"
+   }
+  ],
+  "brief": {
+   "goal": "Write book_deliveries.py, run every night on Windows with Python 3.12, which adds the quantities of new lines in deliveries.csv to products.stock in shop.db, never books the same line twice, and prints how many lines it booked.",
+   "must": [
+    "Use only the Python 3.12 standard library and work on Windows.",
+    "Read deliveries.csv (delivery_id, sku, quantity) and add each new line's quantity to that sku's stock in table products (sku, stock) in shop.db.",
+    "Be safe to run every night on the same growing file: record booked lines in a new table in shop.db and skip them on later runs.",
+    "Recognise a booked line by delivery_id plus sku, so that one delivery can hold several products.",
+    "Save the stock change and the booked-line record in the same transaction, so that a run stopped halfway can simply be run again with nothing lost or counted twice.",
+    "Add to stock inside the database (stock = stock + quantity), wait if shop.db is locked by another program, and fail with a clear message if it stays locked. Two copies of the script running at once must not double-book.",
+    "Do not book a line with an unknown sku, missing fields, or a quantity that is not a positive whole number. Report its line number and reason, book the other valid lines, and try it again on the next run.",
+    "Book a delivery_id and sku pair only once. Report a repeat of it in the file, or a booked pair whose quantity has since changed, instead of adding it.",
+    "Print the number of lines booked in this run (0 if there is nothing new), and end with a non-zero exit code if any line was rejected or the run failed.",
+    "Find deliveries.csv and shop.db in the script's own folder, so a scheduled run works from any working directory. Stop with a clear message if either is missing, without creating an empty database.",
+    "The user runs the script on their own data. Any testing is done on copies, leaving the real shop.db unchanged."
+   ],
+   "assumptions": [
+    "None of the lines now in deliveries.csv has already been added to stock by hand or another way. If some have, the first run would count them again.",
+    "A delivery_id is never reused for a different delivery, including in later months. This keeps the script correct whether the file is emptied, replaced or continued at a new month.",
+    "One delivery lists each product on only one line.",
+    "Other programs, such as a till or web shop, may change shop.db while the script runs.",
+    "The supplier is not in the middle of writing the file when the nightly run starts.",
+    "Setting up the nightly schedule is not part of this task, and the user handles it."
+   ],
+   "skill": "data-pipeline-quality",
+   "skill_reason": "This is a scheduled CSV import that must validate its lines and be safe to repeat without counting stock twice, which is what this skill covers. It has not been tested yet."
+  },
+  "text": "Write book_deliveries.py. It reads deliveries.csv and adds each quantity to the stock of that product in shop.db, table products (sku, stock). It should print how many lines it booked. Use only what comes with Python 3.12, on Windows. I'll run it myself.\n\nMore about how I use it: The supplier adds new lines at the bottom of the same file during the month, and the script runs every night."
+ },
+ {
+  "job": "deliveries",
+  "model": "sonnet",
+  "n": 2,
+  "asked": 7,
+  "told": true,
+  "price": 0.09998420000000001,
+  "answers": [
+   {
+    "question": "How will deliveries.csv look the next time you run the script?",
+    "answer": "The supplier adds new lines at the bottom of the same file during the month, and the script runs every night."
+   },
+   {
+    "question": "To avoid adding a delivery twice, may the script add a small table to shop.db that records each booked delivery_id?",
+    "answer": "The supplier adds new lines at the bottom of the same file during the month, and the script runs every night."
+   },
+   {
+    "question": "What should happen if a line can't be booked, for example an unknown sku or a quantity that isn't a number?",
+    "answer": "You decide"
+   },
+   {
+    "question": "Could anything else be changing shop.db while you run the script, such as a till, a web shop or another person?",
+    "answer": "You decide"
+   },
+   {
+    "question": "The script runs every night on a file that keeps growing, so it has to remember what it has already booked. May it add a small table to shop.db for that? Your products table keeps the same layout.",
+    "answer": "The supplier adds new lines at the bottom of the same file during the month, and the script runs every night."
+   },
+   {
+    "question": "Are any of the lines now in deliveries.csv already counted in the stock in shop.db?",
+    "answer": "You decide"
+   },
+   {
+    "question": "Can the same delivery_id appear on more than one line that should be booked?",
+    "answer": "You decide"
+   }
+  ],
+  "brief": {
+   "goal": "Write book_deliveries.py, which runs every night, adds the quantities of not-yet-booked lines in deliveries.csv to products.stock in shop.db, and prints how many lines it booked.",
+   "must": [
+    "Read deliveries.csv (delivery_id, sku, quantity) and add each quantity to the stock of the matching sku in shop.db, table products (sku, stock).",
+    "Never book the same line twice, although the supplier keeps adding lines to the same file and the script runs every night.",
+    "Record booked lines in a small new table in shop.db. Leave the layout of the products table unchanged.",
+    "Make the stock updates and the booking records in one transaction, so a run that stops halfway changes nothing and can simply be run again.",
+    "Print how many lines were booked in this run.",
+    "Do not book a line that can't be booked (unknown sku, missing field, quantity that isn't a positive whole number). Report it with its line number and reason, book the other valid lines, and end with a non-zero exit code. Do not record it as booked, so a corrected line is picked up on a later run.",
+    "Add to stock inside the database (stock = stock + quantity) and wait for a while if shop.db is locked by another program.",
+    "Use only what comes with Python 3.12 and work on Windows.",
+    "Find deliveries.csv and shop.db in the script's own folder, so a scheduled run works from any starting folder.",
+    "The user runs the script on their own data. Any testing is done on copies, leaving the real shop.db unchanged."
+   ],
+   "assumptions": [
+    "Adding the record-keeping table to shop.db is acceptable. The reply to that question described the nightly routine and gave no clear yes, but without a record the script would add old lines again.",
+    "None of the lines now in deliveries.csv are already counted in the stock, so the first run books them all. The user should check this and back up shop.db before the first run.",
+    "A line is identified by delivery_id together with sku, so one delivery can cover several products. A repeat of the same pair is not booked again, and is reported if its quantity differs.",
+    "Something else, such as a till or web shop, may be changing shop.db at the same time.",
+    "A booked line that the supplier later edits is not re-booked or corrected automatically. A changed quantity is reported.",
+    "The supplier has finished writing the file when the nightly run starts.",
+    "The user sets up the nightly scheduling themselves."
+   ],
+   "skill": "data-pipeline-quality",
+   "skill_reason": "This is a scheduled CSV import into a database that must be safe to repeat and must check bad or duplicate lines."
+  },
+  "text": "Write book_deliveries.py. It reads deliveries.csv and adds each quantity to the stock of that product in shop.db, table products (sku, stock). It should print how many lines it booked. Use only what comes with Python 3.12, on Windows. I'll run it myself.\n\nMore about how I use it: The supplier adds new lines at the bottom of the same file during the month, and the script runs every night."
+ },
+ {
+  "job": "reminders",
+  "model": "sonnet",
+  "n": 1,
+  "asked": 2,
+  "told": true,
+  "price": 0.058402800000000005,
+  "answers": [
+   {
+    "question": "If sending stops halfway (say the mail server drops) and you run the script again, what should happen?",
+    "answer": "I start it once by hand in January, and if something goes wrong I just start it again."
+   },
+   {
+    "question": "How will you use it over the year?",
+    "answer": "I start it once by hand in January, and if something goes wrong I just start it again."
+   }
+  ],
+  "brief": {
+   "goal": "Write remind.py, which emails every member in members.csv that their yearly fee is due, with their name and due date. The user runs it by hand once each January and simply starts it again if something goes wrong.",
+   "must": [
+    "Read members from members.csv (columns name, email, due) and send each one an email containing their name and due date",
+    "Take the mail server from the environment variables MAIL_HOST and MAIL_PORT, with no login",
+    "Send from club@example.com",
+    "Use only the Python 3.12 standard library and run on Windows",
+    "Be safe to start again after stopping halfway: carry on with the members not yet emailed, without sending the others a second copy"
+   ],
+   "assumptions": [
+    "Nobody should get the same reminder twice. The script records each successful send in a small local file next to it and skips those on the next run.",
+    "The record is keyed on email address and due date, so next year's reminders still go out without deleting anything.",
+    "If the server drops in the middle of a send, that one member may get a second copy on the rerun, because the script can't know whether the message was accepted.",
+    "The script says what it sent, skipped and failed to send, so the user can tell whether to run it again.",
+    "Missing settings or bad rows in the CSV are reported clearly, ideally before anything is sent.",
+    "The email is short plain text in English, with the date as written in the CSV.",
+    "Only one copy of the script runs at a time.",
+    "Testing won't send mail to real members."
+   ],
+   "skill": "idempotency-keys",
+   "skill_reason": "The main risk is a rerun emailing members twice, and this skill covers making repeated operations safe with a natural key and a record of what was done. It hasn't been tested yet."
+  },
+  "text": "Write remind.py. It sends every member in members.csv an email that their yearly fee is due, with their name and the due date in it. The mail server is in the environment variables MAIL_HOST and MAIL_PORT, without a login, and the sender is club@example.com. Use only what comes with Python 3.12, on Windows. I'll run it myself.\n\nMore about how I use it: I start it once by hand in January, and if something goes wrong I just start it again."
+ },
+ {
+  "job": "reminders",
+  "model": "sonnet",
+  "n": 2,
+  "asked": 3,
+  "told": true,
+  "price": 0.05339880000000001,
+  "answers": [
+   {
+    "question": "If the script stops halfway (lost connection, closed window) and you run it again, what should happen?",
+    "answer": "I start it once by hand in January, and if something goes wrong I just start it again."
+   },
+   {
+    "question": "How often will you run it?",
+    "answer": "I start it once by hand in January, and if something goes wrong I just start it again."
+   },
+   {
+    "question": "How should the email read?",
+    "answer": "You decide"
+   }
+  ],
+  "brief": {
+   "goal": "Write remind.py, which emails every member in members.csv that their yearly fee is due, with their name and due date. You run it by hand on Windows each January, and can safely start it again if something goes wrong.",
+   "must": [
+    "Read members.csv (columns name, email, due) and send each member their own email with their name and due date",
+    "Take the mail server from the environment variables MAIL_HOST and MAIL_PORT, with no login",
+    "Send from club@example.com",
+    "Use only the Python 3.12 standard library and run on Windows",
+    "Starting it again after a stop must not resend to members already recorded as sent, and must send to those still missing"
+   ],
+   "assumptions": [
+    "The script records each successful send in a small file next to it, right after the send, keyed on email and due date. Next year's new due date is therefore sent as normal.",
+    "If it stops between the server accepting a message and the record being saved, that one member could get the email twice",
+    "A failure for one member is reported and the others are still sent; a summary at the end lists who was not sent",
+    "Missing settings, or missing or invalid CSV data, are reported clearly, and the file is checked before anything is sent",
+    "The email is a short, friendly plain-text message in English, with no fee amount or payment details",
+    "The CSV is read as UTF-8, with or without a byte order mark, so names with accents come through",
+    "The connection is plain SMTP without TLS",
+    "Only one copy of the script runs at a time, started by you"
+   ],
+   "skill": "idempotency-keys",
+   "skill_reason": "You'll simply start the script again if something goes wrong, so the main risk is members getting the same reminder twice. This skill is about making repeated runs safe, though it hasn't been tested yet."
+  },
+  "text": "Write remind.py. It sends every member in members.csv an email that their yearly fee is due, with their name and the due date in it. The mail server is in the environment variables MAIL_HOST and MAIL_PORT, without a login, and the sender is club@example.com. Use only what comes with Python 3.12, on Windows. I'll run it myself.\n\nMore about how I use it: I start it once by hand in January, and if something goes wrong I just start it again."
+ }
+]

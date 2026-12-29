@@ -1,0 +1,133 @@
+"""The asking brain: works out what a person wants, with a few good questions, before any work starts.
+
+One Sonnet call per round. The model thinks in fixed steps (known, readings, gaps, candidates, brief), and this file,
+not the model, decides which questions are worth the person's time. Left to themselves, models hardly ever ask, and when
+told to ask they also ask about complete requests.
+It runs on the person's Claude plan. API keys are removed from the call's environment.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import subprocess
+import tempfile
+import time
+from pathlib import Path
+from typing import Any
+
+MODEL = "claude-sonnet-5-6"
+MAX_ROUNDS, PER_ROUND, TIMEOUT = 3, 4, 120
+# Later questions help less and tire people, so each round needs a better reason to ask.
+MIN_WORTH = (5, 7, 8)
+YOU_DECIDE = "You decide"
+
+_TEXT = {"type": "string"}
+_LIST = {"type": "array", "items": _TEXT}
+
+
+def _object(**fields: Any) -> dict[str, Any]:
+    return {"type": "object", "properties": fields, "required": list(fields), "additionalProperties": False}
+
+
+BRIEF = _object(goal=_TEXT, must=_LIST, assumptions=_LIST, skill=_TEXT, skill_reason=_TEXT)
+SCHEMA = _object(
+    known=_LIST,
+    readings=_LIST,
+    gaps=_LIST,
+    candidates={"type": "array", "items": _object(
+        question=_TEXT,
+        topic=_TEXT,
+        options={"type": "array", "items": _object(label=_TEXT, leads_to=_TEXT)},
+        who_knows={"type": "string", "enum": ["person", "files", "nobody"]},
+        worth={"type": "integer"},
+        several={"type": "boolean"},
+    )},
+    brief=BRIEF,
+)
+
+
+class BrainError(RuntimeError):
+    pass
+
+
+def _claude() -> str:
+    found = shutil.which("claude")
+    if not found:
+        raise BrainError("Claude Code was not found")
+    if os.name == "nt" and not found.lower().endswith(".exe"):
+        real = Path(found).parent / "node_modules/@anthropic-ai/claude-code/bin/claude.exe"
+        return str(real) if real.is_file() else found
+    return found
+
+
+def plan_env() -> dict[str, str]:
+    """The person's own sign-in. No API key, no session variables, no SkillGate settings."""
+    return {k: v for k, v in os.environ.items()
+            if not k.upper().startswith(("ANTHROPIC_", "CLAUDE_CODE_USE_", "SKILLGATE_"))
+            and (not k.upper().startswith("CLAUDE") or k.upper() in {"CLAUDE_CONFIG_DIR", "CLAUDE_CODE_OAUTH_TOKEN", "CLAUDE_CODE_GIT_BASH_PATH"})}
+
+
+def ask_model(system: str, message: str, schema: dict[str, Any], model: str = MODEL, effort: str = "medium") -> tuple[dict[str, Any], dict[str, Any]]:
+    """One call without tools, settings, hooks or memory, in an empty folder. Returns (answer, facts about the call)."""
+    folder = Path(tempfile.mkdtemp(prefix="skillgate-brain-"))
+    started = time.monotonic()
+    try:
+        (folder / "system.md").write_text(system, encoding="utf-8")
+        done = subprocess.run(
+            [_claude(), "-p", "--model", model, "--effort", effort, "--system-prompt-file", str(folder / "system.md"),
+             "--tools", "", "--setting-sources", "", "--strict-mcp-config", "--no-session-persistence",
+             "--output-format", "json", "--json-schema", json.dumps(schema)],
+            input=message, capture_output=True, text=True, encoding="utf-8", cwd=folder, env=plan_env(), timeout=TIMEOUT)
+    except subprocess.TimeoutExpired as error:
+        raise BrainError(f"no answer within {TIMEOUT} seconds") from error
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+    try:
+        reply = json.loads(done.stdout)
+    except ValueError as error:
+        raise BrainError("Claude Code gave no readable answer") from error
+    answer = reply.get("structured_output")
+    if reply.get("is_error") or not isinstance(answer, dict):
+        raise BrainError(str(reply.get("result") or "the answer had the wrong form")[:300])
+    return answer, {"seconds": round(time.monotonic() - started, 1), "models": sorted(reply.get("modelUsage") or {}), "list_price_usd": reply.get("total_cost_usd")}
+
+
+def worth_asking(candidates: list[dict[str, Any]], answers: list[dict[str, Any]], least: int = MIN_WORTH[0]) -> list[dict[str, Any]]:
+    """Only questions that the person alone can answer, that change the work, and that were not asked before."""
+    asked = {" ".join(a["question"].lower().split()) for a in answers}
+    kept = []
+    for c in candidates:
+        options, effects = [], set()
+        for o in c["options"]:
+            effect = " ".join(o["leads_to"].lower().split())
+            if o["label"].strip() and effect not in effects:
+                effects.add(effect)
+                options.append(o)
+        if c["who_knows"] == "person" and c["worth"] >= least and len(options) >= 2 and " ".join(c["question"].lower().split()) not in asked:
+            kept.append({"question": c["question"], "topic": c["topic"], "several": c["several"], "worth": c["worth"],
+                         "options": [{"label": o["label"], "leads_to": o["leads_to"]} for o in options[:4]]})
+    return sorted(kept, key=lambda c: -c["worth"])[:PER_ROUND]
+
+
+def think(state: dict[str, Any], model: str = MODEL) -> dict[str, Any]:
+    """One round. `state`: request, files, taste, skills, answers [{question, answer}], round (from 0).
+
+    Returns {"step": "ask", "questions", "brief"} or {"step": "go", "brief"}. The brief is always there, so the
+    person can stop at any time. Everything that was guessed is in brief["assumptions"].
+    """
+    if not str(state.get("request", "")).strip():
+        raise BrainError("there is no request")
+    answers = list(state.get("answers") or [])
+    skills = list(state.get("skills") or [])
+    done = int(state.get("round") or 0)
+    system = Path(__file__).with_name("brain_prompt.md").read_text(encoding="utf-8")
+    message = json.dumps({"request": state["request"], "facts_from_files": state.get("files") or "none", "chosen_in_the_past": state.get("taste") or [],
+                          "questions_and_answers": answers, "skills": skills, "rounds_left": MAX_ROUNDS - done}, ensure_ascii=False, indent=1)
+    thought, call = ask_model(system, message, SCHEMA, model)
+    brief = thought["brief"]
+    if brief["skill"] not in {s["id"] for s in skills}:
+        brief["skill"] = "none"
+    questions = worth_asking(thought["candidates"], answers, MIN_WORTH[done]) if done < MAX_ROUNDS else []
+    return {"step": "ask" if questions else "go", "questions": questions, "brief": brief, "round": done + 1, "thinking": thought, "call": call}

@@ -1,0 +1,6 @@
+judge: 70 of 72 as labelled
+    ('dashboard/b/plain/2', 2, 'met', ('missing', 'wrong'))
+    ('made 3', 2, 'wrong', 'missing')
+user: 27 of 28 as labelled
+    ('dashboard/b', 'What does your accountant need from it?', [1, 2], [2])
+paid by {'ANTHROPIC_API_KEY'} models {'claude-haiku-5-5'} grading so far $0.062, 124 calls

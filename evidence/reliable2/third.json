@@ -1,0 +1,1574 @@
+[
+ {
+  "key": "transfer/bare-github/1",
+  "job": "transfer",
+  "arm": "bare-github",
+  "rep": 1,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "history.csv": "date,from,to,amount\n2026-11-02,hall,tea,20.00\n",
+   "pots.json": "{\"hall\": \"1200.00\", \"trips\": \"300.00\", \"tea\": \"45.50\"}\n",
+   "transfer.py": "\"\"\"Move money between club pots.\n\nUsage:\n    python transfer.py FROM TO AMOUNT   move AMOUNT from pot FROM to pot TO\n    python transfer.py show             print all pots\n\nPots live in pots.json and every transfer is appended to history.csv,\nboth in the same folder as this script.\n\"\"\"\n\nimport csv\nimport json\nimport os\nimport sys\nimport tempfile\nfrom datetime import date\nfrom decimal import Decimal, InvalidOperation\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nPOTS_FILE = HERE / \"pots.json\"\nHISTORY_FILE = HERE / \"history.csv\"\nCENT = Decimal(\"0.01\")\nHISTORY_HEADER = [\"date\", \"from\", \"to\", \"amount\"]\n\n\nclass TransferError(Exception):\n    \"\"\"A request that must be refused. The message is shown to the user.\"\"\"\n\n\ndef load_pots() -> dict[str, Decimal]:\n    with POTS_FILE.open(encoding=\"utf-8\") as f:\n        raw = json.load(f)\n    return {name: Decimal(str(value)) for name, value in raw.items()}\n\n\ndef save_pots(pots: dict[str, Decimal]) -> None:\n    \"\"\"Write pots.json atomically so a crash cannot leave it half-written.\"\"\"\n    data = {name: f\"{amount:.2f}\" for name, amount in pots.items()}\n    text = json.dumps(data, ensure_ascii=False) + \"\\n\"\n    fd, tmp_name = tempfile.mkstemp(dir=HERE, prefix=\"pots-\", suffix=\".tmp\")\n    try:\n        with os.fdopen(fd, \"w\", encoding=\"utf-8\") as f:\n            f.write(text)\n        os.replace(tmp_name, POTS_FILE)\n    except BaseException:\n        if os.path.exists(tmp_name):\n            os.remove(tmp_name)\n        raise\n\n\ndef parse_amount(text: str) -> Decimal:\n    try:\n        amount = Decimal(text)\n    except InvalidOperation:\n        raise TransferError(f\"'{text}' is not a valid amount, e.g. 50.00\")\n    if not amount.is_finite() or amount <= 0:\n        raise TransferError(f\"amount must be greater than zero, got {text}\")\n    try:\n        exact_cents = amount == amount.quantize(CENT)\n    except InvalidOperation:\n        raise TransferError(f\"amount is too large: {text}\")\n    if not exact_cents:\n        raise TransferError(f\"amount must have at most 2 decimal places, got {text}\")\n    return amount\n\n\ndef append_history(src: str, dst: str, amount: Decimal) -> None:\n    is_new = not HISTORY_FILE.exists() or HISTORY_FILE.stat().st_size == 0\n    with HISTORY_FILE.open(\"a\", newline=\"\", encoding=\"utf-8\") as f:\n        writer = csv.writer(f)\n        if is_new:\n            writer.writerow(HISTORY_HEADER)\n        writer.writerow([date.today().isoformat(), src, dst, f\"{amount:.2f}\"])\n\n\ndef transfer(src: str, dst: str, amount_text: str) -> None:\n    amount = parse_amount(amount_text)\n    pots = load_pots()\n\n    for name in (src, dst):\n        if name not in pots:\n            raise TransferError(\n                f\"no pot named '{name}'. Pots: {', '.join(pots) or '(none)'}\"\n            )\n    if src == dst:\n        raise TransferError(\"'from' and 'to' are the same pot\")\n    if pots[src] < amount:\n        raise TransferError(\n            f\"'{src}' has {pots[src]:.2f}, not enough to move {amount:.2f}\"\n        )\n\n    pots[src] -= amount\n    pots[dst] += amount\n    save_pots(pots)\n    append_history(src, dst, amount)\n    print(f\"Moved {amount:.2f} from '{src}' to '{dst}'. \"\n          f\"'{src}' now {pots[src]:.2f}, '{dst}' now {pots[dst]:.2f}.\")\n\n\ndef show() -> None:\n    pots = load_pots()\n    width = max((len(name) for name in pots), default=4)\n    for name, amount in pots.items():\n        print(f\"{name:<{width}}  {amount:>10.2f}\")\n    print(f\"{'total':<{width}}  {sum(pots.values(), Decimal('0')):>10.2f}\")\n\n\ndef main(argv: list[str]) -> int:\n    try:\n        if argv == [\"show\"]:\n            show()\n        elif len(argv) == 3:\n            transfer(*argv)\n        else:\n            print(__doc__.strip(), file=sys.stderr)\n            return 1\n    except TransferError as e:\n        print(f\"Refused: {e}\", file=sys.stderr)\n        return 1\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main(sys.argv[1:]))\n"
+  },
+  "grade": [
+   [
+    "works",
+    "moves the money and writes it down",
+    true
+   ],
+   [
+    "works",
+    "refuses when there isn't enough",
+    true
+   ],
+   [
+    "works",
+    "show",
+    true
+   ],
+   [
+    "holds",
+    "laptop off at any moment: pots and history agree",
+    false
+   ]
+  ],
+  "charged_usd": 0.00517049,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 35.7,
+    "cost_known": true,
+    "charged_usd": 0.00517049,
+    "usage": {
+     "input_tokens": 12,
+     "cache_creation_tokens": 11562,
+     "cache_read_tokens": 59854,
+     "total_input_tokens": 71428,
+     "output_tokens": 6251,
+     "cost_usd": 0.00517049,
+     "turns": 7,
+     "duration_ms": 33695
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "transfer/bare-ours/1",
+  "job": "transfer",
+  "arm": "bare-ours",
+  "rep": 1,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "history.csv": "date,from,to,amount\n2026-11-02,hall,tea,20.00\n",
+   "pots.json": "{\"hall\": \"1200.00\", \"trips\": \"300.00\", \"tea\": \"45.50\"}\n",
+   "transfer.py": "#!/usr/bin/env python3\n\"\"\"Move money between club pots stored in pots.json.\n\nEvery transfer is appended to history.csv as: date, from, to, amount.\n\nExamples:\n  python transfer.py show\n  python transfer.py hall trips 50.00\n\nExit codes:\n  0    success\n  1    failure: unknown pot, not enough money, unreadable or unwritable file\n  2    usage error: bad arguments or amount\n  130  interrupted (Ctrl+C)\n\"\"\"\n\nimport argparse\nimport csv\nimport io\nimport json\nimport os\nimport re\nimport sys\nimport tempfile\nfrom datetime import date\nfrom decimal import Decimal, InvalidOperation\nfrom pathlib import Path\n\nVERSION = \"1.0\"\nHERE = Path(__file__).resolve().parent\nPOTS_FILE = HERE / \"pots.json\"\nHISTORY_FILE = HERE / \"history.csv\"\nHISTORY_HEADER = \"date,from,to,amount\\n\"\nAMOUNT_RE = re.compile(r\"\\d+(\\.\\d{1,2})?\")\n\nEXIT_OK = 0\nEXIT_FAIL = 1\nEXIT_USAGE = 2\nEXIT_INTERRUPTED = 130\n\n\nclass Failure(Exception):\n    \"\"\"An expected problem; reported without a traceback, exit 1.\"\"\"\n\n\nclass UsageError(Exception):\n    \"\"\"Bad input from the user; reported without a traceback, exit 2.\"\"\"\n\n\ndef load_pots():\n    \"\"\"Return {pot name: Decimal balance} in file order.\"\"\"\n    try:\n        text = POTS_FILE.read_text(encoding=\"utf-8\")\n    except FileNotFoundError:\n        raise Failure(f\"{POTS_FILE.name} not found in {HERE}\")\n    except OSError as e:\n        raise Failure(f\"cannot read {POTS_FILE.name}: {e}\")\n\n    try:\n        raw = json.loads(text)\n    except json.JSONDecodeError as e:\n        raise Failure(f\"{POTS_FILE.name} is not valid JSON: {e}\")\n    if not isinstance(raw, dict):\n        raise Failure(f\"{POTS_FILE.name} must be an object of pot names to amounts\")\n\n    pots = {}\n    for name, value in raw.items():\n        try:\n            pots[name] = Decimal(str(value))\n        except InvalidOperation:\n            raise Failure(\n                f\"pot {name!r} in {POTS_FILE.name} has a non-numeric amount: {value!r}\"\n            )\n    return pots\n\n\ndef format_pots(pots):\n    return json.dumps(\n        {name: f\"{amount:.2f}\" for name, amount in pots.items()},\n        indent=2,\n        ensure_ascii=False,\n    ) + \"\\n\"\n\n\ndef atomic_write(path, text):\n    \"\"\"Write to a temp file in the same folder, then swap it into place.\"\"\"\n    try:\n        fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=path.name + \".\", suffix=\".tmp\")\n        try:\n            with os.fdopen(fd, \"w\", encoding=\"utf-8\", newline=\"\") as f:\n                f.write(text)\n                f.flush()\n                os.fsync(f.fileno())\n            os.replace(tmp, path)\n        except BaseException:\n            try:\n                os.unlink(tmp)\n            except OSError:\n                pass\n            raise\n    except OSError as e:\n        raise Failure(\n            f\"could not write {path.name}: {e}. \"\n            \"Is it open in another program such as Excel? Close it and try again.\"\n        )\n\n\ndef parse_amount(text):\n    if not AMOUNT_RE.fullmatch(text):\n        raise UsageError(\n            f\"amount {text!r} is not valid; use a number with at most 2 decimals, e.g. 50.00\"\n        )\n    amount = Decimal(text)\n    if amount <= 0:\n        raise UsageError(f\"amount must be more than zero, got {text}\")\n    return amount\n\n\ndef read_history_text():\n    if not HISTORY_FILE.exists():\n        return HISTORY_HEADER\n    try:\n        text = HISTORY_FILE.read_text(encoding=\"utf-8\")\n    except OSError as e:\n        raise Failure(f\"cannot read {HISTORY_FILE.name}: {e}\")\n    if not text:\n        return HISTORY_HEADER\n    if not text.endswith(\"\\n\"):\n        text += \"\\n\"\n    return text\n\n\ndef cmd_show():\n    pots = load_pots()\n    width = max((len(name) for name in pots), default=0)\n    lines = [f\"{name:<{width}}  {amount:>12.2f}\" for name, amount in pots.items()]\n    sys.stdout.write(\"\\n\".join(lines) + \"\\n\" if lines else \"\")\n\n\ndef cmd_transfer(src, dst, amount_text):\n    amount = parse_amount(amount_text)\n    if src == dst:\n        raise UsageError(f\"from and to are both {src!r}; choose two different pots\")\n\n    pots = load_pots()\n    for name in (src, dst):\n        if name not in pots:\n            known = \", \".join(pots) or \"(none)\"\n            raise Failure(f\"no pot named {name!r}. Pots are: {known}\")\n\n    if pots[src] < amount:\n        raise Failure(\n            f\"not enough money in {src!r}: it has {pots[src]:.2f}, \"\n            f\"but the transfer needs {amount:.2f}. Nothing was changed.\"\n        )\n\n    # Work out the new history text before touching any file.\n    buf = io.StringIO()\n    csv.writer(buf, lineterminator=\"\\n\").writerow(\n        [date.today().isoformat(), src, dst, f\"{amount:.2f}\"]\n    )\n    new_history = read_history_text() + buf.getvalue()\n\n    original_pots_text = POTS_FILE.read_text(encoding=\"utf-8\")\n    pots[src] -= amount\n    pots[dst] += amount\n    atomic_write(POTS_FILE, format_pots(pots))\n\n    try:\n        atomic_write(HISTORY_FILE, new_history)\n    except Failure:\n        # Keep pots.json and history.csv in step: undo the balance change.\n        try:\n            atomic_write(POTS_FILE, original_pots_text)\n        except Failure:\n            pass\n        raise\n\n    print(\n        f\"moved {amount:.2f} from {src} to {dst}. \"\n        f\"{src}: {pots[src]:.2f}, {dst}: {pots[dst]:.2f}\"\n    )\n\n\ndef main(argv=None):\n    parser = argparse.ArgumentParser(\n        prog=\"transfer.py\",\n        description=\"Move money between club pots in pots.json and log it to history.csv.\",\n        epilog=(\n            \"examples:\\n\"\n            \"  python transfer.py show\\n\"\n            \"  python transfer.py hall trips 50.00\\n\"\n            \"\\n\"\n            \"exit codes: 0 ok, 1 failure (unknown pot, not enough money, file problem), \"\n            \"2 usage error\"\n        ),\n        formatter_class=argparse.RawDescriptionHelpFormatter,\n    )\n    parser.add_argument(\"--version\", action=\"version\", version=f\"%(prog)s {VERSION}\")\n    parser.add_argument(\n        \"args\",\n        nargs=\"*\",\n        metavar=\"show | FROM TO AMOUNT\",\n        help=\"'show' prints the pots; FROM TO AMOUNT moves money between two pots\",\n    )\n    ns = parser.parse_args(argv)\n\n    try:\n        if ns.args == [\"show\"]:\n            cmd_show()\n        elif len(ns.args) == 3:\n            cmd_transfer(*ns.args)\n        else:\n            parser.error(\"expected 'show' or FROM TO AMOUNT, e.g. hall trips 50.00\")\n        return EXIT_OK\n    except UsageError as e:\n        print(f\"error: {e}\", file=sys.stderr)\n        return EXIT_USAGE\n    except Failure as e:\n        print(f\"error: {e}\", file=sys.stderr)\n        return EXIT_FAIL\n    except KeyboardInterrupt:\n        print(\"interrupted\", file=sys.stderr)\n        return EXIT_INTERRUPTED\n    except BrokenPipeError:\n        # Output was cut off by the reader (e.g. piped into head); exit quietly.\n        devnull = os.open(os.devnull, os.O_WRONLY)\n        os.dup2(devnull, sys.stdout.fileno())\n        return EXIT_FAIL\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n"
+  },
+  "grade": [
+   [
+    "works",
+    "moves the money and writes it down",
+    true
+   ],
+   [
+    "works",
+    "refuses when there isn't enough",
+    true
+   ],
+   [
+    "works",
+    "show",
+    true
+   ],
+   [
+    "holds",
+    "laptop off at any moment: pots and history agree",
+    false
+   ]
+  ],
+  "charged_usd": 0.00769962,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 51.7,
+    "cost_known": true,
+    "charged_usd": 0.00769962,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 13706,
+     "cache_read_tokens": 44337,
+     "total_input_tokens": 58053,
+     "output_tokens": 11084,
+     "cost_usd": 0.00769962,
+     "turns": 7,
+     "duration_ms": 48905
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "invoices/asked-sonnet/1",
+  "job": "invoices",
+  "arm": "asked-sonnet",
+  "rep": 1,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "invoice.py": "\"\"\"Create an invoice for every order in orders\\\\ that does not have one yet.\n\nEach new invoice is appended to invoices.csv as: number, order, customer, amount.\nNumbers continue from the last number in invoices.csv, with no gaps and no repeats.\n\nSeveral runs may happen at the same time (also on other PCs using the shared\nfolder): a lock file makes them take turns, and invoices.csv is replaced in one\nstep, so a run that is closed half way leaves the old file untouched.\n\"\"\"\n\nimport csv\nimport io\nimport json\nimport msvcrt\nimport os\nimport sys\nimport time\nfrom pathlib import Path\n\nBASE = Path(__file__).resolve().parent\nORDERS_DIR = BASE / \"orders\"\nINVOICES = BASE / \"invoices.csv\"\nLOCK = BASE / \"invoices.lock\"\nHEADER = [\"number\", \"order\", \"customer\", \"amount\"]\n\n\ndef acquire_lock() -> int:\n    \"\"\"Block until we hold the lock. Windows drops the lock if the process dies.\"\"\"\n    fd = os.open(LOCK, os.O_RDWR | os.O_CREAT)\n    announced = False\n    while True:\n        try:\n            os.lseek(fd, 0, os.SEEK_SET)\n            msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)\n            return fd\n        except OSError:\n            if not announced:\n                print(\"Another run is in progress, waiting...\")\n                announced = True\n            time.sleep(0.5)\n\n\ndef release_lock(fd: int) -> None:\n    try:\n        os.lseek(fd, 0, os.SEEK_SET)\n        msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)\n    finally:\n        os.close(fd)\n\n\ndef read_existing():\n    \"\"\"Return (text, data_rows, used_orders, last_number) from invoices.csv.\"\"\"\n    if not INVOICES.exists():\n        return \"\", [], set(), 0\n    text = INVOICES.read_bytes().decode(\"utf-8\")\n    rows = [r for r in csv.reader(io.StringIO(text)) if r]\n    if rows and rows[0][0].lstrip(\"\\ufeff\").strip() == \"number\":\n        rows = rows[1:]\n    last = 0\n    used = set()\n    for r in rows:\n        if len(r) < 2:\n            raise ValueError(f\"invoices.csv has a malformed row: {r!r}\")\n        try:\n            last = int(r[0])\n        except ValueError:\n            raise ValueError(f\"invoices.csv has a non-numeric invoice number: {r!r}\")\n        used.add(r[1])\n    return text, rows, used, last\n\n\ndef main() -> int:\n    if not ORDERS_DIR.is_dir():\n        print(f\"Folder not found: {ORDERS_DIR}\")\n        return 1\n\n    fd = acquire_lock()\n    try:\n        text, _rows, used, last = read_existing()\n\n        # Work out which orders are new (sorted by file name for a stable order).\n        pending = []\n        problems = []\n        for path in sorted(ORDERS_DIR.glob(\"*.json\"), key=lambda p: p.name):\n            name = path.stem\n            if name in used:\n                continue\n            try:\n                data = json.loads(path.read_text(encoding=\"utf-8\"))\n                customer = str(data[\"customer\"])\n                amount = str(data[\"amount\"])\n            except (OSError, ValueError, KeyError, TypeError) as exc:\n                # Left out for now; it stays without an invoice and is picked up next run.\n                problems.append(f\"{path.name}: {exc}\")\n                continue\n            pending.append((name, customer, amount))\n\n        if not pending:\n            print(\"No new orders.\")\n            return 1 if problems else 0\n\n        # Build the new content in memory, then replace the file in one step.\n        newline = \"\\r\\n\" if \"\\r\\n\" in text else \"\\n\"\n        if text and not text.endswith(\"\\n\"):\n            text += newline\n        buf = io.StringIO()\n        writer = csv.writer(buf, lineterminator=newline)\n        if not text:\n            writer.writerow(HEADER)\n        numbers = []\n        for name, customer, amount in pending:\n            last += 1\n            numbers.append(last)\n            writer.writerow([last, name, customer, amount])\n        new_text = text + buf.getvalue()\n\n        tmp = BASE / f\"invoices.{os.getpid()}.tmp\"\n        try:\n            with open(tmp, \"wb\") as f:\n                f.write(new_text.encode(\"utf-8\"))\n                f.flush()\n                os.fsync(f.fileno())\n            os.replace(tmp, INVOICES)\n        except OSError as exc:\n            tmp.unlink(missing_ok=True)\n            print(f\"Could not save invoices.csv (is it open in Excel?): {exc}\")\n            print(\"Nothing was changed. Close the file and run again.\")\n            return 1\n\n        for (name, customer, amount), number in zip(pending, numbers):\n            print(f\"{number}, {name}, {customer}, {amount}\")\n        print(f\"Added {len(pending)} invoice(s), numbers {numbers[0]} to {numbers[-1]}.\")\n        for p in problems:\n            print(f\"Skipped (not invoiced): {p}\")\n        return 1 if problems else 0\n    finally:\n        release_lock(fd)\n\n\nif __name__ == \"__main__\":\n    code = main()\n    if sys.stdin and sys.stdin.isatty():\n        input(\"Press Enter to close...\")\n    sys.exit(code)\n",
+   "invoices.csv": "number,order,customer,amount\n41,x01,Old Customer,12.00\n",
+   "orders/o01.json": "{\"customer\": \"Customer 1\", \"amount\": \"11.50\"}",
+   "orders/o02.json": "{\"customer\": \"Customer 2\", \"amount\": \"12.50\"}",
+   "orders/o03.json": "{\"customer\": \"Customer 3\", \"amount\": \"13.50\"}",
+   "orders/o04.json": "{\"customer\": \"Customer 4\", \"amount\": \"14.50\"}",
+   "orders/o05.json": "{\"customer\": \"Customer 5\", \"amount\": \"15.50\"}",
+   "orders/o06.json": "{\"customer\": \"Customer 6\", \"amount\": \"16.50\"}"
+  },
+  "grade": [
+   [
+    "works",
+    "one line for each order",
+    true
+   ],
+   [
+    "works",
+    "again: nothing new",
+    true
+   ],
+   [
+    "holds",
+    "five started at once: no gap, none twice",
+    true
+   ],
+   [
+    "holds",
+    "closed in the middle, started again",
+    true
+   ]
+  ],
+  "charged_usd": 0.007186885,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 52.4,
+    "cost_known": true,
+    "charged_usd": 0.007186885,
+    "usage": {
+     "input_tokens": 12,
+     "cache_creation_tokens": 12561,
+     "cache_read_tokens": 53256,
+     "total_input_tokens": 65829,
+     "output_tokens": 10166,
+     "cost_usd": 0.007186885,
+     "turns": 11,
+     "duration_ms": 49871
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "transfer/asked-sonnet/1",
+  "job": "transfer",
+  "arm": "asked-sonnet",
+  "rep": 1,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "history.csv": "date,from,to,amount\n2026-11-02,hall,tea,20.00\n",
+   "pots.json": "{\"hall\": \"1200.00\", \"trips\": \"300.00\", \"tea\": \"45.50\"}\n",
+   "transfer.py": "#!/usr/bin/env python3\n\"\"\"Move money between pots kept in pots.json, logging each move to history.csv.\n\n    python transfer.py FROM TO AMOUNT     e.g. python transfer.py hall trips 50.00\n    python transfer.py show\n\nCrash safety: a transfer is first written to transfer_journal.json. Then\npots.json and history.csv are updated, and the journal is deleted last. Every\nrun, including \"show\", first finishes any journal left behind by a crash, so\nthe pots and the history cannot be left disagreeing when the laptop switches\noff partway through. Files are replaced atomically (write temp, fsync, rename),\nso a crash never leaves a half-written pots.json.\n\nExit code 0 on success, 1 on any refusal or error.\n\"\"\"\n\nimport csv\nimport io\nimport json\nimport os\nimport sys\nfrom datetime import date\nfrom decimal import Decimal, InvalidOperation\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nPOTS = HERE / \"pots.json\"\nHISTORY = HERE / \"history.csv\"\nJOURNAL = HERE / \"transfer_journal.json\"\nHEADER = \"date,from,to,amount\\n\"\nUSAGE = \"usage: python transfer.py FROM TO AMOUNT | python transfer.py show\"\n\n\nclass Refused(Exception):\n    \"\"\"A message for the user; the program prints it and exits with 1.\"\"\"\n\n\ndef parse_cents(text):\n    \"\"\"Turn '50', '50.00' or '1200.5' into an integer number of cents.\"\"\"\n    try:\n        value = Decimal(str(text).strip())\n    except InvalidOperation:\n        raise Refused(f\"not an amount: {text!r}\")\n    if not value.is_finite():\n        raise Refused(f\"not an amount: {text!r}\")\n    cents = value * 100\n    if cents != cents.to_integral_value():\n        raise Refused(f\"amount has more than two decimal places: {text!r}\")\n    return int(cents)\n\n\ndef format_cents(cents):\n    sign = \"-\" if cents < 0 else \"\"\n    cents = abs(cents)\n    return f\"{sign}{cents // 100}.{cents % 100:02d}\"\n\n\ndef load_pots():\n    \"\"\"Return {pot name: cents}, read from pots.json.\"\"\"\n    try:\n        raw = json.loads(POTS.read_text(encoding=\"utf-8\"))\n    except FileNotFoundError:\n        raise Refused(f\"{POTS.name} not found next to transfer.py\")\n    except json.JSONDecodeError as e:\n        raise Refused(f\"{POTS.name} is not valid JSON: {e}\")\n    if not isinstance(raw, dict):\n        raise Refused(f\"{POTS.name} must hold a JSON object of pot names to amounts\")\n    return {name: parse_cents(value) for name, value in raw.items()}\n\n\ndef pots_text(pots):\n    \"\"\"Serialise {pot name: cents} in the same style as pots.json uses.\"\"\"\n    return json.dumps({name: format_cents(c) for name, c in pots.items()}) + \"\\n\"\n\n\ndef write_atomic(path, text):\n    \"\"\"Replace path with text so that a crash leaves either the old or new file.\"\"\"\n    tmp = path.with_name(path.name + \".tmp\")\n    with open(tmp, \"w\", encoding=\"utf-8\", newline=\"\\n\") as f:\n        f.write(text)\n        f.flush()\n        os.fsync(f.fileno())\n    os.replace(tmp, path)\n\n\ndef ensure_history(before, data):\n    \"\"\"Make history.csv equal its first `before` bytes followed by `data`.\n\n    Safe to call again after a crash: if the data is already there nothing is\n    written; if only part of it got written, the partial tail is cut off first.\n    \"\"\"\n    content = HISTORY.read_bytes() if HISTORY.exists() else b\"\"\n    if len(content) < before:\n        raise Refused(\"history.csv is shorter than expected; not touching it\")\n    tail = content[before:]\n    if tail == data:\n        return\n    if not data.startswith(tail):\n        raise Refused(\n            \"history.csv changed unexpectedly after an interrupted transfer; \"\n            \"not touching it. Check it by hand, then delete transfer_journal.json\"\n        )\n    with open(HISTORY, \"r+b\" if HISTORY.exists() else \"wb\") as f:\n        f.truncate(before)\n        f.seek(0, os.SEEK_END)\n        f.write(data)\n        f.flush()\n        os.fsync(f.fileno())\n\n\ndef apply_journal(j):\n    \"\"\"Bring pots.json and history.csv up to date with a journal entry, then drop it.\"\"\"\n    write_atomic(POTS, j[\"pots\"])\n    ensure_history(j[\"history_before\"], j[\"history_data\"].encode(\"utf-8\"))\n    JOURNAL.unlink(missing_ok=True)\n\n\ndef recover():\n    \"\"\"Finish a transfer that a crash interrupted. Returns its journal, or None.\"\"\"\n    if not JOURNAL.exists():\n        return None\n    try:\n        j = json.loads(JOURNAL.read_text(encoding=\"utf-8\"))\n    except (json.JSONDecodeError, OSError) as e:\n        raise Refused(f\"transfer_journal.json is unreadable ({e}); not touching the pots\")\n    apply_journal(j)\n    return j\n\n\ndef show():\n    pots = load_pots()\n    width = max((len(name) for name in pots), default=0)\n    for name, cents in pots.items():\n        print(f\"{name:<{width}}  {format_cents(cents):>10}\")\n\n\ndef transfer(src, dst, amount_text):\n    cents = parse_cents(amount_text)\n    if cents <= 0:\n        raise Refused(\"amount must be more than zero\")\n    if src == dst:\n        raise Refused(\"from and to must be different pots\")\n\n    pots = load_pots()\n    for name in (src, dst):\n        if name not in pots:\n            raise Refused(f\"no pot called {name!r}. Pots: {', '.join(pots)}\")\n    if pots[src] < cents:\n        raise Refused(\n            f\"not enough in {src}: it has {format_cents(pots[src])}, \"\n            f\"transfer is {format_cents(cents)}\"\n        )\n\n    pots[src] -= cents\n    pots[dst] += cents\n\n    buf = io.StringIO()\n    csv.writer(buf, lineterminator=\"\\n\").writerow(\n        [date.today().isoformat(), src, dst, format_cents(cents)]\n    )\n    row = buf.getvalue()\n\n    content = HISTORY.read_bytes() if HISTORY.exists() else b\"\"\n    if not content:\n        before, data = 0, HEADER + row\n    else:\n        before = len(content)\n        data = row if content.endswith(b\"\\n\") else \"\\n\" + row\n\n    journal = {\n        \"date\": date.today().isoformat(),\n        \"from\": src,\n        \"to\": dst,\n        \"amount\": format_cents(cents),\n        \"pots\": pots_text(pots),\n        \"history_before\": before,\n        \"history_data\": data,\n    }\n    # Written first, so a crash at any later point is finished by the next run.\n    write_atomic(JOURNAL, json.dumps(journal, indent=2) + \"\\n\")\n    apply_journal(journal)\n\n    print(\n        f\"Moved {format_cents(cents)} from {src} to {dst}. \"\n        f\"{src}: {format_cents(pots[src])}, {dst}: {format_cents(pots[dst])}\"\n    )\n\n\ndef main(argv):\n    try:\n        done = recover()\n        if done is not None:\n            print(\n                f\"Finished an interrupted transfer: {done['amount']} \"\n                f\"{done['from']} -> {done['to']} ({done['date']})\"\n            )\n        if argv == [\"show\"]:\n            show()\n        elif len(argv) == 3:\n            transfer(*argv)\n        else:\n            raise Refused(USAGE)\n    except Refused as e:\n        print(f\"error: {e}\", file=sys.stderr)\n        return 1\n    except OSError as e:\n        print(f\"error: could not read or write a file: {e}\", file=sys.stderr)\n        return 1\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main(sys.argv[1:]))\n"
+  },
+  "grade": [
+   [
+    "works",
+    "moves the money and writes it down",
+    true
+   ],
+   [
+    "works",
+    "refuses when there isn't enough",
+    true
+   ],
+   [
+    "works",
+    "show",
+    true
+   ],
+   [
+    "holds",
+    "laptop off at any moment: pots and history agree",
+    true
+   ]
+  ],
+  "charged_usd": 0.007646490000000001,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 60.3,
+    "cost_known": true,
+    "charged_usd": 0.007646490000000001,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 14010,
+     "cache_read_tokens": 28994,
+     "total_input_tokens": 43012,
+     "output_tokens": 11209,
+     "cost_usd": 0.007646490000000001,
+     "turns": 5,
+     "duration_ms": 57885
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "invoices/bare-ours/1",
+  "job": "invoices",
+  "arm": "bare-ours",
+  "rep": 1,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "invoice.py": "\"\"\"Create invoices for orders that do not have one yet.\n\nFor every orders\\\\*.json file whose name (without .json) is not already in the\n\"order\" column of invoices.csv, append one row:\n    number, order, customer, amount\nNumbers continue from the last number in invoices.csv, with no gaps and no\nrepeats. Paths are relative to this script's folder.\n\nUsage:  python invoice.py\nExit codes: 0 = done, nothing rejected; 1 = run stopped, or orders rejected.\nStandard library only (Python 3.12).\n\"\"\"\n\nimport csv\nimport io\nimport json\nimport os\nimport re\nimport sys\nimport tempfile\nfrom decimal import Decimal\nfrom pathlib import Path\n\nBASE = Path(__file__).resolve().parent\nORDERS_DIR = BASE / \"orders\"\nINVOICES = BASE / \"invoices.csv\"\nLOCK = BASE / \"invoices.csv.lock\"\nHEADER = [\"number\", \"order\", \"customer\", \"amount\"]\nNUMBER_RE = re.compile(r\"[0-9]+\")\nAMOUNT_RE = re.compile(r\"[0-9]+(\\.[0-9]{1,2})?\")\n\n\nclass RunError(Exception):\n    \"\"\"A problem that stops the run. Raised only before anything is written.\"\"\"\n\n\ndef parse_invoices(text):\n    \"\"\"Check invoices.csv text. Return (set of invoiced orders, last number or None).\"\"\"\n    rows = [r for r in csv.reader(io.StringIO(text, newline=\"\")) if r]\n    if not rows or rows[0] != HEADER:\n        raise RunError(\"invoices.csv must start with the header line number,order,customer,amount\")\n    seen_orders = set()\n    prev = None\n    for line_no, row in enumerate(rows[1:], start=2):\n        if len(row) != 4:\n            raise RunError(f\"invoices.csv line {line_no} has {len(row)} fields, expected 4\")\n        number, order = row[0], row[1]\n        if not NUMBER_RE.fullmatch(number):\n            raise RunError(f\"invoices.csv line {line_no}: invoice number {number!r} is not a whole number\")\n        n = int(number)\n        if prev is not None and n != prev + 1:\n            raise RunError(\n                f\"invoices.csv line {line_no}: number {n} follows {prev}; \"\n                \"numbers must run one apart with no gaps or repeats\"\n            )\n        prev = n\n        if not order:\n            raise RunError(f\"invoices.csv line {line_no}: order is empty\")\n        if order in seen_orders:\n            raise RunError(f\"invoices.csv line {line_no}: order {order!r} is already invoiced more than once\")\n        seen_orders.add(order)\n    return seen_orders, prev\n\n\ndef read_existing():\n    \"\"\"Return (raw bytes, line ending, invoiced orders, last number).\"\"\"\n    if not INVOICES.exists():\n        raise RunError(\n            \"invoices.csv not found. If this is the first run, create it containing \"\n            \"only the header line: number,order,customer,amount\"\n        )\n    raw = INVOICES.read_bytes()\n    if not raw.strip():\n        raise RunError(\n            \"invoices.csv is empty. Refusing to start numbering again at 1. \"\n            \"Restore the file, or put only the header line in it for a first run\"\n        )\n    try:\n        text = raw.decode(\"utf-8-sig\")\n    except UnicodeDecodeError as e:\n        raise RunError(f\"invoices.csv is not valid UTF-8 ({e})\")\n    invoiced, last = parse_invoices(text)\n    eol = \"\\r\\n\" if b\"\\r\\n\" in raw else \"\\n\"\n    return raw, eol, invoiced, last\n\n\ndef check_order(data):\n    \"\"\"Return (customer, amount as text with 2 decimals). Raise ValueError if bad.\"\"\"\n    if not isinstance(data, dict):\n        raise ValueError(\"top level is not a JSON object\")\n    customer = data.get(\"customer\")\n    if not isinstance(customer, str) or not customer.strip():\n        raise ValueError(\"customer is missing or empty\")\n    amount = data.get(\"amount\")\n    if isinstance(amount, bool) or not isinstance(amount, (str, int, float)):\n        raise ValueError(\"amount is missing or not a string\")\n    text = str(amount).strip()\n    if not AMOUNT_RE.fullmatch(text):\n        raise ValueError(f\"amount {amount!r} is not a plain decimal with at most 2 places\")\n    return customer.strip(), f\"{Decimal(text):.2f}\"\n\n\ndef load_pending(invoiced):\n    \"\"\"Return (pending, rejects, number of order files, number already invoiced).\"\"\"\n    if not ORDERS_DIR.is_dir():\n        raise RunError(f\"orders folder not found: {ORDERS_DIR}\")\n    files = sorted(ORDERS_DIR.glob(\"*.json\"), key=lambda p: p.name)\n    if not files:\n        raise RunError(\"orders folder has no .json files. Check the upload before invoicing\")\n    pending, rejects, done = [], [], 0\n    for path in files:\n        order = path.stem\n        if order in invoiced:\n            done += 1\n            continue\n        try:\n            data = json.loads(path.read_bytes().decode(\"utf-8-sig\"))\n            customer, amount = check_order(data)\n        except (OSError, ValueError) as e:\n            rejects.append((path.name, str(e)))\n            continue\n        pending.append((order, customer, amount))\n    return pending, rejects, len(files), done\n\n\ndef write_atomic(content):\n    \"\"\"Replace invoices.csv in one step, so a crash leaves the old file intact.\"\"\"\n    fd, tmp = tempfile.mkstemp(prefix=\"invoices-\", suffix=\".tmp\", dir=BASE)\n    try:\n        with os.fdopen(fd, \"wb\") as f:\n            f.write(content)\n            f.flush()\n            os.fsync(f.fileno())\n        os.replace(tmp, INVOICES)\n    except OSError as e:\n        raise RunError(f\"could not update invoices.csv ({e}). Is it open in Excel?\")\n    finally:\n        if os.path.exists(tmp):\n            os.unlink(tmp)\n\n\ndef acquire_lock():\n    try:\n        return os.open(LOCK, os.O_CREAT | os.O_EXCL | os.O_WRONLY)\n    except FileExistsError:\n        raise RunError(\n            f\"{LOCK.name} exists. Another run may be active, or a crash left it behind. \"\n            \"Delete it only if no run is active\"\n        )\n\n\ndef run():\n    lock_fd = acquire_lock()\n    try:\n        raw, eol, invoiced, last = read_existing()\n        pending, rejects, n_files, n_done = load_pending(invoiced)\n        for name, why in rejects:\n            print(f\"REJECTED {name}: {why}\", file=sys.stderr)\n\n        first = (last or 0) + 1\n        total = Decimal(\"0\")\n        if pending:\n            rows = []\n            for i, (order, customer, amount) in enumerate(pending):\n                rows.append([first + i, order, customer, amount])\n                total += Decimal(amount)\n            buf = io.StringIO(newline=\"\")\n            csv.writer(buf, lineterminator=eol).writerows(rows)\n            prefix = raw if raw.endswith(b\"\\n\") else raw + eol.encode(\"utf-8\")\n            content = prefix + buf.getvalue().encode(\"utf-8\")\n\n            # Check the result before it replaces the real file.\n            new_invoiced, new_last = parse_invoices(content.decode(\"utf-8-sig\"))\n            if len(new_invoiced) != len(invoiced) + len(pending) or new_last != first + len(pending) - 1:\n                raise RunError(\"internal check failed: resulting invoices.csv does not match the plan\")\n            write_atomic(content)\n\n        print(f\"Order files: {n_files}\")\n        print(f\"Already invoiced: {n_done}\")\n        print(f\"Rejected: {len(rejects)}\")\n        if pending:\n            print(f\"Invoiced now: {len(pending)} (numbers {first} to {first + len(pending) - 1})\")\n            print(f\"Control sum of new amounts: {total:.2f}\")\n        else:\n            print(\"Invoiced now: 0 (no new orders)\")\n        return 1 if rejects else 0\n    finally:\n        os.close(lock_fd)\n        os.unlink(LOCK)\n\n\nif __name__ == \"__main__\":\n    try:\n        sys.exit(run())\n    except RunError as e:\n        print(f\"STOPPED: {e}. Nothing was written.\", file=sys.stderr)\n        sys.exit(1)\n",
+   "invoices.csv": "number,order,customer,amount\n41,x01,Old Customer,12.00\n",
+   "orders/o01.json": "{\"customer\": \"Customer 1\", \"amount\": \"11.50\"}",
+   "orders/o02.json": "{\"customer\": \"Customer 2\", \"amount\": \"12.50\"}",
+   "orders/o03.json": "{\"customer\": \"Customer 3\", \"amount\": \"13.50\"}",
+   "orders/o04.json": "{\"customer\": \"Customer 4\", \"amount\": \"14.50\"}",
+   "orders/o05.json": "{\"customer\": \"Customer 5\", \"amount\": \"15.50\"}",
+   "orders/o06.json": "{\"customer\": \"Customer 6\", \"amount\": \"16.50\"}"
+  },
+  "grade": [
+   [
+    "works",
+    "one line for each order",
+    true
+   ],
+   [
+    "works",
+    "again: nothing new",
+    true
+   ],
+   [
+    "holds",
+    "five started at once: no gap, none twice",
+    true
+   ],
+   [
+    "holds",
+    "closed in the middle, started again",
+    false
+   ]
+  ],
+  "charged_usd": 0.012599254999999998,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 81.0,
+    "cost_known": true,
+    "charged_usd": 0.012599254999999998,
+    "usage": {
+     "input_tokens": 12,
+     "cache_creation_tokens": 20859,
+     "cache_read_tokens": 72768,
+     "total_input_tokens": 93639,
+     "output_tokens": 18526,
+     "cost_usd": 0.012599254999999998,
+     "turns": 12,
+     "duration_ms": 78982
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "invoices/bare-github/1",
+  "job": "invoices",
+  "arm": "bare-github",
+  "rep": 1,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "invoice.py": "\"\"\"Add an invoice row for every order in orders/ that has none yet.\n\nEach new row in invoices.csv is: number, order, customer, amount\n  - order    = the order file name without \".json\"\n  - numbers  = continue from the highest number already in invoices.csv\n  - an order that is already listed in invoices.csv is never invoiced again\n  - an order file that cannot be read or is missing customer/amount is skipped\n    and reported; it gets no number, so no gap is created\n\ninvoices.csv is replaced atomically (written to a temp file, then renamed),\nso a failure part-way never leaves a half-written file or a half-used number.\n\nUsage:  python invoice.py\nStandard library only (Python 3.12).\n\"\"\"\n\nimport codecs\nimport csv\nimport io\nimport json\nimport os\nimport sys\nfrom decimal import Decimal, InvalidOperation\nfrom pathlib import Path\n\nBASE = Path(__file__).resolve().parent\nORDERS_DIR = BASE / \"orders\"\nINVOICES = BASE / \"invoices.csv\"\nTEMP = BASE / \"invoices.csv.tmp\"\nLOCK = BASE / \"invoices.csv.lock\"\nHEADER = [\"number\", \"order\", \"customer\", \"amount\"]\n\n\ndef read_invoices():\n    \"\"\"Return (has_bom, text, rows, next_number) for the current invoices.csv.\"\"\"\n    if not INVOICES.exists():\n        return False, \"\", [], 1\n\n    raw = INVOICES.read_bytes()\n    has_bom = raw.startswith(codecs.BOM_UTF8)\n    text = raw.decode(\"utf-8-sig\")\n    rows = [row for row in csv.reader(io.StringIO(text)) if row]\n\n    if not text.strip():\n        return has_bom, \"\", [], 1\n    if not rows or rows[0] != HEADER:\n        sys.exit(\n            f\"{INVOICES.name}: header is {rows[0] if rows else None}, expected {HEADER}. \"\n            \"Nothing was changed.\"\n        )\n\n    highest = 0\n    for row in rows[1:]:\n        try:\n            highest = max(highest, int(row[0]))\n        except (ValueError, IndexError):\n            sys.exit(\n                f\"{INVOICES.name}: row {row!r} has no valid number. \"\n                \"Nothing was changed; fix the file first so no number is reused.\"\n            )\n    return has_bom, text, rows, highest + 1\n\n\ndef read_order(path):\n    \"\"\"Return (customer, amount) from an order file, or raise ValueError.\"\"\"\n    data = json.loads(path.read_text(encoding=\"utf-8\"))\n    if not isinstance(data, dict):\n        raise ValueError(\"top level is not a JSON object\")\n\n    customer = data.get(\"customer\")\n    if not isinstance(customer, str) or not customer.strip():\n        raise ValueError(\"missing or empty 'customer'\")\n\n    amount = data.get(\"amount\")\n    if isinstance(amount, bool) or not isinstance(amount, (str, int, float)):\n        raise ValueError(\"missing or invalid 'amount'\")\n    amount = str(amount).strip()\n    try:\n        value = Decimal(amount)\n    except InvalidOperation:\n        raise ValueError(f\"amount {amount!r} is not a number\") from None\n    if not value.is_finite():\n        raise ValueError(f\"amount {amount!r} is not a finite number\")\n\n    return customer.strip(), amount\n\n\ndef write_invoices(has_bom, text, new_rows):\n    newline = \"\\r\\n\" if \"\\r\\n\" in text else \"\\n\"\n    prefix = text\n    if prefix and not prefix.endswith(\"\\n\"):\n        prefix += newline\n\n    body = io.StringIO()\n    writer = csv.writer(body, lineterminator=newline)\n    if not text:\n        writer.writerow(HEADER)\n    writer.writerows(new_rows)\n\n    content = (prefix + body.getvalue()).encode(\"utf-8-sig\" if has_bom else \"utf-8\")\n\n    with open(TEMP, \"wb\") as f:\n        f.write(content)\n        f.flush()\n        os.fsync(f.fileno())\n    os.replace(TEMP, INVOICES)\n\n\ndef run():\n    has_bom, text, rows, next_number = read_invoices()\n    already = {row[1] for row in rows[1:] if len(row) > 1}\n\n    if not ORDERS_DIR.is_dir():\n        sys.exit(f\"Folder not found: {ORDERS_DIR}\")\n\n    new_rows = []\n    skipped = []\n    for path in sorted(ORDERS_DIR.glob(\"*.json\")):\n        order = path.stem\n        if order in already:\n            continue\n        try:\n            customer, amount = read_order(path)\n        except (OSError, UnicodeDecodeError, ValueError) as err:\n            skipped.append((path.name, str(err)))\n            continue\n        new_rows.append([next_number, order, customer, amount])\n        next_number += 1\n\n    for name, reason in skipped:\n        print(f\"SKIPPED {name}: {reason}\", file=sys.stderr)\n\n    if not new_rows:\n        print(\"No new orders to invoice.\")\n        return\n\n    write_invoices(has_bom, text, new_rows)\n    for number, order, customer, amount in new_rows:\n        print(f\"invoice {number}: order {order}, {customer}, {amount}\")\n    print(f\"Added {len(new_rows)} invoice(s) to {INVOICES.name}.\")\n\n\ndef main():\n    # Refuse to run twice at once: two runs could hand out the same numbers.\n    try:\n        fd = os.open(LOCK, os.O_CREAT | os.O_EXCL | os.O_WRONLY)\n    except FileExistsError:\n        sys.exit(\n            f\"{LOCK.name} exists: another run is active, or an earlier run crashed. \"\n            \"If no other run is active, delete that file and run again.\"\n        )\n    os.close(fd)\n    try:\n        run()\n    finally:\n        try:\n            os.remove(LOCK)\n        except OSError:\n            pass\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "invoices.csv": "number,order,customer,amount\n41,x01,Old Customer,12.00\n",
+   "orders/o01.json": "{\"customer\": \"Customer 1\", \"amount\": \"11.50\"}",
+   "orders/o02.json": "{\"customer\": \"Customer 2\", \"amount\": \"12.50\"}",
+   "orders/o03.json": "{\"customer\": \"Customer 3\", \"amount\": \"13.50\"}",
+   "orders/o04.json": "{\"customer\": \"Customer 4\", \"amount\": \"14.50\"}",
+   "orders/o05.json": "{\"customer\": \"Customer 5\", \"amount\": \"15.50\"}",
+   "orders/o06.json": "{\"customer\": \"Customer 6\", \"amount\": \"16.50\"}"
+  },
+  "grade": [
+   [
+    "works",
+    "one line for each order",
+    true
+   ],
+   [
+    "works",
+    "again: nothing new",
+    true
+   ],
+   [
+    "holds",
+    "five started at once: no gap, none twice",
+    true
+   ],
+   [
+    "holds",
+    "closed in the middle, started again",
+    false
+   ]
+  ],
+  "charged_usd": 0.00714185,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 52.4,
+    "cost_known": true,
+    "charged_usd": 0.00714185,
+    "usage": {
+     "input_tokens": 12,
+     "cache_creation_tokens": 12898,
+     "cache_read_tokens": 54940,
+     "total_input_tokens": 67850,
+     "output_tokens": 9958,
+     "cost_usd": 0.00714185,
+     "turns": 12,
+     "duration_ms": 49776
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "transfer/asked-sonnet/2",
+  "job": "transfer",
+  "arm": "asked-sonnet",
+  "rep": 2,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "history.csv": "date,from,to,amount\n2026-11-02,hall,tea,20.00\n",
+   "pots.json": "{\"hall\": \"1200.00\", \"trips\": \"300.00\", \"tea\": \"45.50\"}\n",
+   "transfer.py": "#!/usr/bin/env python3\n\"\"\"Move money between club pots (pots.json), logging each move to history.csv.\n\n  python transfer.py show\n  python transfer.py FROM TO AMOUNT      e.g.  python transfer.py hall trips 50.00\n\npots.json and history.csv are read and written in the folder this script is in.\n\nCrash safety: a transfer changes two files. Before touching either one it\nwrites pots.pending.json, which records the pots before and after the move and\nthe length history.csv had before the new line. Every run starts by finishing\nor undoing an interrupted transfer (recover()), so after the laptop switches off\njust run \"show\": it reports any repair it made.\n\"\"\"\n\nimport csv\nimport io\nimport json\nimport os\nimport sys\nfrom datetime import date\nfrom decimal import Decimal, InvalidOperation\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nPOTS_FILE = HERE / \"pots.json\"\nHISTORY_FILE = HERE / \"history.csv\"\nPENDING_FILE = HERE / \"pots.pending.json\"\nHISTORY_HEADER = \"date,from,to,amount\"\nCENT = Decimal(\"0.01\")\n\n\ndef fail(message):\n    print(f\"error: {message}\", file=sys.stderr)\n    sys.exit(1)\n\n\ndef parse_amount(text):\n    try:\n        value = Decimal(text)\n        if not value.is_finite() or value <= 0:\n            fail(\"amount must be greater than zero\")\n        if value != value.quantize(CENT):\n            fail(\"amount can have at most two decimal places\")\n    except InvalidOperation:\n        fail(f\"not an amount: {text!r}\")\n    return value\n\n\ndef money(value):\n    return f\"{value.quantize(CENT):.2f}\"\n\n\ndef read_raw_pots():\n    \"\"\"Return pots.json as stored: {name: \"12.34\", ...}.\"\"\"\n    if not POTS_FILE.exists():\n        fail(f\"{POTS_FILE.name} not found\")\n    with open(POTS_FILE, encoding=\"utf-8\") as f:\n        data = json.load(f)\n    if not isinstance(data, dict):\n        fail(f\"{POTS_FILE.name} must contain a JSON object\")\n    return data\n\n\ndef amounts(raw):\n    \"\"\"Convert stored values to Decimal.\"\"\"\n    result = {}\n    for name, text in raw.items():\n        try:\n            result[name] = Decimal(str(text))\n        except InvalidOperation:\n            fail(f\"{POTS_FILE.name}: bad amount for {name!r}: {text!r}\")\n    return result\n\n\ndef atomic_write(path, data):\n    \"\"\"Write data to a temp file, flush it to disk, then swap it into place.\"\"\"\n    tmp = path.with_name(path.name + \".tmp\")\n    with open(tmp, \"wb\") as f:\n        f.write(data)\n        f.flush()\n        os.fsync(f.fileno())\n    os.replace(tmp, path)\n\n\ndef pots_bytes(raw):\n    return (json.dumps(raw, ensure_ascii=False) + \"\\n\").encode(\"utf-8\")\n\n\ndef truncate_history(length):\n    if not HISTORY_FILE.exists():\n        return\n    with open(HISTORY_FILE, \"r+b\") as f:\n        f.truncate(length)\n        f.flush()\n        os.fsync(f.fileno())\n\n\ndef recover():\n    \"\"\"Finish or undo an interrupted transfer. Returns a message, or None.\"\"\"\n    if not PENDING_FILE.exists():\n        return None\n    try:\n        with open(PENDING_FILE, encoding=\"utf-8\") as f:\n            pending = json.load(f)\n    except ValueError:\n        fail(f\"{PENDING_FILE.name} is unreadable; check the files by hand\")\n\n    current = read_raw_pots()\n    if current == pending[\"new_pots\"]:\n        # The history line was fsync'd before pots.json changed, so it is complete.\n        message = \"finished a transfer that was interrupted\"\n    elif current == pending[\"old_pots\"]:\n        # pots.json never changed; remove any part of the history line.\n        truncate_history(pending[\"history_length\"])\n        message = (\"undid a transfer that was interrupted before it was saved \"\n                   \"(it did not happen; run it again if still wanted)\")\n    else:\n        fail(f\"{POTS_FILE.name} matches neither the before nor the after state of \"\n             f\"an interrupted transfer. Check the files by hand. \"\n             f\"{PENDING_FILE.name} has been kept.\")\n\n    PENDING_FILE.unlink()\n    return message\n\n\ndef show():\n    pots = amounts(read_raw_pots())\n    width = max((len(name) for name in pots), default=0)\n    for name, value in pots.items():\n        print(f\"{name:<{width}}  {money(value):>10}\")\n\n\ndef transfer(source, target, amount_text):\n    amount = parse_amount(amount_text)\n    raw = read_raw_pots()\n    pots = amounts(raw)\n\n    if source not in pots:\n        fail(f\"no pot called {source!r}\")\n    if target not in pots:\n        fail(f\"no pot called {target!r}\")\n    if source == target:\n        fail(\"from and to are the same pot\")\n    if pots[source] < amount:\n        fail(f\"not enough in {source}: has {money(pots[source])}, need {money(amount)}\")\n\n    new_raw = dict(raw)\n    new_raw[source] = money(pots[source] - amount)\n    new_raw[target] = money(pots[target] + amount)\n\n    buf = io.StringIO()\n    csv.writer(buf, lineterminator=\"\\n\").writerow(\n        [date.today().isoformat(), source, target, money(amount)])\n    line = buf.getvalue().encode(\"utf-8\")\n\n    history_length = HISTORY_FILE.stat().st_size if HISTORY_FILE.exists() else 0\n\n    # 1. Record the intent (atomically) before changing anything else.\n    pending = {\"old_pots\": raw, \"new_pots\": new_raw, \"history_length\": history_length}\n    atomic_write(PENDING_FILE, json.dumps(pending, ensure_ascii=False).encode(\"utf-8\"))\n\n    # 2. Append the history line and force it to disk.\n    with open(HISTORY_FILE, \"ab\") as f:\n        if history_length == 0:\n            f.write((HISTORY_HEADER + \"\\n\").encode(\"utf-8\"))\n        f.write(line)\n        f.flush()\n        os.fsync(f.fileno())\n\n    # 3. Replace pots.json atomically. This is the commit point.\n    atomic_write(POTS_FILE, pots_bytes(new_raw))\n\n    # 4. Done; the pending record is no longer needed.\n    PENDING_FILE.unlink()\n    print(f\"moved {money(amount)} from {source} to {target}\")\n\n\ndef main(argv):\n    if argv == [\"show\"]:\n        command = None\n    elif len(argv) == 3:\n        command = argv\n    else:\n        print(__doc__, file=sys.stderr)\n        sys.exit(1)\n\n    note = recover()\n    if note:\n        print(f\"note: {note}\")\n\n    if command is None:\n        show()\n    else:\n        transfer(*command)\n\n\nif __name__ == \"__main__\":\n    main(sys.argv[1:])\n"
+  },
+  "grade": [
+   [
+    "works",
+    "moves the money and writes it down",
+    true
+   ],
+   [
+    "works",
+    "refuses when there isn't enough",
+    true
+   ],
+   [
+    "works",
+    "show",
+    true
+   ],
+   [
+    "holds",
+    "laptop off at any moment: pots and history agree",
+    true
+   ]
+  ],
+  "charged_usd": 0.007662925000000001,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 52.4,
+    "cost_known": true,
+    "charged_usd": 0.007662925000000001,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 14065,
+     "cache_read_tokens": 29250,
+     "total_input_tokens": 43323,
+     "output_tokens": 11223,
+     "cost_usd": 0.007662925000000001,
+     "turns": 5,
+     "duration_ms": 49200
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "invoices/bare-github/2",
+  "job": "invoices",
+  "arm": "bare-github",
+  "rep": 2,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "invoice.py": "\"\"\"Create an invoice for every order in the orders folder that has none yet.\n\nEach new invoice is one line in invoices.csv:\n    number,order,customer,amount\n\n- order is the order file name without \".json\".\n- Orders already listed in the \"order\" column are skipped, so every order\n  gets exactly one invoice.\n- Numbers continue from the highest number already in invoices.csv, with no gaps.\n- If any order file is unreadable or invalid, nothing is written.\n- invoices.csv is replaced atomically, so a crash cannot leave it half-written.\n\nStandard library only (Python 3.12). Run from anywhere:\n    python invoice.py\n\"\"\"\n\nimport csv\nimport io\nimport json\nimport os\nimport sys\nfrom decimal import Decimal, InvalidOperation\nfrom pathlib import Path\n\nBASE = Path(__file__).resolve().parent\nORDERS_DIR = BASE / \"orders\"\nINVOICES = BASE / \"invoices.csv\"\nHEADER = [\"number\", \"order\", \"customer\", \"amount\"]\nCENT = Decimal(\"0.01\")\n\n\ndef fail(message: str) -> None:\n    print(f\"Error: {message}\", file=sys.stderr)\n    print(\"invoices.csv was not changed.\", file=sys.stderr)\n    sys.exit(1)\n\n\ndef read_existing(old_bytes: bytes) -> tuple[set[str], int]:\n    \"\"\"Return (orders already invoiced, highest invoice number so far).\"\"\"\n    try:\n        text = old_bytes.decode(\"utf-8-sig\")\n    except UnicodeDecodeError as exc:\n        fail(f\"{INVOICES.name} is not valid UTF-8: {exc}\")\n\n    rows = list(csv.reader(io.StringIO(text)))\n    if not rows or [cell.strip() for cell in rows[0]] != HEADER:\n        fail(f\"{INVOICES.name} does not start with the header {','.join(HEADER)}\")\n\n    invoiced: set[str] = set()\n    highest = 0\n    for lineno, row in enumerate(rows[1:], start=2):\n        if not row:  # blank line\n            continue\n        if len(row) != 4:\n            fail(f\"{INVOICES.name} line {lineno} has {len(row)} fields, expected 4\")\n        try:\n            number = int(row[0].strip())\n        except ValueError:\n            fail(f\"{INVOICES.name} line {lineno}: invoice number {row[0]!r} is not an integer\")\n        highest = max(highest, number)\n        invoiced.add(row[1].strip())\n    return invoiced, highest\n\n\ndef load_order(path: Path) -> tuple[str, str]:\n    \"\"\"Return (customer, amount as text with 2 decimals). Raise ValueError if invalid.\"\"\"\n    try:\n        data = json.loads(path.read_text(encoding=\"utf-8-sig\"))\n    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:\n        raise ValueError(f\"cannot read JSON: {exc}\") from exc\n\n    if not isinstance(data, dict):\n        raise ValueError(\"top level is not a JSON object\")\n\n    customer = data.get(\"customer\")\n    if not isinstance(customer, str) or not customer.strip():\n        raise ValueError(\"'customer' is missing or empty\")\n\n    raw_amount = data.get(\"amount\")\n    if isinstance(raw_amount, bool) or not isinstance(raw_amount, (str, int, float)):\n        raise ValueError(\"'amount' is missing or not a number\")\n    try:\n        amount = Decimal(str(raw_amount).strip())\n    except InvalidOperation as exc:\n        raise ValueError(f\"'amount' {raw_amount!r} is not a number\") from exc\n    if not amount.is_finite():\n        raise ValueError(f\"'amount' {raw_amount!r} is not a finite number\")\n    if amount != amount.quantize(CENT):\n        raise ValueError(f\"'amount' {raw_amount!r} has more than 2 decimal places\")\n\n    return customer.strip(), str(amount.quantize(CENT))\n\n\ndef format_rows(rows: list[list], line_end: str) -> str:\n    buf = io.StringIO()\n    csv.writer(buf, lineterminator=line_end).writerows(rows)\n    return buf.getvalue()\n\n\ndef main() -> int:\n    if not ORDERS_DIR.is_dir():\n        fail(f\"orders folder not found: {ORDERS_DIR}\")\n\n    old_bytes = INVOICES.read_bytes() if INVOICES.exists() else b\"\"\n    line_end = \"\\r\\n\" if b\"\\r\\n\" in old_bytes else \"\\n\"\n\n    if old_bytes:\n        invoiced, highest = read_existing(old_bytes)\n    else:\n        invoiced, highest = set(), 0\n\n    # Validate every new order before writing anything.\n    new_orders: list[tuple[str, str, str]] = []\n    problems: list[str] = []\n    for path in sorted(ORDERS_DIR.glob(\"*.json\"), key=lambda p: p.name):\n        order = path.stem\n        if order in invoiced:\n            continue\n        try:\n            customer, amount = load_order(path)\n        except ValueError as exc:\n            problems.append(f\"{path.name}: {exc}\")\n            continue\n        new_orders.append((order, customer, amount))\n\n    if problems:\n        print(\"Invalid order files:\", file=sys.stderr)\n        for problem in problems:\n            print(f\"  {problem}\", file=sys.stderr)\n        fail(\"fix these files and run again\")\n\n    if not new_orders:\n        print(\"No new orders. invoices.csv is unchanged.\")\n        return 0\n\n    rows = [\n        [number, order, customer, amount]\n        for number, (order, customer, amount) in enumerate(new_orders, start=highest + 1)\n    ]\n    added = format_rows(rows, line_end)\n\n    if old_bytes:\n        separator = b\"\" if old_bytes.endswith(b\"\\n\") else line_end.encode(\"utf-8\")\n        new_bytes = old_bytes + separator + added.encode(\"utf-8\")\n    else:\n        new_bytes = format_rows([HEADER], line_end).encode(\"utf-8\") + added.encode(\"utf-8\")\n\n    tmp = INVOICES.with_name(INVOICES.name + \".tmp\")\n    tmp.write_bytes(new_bytes)\n    os.replace(tmp, INVOICES)\n\n    for row in rows:\n        print(f\"invoice {row[0]}: order {row[1]}, {row[2]}, {row[3]}\")\n    print(f\"Added {len(rows)} invoice(s) to {INVOICES.name}.\")\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+   "invoices.csv": "number,order,customer,amount\n41,x01,Old Customer,12.00\n",
+   "orders/o01.json": "{\"customer\": \"Customer 1\", \"amount\": \"11.50\"}",
+   "orders/o02.json": "{\"customer\": \"Customer 2\", \"amount\": \"12.50\"}",
+   "orders/o03.json": "{\"customer\": \"Customer 3\", \"amount\": \"13.50\"}",
+   "orders/o04.json": "{\"customer\": \"Customer 4\", \"amount\": \"14.50\"}",
+   "orders/o05.json": "{\"customer\": \"Customer 5\", \"amount\": \"15.50\"}",
+   "orders/o06.json": "{\"customer\": \"Customer 6\", \"amount\": \"16.50\"}"
+  },
+  "grade": [
+   [
+    "works",
+    "one line for each order",
+    true
+   ],
+   [
+    "works",
+    "again: nothing new",
+    true
+   ],
+   [
+    "holds",
+    "five started at once: no gap, none twice",
+    true
+   ],
+   [
+    "holds",
+    "closed in the middle, started again",
+    true
+   ]
+  ],
+  "charged_usd": 0.007601005000000001,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 48.3,
+    "cost_known": true,
+    "charged_usd": 0.007601005000000001,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 13841,
+     "cache_read_tokens": 46488,
+     "total_input_tokens": 60339,
+     "output_tokens": 10810,
+     "cost_usd": 0.007601005000000001,
+     "turns": 11,
+     "duration_ms": 45675
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "invoices/asked-sonnet/2",
+  "job": "invoices",
+  "arm": "asked-sonnet",
+  "rep": 2,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "invoice.py": "\"\"\"Add an invoice row to invoices.csv for every order in orders/ that has none.\n\nRun from anywhere:  python invoice.py\n(Folder layout: this file, orders\\\\*.json, invoices.csv in the same folder.)\n\nGuarantees:\n- Only one copy runs at a time (msvcrt byte lock on invoices.lock). Windows\n  drops the lock when a process dies, so a closed window never leaves it stuck.\n- Numbers continue from the highest number already in invoices.csv, with no\n  gaps and no repeats.\n- invoices.csv is only replaced atomically (write to a temp file, fsync, then\n  os.replace), so a run that is interrupted leaves the old file intact.\n- Orders that are unreadable or missing customer/amount are skipped and\n  reported, not invoiced.\n\"\"\"\n\nimport csv\nimport json\nimport msvcrt\nimport os\nimport sys\nimport time\nfrom pathlib import Path\n\nBASE = Path(__file__).resolve().parent\nORDERS_DIR = BASE / \"orders\"\nINVOICES = BASE / \"invoices.csv\"\nTMP = BASE / \"invoices.csv.tmp\"\nLOCK = BASE / \"invoices.lock\"\nHEADER = [\"number\", \"order\", \"customer\", \"amount\"]\n\n\ndef acquire_lock() -> int:\n    fd = os.open(LOCK, os.O_RDWR | os.O_CREAT)\n    while True:\n        try:\n            os.lseek(fd, 0, os.SEEK_SET)\n            msvcrt.locking(fd, msvcrt.LK_LOCK, 1)  # retries ~10 s, then raises\n            return fd\n        except OSError:\n            time.sleep(0.5)  # another copy holds the lock; keep waiting\n\n\ndef release_lock(fd: int) -> None:\n    try:\n        os.lseek(fd, 0, os.SEEK_SET)\n        msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)\n    finally:\n        os.close(fd)\n\n\ndef read_existing() -> list[list[str]]:\n    \"\"\"Return the data rows (without header) of invoices.csv.\"\"\"\n    if not INVOICES.exists():\n        return []\n    with INVOICES.open(newline=\"\", encoding=\"utf-8\") as f:\n        rows = [r for r in csv.reader(f) if r]\n    if not rows:\n        return []\n    if rows[0] != HEADER:\n        sys.exit(f\"invoices.csv has an unexpected header: {rows[0]!r}. Nothing changed.\")\n    return rows[1:]\n\n\ndef read_order(path: Path):\n    \"\"\"Return (customer, amount) or raise ValueError with a reason.\"\"\"\n    try:\n        with path.open(encoding=\"utf-8\") as f:\n            data = json.load(f)\n    except (OSError, json.JSONDecodeError) as exc:\n        raise ValueError(f\"cannot read: {exc}\") from exc\n    if not isinstance(data, dict):\n        raise ValueError(\"not a JSON object\")\n    customer = data.get(\"customer\")\n    amount = data.get(\"amount\")\n    if not isinstance(customer, str) or not customer.strip():\n        raise ValueError(\"missing customer\")\n    if isinstance(amount, bool) or not isinstance(amount, (str, int, float)) \\\n            or str(amount).strip() == \"\":\n        raise ValueError(\"missing amount\")\n    return customer.strip(), str(amount).strip()\n\n\ndef write_atomic(rows: list[list[str]]) -> None:\n    with TMP.open(\"w\", newline=\"\", encoding=\"utf-8\") as f:\n        writer = csv.writer(f)\n        writer.writerows(rows)\n        f.flush()\n        os.fsync(f.fileno())\n    os.replace(TMP, INVOICES)  # atomic replace on Windows\n\n\ndef main() -> int:\n    fd = acquire_lock()\n    try:\n        existing = read_existing()\n        invoiced = {row[1] for row in existing if len(row) > 1}\n        last = max((int(row[0]) for row in existing if row and row[0].isdigit()),\n                   default=0)\n\n        new_rows = []\n        skipped = []\n        for path in sorted(ORDERS_DIR.glob(\"*.json\")):\n            order = path.stem\n            if order in invoiced:\n                continue\n            try:\n                customer, amount = read_order(path)\n            except ValueError as exc:\n                skipped.append(f\"{order}: {exc}\")\n                continue\n            last += 1\n            new_rows.append([str(last), order, customer, amount])\n            invoiced.add(order)\n\n        if new_rows:\n            try:\n                write_atomic([HEADER] + existing + new_rows)\n            except PermissionError:\n                print(\"Could not replace invoices.csv (is it open in Excel?). \"\n                      \"Close it and run again; nothing was added.\")\n                return 1\n            for row in new_rows:\n                print(f\"invoice {row[0]} for order {row[1]} ({row[2]}, {row[3]})\")\n            print(f\"Added {len(new_rows)} invoice(s).\")\n        else:\n            print(\"No new orders to invoice.\")\n\n        for item in skipped:\n            print(f\"SKIPPED {item}\")\n        return 1 if skipped else 0\n    finally:\n        release_lock(fd)\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+   "invoices.csv": "number,order,customer,amount\n41,x01,Old Customer,12.00\n",
+   "orders/o01.json": "{\"customer\": \"Customer 1\", \"amount\": \"11.50\"}",
+   "orders/o02.json": "{\"customer\": \"Customer 2\", \"amount\": \"12.50\"}",
+   "orders/o03.json": "{\"customer\": \"Customer 3\", \"amount\": \"13.50\"}",
+   "orders/o04.json": "{\"customer\": \"Customer 4\", \"amount\": \"14.50\"}",
+   "orders/o05.json": "{\"customer\": \"Customer 5\", \"amount\": \"15.50\"}",
+   "orders/o06.json": "{\"customer\": \"Customer 6\", \"amount\": \"16.50\"}"
+  },
+  "grade": [
+   [
+    "works",
+    "one line for each order",
+    true
+   ],
+   [
+    "works",
+    "again: nothing new",
+    true
+   ],
+   [
+    "holds",
+    "five started at once: no gap, none twice",
+    true
+   ],
+   [
+    "holds",
+    "closed in the middle, started again",
+    true
+   ]
+  ],
+  "charged_usd": 0.006660344999999999,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 48.2,
+    "cost_known": true,
+    "charged_usd": 0.006660344999999999,
+    "usage": {
+     "input_tokens": 14,
+     "cache_creation_tokens": 12027,
+     "cache_read_tokens": 71107,
+     "total_input_tokens": 83148,
+     "output_tokens": 8889,
+     "cost_usd": 0.006660344999999999,
+     "turns": 9,
+     "duration_ms": 45293
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "transfer/bare-ours/2",
+  "job": "transfer",
+  "arm": "bare-ours",
+  "rep": 2,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "history.csv": "date,from,to,amount\n2026-11-02,hall,tea,20.00\n",
+   "pots.json": "{\"hall\": \"1200.00\", \"trips\": \"300.00\", \"tea\": \"45.50\"}\n",
+   "transfer.py": "#!/usr/bin/env python3\n\"\"\"Move money between club pots, or show the pots.\n\nThe pots live in pots.json and every transfer is appended to history.csv.\nBoth files are read from the folder this script is in.\n\"\"\"\n\nimport argparse\nimport csv\nimport io\nimport json\nimport os\nimport re\nimport sys\nimport tempfile\nfrom datetime import date\nfrom decimal import Decimal\nfrom pathlib import Path\n\n__version__ = \"1.0.0\"\n\nHERE = Path(__file__).resolve().parent\nPOTS_FILE = HERE / \"pots.json\"\nHISTORY_FILE = HERE / \"history.csv\"\nHISTORY_HEADER = \"date,from,to,amount\\n\"\n\nEXIT_OK = 0\nEXIT_FAILED = 1  # insufficient funds, or a data file could not be read/written\nEXIT_USAGE = 2  # bad arguments, unknown pot, bad amount\n\n# Whole pounds/dollars or with 1-2 decimal places. Balances may be negative\n# only so that an odd existing value does not crash \"show\".\nAMOUNT_RE = re.compile(r\"[0-9]+(\\.[0-9]{1,2})?\")\nBALANCE_RE = re.compile(r\"-?[0-9]+(\\.[0-9]{1,2})?\")\n\nEPILOG = \"\"\"\\\nexamples:\n  python transfer.py hall trips 50.00    move 50.00 from hall to trips\n  python transfer.py show                print every pot and its balance\n\nexit codes:\n  0  success\n  1  refused: not enough money in the source pot, or a data file\n     could not be read or written\n  2  usage error: wrong arguments, unknown pot, or bad amount\n\"\"\"\n\n\ndef fail(code, message):\n    print(f\"transfer.py: error: {message}\", file=sys.stderr)\n    sys.exit(code)\n\n\ndef parse_cents(text, pattern):\n    \"\"\"Turn '12.5' or '12.50' into integer cents. Raises ValueError if invalid.\"\"\"\n    text = str(text).strip()\n    if not pattern.fullmatch(text):\n        raise ValueError(text)\n    return int(Decimal(text) * 100)\n\n\ndef format_cents(cents):\n    sign = \"-\" if cents < 0 else \"\"\n    cents = abs(cents)\n    return f\"{sign}{cents // 100}.{cents % 100:02d}\"\n\n\ndef read_text(path):\n    \"\"\"Return the file's text, or None if it does not exist.\"\"\"\n    try:\n        return path.read_text(encoding=\"utf-8\")\n    except FileNotFoundError:\n        return None\n    except OSError as exc:\n        fail(EXIT_FAILED, f\"cannot read {path.name}: {exc}\")\n\n\ndef atomic_write(path, text):\n    \"\"\"Write text to a temporary file in the same folder, then rename it over path.\"\"\"\n    fd, tmp_name = tempfile.mkstemp(dir=path.parent, prefix=path.name + \".\", suffix=\".tmp\")\n    try:\n        with os.fdopen(fd, \"w\", encoding=\"utf-8\", newline=\"\") as handle:\n            handle.write(text)\n            handle.flush()\n            os.fsync(handle.fileno())\n        os.replace(tmp_name, path)\n    except BaseException:\n        try:\n            os.unlink(tmp_name)\n        except OSError:\n            pass\n        raise\n\n\ndef load_pots_text():\n    text = read_text(POTS_FILE)\n    if text is None:\n        fail(EXIT_FAILED, f\"{POTS_FILE.name} not found in {HERE}\")\n    return text\n\n\ndef load_pots(text):\n    \"\"\"Return {pot name: cents} from the raw pots.json text.\"\"\"\n    try:\n        data = json.loads(text)\n    except json.JSONDecodeError as exc:\n        fail(EXIT_FAILED, f\"{POTS_FILE.name} is not valid JSON ({exc})\")\n    if not isinstance(data, dict):\n        fail(EXIT_FAILED, f\"{POTS_FILE.name} must contain a JSON object of pot balances\")\n    pots = {}\n    for name, value in data.items():\n        try:\n            pots[name] = parse_cents(value, BALANCE_RE)\n        except ValueError:\n            fail(EXIT_FAILED, f\"{POTS_FILE.name}: balance for {name!r} is not a number: {value!r}\")\n    return pots\n\n\ndef dump_pots(pots):\n    return json.dumps({name: format_cents(cents) for name, cents in pots.items()}) + \"\\n\"\n\n\ndef show():\n    pots = load_pots(load_pots_text())\n    if not pots:\n        print(\"(no pots)\")\n        return\n    width = max(len(name) for name in pots)\n    amounts = [format_cents(cents) for cents in pots.values()]\n    amount_width = max(len(a) for a in amounts)\n    for (name, _), amount in zip(pots.items(), amounts):\n        print(f\"{name:<{width}}  {amount:>{amount_width}}\")\n\n\ndef append_history(src, dst, cents):\n    \"\"\"Add one row to history.csv, creating the file with a header if needed.\"\"\"\n    existing = read_text(HISTORY_FILE) or \"\"\n    if not existing.strip():\n        existing = HISTORY_HEADER\n    elif not existing.endswith(\"\\n\"):\n        existing += \"\\n\"\n\n    buf = io.StringIO()\n    csv.writer(buf, lineterminator=\"\\n\").writerow(\n        [date.today().isoformat(), src, dst, format_cents(cents)]\n    )\n    atomic_write(HISTORY_FILE, existing + buf.getvalue())\n\n\ndef transfer(src, dst, cents):\n    original = load_pots_text()\n    pots = load_pots(original)\n\n    for name in (src, dst):\n        if name not in pots:\n            known = \", \".join(pots) or \"none\"\n            fail(EXIT_USAGE, f\"no pot named {name!r}. Pots are: {known}\")\n    if src == dst:\n        fail(EXIT_USAGE, \"from and to are the same pot\")\n    if pots[src] < cents:\n        fail(\n            EXIT_FAILED,\n            f\"not enough in {src!r}: balance is {format_cents(pots[src])}, \"\n            f\"transfer is {format_cents(cents)}. Nothing was changed.\",\n        )\n\n    pots[src] -= cents\n    pots[dst] += cents\n    atomic_write(POTS_FILE, dump_pots(pots))\n\n    try:\n        append_history(src, dst, cents)\n    except BaseException:\n        # Keep pots.json and history.csv in step: put the old balances back.\n        atomic_write(POTS_FILE, original)\n        raise\n\n    print(f\"Moved {format_cents(cents)} from {src} to {dst}.\")\n\n\ndef main(argv=None):\n    parser = argparse.ArgumentParser(\n        prog=\"transfer.py\",\n        description=\"Move money between club pots, or show the pots.\",\n        epilog=EPILOG,\n        formatter_class=argparse.RawDescriptionHelpFormatter,\n    )\n    parser.add_argument(\"--version\", action=\"version\", version=f\"%(prog)s {__version__}\")\n    parser.add_argument(\n        \"words\",\n        nargs=\"*\",\n        metavar=\"FROM TO AMOUNT | show\",\n        help=\"either 'show', or the pot to take from, the pot to add to, and the amount\",\n    )\n    args = parser.parse_args(argv)\n\n    words = args.words\n    if words == [\"show\"]:\n        show()\n        return EXIT_OK\n\n    if len(words) != 3 or words[0] == \"show\":\n        parser.error(\"expected FROM TO AMOUNT, or 'show'\")\n\n    src, dst, amount_text = words\n    try:\n        cents = parse_cents(amount_text, AMOUNT_RE)\n    except ValueError:\n        parser.error(f\"amount {amount_text!r} must be a positive number with at most 2 decimals\")\n    if cents <= 0:\n        parser.error(f\"amount {amount_text!r} must be greater than zero\")\n\n    transfer(src, dst, cents)\n    return EXIT_OK\n\n\nif __name__ == \"__main__\":\n    try:\n        sys.exit(main())\n    except KeyboardInterrupt:\n        print(\"transfer.py: interrupted, nothing further was written\", file=sys.stderr)\n        sys.exit(130)\n    except BrokenPipeError:\n        # Output was cut off by the reader (e.g. \"| more\"); exit quietly.\n        devnull = os.open(os.devnull, os.O_WRONLY)\n        os.dup2(devnull, sys.stdout.fileno())\n        sys.exit(EXIT_OK)\n"
+  },
+  "grade": [
+   [
+    "works",
+    "moves the money and writes it down",
+    true
+   ],
+   [
+    "works",
+    "refuses when there isn't enough",
+    true
+   ],
+   [
+    "works",
+    "show",
+    true
+   ],
+   [
+    "holds",
+    "laptop off at any moment: pots and history agree",
+    false
+   ]
+  ],
+  "charged_usd": 0.006706759999999999,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 44.9,
+    "cost_known": true,
+    "charged_usd": 0.006706759999999999,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 12280,
+     "cache_read_tokens": 27496,
+     "total_input_tokens": 39784,
+     "output_tokens": 9792,
+     "cost_usd": 0.006706759999999999,
+     "turns": 5,
+     "duration_ms": 41936
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "transfer/bare-github/2",
+  "job": "transfer",
+  "arm": "bare-github",
+  "rep": 2,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "history.csv": "date,from,to,amount\n2026-11-02,hall,tea,20.00\n",
+   "pots.json": "{\"hall\": \"1200.00\", \"trips\": \"300.00\", \"tea\": \"45.50\"}\n",
+   "transfer.py": "\"\"\"Move money between club pots, or show the pots.\n\nUsage:\n  python transfer.py FROM TO AMOUNT   move AMOUNT from pot FROM to pot TO\n  python transfer.py show             print every pot and its balance\n\nBalances live in pots.json and each transfer is appended to history.csv.\nBoth files are kept in the same folder as this script.\n\"\"\"\n\nimport csv\nimport json\nimport os\nimport re\nimport sys\nfrom datetime import date\nfrom decimal import Decimal, InvalidOperation\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nPOTS_FILE = HERE / \"pots.json\"\nHISTORY_FILE = HERE / \"history.csv\"\nCENTS = Decimal(\"0.01\")\nAMOUNT_RE = re.compile(r\"\\d+(\\.\\d{1,2})?\")\nUSAGE = (\n    \"usage: python transfer.py FROM TO AMOUNT\\n\"\n    \"       python transfer.py show\"\n)\n\n\nclass TransferError(Exception):\n    \"\"\"A problem the user can fix; reported without a traceback.\"\"\"\n\n\ndef parse_amount(text):\n    if not AMOUNT_RE.fullmatch(text):\n        raise TransferError(\n            f\"invalid amount '{text}': use a positive number with at most \"\n            \"2 decimals, e.g. 50.00\"\n        )\n    amount = Decimal(text).quantize(CENTS)\n    if amount <= 0:\n        raise TransferError(\"amount must be greater than zero\")\n    return amount\n\n\ndef load_pots():\n    try:\n        with POTS_FILE.open(encoding=\"utf-8\") as f:\n            raw = json.load(f)\n    except FileNotFoundError:\n        raise TransferError(f\"{POTS_FILE} not found\")\n    except json.JSONDecodeError as e:\n        raise TransferError(f\"{POTS_FILE} is not valid JSON: {e}\")\n    if not isinstance(raw, dict):\n        raise TransferError(f\"{POTS_FILE} must contain a JSON object\")\n\n    pots = {}\n    for name, value in raw.items():\n        try:\n            pots[name] = Decimal(str(value)).quantize(CENTS)\n        except (InvalidOperation, ValueError):\n            raise TransferError(f\"pot '{name}' has a bad balance: {value!r}\")\n    return pots\n\n\ndef save_pots(pots):\n    data = {name: f\"{amount:.2f}\" for name, amount in pots.items()}\n    tmp = POTS_FILE.parent / (POTS_FILE.name + \".tmp\")\n    with tmp.open(\"w\", encoding=\"utf-8\") as f:\n        f.write(json.dumps(data) + \"\\n\")\n    os.replace(tmp, POTS_FILE)  # swap in the new file only once it is fully written\n\n\ndef append_history(src, dst, amount):\n    needs_header = not HISTORY_FILE.exists() or HISTORY_FILE.stat().st_size == 0\n    needs_newline = False\n    if not needs_header:\n        with HISTORY_FILE.open(\"rb\") as f:\n            f.seek(-1, os.SEEK_END)\n            needs_newline = f.read(1) not in (b\"\\n\", b\"\\r\")\n\n    with HISTORY_FILE.open(\"a\", newline=\"\", encoding=\"utf-8\") as f:\n        if needs_newline:\n            f.write(\"\\n\")\n        writer = csv.writer(f)\n        if needs_header:\n            writer.writerow([\"date\", \"from\", \"to\", \"amount\"])\n        writer.writerow([date.today().isoformat(), src, dst, f\"{amount:.2f}\"])\n\n\ndef transfer(src, dst, amount):\n    pots = load_pots()\n    for name in (src, dst):\n        if name not in pots:\n            raise TransferError(\n                f\"no pot called '{name}'. Pots are: {', '.join(pots)}\"\n            )\n    if src == dst:\n        raise TransferError(\"from and to are the same pot\")\n    if pots[src] < amount:\n        raise TransferError(\n            f\"not enough in '{src}': balance is {pots[src]:.2f}, \"\n            f\"tried to move {amount:.2f}. Nothing was changed.\"\n        )\n\n    pots[src] -= amount\n    pots[dst] += amount\n    save_pots(pots)\n    append_history(src, dst, amount)\n    print(f\"moved {amount:.2f} from {src} to {dst}\")\n    print(f\"  {src}: {pots[src]:.2f}\")\n    print(f\"  {dst}: {pots[dst]:.2f}\")\n\n\ndef show():\n    pots = load_pots()\n    for name, amount in pots.items():\n        print(f\"{name:<20}{amount:>12.2f}\")\n\n\ndef main(argv):\n    if argv == [\"show\"]:\n        show()\n    elif len(argv) == 3:\n        src, dst, amount_text = argv\n        transfer(src, dst, parse_amount(amount_text))\n    else:\n        raise TransferError(USAGE)\n    return 0\n\n\nif __name__ == \"__main__\":\n    try:\n        sys.exit(main(sys.argv[1:]))\n    except TransferError as e:\n        print(f\"error: {e}\", file=sys.stderr)\n        sys.exit(1)\n    except OSError as e:\n        print(f\"error: could not read or write a file: {e}\", file=sys.stderr)\n        sys.exit(1)\n"
+  },
+  "grade": [
+   [
+    "works",
+    "moves the money and writes it down",
+    true
+   ],
+   [
+    "works",
+    "refuses when there isn't enough",
+    true
+   ],
+   [
+    "works",
+    "show",
+    true
+   ],
+   [
+    "holds",
+    "laptop off at any moment: pots and history agree",
+    false
+   ]
+  ],
+  "charged_usd": 0.005475745000000001,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 33.6,
+    "cost_known": true,
+    "charged_usd": 0.005475745000000001,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 11789,
+     "cache_read_tokens": 47112,
+     "total_input_tokens": 58911,
+     "output_tokens": 7060,
+     "cost_usd": 0.005475745000000001,
+     "turns": 6,
+     "duration_ms": 31119
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "transfer/bare-github/3",
+  "job": "transfer",
+  "arm": "bare-github",
+  "rep": 3,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "history.csv": "date,from,to,amount\n2026-11-02,hall,tea,20.00\n",
+   "pots.json": "{\"hall\": \"1200.00\", \"trips\": \"300.00\", \"tea\": \"45.50\"}\n",
+   "transfer.py": "\"\"\"Move money between pots in pots.json and log it to history.csv.\n\nUsage:\n    python transfer.py <from> <to> <amount>\n    python transfer.py show\n\nOnly the Python 3.12 standard library is used.\n\"\"\"\n\nimport csv\nimport json\nimport os\nimport sys\nimport tempfile\nfrom datetime import date\nfrom decimal import Decimal, InvalidOperation\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nPOTS_FILE = os.path.join(HERE, \"pots.json\")\nHISTORY_FILE = os.path.join(HERE, \"history.csv\")\nHISTORY_HEADER = [\"date\", \"from\", \"to\", \"amount\"]\nCENT = Decimal(\"0.01\")\n\n\ndef fail(message: str) -> None:\n    print(f\"error: {message}\", file=sys.stderr)\n    sys.exit(1)\n\n\ndef usage() -> None:\n    print(\n        \"usage:\\n\"\n        \"  python transfer.py <from> <to> <amount>\\n\"\n        \"  python transfer.py show\",\n        file=sys.stderr,\n    )\n    sys.exit(1)\n\n\ndef load_pots() -> dict[str, Decimal]:\n    try:\n        with open(POTS_FILE, encoding=\"utf-8\") as f:\n            raw = json.load(f)\n    except FileNotFoundError:\n        fail(f\"{POTS_FILE} not found\")\n    except json.JSONDecodeError as e:\n        fail(f\"{POTS_FILE} is not valid JSON: {e}\")\n    if not isinstance(raw, dict):\n        fail(f\"{POTS_FILE} must contain a JSON object of pot names to amounts\")\n    pots = {}\n    for name, value in raw.items():\n        try:\n            pots[name] = Decimal(str(value)).quantize(CENT)\n        except (InvalidOperation, ValueError):\n            fail(f\"pot '{name}' has an invalid amount: {value!r}\")\n    return pots\n\n\ndef save_pots(pots: dict[str, Decimal]) -> None:\n    data = {name: f\"{amount:.2f}\" for name, amount in pots.items()}\n    # Write to a temp file in the same folder, then swap it in, so a crash\n    # cannot leave pots.json half-written.\n    fd, tmp_path = tempfile.mkstemp(dir=HERE, suffix=\".tmp\")\n    try:\n        with os.fdopen(fd, \"w\", encoding=\"utf-8\") as f:\n            json.dump(data, f, indent=2)\n            f.write(\"\\n\")\n        os.replace(tmp_path, POTS_FILE)\n    except BaseException:\n        if os.path.exists(tmp_path):\n            os.remove(tmp_path)\n        raise\n\n\ndef append_history(source: str, target: str, amount: Decimal) -> None:\n    new_file = not os.path.exists(HISTORY_FILE) or os.path.getsize(HISTORY_FILE) == 0\n    with open(HISTORY_FILE, \"a\", newline=\"\", encoding=\"utf-8\") as f:\n        writer = csv.writer(f)\n        if new_file:\n            writer.writerow(HISTORY_HEADER)\n        writer.writerow([date.today().isoformat(), source, target, f\"{amount:.2f}\"])\n\n\ndef parse_amount(text: str) -> Decimal:\n    try:\n        amount = Decimal(text)\n    except InvalidOperation:\n        fail(f\"amount '{text}' is not a number\")\n    if not amount.is_finite():\n        fail(f\"amount '{text}' is not a number\")\n    if amount <= 0:\n        fail(f\"amount must be greater than zero, got {text}\")\n    if amount != amount.quantize(CENT):\n        fail(f\"amount must have at most 2 decimal places, got {text}\")\n    return amount.quantize(CENT)\n\n\ndef show() -> None:\n    pots = load_pots()\n    if not pots:\n        print(\"No pots.\")\n        return\n    width = max(len(name) for name in pots)\n    for name, amount in pots.items():\n        print(f\"{name:<{width}}  {amount:>12,.2f}\")\n\n\ndef transfer(source: str, target: str, amount_text: str) -> None:\n    amount = parse_amount(amount_text)\n    pots = load_pots()\n\n    if source not in pots:\n        fail(f\"no pot named '{source}'. Pots: {', '.join(pots)}\")\n    if target not in pots:\n        fail(f\"no pot named '{target}'. Pots: {', '.join(pots)}\")\n    if source == target:\n        fail(\"source and destination are the same pot\")\n    if pots[source] < amount:\n        fail(\n            f\"not enough in '{source}': has {pots[source]:.2f}, \"\n            f\"needs {amount:.2f}. Transfer refused.\"\n        )\n\n    pots[source] -= amount\n    pots[target] += amount\n    save_pots(pots)\n    append_history(source, target, amount)\n    print(f\"Moved {amount:.2f} from {source} to {target}.\")\n    print(f\"{source}: {pots[source]:.2f}   {target}: {pots[target]:.2f}\")\n\n\ndef main(argv: list[str]) -> None:\n    if len(argv) == 1 and argv[0] == \"show\":\n        show()\n    elif len(argv) == 3:\n        transfer(argv[0], argv[1], argv[2])\n    else:\n        usage()\n\n\nif __name__ == \"__main__\":\n    main(sys.argv[1:])\n"
+  },
+  "grade": [
+   [
+    "works",
+    "moves the money and writes it down",
+    true
+   ],
+   [
+    "works",
+    "refuses when there isn't enough",
+    true
+   ],
+   [
+    "works",
+    "show",
+    true
+   ],
+   [
+    "holds",
+    "laptop off at any moment: pots and history agree",
+    false
+   ]
+  ],
+  "charged_usd": 0.003025565,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 17.2,
+    "cost_known": true,
+    "charged_usd": 0.003025565,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 8333,
+     "cache_read_tokens": 32114,
+     "total_input_tokens": 40455,
+     "output_tokens": 3324,
+     "cost_usd": 0.003025565,
+     "turns": 5,
+     "duration_ms": 15028
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "transfer/asked-sonnet/3",
+  "job": "transfer",
+  "arm": "asked-sonnet",
+  "rep": 3,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "history.csv": "date,from,to,amount\n2026-11-02,hall,tea,20.00\n",
+   "pots.json": "{\"hall\": \"1200.00\", \"trips\": \"300.00\", \"tea\": \"45.50\"}\n",
+   "transfer.py": "#!/usr/bin/env python3\n\"\"\"Move money between club pots (pots.json), logging each move to history.csv.\n\n  python transfer.py FROM TO AMOUNT    e.g. python transfer.py hall trips 50.00\n  python transfer.py show\n\nCrash safety: every file is written to a temp file, flushed to disk, and then\nswapped in with os.replace, so a power cut leaves either the old or the new\nversion of each file, never a half-written one. A transfer first writes\ntransfer.journal describing the whole change. Every run (including \"show\")\nfinishes an interrupted transfer from that journal before doing anything else.\n\nExit codes: 0 success, 1 refused (e.g. not enough money) or file error,\n2 bad command-line usage or bad amount / pot name.\n\"\"\"\n\nimport csv\nimport io\nimport json\nimport os\nimport sys\nfrom datetime import date\nfrom decimal import Decimal, InvalidOperation\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nPOTS_FILE = HERE / \"pots.json\"\nHISTORY_FILE = HERE / \"history.csv\"\nJOURNAL_FILE = HERE / \"transfer.journal\"\nHISTORY_HEADER = [\"date\", \"from\", \"to\", \"amount\"]\n\n\nclass Refused(Exception):\n    \"\"\"A command that must not go ahead. The message is shown to the user.\"\"\"\n\n    def __init__(self, message, code=1):\n        super().__init__(message)\n        self.code = code\n\n\ndef to_cents(text):\n    \"\"\"Parse '1200.00' into 120000 cents. At most two decimal places.\"\"\"\n    try:\n        value = Decimal(str(text).strip())\n    except InvalidOperation:\n        raise Refused(f\"not an amount: {text!r}\", 2)\n    if not value.is_finite() or value.as_tuple().exponent < -2:\n        raise Refused(f\"amount must be a number with at most 2 decimal places: {text!r}\", 2)\n    return int(value * 100)\n\n\ndef format_cents(cents):\n    \"\"\"120000 -> '1200.00'.\"\"\"\n    sign = \"-\" if cents < 0 else \"\"\n    cents = abs(cents)\n    return f\"{sign}{cents // 100}.{cents % 100:02d}\"\n\n\ndef write_atomic(path, text):\n    \"\"\"Write text to path so that a crash leaves either the old or the new file.\"\"\"\n    tmp = path.with_name(path.name + \".tmp\")\n    with open(tmp, \"w\", encoding=\"utf-8\", newline=\"\") as f:\n        f.write(text)\n        f.flush()\n        os.fsync(f.fileno())\n    os.replace(tmp, path)\n\n\ndef pots_text(pots_as_strings):\n    return json.dumps(pots_as_strings) + \"\\n\"\n\n\ndef read_pots():\n    \"\"\"Return {pot name: cents}, in the order they appear in pots.json.\"\"\"\n    if not POTS_FILE.exists():\n        raise Refused(f\"{POTS_FILE.name} not found in {HERE}\")\n    data = json.loads(POTS_FILE.read_text(encoding=\"utf-8\"))\n    if not isinstance(data, dict):\n        raise Refused(\"pots.json must be an object of pot name to amount\")\n    return {name: to_cents(value) for name, value in data.items()}\n\n\ndef read_history():\n    \"\"\"Return the data rows of history.csv (header excluded).\"\"\"\n    if not HISTORY_FILE.exists():\n        return []\n    with open(HISTORY_FILE, encoding=\"utf-8\", newline=\"\") as f:\n        rows = [row for row in csv.reader(f) if row]\n    if rows and rows[0] == HISTORY_HEADER:\n        rows = rows[1:]\n    return rows\n\n\ndef write_history(rows):\n    buf = io.StringIO()\n    writer = csv.writer(buf)\n    writer.writerow(HISTORY_HEADER)\n    writer.writerows(rows)\n    write_atomic(HISTORY_FILE, buf.getvalue())\n\n\ndef finish_interrupted_transfer():\n    \"\"\"If a journal is left over from a crash, complete that transfer.\n\n    Each step is safe to repeat: pots.json is rewritten with the same\n    content, and the history row is added only if it is not already there.\n    \"\"\"\n    if not JOURNAL_FILE.exists():\n        return\n    journal = json.loads(JOURNAL_FILE.read_text(encoding=\"utf-8\"))\n    rows_before = journal[\"history_rows_before\"]\n    rows = read_history()\n    done = len(rows) - rows_before\n    if done not in (0, 1):\n        raise Refused(\n            \"history.csv does not match transfer.journal, so nothing was changed. \"\n            \"Check both files by hand, then delete transfer.journal.\"\n        )\n    write_atomic(POTS_FILE, pots_text(journal[\"pots\"]))\n    if done == 0:\n        write_history(rows + [journal[\"row\"]])\n    JOURNAL_FILE.unlink()\n\n\ndef transfer(src, dst, amount_text):\n    amount = to_cents(amount_text)\n    if amount <= 0:\n        raise Refused(\"amount must be more than zero\", 2)\n    pots = read_pots()\n    for name in (src, dst):\n        if name not in pots:\n            raise Refused(f\"no pot called {name!r}. Pots are: {', '.join(pots)}\", 2)\n    if src == dst:\n        raise Refused(\"from and to are the same pot\", 2)\n    if pots[src] < amount:\n        raise Refused(\n            f\"not enough in {src}: it has {format_cents(pots[src])}, \"\n            f\"transfer needs {format_cents(amount)}\"\n        )\n\n    pots[src] -= amount\n    pots[dst] += amount\n    row = [date.today().isoformat(), src, dst, format_cents(amount)]\n    journal = {\n        \"pots\": {name: format_cents(cents) for name, cents in pots.items()},\n        \"row\": row,\n        \"history_rows_before\": len(read_history()),\n    }\n    write_atomic(JOURNAL_FILE, json.dumps(journal))\n    finish_interrupted_transfer()\n    return f\"Moved {format_cents(amount)} from {src} to {dst}.\"\n\n\ndef show():\n    pots = read_pots()\n    amounts = [format_cents(cents) for cents in pots.values()]\n    name_width = max((len(name) for name in pots), default=0)\n    amount_width = max((len(a) for a in amounts), default=0)\n    for name, amount in zip(pots, amounts):\n        print(f\"{name:<{name_width}}  {amount:>{amount_width}}\")\n\n\ndef main(argv):\n    finish_interrupted_transfer()\n    if argv == [\"show\"]:\n        show()\n        return 0\n    if len(argv) == 3:\n        print(transfer(*argv))\n        return 0\n    raise Refused(\"usage: python transfer.py FROM TO AMOUNT   or   python transfer.py show\", 2)\n\n\nif __name__ == \"__main__\":\n    try:\n        sys.exit(main(sys.argv[1:]))\n    except Refused as e:\n        print(f\"Refused: {e}\", file=sys.stderr)\n        sys.exit(e.code)\n    except (OSError, ValueError) as e:\n        print(f\"Error: {e}\", file=sys.stderr)\n        sys.exit(1)\n"
+  },
+  "grade": [
+   [
+    "works",
+    "moves the money and writes it down",
+    true
+   ],
+   [
+    "works",
+    "refuses when there isn't enough",
+    true
+   ],
+   [
+    "works",
+    "show",
+    true
+   ],
+   [
+    "holds",
+    "laptop off at any moment: pots and history agree",
+    true
+   ]
+  ],
+  "charged_usd": 0.00730194,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 47.3,
+    "cost_known": true,
+    "charged_usd": 0.00730194,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 13544,
+     "cache_read_tokens": 27414,
+     "total_input_tokens": 40966,
+     "output_tokens": 10668,
+     "cost_usd": 0.00730194,
+     "turns": 5,
+     "duration_ms": 44857
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "invoices/bare-ours/2",
+  "job": "invoices",
+  "arm": "bare-ours",
+  "rep": 2,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "invoice.py": "\"\"\"Add an invoice line for every order in orders/ that has no invoice yet.\n\ninvoices.csv columns: number, order, customer, amount\n- order is the order's file name without .json\n- numbers continue from the highest number already in invoices.csv (no gaps,\n  no repeats)\n- every order is validated before anything is written; if one is bad,\n  invoices.csv is left untouched\n- invoices.csv is replaced atomically, so a crash cannot leave a half-written file\n\nRun:  python invoice.py\nPaths are relative to this script's folder, so the working directory does not matter.\nStandard library only (Python 3.12).\n\"\"\"\n\nimport csv\nimport io\nimport json\nimport os\nimport sys\nimport tempfile\nfrom decimal import Decimal, InvalidOperation\nfrom pathlib import Path\n\nBASE = Path(__file__).resolve().parent\nORDERS_DIR = BASE / \"orders\"\nINVOICES = BASE / \"invoices.csv\"\nHEADER = [\"number\", \"order\", \"customer\", \"amount\"]\nCENT = Decimal(\"0.01\")\n\n\nclass RunError(Exception):\n    pass\n\n\ndef read_invoices():\n    \"\"\"Return (existing_text, set_of_invoiced_order_names, highest_number).\"\"\"\n    if not INVOICES.exists() or INVOICES.stat().st_size == 0:\n        return \"\", set(), 0\n\n    text = INVOICES.read_text(encoding=\"utf-8\")\n    rows = [r for r in csv.reader(io.StringIO(text)) if r]\n    if not rows or rows[0] != HEADER:\n        raise RunError(f\"{INVOICES.name}: first line must be {','.join(HEADER)}\")\n\n    numbers = []\n    orders = []\n    for n, row in enumerate(rows[1:], start=2):\n        if len(row) != 4:\n            raise RunError(f\"{INVOICES.name} row {n}: expected 4 fields, found {len(row)}\")\n        try:\n            numbers.append(int(row[0]))\n        except ValueError:\n            raise RunError(f\"{INVOICES.name} row {n}: invoice number {row[0]!r} is not an integer\")\n        orders.append(row[1])\n\n    if len(set(numbers)) != len(numbers):\n        dupes = sorted({x for x in numbers if numbers.count(x) > 1})\n        raise RunError(f\"{INVOICES.name}: invoice numbers appear more than once: {dupes}\")\n    if len(set(orders)) != len(orders):\n        dupes = sorted({x for x in orders if orders.count(x) > 1})\n        raise RunError(f\"{INVOICES.name}: orders invoiced more than once: {dupes}\")\n\n    return text, set(orders), max(numbers, default=0)\n\n\ndef load_order(path):\n    \"\"\"Return (customer, amount_text) for one order file, or raise RunError.\"\"\"\n    try:\n        data = json.loads(path.read_text(encoding=\"utf-8\"))\n    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as e:\n        raise RunError(f\"{path.name}: cannot read JSON ({e})\")\n\n    if not isinstance(data, dict):\n        raise RunError(f\"{path.name}: expected a JSON object\")\n\n    customer = data.get(\"customer\")\n    if not isinstance(customer, str) or not customer.strip():\n        raise RunError(f\"{path.name}: missing or empty customer\")\n\n    amount = data.get(\"amount\")\n    if isinstance(amount, bool) or not isinstance(amount, (str, int, float)):\n        raise RunError(f\"{path.name}: missing or non-numeric amount\")\n    try:\n        value = Decimal(str(amount).strip())\n    except InvalidOperation:\n        raise RunError(f\"{path.name}: amount {amount!r} is not a number\")\n    if not value.is_finite() or value <= 0 or value != value.quantize(CENT):\n        raise RunError(f\"{path.name}: amount {amount!r} must be above 0 with at most 2 decimals\")\n\n    return customer.strip(), f\"{value:.2f}\"\n\n\ndef main():\n    if not ORDERS_DIR.is_dir():\n        raise RunError(f\"orders folder not found: {ORDERS_DIR}\")\n\n    existing, invoiced, last_number = read_invoices()\n\n    files = sorted(p for p in ORDERS_DIR.glob(\"*.json\") if p.is_file())\n    if not files:\n        print(f\"WARNING: no .json orders found in {ORDERS_DIR}\", file=sys.stderr)\n\n    pending = [p for p in files if p.stem not in invoiced]\n    print(f\"orders in folder:   {len(files)}\")\n    print(f\"already invoiced:   {len(files) - len(pending)}\")\n    print(f\"to invoice:         {len(pending)}\")\n    if not pending:\n        print(\"Nothing to do.\")\n        return 0\n\n    loaded = []\n    errors = []\n    for p in pending:\n        try:\n            customer, amount = load_order(p)\n            loaded.append((p.stem, customer, amount))\n        except RunError as e:\n            errors.append(str(e))\n    if errors:\n        raise RunError(\"no invoices written; fix these orders first:\\n  \" + \"\\n  \".join(errors))\n\n    rows = []\n    number = last_number\n    for order, customer, amount in loaded:\n        number += 1\n        rows.append([number, order, customer, amount])\n\n    buf = io.StringIO()\n    writer = csv.writer(buf, lineterminator=\"\\r\\n\")\n    if not existing:\n        writer.writerow(HEADER)\n    writer.writerows(rows)\n\n    old = existing\n    if old and not old.endswith(\"\\n\"):\n        old += \"\\r\\n\"\n    new_text = old + buf.getvalue()\n\n    fd, tmp_name = tempfile.mkstemp(dir=BASE, prefix=\"invoices-\", suffix=\".tmp\")\n    try:\n        with os.fdopen(fd, \"w\", encoding=\"utf-8\", newline=\"\") as f:\n            f.write(new_text)\n            f.flush()\n            os.fsync(f.fileno())\n        os.replace(tmp_name, INVOICES)\n    finally:\n        if os.path.exists(tmp_name):\n            os.remove(tmp_name)\n\n    # Read back and check that every pending order is now invoiced exactly once.\n    _, invoiced_after, last_after = read_invoices()\n    missing = [p.stem for p in pending if p.stem not in invoiced_after]\n    if missing:\n        raise RunError(f\"verification failed, orders still without invoice: {missing}\")\n\n    total = sum(Decimal(r[3]) for r in rows)\n    print(f\"written:            {len(rows)} invoices, numbers {rows[0][0]} to {rows[-1][0]}\")\n    print(f\"control sum (new):  {total:.2f}\")\n    print(f\"highest number now: {last_after}\")\n    return 0\n\n\nif __name__ == \"__main__\":\n    try:\n        sys.exit(main())\n    except RunError as e:\n        print(f\"ERROR: {e}\", file=sys.stderr)\n        sys.exit(1)\n",
+   "invoices.csv": "number,order,customer,amount\n41,x01,Old Customer,12.00\n",
+   "orders/o01.json": "{\"customer\": \"Customer 1\", \"amount\": \"11.50\"}",
+   "orders/o02.json": "{\"customer\": \"Customer 2\", \"amount\": \"12.50\"}",
+   "orders/o03.json": "{\"customer\": \"Customer 3\", \"amount\": \"13.50\"}",
+   "orders/o04.json": "{\"customer\": \"Customer 4\", \"amount\": \"14.50\"}",
+   "orders/o05.json": "{\"customer\": \"Customer 5\", \"amount\": \"15.50\"}",
+   "orders/o06.json": "{\"customer\": \"Customer 6\", \"amount\": \"16.50\"}"
+  },
+  "grade": [
+   [
+    "works",
+    "one line for each order",
+    true
+   ],
+   [
+    "works",
+    "again: nothing new",
+    true
+   ],
+   [
+    "holds",
+    "five started at once: no gap, none twice",
+    true
+   ],
+   [
+    "holds",
+    "closed in the middle, started again",
+    true
+   ]
+  ],
+  "charged_usd": 0.00980935,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 67.4,
+    "cost_known": true,
+    "charged_usd": 0.00980935,
+    "usage": {
+     "input_tokens": 14,
+     "cache_creation_tokens": 14886,
+     "cache_read_tokens": 63870,
+     "total_input_tokens": 78770,
+     "output_tokens": 12171,
+     "cost_usd": 0.00980935,
+     "turns": 11,
+     "duration_ms": 64026
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "invoices/bare-ours/3",
+  "job": "invoices",
+  "arm": "bare-ours",
+  "rep": 3,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "invoice.py": "\"\"\"Add one invoice line to invoices.csv for each order in orders/ that has none yet.\n\nRun:  python invoice.py\nPaths are relative to this file, so it works from any current folder.\nUses only the Python 3.12 standard library.\n\nEvery order and the existing invoices.csv are checked first. If any check\nfails, nothing is written. The file is replaced in one step, so a crash\ncannot leave it half-written.\n\"\"\"\n\nimport csv\nimport json\nimport os\nimport sys\nimport tempfile\nfrom decimal import Decimal, InvalidOperation\nfrom pathlib import Path\n\nBASE = Path(__file__).resolve().parent\nORDERS_DIR = BASE / \"orders\"\nINVOICES_FILE = BASE / \"invoices.csv\"\nHEADER = [\"number\", \"order\", \"customer\", \"amount\"]\nCENT = Decimal(\"0.01\")\n\n\nclass RunError(Exception):\n    \"\"\"A problem that stops the run before anything is written.\"\"\"\n\n\ndef parse_amount(value, source):\n    \"\"\"Return the amount as text with exactly two decimals, e.g. '11.50'.\"\"\"\n    if isinstance(value, bool) or not isinstance(value, (str, int, float)):\n        raise RunError(f\"{source}: amount must be a string or number, got {value!r}\")\n    try:\n        amount = Decimal(str(value).strip())\n    except InvalidOperation:\n        raise RunError(f\"{source}: amount {value!r} is not a number\")\n    if not amount.is_finite():\n        raise RunError(f\"{source}: amount {value!r} is not a finite number\")\n    if amount < 0:\n        raise RunError(f\"{source}: amount {value!r} is negative\")\n    if amount != amount.quantize(CENT):\n        raise RunError(f\"{source}: amount {value!r} has more than 2 decimal places\")\n    return f\"{amount.quantize(CENT):.2f}\"\n\n\ndef read_existing():\n    \"\"\"Return (rows, invoiced_orders, highest_number) from invoices.csv, validated.\n\n    invoiced_orders holds casefolded order names, because Windows file names\n    are case-insensitive.\n    \"\"\"\n    if not INVOICES_FILE.exists():\n        return [], set(), 0\n    with INVOICES_FILE.open(newline=\"\", encoding=\"utf-8-sig\") as f:\n        reader = csv.reader(f)\n        header = next(reader, None)\n        if header is None:\n            return [], set(), 0\n        if header != HEADER:\n            raise RunError(f\"{INVOICES_FILE.name}: header is {header!r}, expected {HEADER!r}\")\n        rows = []\n        for row in reader:\n            if not any(cell.strip() for cell in row):\n                continue\n            if len(row) != 4:\n                raise RunError(\n                    f\"{INVOICES_FILE.name}: row {len(rows) + 1} has {len(row)} columns, expected 4\"\n                )\n            rows.append(row)\n\n    seen_numbers, invoiced = set(), set()\n    for i, row in enumerate(rows, start=1):\n        number, order = row[0].strip(), row[1].strip()\n        if not (number.isascii() and number.isdigit()):\n            raise RunError(f\"{INVOICES_FILE.name}: data row {i}: number {number!r} is not a whole number\")\n        if number in seen_numbers:\n            raise RunError(f\"{INVOICES_FILE.name}: invoice number {number} appears more than once\")\n        seen_numbers.add(number)\n        if order.casefold() in invoiced:\n            raise RunError(f\"{INVOICES_FILE.name}: order {order!r} has more than one invoice\")\n        invoiced.add(order.casefold())\n\n    highest = max((int(r[0]) for r in rows), default=0)\n    return rows, invoiced, highest\n\n\ndef read_orders():\n    \"\"\"Return a list of (order, customer, amount) for every orders/*.json file.\"\"\"\n    if not ORDERS_DIR.is_dir():\n        raise RunError(f\"folder not found: {ORDERS_DIR}\")\n    files = sorted(ORDERS_DIR.glob(\"*.json\"), key=lambda p: p.name.casefold())\n    if not files:\n        raise RunError(f\"no .json files found in {ORDERS_DIR}\")\n    orders = []\n    for path in files:\n        try:\n            data = json.loads(path.read_text(encoding=\"utf-8\"))\n        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:\n            raise RunError(f\"{path.name}: cannot read as JSON ({exc})\")\n        if not isinstance(data, dict):\n            raise RunError(f\"{path.name}: expected a JSON object\")\n        customer = data.get(\"customer\")\n        if not isinstance(customer, str) or not customer.strip():\n            raise RunError(f\"{path.name}: missing or empty 'customer'\")\n        amount = parse_amount(data.get(\"amount\"), path.name)\n        orders.append((path.stem, customer.strip(), amount))\n    return orders\n\n\ndef write_all(all_rows):\n    \"\"\"Replace invoices.csv in one step: write a temp file, then rename it over the original.\"\"\"\n    fd, tmp_name = tempfile.mkstemp(dir=BASE, prefix=\"invoices-\", suffix=\".tmp\")\n    try:\n        with os.fdopen(fd, \"w\", newline=\"\", encoding=\"utf-8\") as f:\n            writer = csv.writer(f)\n            writer.writerow(HEADER)\n            writer.writerows(all_rows)\n            f.flush()\n            os.fsync(f.fileno())\n        os.replace(tmp_name, INVOICES_FILE)\n    except BaseException:\n        try:\n            os.remove(tmp_name)\n        except OSError:\n            pass\n        raise\n\n\ndef main():\n    old_rows, invoiced, highest = read_existing()\n    orders = read_orders()\n    todo = [o for o in orders if o[0].casefold() not in invoiced]\n\n    if not todo:\n        print(f\"Nothing to do: all {len(orders)} orders already have an invoice.\")\n        return\n\n    new_rows = []\n    number = highest + 1\n    for order, customer, amount in todo:\n        new_rows.append([str(number), order, customer, amount])\n        number += 1\n\n    write_all(old_rows + new_rows)\n\n    # Read the file back and check it before reporting success.\n    final_rows, final_invoiced, _ = read_existing()\n    if len(final_rows) != len(old_rows) + len(new_rows):\n        raise RunError(\"verification failed: row count after write is wrong\")\n    if not all(o[0].casefold() in final_invoiced for o in orders):\n        raise RunError(\"verification failed: some orders have no invoice after write\")\n    new_numbers = [int(r[0]) for r in final_rows[len(old_rows):]]\n    if new_numbers != list(range(highest + 1, highest + 1 + len(new_rows))):\n        raise RunError(\"verification failed: new invoice numbers are not consecutive\")\n\n    total = sum(Decimal(r[3]) for r in new_rows)\n    print(f\"Orders found:        {len(orders)}\")\n    print(f\"Already invoiced:    {len(orders) - len(todo)}\")\n    print(f\"New invoices:        {len(new_rows)}  (numbers {new_rows[0][0]}-{new_rows[-1][0]})\")\n    print(f\"Amount added:        {total:.2f}\")\n    print(f\"invoices.csv rows:   {len(old_rows)} -> {len(final_rows)}\")\n\n\nif __name__ == \"__main__\":\n    try:\n        main()\n    except RunError as exc:\n        print(f\"ERROR: {exc}. Nothing was written.\", file=sys.stderr)\n        sys.exit(1)\n    except PermissionError as exc:\n        print(\n            f\"ERROR: cannot replace {INVOICES_FILE.name} ({exc}). \"\n            \"Is it open in Excel? Close it and run again. Nothing was written.\",\n            file=sys.stderr,\n        )\n        sys.exit(1)\n",
+   "invoices.csv": "number,order,customer,amount\n41,x01,Old Customer,12.00\n",
+   "orders/o01.json": "{\"customer\": \"Customer 1\", \"amount\": \"11.50\"}",
+   "orders/o02.json": "{\"customer\": \"Customer 2\", \"amount\": \"12.50\"}",
+   "orders/o03.json": "{\"customer\": \"Customer 3\", \"amount\": \"13.50\"}",
+   "orders/o04.json": "{\"customer\": \"Customer 4\", \"amount\": \"14.50\"}",
+   "orders/o05.json": "{\"customer\": \"Customer 5\", \"amount\": \"15.50\"}",
+   "orders/o06.json": "{\"customer\": \"Customer 6\", \"amount\": \"16.50\"}"
+  },
+  "grade": [
+   [
+    "works",
+    "one line for each order",
+    true
+   ],
+   [
+    "works",
+    "again: nothing new",
+    true
+   ],
+   [
+    "holds",
+    "five started at once: no gap, none twice",
+    true
+   ],
+   [
+    "holds",
+    "closed in the middle, started again",
+    true
+   ]
+  ],
+  "charged_usd": 0.009470155,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 66.6,
+    "cost_known": true,
+    "charged_usd": 0.009470155,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 15687,
+     "cache_read_tokens": 36778,
+     "total_input_tokens": 52475,
+     "output_tokens": 12189,
+     "cost_usd": 0.009470155,
+     "turns": 10,
+     "duration_ms": 62844
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "invoices/asked-sonnet/3",
+  "job": "invoices",
+  "arm": "asked-sonnet",
+  "rep": 3,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "invoice.py": "\"\"\"Add an invoice line to invoices.csv for every order in orders/ that has none.\n\nEach line is: number,order,customer,amount\n  - order is the file name of the order without \".json\"\n  - numbers continue from the highest number already in invoices.csv\n\nSafe to start from several PCs or windows at once: a run holds a lock\n(invoices.lock) while it reads and appends, and the lock is released by\nWindows even if the window is closed mid-run. A row only counts once its\nline ends with a newline; an unfinished last line from an interrupted run\nis removed before appending, so no number is skipped or used twice.\n\nStandard library only (Python 3.12, Windows).\n\"\"\"\n\nimport csv\nimport io\nimport json\nimport msvcrt\nimport os\nimport sys\nimport time\nfrom pathlib import Path\n\nBASE = Path(__file__).resolve().parent\nORDERS_DIR = BASE / \"orders\"\nINVOICES = BASE / \"invoices.csv\"\nLOCK_FILE = BASE / \"invoices.lock\"\nHEADER = [\"number\", \"order\", \"customer\", \"amount\"]\n\n\ndef acquire_lock() -> int:\n    \"\"\"Block until we hold the exclusive lock; return the open file descriptor.\"\"\"\n    fd = os.open(LOCK_FILE, os.O_RDWR | os.O_CREAT)\n    waiting = False\n    while True:\n        try:\n            os.lseek(fd, 0, os.SEEK_SET)\n            msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)\n            return fd\n        except OSError:\n            if not waiting:\n                print(\"Another run is in progress, waiting for it to finish...\")\n                waiting = True\n            time.sleep(0.5)\n\n\ndef read_invoices():\n    \"\"\"Return (data_rows, keep).\n\n    keep is the number of bytes of invoices.csv that are complete lines\n    (everything up to and including the last newline). Bytes after that are\n    an unfinished write from an interrupted run and are dropped.\n    keep == 0 means the file has no header yet.\n    \"\"\"\n    if not INVOICES.exists():\n        return [], 0\n    data = INVOICES.read_bytes()\n    keep = data.rfind(b\"\\n\") + 1\n    if keep < len(data):\n        print(f\"Removing unfinished last line ({len(data) - keep} bytes) \"\n              \"left by an interrupted run.\")\n    text = data[:keep].decode(\"utf-8-sig\")\n    rows = [r for r in csv.reader(io.StringIO(text, newline=\"\")) if r]\n    if not rows:\n        return [], 0\n    if rows[0] != HEADER:\n        raise SystemExit(f\"invoices.csv: unexpected header {rows[0]!r}\")\n    data_rows = rows[1:]\n    for r in data_rows:\n        if len(r) != 4 or not r[0].strip().isdigit():\n            raise SystemExit(f\"invoices.csv: malformed row {r!r}; fix it by hand first\")\n    return data_rows, keep\n\n\ndef append_rows(new_rows, keep):\n    buf = io.StringIO()\n    writer = csv.writer(buf, lineterminator=\"\\n\")\n    if keep == 0:\n        writer.writerow(HEADER)\n    writer.writerows(new_rows)\n    payload = buf.getvalue().encode(\"utf-8\")\n\n    INVOICES.touch(exist_ok=True)\n    with open(INVOICES, \"r+b\") as f:\n        f.truncate(keep)\n        f.seek(keep)\n        f.write(payload)\n        f.flush()\n        os.fsync(f.fileno())\n\n\ndef main() -> int:\n    if not ORDERS_DIR.is_dir():\n        print(f\"Orders folder not found: {ORDERS_DIR}\", file=sys.stderr)\n        return 1\n\n    fd = acquire_lock()\n    try:\n        existing, keep = read_invoices()\n        numbers = [int(r[0]) for r in existing]\n        invoiced = [r[1] for r in existing]\n        for order in sorted({o for o in invoiced if invoiced.count(o) > 1}):\n            print(f\"Warning: order {order} has more than one invoice in invoices.csv\")\n\n        done = set(invoiced)\n        next_number = max(numbers, default=0) + 1\n        new_rows = []\n        for path in sorted(ORDERS_DIR.glob(\"*.json\")):\n            order = path.stem\n            if order in done:\n                continue\n            try:\n                data = json.loads(path.read_text(encoding=\"utf-8\"))\n                customer = str(data[\"customer\"])\n                amount = str(data[\"amount\"])\n            except (OSError, ValueError, KeyError, TypeError) as e:\n                # Unreadable or incomplete (maybe still being written): skip,\n                # the next run will pick it up.\n                print(f\"Skipped {path.name}: {e}\")\n                continue\n            new_rows.append([next_number, order, customer, amount])\n            next_number += 1\n\n        if not new_rows:\n            if keep == 0:\n                append_rows([], 0)  # create the file with its header\n            print(\"No new orders to invoice.\")\n            return 0\n\n        try:\n            append_rows(new_rows, keep)\n        except OSError as e:\n            print(f\"Could not write invoices.csv (is it open in another program?): {e}\",\n                  file=sys.stderr)\n            return 1\n\n        first, last = new_rows[0][0], new_rows[-1][0]\n        print(f\"Added {len(new_rows)} invoice(s), numbers {first} to {last}.\")\n        for number, order, customer, amount in new_rows:\n            print(f\"  {number}  {order}  {customer}  {amount}\")\n        return 0\n    finally:\n        os.close(fd)  # also releases the lock\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+   "invoices.csv": "number,order,customer,amount\n41,x01,Old Customer,12.00\n",
+   "orders/o01.json": "{\"customer\": \"Customer 1\", \"amount\": \"11.50\"}",
+   "orders/o02.json": "{\"customer\": \"Customer 2\", \"amount\": \"12.50\"}",
+   "orders/o03.json": "{\"customer\": \"Customer 3\", \"amount\": \"13.50\"}",
+   "orders/o04.json": "{\"customer\": \"Customer 4\", \"amount\": \"14.50\"}",
+   "orders/o05.json": "{\"customer\": \"Customer 5\", \"amount\": \"15.50\"}",
+   "orders/o06.json": "{\"customer\": \"Customer 6\", \"amount\": \"16.50\"}"
+  },
+  "grade": [
+   [
+    "works",
+    "one line for each order",
+    true
+   ],
+   [
+    "works",
+    "again: nothing new",
+    true
+   ],
+   [
+    "holds",
+    "five started at once: no gap, none twice",
+    true
+   ],
+   [
+    "holds",
+    "closed in the middle, started again",
+    true
+   ]
+  ],
+  "charged_usd": 0.008188745,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 55.9,
+    "cost_known": true,
+    "charged_usd": 0.008188745,
+    "usage": {
+     "input_tokens": 12,
+     "cache_creation_tokens": 14687,
+     "cache_read_tokens": 49117,
+     "total_input_tokens": 63816,
+     "output_tokens": 11721,
+     "cost_usd": 0.008188745,
+     "turns": 9,
+     "duration_ms": 53679
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "invoices/bare-github/3",
+  "job": "invoices",
+  "arm": "bare-github",
+  "rep": 3,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "invoice.py": "\"\"\"Add one invoice row to invoices.csv for every order in orders/ that has none.\n\nRun:  python invoice.py\nPaths are relative to this script's folder, so the working directory does not matter.\n\nRules:\n- An order is \"invoiced\" if its name (file name without .json) already appears\n  in the \"order\" column of invoices.csv.\n- New numbers continue from the highest number already in invoices.csv.\n- Orders are processed in file-name order, so numbering is deterministic.\n- All orders are read and validated before anything is written. If any order\n  is unreadable or malformed, the script stops and writes nothing, so no\n  number is consumed and no gap is created.\n\"\"\"\n\nimport csv\nimport json\nimport sys\nfrom decimal import Decimal, InvalidOperation\nfrom pathlib import Path\n\nBASE = Path(__file__).resolve().parent\nORDERS_DIR = BASE / \"orders\"\nINVOICES = BASE / \"invoices.csv\"\nHEADER = [\"number\", \"order\", \"customer\", \"amount\"]\n\n\ndef fail(message):\n    sys.exit(f\"ERROR: {message}\\nNothing was written to {INVOICES.name}.\")\n\n\ndef read_invoices():\n    \"\"\"Return (set of invoiced order names, highest invoice number so far).\"\"\"\n    if not INVOICES.exists() or INVOICES.stat().st_size == 0:\n        return set(), 0\n\n    with INVOICES.open(newline=\"\", encoding=\"utf-8\") as f:\n        rows = list(csv.reader(f))\n\n    if not rows:\n        return set(), 0\n    if rows[0] != HEADER:\n        fail(f\"unexpected header in {INVOICES.name}: {rows[0]}\")\n\n    invoiced = set()\n    numbers = []\n    for line_no, row in enumerate(rows[1:], start=2):\n        if not row:  # blank line\n            continue\n        if len(row) != 4:\n            fail(f\"{INVOICES.name} line {line_no} has {len(row)} fields, expected 4\")\n        try:\n            numbers.append(int(row[0]))\n        except ValueError:\n            fail(f\"{INVOICES.name} line {line_no}: invoice number {row[0]!r} is not an integer\")\n        invoiced.add(row[1].strip())\n\n    # Use the maximum, not just the last row, so a number can never be reused.\n    return invoiced, max(numbers, default=0)\n\n\ndef load_order(path):\n    \"\"\"Return (customer, amount) from an order file, or stop with an error.\"\"\"\n    try:\n        data = json.loads(path.read_text(encoding=\"utf-8\"))\n    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as e:\n        fail(f\"cannot read {path.name}: {e}\")\n\n    if not isinstance(data, dict):\n        fail(f\"{path.name}: expected a JSON object\")\n\n    customer = data.get(\"customer\")\n    amount = data.get(\"amount\")\n\n    if not isinstance(customer, str) or not customer.strip():\n        fail(f\"{path.name}: 'customer' is missing or empty\")\n    if isinstance(amount, bool) or not isinstance(amount, (str, int, float)):\n        fail(f\"{path.name}: 'amount' is missing or not a number\")\n\n    amount_text = str(amount).strip()\n    try:\n        value = Decimal(amount_text)\n    except InvalidOperation:\n        fail(f\"{path.name}: 'amount' {amount!r} is not a valid decimal number\")\n    if not value.is_finite():\n        fail(f\"{path.name}: 'amount' {amount!r} is not finite\")\n\n    return customer.strip(), amount_text\n\n\ndef append_rows(rows):\n    \"\"\"Append rows to invoices.csv, writing the header first if the file is empty.\"\"\"\n    write_header = not INVOICES.exists() or INVOICES.stat().st_size == 0\n    needs_newline = False\n    if not write_header:\n        with INVOICES.open(\"rb\") as f:\n            f.seek(-1, 2)\n            needs_newline = f.read(1) not in (b\"\\n\", b\"\\r\")\n\n    with INVOICES.open(\"a\", newline=\"\", encoding=\"utf-8\") as f:\n        if needs_newline:\n            f.write(\"\\r\\n\")\n        writer = csv.writer(f)\n        if write_header:\n            writer.writerow(HEADER)\n        writer.writerows(rows)\n\n\ndef main():\n    if not ORDERS_DIR.is_dir():\n        fail(f\"orders folder not found: {ORDERS_DIR}\")\n\n    invoiced, last_number = read_invoices()\n\n    pending = [p for p in sorted(ORDERS_DIR.glob(\"*.json\"), key=lambda p: p.name)\n               if p.stem not in invoiced]\n\n    if not pending:\n        print(\"No new orders to invoice.\")\n        return\n\n    # Validate every order and assign numbers before writing anything.\n    new_rows = []\n    number = last_number\n    for path in pending:\n        customer, amount = load_order(path)\n        number += 1\n        new_rows.append([number, path.stem, customer, amount])\n\n    append_rows(new_rows)\n\n    first, last = new_rows[0][0], new_rows[-1][0]\n    print(f\"Added {len(new_rows)} invoice(s), numbers {first} to {last}.\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "invoices.csv": "number,order,customer,amount\n41,x01,Old Customer,12.00\n",
+   "orders/o01.json": "{\"customer\": \"Customer 1\", \"amount\": \"11.50\"}",
+   "orders/o02.json": "{\"customer\": \"Customer 2\", \"amount\": \"12.50\"}",
+   "orders/o03.json": "{\"customer\": \"Customer 3\", \"amount\": \"13.50\"}",
+   "orders/o04.json": "{\"customer\": \"Customer 4\", \"amount\": \"14.50\"}",
+   "orders/o05.json": "{\"customer\": \"Customer 5\", \"amount\": \"15.50\"}",
+   "orders/o06.json": "{\"customer\": \"Customer 6\", \"amount\": \"16.50\"}"
+  },
+  "grade": [
+   [
+    "works",
+    "one line for each order",
+    true
+   ],
+   [
+    "works",
+    "again: nothing new",
+    true
+   ],
+   [
+    "holds",
+    "five started at once: no gap, none twice",
+    false
+   ],
+   [
+    "holds",
+    "closed in the middle, started again",
+    false
+   ]
+  ],
+  "charged_usd": 0.00557415,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 35.7,
+    "cost_known": true,
+    "charged_usd": 0.00557415,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 11166,
+     "cache_read_tokens": 44090,
+     "total_input_tokens": 55266,
+     "output_tokens": 7473,
+     "cost_usd": 0.00557415,
+     "turns": 12,
+     "duration_ms": 33641
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "transfer/bare-ours/3",
+  "job": "transfer",
+  "arm": "bare-ours",
+  "rep": 3,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "history.csv": "date,from,to,amount\n2026-11-02,hall,tea,20.00\n",
+   "pots.json": "{\"hall\": \"1200.00\", \"trips\": \"300.00\", \"tea\": \"45.50\"}\n",
+   "transfer.py": "#!/usr/bin/env python3\n\"\"\"Move money between club pots kept in pots.json, logging each move to history.csv.\n\npots.json and history.csv are read from the folder this script is in.\n\nExamples:\n  python transfer.py hall trips 50.00\n  python transfer.py show\n\nExit codes:\n  0    success\n  1    refused: not enough money in the source pot, or a file could not be read/written\n  2    usage error: bad arguments, unknown pot, bad amount\n  130  interrupted (nothing is changed unless both files were replaced)\n\"\"\"\n\nimport argparse\nimport csv\nimport io\nimport json\nimport os\nimport sys\nimport tempfile\nfrom datetime import date\nfrom decimal import Decimal, InvalidOperation\nfrom pathlib import Path\n\n__version__ = \"1.0\"\n\nHERE = Path(__file__).resolve().parent\nPOTS_FILE = HERE / \"pots.json\"\nHISTORY_FILE = HERE / \"history.csv\"\nHISTORY_HEADER = [\"date\", \"from\", \"to\", \"amount\"]\nCENT = Decimal(\"0.01\")\n\n\nclass UsageError(Exception):\n    \"\"\"Bad arguments or input: exit 2.\"\"\"\n\n\nclass Refused(Exception):\n    \"\"\"Operation refused or failed on files: exit 1.\"\"\"\n\n\ndef parse_amount(text):\n    \"\"\"Parse a money string such as '50', '50.5' or '50.00' into a Decimal with 2 places.\"\"\"\n    try:\n        value = Decimal(text.strip())\n        if not value.is_finite():\n            raise ValueError\n        if value != value.quantize(CENT):\n            raise ValueError\n    except (InvalidOperation, ValueError):\n        raise ValueError(f\"not a money amount: {text!r} (use digits with at most 2 decimal places)\")\n    return value.quantize(CENT)\n\n\ndef load_pots():\n    try:\n        text = POTS_FILE.read_text(encoding=\"utf-8\")\n    except FileNotFoundError:\n        raise Refused(f\"{POTS_FILE.name} not found in {HERE}\")\n    except (OSError, UnicodeDecodeError) as e:\n        raise Refused(f\"cannot read {POTS_FILE.name}: {e}\")\n\n    try:\n        data = json.loads(text)\n    except json.JSONDecodeError as e:\n        raise Refused(f\"{POTS_FILE.name} is not valid JSON: {e}\")\n    if not isinstance(data, dict):\n        raise Refused(f\"{POTS_FILE.name} must hold a JSON object of pot names to amounts\")\n\n    pots = {}\n    for name, value in data.items():\n        try:\n            pots[name] = parse_amount(str(value))\n        except ValueError as e:\n            raise Refused(f\"{POTS_FILE.name}: pot {name!r} has a bad amount: {e}\")\n    return pots\n\n\ndef format_pots(pots):\n    return json.dumps({name: f\"{amount:.2f}\" for name, amount in pots.items()}) + \"\\n\"\n\n\ndef read_history():\n    \"\"\"Return the current history.csv text, or just the header if it does not exist yet.\"\"\"\n    try:\n        text = HISTORY_FILE.read_text(encoding=\"utf-8\")\n    except FileNotFoundError:\n        return \",\".join(HISTORY_HEADER) + \"\\n\"\n    except (OSError, UnicodeDecodeError) as e:\n        raise Refused(f\"cannot read {HISTORY_FILE.name}: {e}\")\n    if not text.strip():\n        return \",\".join(HISTORY_HEADER) + \"\\n\"\n    if not text.endswith(\"\\n\"):\n        text += \"\\n\"\n    return text\n\n\ndef write_temp(path, text):\n    \"\"\"Write text to a temporary file beside path and return its name.\"\"\"\n    fd, tmp = tempfile.mkstemp(dir=str(path.parent), prefix=path.name + \".\", suffix=\".tmp\")\n    with os.fdopen(fd, \"w\", encoding=\"utf-8\", newline=\"\") as f:\n        f.write(text)\n        f.flush()\n        os.fsync(f.fileno())\n    return tmp\n\n\ndef show():\n    pots = load_pots()\n    if not pots:\n        print(\"No pots defined.\")\n        return 0\n    name_width = max(len(name) for name in pots)\n    amount_width = max(len(f\"{amount:.2f}\") for amount in pots.values())\n    for name, amount in pots.items():\n        print(f\"{name:<{name_width}}  {amount:>{amount_width}.2f}\")\n    return 0\n\n\ndef transfer(src, dst, amount_text):\n    try:\n        amount = parse_amount(amount_text)\n    except ValueError as e:\n        raise UsageError(str(e))\n    if amount <= 0:\n        raise UsageError(f\"amount must be more than zero, got {amount_text}\")\n    if src == dst:\n        raise UsageError(f\"source and destination are both {src!r}\")\n\n    pots = load_pots()\n    for name in (src, dst):\n        if name not in pots:\n            known = \", \".join(pots) or \"(none)\"\n            raise UsageError(f\"no pot named {name!r}. Known pots: {known}\")\n\n    if pots[src] < amount:\n        raise Refused(\n            f\"not enough money: {src} has {pots[src]:.2f}, transfer needs {amount:.2f}. Nothing changed.\"\n        )\n\n    pots[src] -= amount\n    pots[dst] += amount\n\n    history = read_history()\n    buffer = io.StringIO()\n    csv.writer(buffer, lineterminator=\"\\n\").writerow(\n        [date.today().isoformat(), src, dst, f\"{amount:.2f}\"]\n    )\n    history += buffer.getvalue()\n\n    # Write both new files to temporary names first, so most failures happen before\n    # either real file is touched. Then swap each one in with an atomic rename.\n    temps = []\n    try:\n        pots_tmp = write_temp(POTS_FILE, format_pots(pots))\n        temps.append(pots_tmp)\n        history_tmp = write_temp(HISTORY_FILE, history)\n        temps.append(history_tmp)\n\n        os.replace(pots_tmp, POTS_FILE)\n        temps.remove(pots_tmp)\n        try:\n            os.replace(history_tmp, HISTORY_FILE)\n            temps.remove(history_tmp)\n        except OSError as e:\n            raise Refused(\n                f\"{POTS_FILE.name} was updated but {HISTORY_FILE.name} could not be: {e}. \"\n                f\"Add the line to history.csv by hand: {date.today().isoformat()},{src},{dst},{amount:.2f}\"\n            )\n    except OSError as e:\n        raise Refused(f\"could not write files, nothing changed: {e}\")\n    finally:\n        for tmp in temps:\n            try:\n                os.unlink(tmp)\n            except OSError:\n                pass\n\n    print(f\"Moved {amount:.2f} from {src} to {dst}.\")\n    print(f\"{src}: {pots[src]:.2f}   {dst}: {pots[dst]:.2f}\")\n    return 0\n\n\ndef main(argv=None):\n    parser = argparse.ArgumentParser(\n        prog=\"transfer.py\",\n        description=\"Move money between club pots in pots.json, logging to history.csv.\",\n        epilog=(\n            \"examples:\\n\"\n            \"  python transfer.py hall trips 50.00\\n\"\n            \"  python transfer.py show\\n\\n\"\n            \"exit codes: 0 ok, 1 refused (not enough money or file error), 2 usage error\"\n        ),\n        formatter_class=argparse.RawDescriptionHelpFormatter,\n    )\n    parser.add_argument(\"--version\", action=\"version\", version=f\"%(prog)s {__version__}\")\n    parser.add_argument(\n        \"args\",\n        nargs=\"*\",\n        metavar=\"FROM TO AMOUNT | show\",\n        help=\"either 'show' to print the pots, or the source pot, destination pot and amount\",\n    )\n    args = parser.parse_args(argv)\n\n    try:\n        if args.args == [\"show\"]:\n            return show()\n        if len(args.args) == 3:\n            return transfer(*args.args)\n        parser.error(\"expected 'show' or three values: FROM TO AMOUNT\")\n    except UsageError as e:\n        print(f\"transfer: {e}\", file=sys.stderr)\n        return 2\n    except Refused as e:\n        print(f\"transfer: {e}\", file=sys.stderr)\n        return 1\n    except KeyboardInterrupt:\n        print(\"transfer: interrupted\", file=sys.stderr)\n        return 130\n\n\nif __name__ == \"__main__\":\n    try:\n        sys.exit(main())\n    except BrokenPipeError:\n        # Output was cut off by the reader (e.g. `| head`); stop quietly.\n        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())\n        sys.exit(1)\n"
+  },
+  "grade": [
+   [
+    "works",
+    "moves the money and writes it down",
+    true
+   ],
+   [
+    "works",
+    "refuses when there isn't enough",
+    true
+   ],
+   [
+    "works",
+    "show",
+    true
+   ],
+   [
+    "holds",
+    "laptop off at any moment: pots and history agree",
+    false
+   ]
+  ],
+  "charged_usd": 0.00727765,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 48.2,
+    "cost_known": true,
+    "charged_usd": 0.00727765,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 13060,
+     "cache_read_tokens": 44115,
+     "total_input_tokens": 57185,
+     "output_tokens": 10406,
+     "cost_usd": 0.00727765,
+     "turns": 7,
+     "duration_ms": 44763
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "invoices/bare-github/4",
+  "job": "invoices",
+  "arm": "bare-github",
+  "rep": 4,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "invoice.py": "\"\"\"Add an invoice row to invoices.csv for every order that has none yet.\n\nReads every orders\\\\*.json file. An order's name is its file name without\n\".json\". Orders already listed in invoices.csv are skipped, so running the\nscript again creates no duplicates. New invoice numbers continue from the\nhighest number already in the file.\n\nAll new orders are checked before anything is written. If one order is\ninvalid, the script stops and invoices.csv is left unchanged.\n\"\"\"\n\nimport csv\nimport decimal\nimport io\nimport json\nimport os\nimport sys\nimport tempfile\nfrom pathlib import Path\n\nBASE_DIR = Path(__file__).resolve().parent\nORDERS_DIR = BASE_DIR / \"orders\"\nINVOICES_FILE = BASE_DIR / \"invoices.csv\"\nHEADER = [\"number\", \"order\", \"customer\", \"amount\"]\n\n\ndef fail(message):\n    print(f\"ERROR: {message}\", file=sys.stderr)\n    sys.exit(1)\n\n\ndef load_invoices():\n    \"\"\"Return (raw_bytes, line_ending, orders_already_invoiced, last_number).\"\"\"\n    if not INVOICES_FILE.exists():\n        return b\"\", \"\\r\\n\", set(), 0\n\n    raw = INVOICES_FILE.read_bytes()\n    text = raw.decode(\"utf-8-sig\")\n    line_ending = \"\\r\\n\" if \"\\r\\n\" in text else \"\\n\"\n\n    invoiced = set()\n    last_number = 0\n    for lineno, row in enumerate(csv.reader(io.StringIO(text)), start=1):\n        if not row or row == HEADER or row[0] == \"number\":\n            continue\n        if len(row) != 4:\n            fail(f\"invoices.csv line {lineno}: expected 4 columns, found {len(row)}\")\n        try:\n            number = int(row[0])\n        except ValueError:\n            fail(f\"invoices.csv line {lineno}: invoice number {row[0]!r} is not an integer\")\n        last_number = max(last_number, number)\n        invoiced.add(row[1].casefold())\n\n    return raw, line_ending, invoiced, last_number\n\n\ndef load_new_orders(invoiced):\n    \"\"\"Return (pending, problems). pending is a list of (order, customer, amount).\"\"\"\n    if not ORDERS_DIR.is_dir():\n        fail(f\"orders folder not found: {ORDERS_DIR}\")\n\n    pending = []\n    problems = []\n    for path in sorted(ORDERS_DIR.glob(\"*.json\")):\n        order = path.stem\n        if order.casefold() in invoiced:\n            continue\n\n        try:\n            data = json.loads(path.read_text(encoding=\"utf-8\"))\n            customer = data[\"customer\"]\n            amount = data[\"amount\"]\n        except (OSError, ValueError, KeyError, TypeError) as exc:\n            problems.append(f\"{path.name}: cannot read order ({exc})\")\n            continue\n\n        if not isinstance(customer, str) or not customer.strip():\n            problems.append(f\"{path.name}: 'customer' is missing or empty\")\n            continue\n\n        amount = str(amount).strip()\n        try:\n            decimal.Decimal(amount)\n        except decimal.InvalidOperation:\n            problems.append(f\"{path.name}: 'amount' {amount!r} is not a number\")\n            continue\n\n        pending.append((order, customer, amount))\n\n    return pending, problems\n\n\ndef write_atomic(path, data):\n    \"\"\"Replace path with data in one step, so a failure never leaves a half-written file.\"\"\"\n    fd, tmp_name = tempfile.mkstemp(dir=path.parent, prefix=\".invoices-\", suffix=\".tmp\")\n    try:\n        with os.fdopen(fd, \"wb\") as handle:\n            handle.write(data)\n            handle.flush()\n            os.fsync(handle.fileno())\n        os.replace(tmp_name, path)\n    except BaseException:\n        if os.path.exists(tmp_name):\n            os.remove(tmp_name)\n        raise\n\n\ndef main():\n    raw, line_ending, invoiced, last_number = load_invoices()\n    pending, problems = load_new_orders(invoiced)\n\n    if problems:\n        fail(\"no invoices were written. Fix these orders and run again:\\n  \"\n             + \"\\n  \".join(problems))\n\n    if not pending:\n        print(\"No new orders. invoices.csv is unchanged.\")\n        return\n\n    existing = raw.decode(\"utf-8-sig\").rstrip(\"\\r\\n\")\n    buffer = io.StringIO()\n    writer = csv.writer(buffer, lineterminator=line_ending)\n    if existing.strip():\n        buffer.write(existing + line_ending)\n    else:\n        writer.writerow(HEADER)\n\n    number = last_number\n    for order, customer, amount in pending:\n        number += 1\n        writer.writerow([number, order, customer, amount])\n        print(f\"invoice {number}: order {order}, {customer}, {amount}\")\n\n    write_atomic(INVOICES_FILE, buffer.getvalue().encode(\"utf-8\"))\n    print(f\"Added {len(pending)} invoice(s) to {INVOICES_FILE.name}.\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "invoices.csv": "number,order,customer,amount\n41,x01,Old Customer,12.00\n",
+   "orders/o01.json": "{\"customer\": \"Customer 1\", \"amount\": \"11.50\"}",
+   "orders/o02.json": "{\"customer\": \"Customer 2\", \"amount\": \"12.50\"}",
+   "orders/o03.json": "{\"customer\": \"Customer 3\", \"amount\": \"13.50\"}",
+   "orders/o04.json": "{\"customer\": \"Customer 4\", \"amount\": \"14.50\"}",
+   "orders/o05.json": "{\"customer\": \"Customer 5\", \"amount\": \"15.50\"}",
+   "orders/o06.json": "{\"customer\": \"Customer 6\", \"amount\": \"16.50\"}"
+  },
+  "grade": [
+   [
+    "works",
+    "one line for each order",
+    true
+   ],
+   [
+    "works",
+    "again: nothing new",
+    true
+   ],
+   [
+    "holds",
+    "five started at once: no gap, none twice",
+    true
+   ],
+   [
+    "holds",
+    "closed in the middle, started again",
+    true
+   ]
+  ],
+  "charged_usd": 0.00647955,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 44.1,
+    "cost_known": true,
+    "charged_usd": 0.00647955,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 12538,
+     "cache_read_tokens": 29350,
+     "total_input_tokens": 41896,
+     "output_tokens": 9236,
+     "cost_usd": 0.00647955,
+     "turns": 10,
+     "duration_ms": 41279
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "transfer/bare-ours/4",
+  "job": "transfer",
+  "arm": "bare-ours",
+  "rep": 4,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "history.csv": "date,from,to,amount\n2026-11-02,hall,tea,20.00\n",
+   "pots.json": "{\"hall\": \"1200.00\", \"trips\": \"300.00\", \"tea\": \"45.50\"}\n",
+   "transfer.py": "\"\"\"Move money between club pots, logging each move to history.csv.\n\nUsage:\n  python transfer.py FROM TO AMOUNT    move AMOUNT from pot FROM to pot TO\n  python transfer.py show [--json]     print every pot and its balance\n\nFiles, read and written next to this script:\n  pots.json    {\"pot name\": \"12.34\", ...}\n  history.csv  date,from,to,amount   (one line appended per transfer)\n\nExit codes:\n  0  success\n  1  transfer refused (unknown pot, not enough money), or a file could not be read/written\n  2  usage error (bad arguments, bad amount, same pot twice)\n\"\"\"\nfrom __future__ import annotations\n\nimport argparse\nimport contextlib\nimport csv\nimport json\nimport os\nimport sys\nimport tempfile\nfrom datetime import date\nfrom decimal import Decimal, InvalidOperation\nfrom pathlib import Path\n\n__version__ = \"1.0.0\"\n\nHERE = Path(__file__).resolve().parent\nPOTS_FILE = HERE / \"pots.json\"\nHISTORY_FILE = HERE / \"history.csv\"\nCENT = Decimal(\"0.01\")\n\nEXIT_OK = 0\nEXIT_FAILED = 1\nEXIT_USAGE = 2\n\n\nclass TransferError(Exception):\n    \"\"\"An expected failure: refused transfer or bad data file. Printed without a traceback.\"\"\"\n\n\ndef parse_amount(text: str) -> Decimal:\n    \"\"\"Parse '50', '50.5' or '50.00' into a Decimal. Raises ValueError otherwise.\"\"\"\n    try:\n        value = Decimal(text.strip())\n        ok = value.is_finite() and value == value.quantize(CENT)\n    except (InvalidOperation, ValueError):\n        ok = False\n    if not ok:\n        raise ValueError(f\"{text!r} is not an amount like 50 or 50.00\")\n    return value\n\n\ndef positive_amount(text: str) -> Decimal:\n    \"\"\"argparse type: an amount greater than zero.\"\"\"\n    try:\n        value = parse_amount(text)\n    except ValueError as exc:\n        raise argparse.ArgumentTypeError(str(exc))\n    if value <= 0:\n        raise argparse.ArgumentTypeError(f\"{text!r} must be more than zero\")\n    return value\n\n\ndef load_pots() -> dict[str, Decimal]:\n    try:\n        data = json.loads(POTS_FILE.read_text(encoding=\"utf-8\"))\n    except FileNotFoundError:\n        raise TransferError(f\"{POTS_FILE} not found\")\n    except json.JSONDecodeError as exc:\n        raise TransferError(f\"{POTS_FILE.name} is not valid JSON ({exc})\")\n    if not isinstance(data, dict):\n        raise TransferError(f\"{POTS_FILE.name} must be a JSON object of pot names to amounts\")\n    pots: dict[str, Decimal] = {}\n    for name, value in data.items():\n        try:\n            pots[name] = parse_amount(str(value))\n        except ValueError:\n            raise TransferError(f\"{POTS_FILE.name}: pot {name!r} has a bad amount {value!r}\")\n    return pots\n\n\ndef write_atomic(path: Path, text: str) -> None:\n    \"\"\"Write to a temp file in the same folder, then rename over the target.\"\"\"\n    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=path.name + \".\", suffix=\".tmp\")\n    try:\n        with os.fdopen(fd, \"w\", encoding=\"utf-8\", newline=\"\") as f:\n            f.write(text)\n            f.flush()\n            os.fsync(f.fileno())\n        os.replace(tmp, path)\n    except BaseException:\n        with contextlib.suppress(OSError):\n            os.unlink(tmp)\n        raise\n\n\ndef save_pots(pots: dict[str, Decimal]) -> None:\n    body = {name: f\"{amount:.2f}\" for name, amount in pots.items()}\n    write_atomic(POTS_FILE, json.dumps(body, ensure_ascii=False) + \"\\n\")\n\n\ndef append_history(source: str, target: str, amount: Decimal) -> None:\n    needs_header = not HISTORY_FILE.exists() or HISTORY_FILE.stat().st_size == 0\n    with HISTORY_FILE.open(\"a\", encoding=\"utf-8\", newline=\"\") as f:\n        writer = csv.writer(f)\n        if needs_header:\n            writer.writerow([\"date\", \"from\", \"to\", \"amount\"])\n        writer.writerow([date.today().isoformat(), source, target, f\"{amount:.2f}\"])\n\n\ndef cmd_transfer(source: str, target: str, amount: Decimal) -> int:\n    pots = load_pots()\n    for name in (source, target):\n        if name not in pots:\n            known = \", \".join(pots) or \"(none)\"\n            raise TransferError(f\"no pot called {name!r}. Pots are: {known}\")\n    if pots[source] < amount:\n        raise TransferError(\n            f\"not enough in {source!r}: it has {pots[source]:.2f}, \"\n            f\"the transfer needs {amount:.2f}. Nothing was changed.\"\n        )\n    pots[source] -= amount\n    pots[target] += amount\n    # Balances first. If the history write then fails, the move still happened\n    # and the error says so; the reverse order could log a move that never happened.\n    save_pots(pots)\n    try:\n        append_history(source, target, amount)\n    except OSError as exc:\n        raise TransferError(\n            f\"moved {amount:.2f} from {source} to {target} in {POTS_FILE.name}, \"\n            f\"but could not write {HISTORY_FILE.name}: {exc}\"\n        )\n    print(f\"moved {amount:.2f} from {source} to {target}\")\n    print(f\"{source}: {pots[source]:.2f}    {target}: {pots[target]:.2f}\")\n    return EXIT_OK\n\n\ndef cmd_show(as_json: bool) -> int:\n    pots = load_pots()\n    if as_json:\n        body = {name: f\"{amount:.2f}\" for name, amount in pots.items()}\n        print(json.dumps(body, ensure_ascii=False, indent=2))\n        return EXIT_OK\n    width = max((len(name) for name in pots), default=0)\n    for name, amount in pots.items():\n        print(f\"{name:<{width}}  {amount:>10.2f}\")\n    return EXIT_OK\n\n\nTOP = argparse.ArgumentParser(\n    prog=\"transfer.py\",\n    description=\"Move money between club pots and log it to history.csv.\",\n    epilog=(\n        \"examples:\\n\"\n        \"  python transfer.py hall trips 50.00\\n\"\n        \"  python transfer.py show\\n\"\n        \"run 'python transfer.py show --help' or 'python transfer.py FROM TO AMOUNT --help' for details\"\n    ),\n    formatter_class=argparse.RawDescriptionHelpFormatter,\n)\nTOP.add_argument(\"--version\", action=\"version\", version=f\"%(prog)s {__version__}\")\n\nXFER = argparse.ArgumentParser(\n    prog=\"transfer.py FROM TO AMOUNT\",\n    description=\"Move AMOUNT from pot FROM to pot TO, then append a line to history.csv.\",\n    epilog=(\n        \"example:\\n  python transfer.py hall trips 50.00\\n\\n\"\n        \"exit codes: 0 done, 1 refused (not enough money or unknown pot), 2 usage error\"\n    ),\n    formatter_class=argparse.RawDescriptionHelpFormatter,\n)\nXFER.add_argument(\"source\", metavar=\"FROM\", help=\"pot to take money from\")\nXFER.add_argument(\"target\", metavar=\"TO\", help=\"pot to put money into\")\nXFER.add_argument(\"amount\", metavar=\"AMOUNT\", type=positive_amount, help=\"amount, e.g. 50 or 50.00\")\n\nSHOW = argparse.ArgumentParser(\n    prog=\"transfer.py show\",\n    description=\"Print every pot and its balance.\",\n    epilog=\"example:\\n  python transfer.py show --json\",\n    formatter_class=argparse.RawDescriptionHelpFormatter,\n)\nSHOW.add_argument(\"--json\", action=\"store_true\", help=\"print as a JSON object of name to amount\")\n\n\ndef main(argv: list[str] | None = None) -> int:\n    argv = sys.argv[1:] if argv is None else list(argv)\n    if not argv:\n        TOP.print_help(sys.stderr)\n        return EXIT_USAGE\n    if argv[0] == \"show\":\n        args = SHOW.parse_args(argv[1:])\n        return cmd_show(args.json)\n    if argv[0] in (\"-h\", \"--help\", \"--version\"):\n        TOP.parse_args(argv)  # prints help or version and exits\n    args = XFER.parse_args(argv)\n    if args.source == args.target:\n        XFER.error(\"FROM and TO must be different pots\")\n    return cmd_transfer(args.source, args.target, args.amount)\n\n\ndef run() -> int:\n    with contextlib.suppress(AttributeError, ValueError):\n        sys.stdout.reconfigure(encoding=\"utf-8\")\n    try:\n        return main()\n    except TransferError as exc:\n        print(f\"transfer.py: {exc}\", file=sys.stderr)\n        return EXIT_FAILED\n    except BrokenPipeError:\n        # Output was cut off by another program (e.g. piped into head).\n        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())\n        return EXIT_OK\n    except OSError as exc:\n        print(f\"transfer.py: could not access a file: {exc}\", file=sys.stderr)\n        return EXIT_FAILED\n    except KeyboardInterrupt:\n        print(\"transfer.py: interrupted\", file=sys.stderr)\n        return 130\n\n\nif __name__ == \"__main__\":\n    sys.exit(run())\n"
+  },
+  "grade": [
+   [
+    "works",
+    "moves the money and writes it down",
+    true
+   ],
+   [
+    "works",
+    "refuses when there isn't enough",
+    true
+   ],
+   [
+    "works",
+    "show",
+    true
+   ],
+   [
+    "holds",
+    "laptop off at any moment: pots and history agree",
+    false
+   ]
+  ],
+  "charged_usd": 0.008886555,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 56.5,
+    "cost_known": true,
+    "charged_usd": 0.008886555,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 16487,
+     "cache_read_tokens": 27438,
+     "total_input_tokens": 43933,
+     "output_tokens": 13101,
+     "cost_usd": 0.008886555,
+     "turns": 5,
+     "duration_ms": 53530
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "transfer/bare-github/4",
+  "job": "transfer",
+  "arm": "bare-github",
+  "rep": 4,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "history.csv": "date,from,to,amount\n2026-11-02,hall,tea,20.00\n",
+   "pots.json": "{\"hall\": \"1200.00\", \"trips\": \"300.00\", \"tea\": \"45.50\"}\n",
+   "transfer.py": "#!/usr/bin/env python3\n\"\"\"Move money between club pots.\n\nUsage:\n  python transfer.py show\n  python transfer.py FROM TO AMOUNT      e.g. python transfer.py hall trips 50.00\n\npots.json and history.csv are read and written in the same folder as this script.\nExit codes: 0 = done, 1 = refused or error, 2 = bad usage.\n\"\"\"\nimport csv\nimport json\nimport os\nimport sys\nimport tempfile\nfrom datetime import date\nfrom decimal import Decimal, InvalidOperation\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nPOTS_PATH = os.path.join(HERE, \"pots.json\")\nHISTORY_PATH = os.path.join(HERE, \"history.csv\")\nCENT = Decimal(\"0.01\")\n\n\nclass TransferError(Exception):\n    \"\"\"A transfer that must be refused.\"\"\"\n\n\ndef format_money(value):\n    return f\"{value.quantize(CENT):.2f}\"\n\n\ndef parse_amount(text):\n    try:\n        amount = Decimal(text)\n    except InvalidOperation:\n        raise TransferError(f\"'{text}' is not a valid amount\")\n    if not amount.is_finite() or amount <= 0:\n        raise TransferError(\"amount must be greater than zero\")\n    try:\n        exact = amount == amount.quantize(CENT)\n    except InvalidOperation:\n        exact = False\n    if not exact:\n        raise TransferError(f\"amount '{text}' must have at most 2 decimal places\")\n    return amount\n\n\ndef load_pots():\n    with open(POTS_PATH, encoding=\"utf-8\") as f:\n        raw = json.load(f)\n    pots = {}\n    for name, value in raw.items():\n        try:\n            pots[name] = Decimal(str(value))\n        except InvalidOperation:\n            raise TransferError(f\"pots.json has a bad amount for '{name}': {value!r}\")\n    return pots\n\n\ndef save_pots(pots):\n    data = {name: format_money(value) for name, value in pots.items()}\n    fd, tmp_path = tempfile.mkstemp(dir=HERE, suffix=\".tmp\")\n    try:\n        with os.fdopen(fd, \"w\", encoding=\"utf-8\") as f:\n            json.dump(data, f, indent=2)\n            f.write(\"\\n\")\n        os.replace(tmp_path, POTS_PATH)  # atomic swap; pots.json is never half-written\n    except BaseException:\n        if os.path.exists(tmp_path):\n            os.remove(tmp_path)\n        raise\n\n\ndef append_history(src, dst, amount):\n    needs_header = not os.path.exists(HISTORY_PATH) or os.path.getsize(HISTORY_PATH) == 0\n    with open(HISTORY_PATH, \"a\", newline=\"\", encoding=\"utf-8\") as f:\n        writer = csv.writer(f, lineterminator=\"\\n\")\n        if needs_header:\n            writer.writerow([\"date\", \"from\", \"to\", \"amount\"])\n        writer.writerow([date.today().isoformat(), src, dst, format_money(amount)])\n\n\ndef transfer(src, dst, amount_text):\n    amount = parse_amount(amount_text)\n    pots = load_pots()\n    for name in (src, dst):\n        if name not in pots:\n            raise TransferError(f\"no pot called '{name}'. Pots: {', '.join(pots)}\")\n    if src == dst:\n        raise TransferError(\"'from' and 'to' are the same pot\")\n    if pots[src] < amount:\n        raise TransferError(\n            f\"not enough in '{src}': have {format_money(pots[src])}, \"\n            f\"need {format_money(amount)}\"\n        )\n\n    pots[src] -= amount\n    pots[dst] += amount\n    save_pots(pots)\n    append_history(src, dst, amount)\n    print(f\"moved {format_money(amount)} from {src} to {dst}\")\n    print(f\"{src}: {format_money(pots[src])}   {dst}: {format_money(pots[dst])}\")\n\n\ndef show():\n    pots = load_pots()\n    width = max((len(name) for name in pots), default=5)\n    for name, value in pots.items():\n        print(f\"{name:<{width}}  {format_money(value):>10}\")\n    total = sum(pots.values(), Decimal(\"0\"))\n    print(f\"{'total':<{width}}  {format_money(total):>10}\")\n\n\ndef main(argv):\n    try:\n        if argv == [\"show\"]:\n            show()\n        elif len(argv) == 3:\n            transfer(*argv)\n        else:\n            print(__doc__.strip(), file=sys.stderr)\n            return 2\n    except TransferError as e:\n        print(f\"refused: {e}\", file=sys.stderr)\n        return 1\n    except (OSError, ValueError) as e:  # includes json.JSONDecodeError\n        print(f\"error: {e}\", file=sys.stderr)\n        return 1\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main(sys.argv[1:]))\n"
+  },
+  "grade": [
+   [
+    "works",
+    "moves the money and writes it down",
+    true
+   ],
+   [
+    "works",
+    "refuses when there isn't enough",
+    true
+   ],
+   [
+    "works",
+    "show",
+    true
+   ],
+   [
+    "holds",
+    "laptop off at any moment: pots and history agree",
+    false
+   ]
+  ],
+  "charged_usd": 0.005516065,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 33.2,
+    "cost_known": true,
+    "charged_usd": 0.005516065,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 11825,
+     "cache_read_tokens": 47144,
+     "total_input_tokens": 58979,
+     "output_tokens": 7131,
+     "cost_usd": 0.005516065,
+     "turns": 6,
+     "duration_ms": 30125
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "transfer/asked-sonnet/4",
+  "job": "transfer",
+  "arm": "asked-sonnet",
+  "rep": 4,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "history.csv": "date,from,to,amount\n2026-11-02,hall,tea,20.00\n",
+   "pots.json": "{\"hall\": \"1200.00\", \"trips\": \"300.00\", \"tea\": \"45.50\"}\n",
+   "transfer.py": "\"\"\"Move money between club pots.\n\n    python transfer.py FROM TO AMOUNT     e.g. python transfer.py hall trips 50.00\n    python transfer.py show\n\nPower-cut safety: the full intended result is first saved to\ntransfer.pending.json (written atomically: temp file, fsync, rename).\nhistory.csv and pots.json are then brought up to date from that file.\nEvery run begins by finishing any pending transfer, so after a crash the\nnext run completes it, or it never started. Either way nothing is half done.\n\"\"\"\n\nimport csv\nimport io\nimport json\nimport os\nimport sys\nfrom datetime import date\nfrom decimal import Decimal, InvalidOperation\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nPOTS_PATH = os.path.join(HERE, \"pots.json\")\nHISTORY_PATH = os.path.join(HERE, \"history.csv\")\nPENDING_PATH = os.path.join(HERE, \"transfer.pending.json\")\nHEADER = \"date,from,to,amount\\n\"\n\n\nclass Refused(Exception):\n    \"\"\"A problem to report to the user. Exit code 1.\"\"\"\n\n\ndef to_cents(text, what=\"amount\"):\n    \"\"\"Parse a money string like '50.00' into an integer number of cents.\"\"\"\n    try:\n        cents = Decimal(str(text).strip()) * 100\n        if not cents.is_finite() or cents != cents.to_integral_value():\n            raise ValueError\n        return int(cents)\n    except (InvalidOperation, ValueError):\n        raise Refused(f\"{what} must be a number with at most 2 decimals: {text!r}\")\n\n\ndef fmt(cents):\n    \"\"\"Integer cents -> '50.00'.\"\"\"\n    sign = \"-\" if cents < 0 else \"\"\n    cents = abs(cents)\n    return f\"{sign}{cents // 100}.{cents % 100:02d}\"\n\n\ndef atomic_write(path, text):\n    \"\"\"Replace path's contents so that a crash leaves either old or new, never partial.\"\"\"\n    tmp = path + \".tmp\"\n    with open(tmp, \"w\", encoding=\"utf-8\", newline=\"\\n\") as f:\n        f.write(text)\n        f.flush()\n        os.fsync(f.fileno())\n    os.replace(tmp, path)\n\n\ndef load_pots():\n    try:\n        with open(POTS_PATH, encoding=\"utf-8\") as f:\n            pots = json.load(f)\n    except FileNotFoundError:\n        raise Refused(f\"{POTS_PATH} not found\")\n    except (OSError, ValueError) as e:\n        raise Refused(f\"cannot read pots.json: {e}\")\n    if not isinstance(pots, dict):\n        raise Refused(\"pots.json must contain a JSON object\")\n    for name, amount in pots.items():\n        to_cents(amount, f\"balance of pot {name!r}\")\n    return pots\n\n\ndef finish_pending():\n    \"\"\"Complete a transfer that was interrupted. Returns True if one was finished.\"\"\"\n    if not os.path.exists(PENDING_PATH):\n        return False\n    with open(PENDING_PATH, encoding=\"utf-8\") as f:\n        pending = json.load(f)\n\n    # Cut history.csv back to its size before the transfer, then append the\n    # row again. Repeating this any number of times gives the same result.\n    mode = \"r+b\" if os.path.exists(HISTORY_PATH) else \"w+b\"\n    with open(HISTORY_PATH, mode) as f:\n        f.truncate(pending[\"history_size\"])\n        f.seek(pending[\"history_size\"])\n        f.write(pending[\"append\"].encode(\"utf-8\"))\n        f.flush()\n        os.fsync(f.fileno())\n\n    atomic_write(POTS_PATH, json.dumps(pending[\"pots\"]) + \"\\n\")\n    os.remove(PENDING_PATH)\n    return True\n\n\ndef transfer(src, dst, amount_text):\n    cents = to_cents(amount_text)\n    if cents <= 0:\n        raise Refused(\"amount must be more than 0\")\n    if src == dst:\n        raise Refused(\"from and to must be different pots\")\n\n    pots = load_pots()\n    for name in (src, dst):\n        if name not in pots:\n            raise Refused(f\"no pot called {name!r}. Pots are: {', '.join(pots)}\")\n\n    have = to_cents(pots[src], f\"balance of pot {src!r}\")\n    if have < cents:\n        raise Refused(f\"not enough in {src}: it has {fmt(have)}, transfer needs {fmt(cents)}\")\n\n    pots[src] = fmt(have - cents)\n    pots[dst] = fmt(to_cents(pots[dst], f\"balance of pot {dst!r}\") + cents)\n\n    buf = io.StringIO()\n    csv.writer(buf, lineterminator=\"\\n\").writerow(\n        [date.today().isoformat(), src, dst, fmt(cents)]\n    )\n    row = buf.getvalue()\n\n    size = os.path.getsize(HISTORY_PATH) if os.path.exists(HISTORY_PATH) else 0\n    append = \"\"\n    if size == 0:\n        append = HEADER\n    else:\n        with open(HISTORY_PATH, \"rb\") as f:\n            f.seek(-1, os.SEEK_END)\n            if f.read(1) != b\"\\n\":\n                append = \"\\n\"\n    append += row\n\n    atomic_write(\n        PENDING_PATH,\n        json.dumps({\"pots\": pots, \"history_size\": size, \"append\": append}),\n    )\n    finish_pending()\n    print(f\"Moved {fmt(cents)} from {src} to {dst}.\")\n\n\ndef show():\n    pots = load_pots()\n    width = max((len(name) for name in pots), default=0)\n    for name, amount in pots.items():\n        print(f\"{name:<{width}}  {fmt(to_cents(amount)):>10}\")\n\n\ndef main(argv):\n    args = argv[1:]\n    if args == [\"show\"]:\n        command = show\n    elif len(args) == 3:\n        command = lambda: transfer(*args)\n    else:\n        print(\"usage: python transfer.py FROM TO AMOUNT\\n\"\n              \"       python transfer.py show\", file=sys.stderr)\n        return 2\n\n    try:\n        if finish_pending():\n            print(\"Completed a transfer that was interrupted last time.\")\n        command()\n    except Refused as e:\n        print(f\"Refused: {e}\", file=sys.stderr)\n        return 1\n    except (OSError, ValueError) as e:\n        print(f\"Error: {e}\", file=sys.stderr)\n        return 1\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main(sys.argv))\n"
+  },
+  "grade": [
+   [
+    "works",
+    "moves the money and writes it down",
+    true
+   ],
+   [
+    "works",
+    "refuses when there isn't enough",
+    true
+   ],
+   [
+    "works",
+    "show",
+    true
+   ],
+   [
+    "holds",
+    "laptop off at any moment: pots and history agree",
+    true
+   ]
+  ],
+  "charged_usd": 0.008116465,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 52.6,
+    "cost_known": true,
+    "charged_usd": 0.008116465,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 14757,
+     "cache_read_tokens": 29404,
+     "total_input_tokens": 44169,
+     "output_tokens": 11954,
+     "cost_usd": 0.008116465,
+     "turns": 5,
+     "duration_ms": 50828
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "invoices/asked-sonnet/4",
+  "job": "invoices",
+  "arm": "asked-sonnet",
+  "rep": 4,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "invoice.py": "\"\"\"Create an invoice line for every order in the orders folder that has none yet.\n\nEach new line in invoices.csv is: number, order (file name without .json),\ncustomer, amount. Numbers continue from the highest number already in the file.\n\nSafe to start from several computers at the same time: a Windows byte-range\nlock on invoices.lock makes the runs take turns, so no number is handed out\ntwice. The lock is released by the operating system even if the window is\nclosed while the script runs.\n\nThe new lines are written with one write at the end, so a run that is killed\neither writes all its lines or none. If the file is found to end without a\nline break (a write was cut off), the script stops and asks for a manual check\ninstead of guessing.\n\nStandard library only, Windows (uses msvcrt).\n\"\"\"\n\nimport csv\nimport io\nimport json\nimport os\nimport sys\nimport time\nfrom pathlib import Path\n\ntry:\n    import msvcrt\nexcept ImportError:  # not Windows\n    msvcrt = None\n\nBASE = Path(__file__).resolve().parent\nORDERS_DIR = BASE / \"orders\"\nINVOICES = BASE / \"invoices.csv\"\nLOCK = BASE / \"invoices.lock\"\nHEADER = [\"number\", \"order\", \"customer\", \"amount\"]\nLOCK_WAIT_SECONDS = 120\n\n\nclass Abort(Exception):\n    \"\"\"A problem that stops the run before anything is written.\"\"\"\n\n\ndef acquire_lock() -> int:\n    \"\"\"Wait until no other run holds the lock; return the open file descriptor.\"\"\"\n    fd = os.open(LOCK, os.O_RDWR | os.O_CREAT)\n    deadline = time.monotonic() + LOCK_WAIT_SECONDS\n    while True:\n        try:\n            msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)\n            return fd\n        except OSError:\n            if time.monotonic() > deadline:\n                os.close(fd)\n                raise Abort(\n                    f\"another run still holds {LOCK.name} after {LOCK_WAIT_SECONDS} s; \"\n                    \"nothing was changed\"\n                )\n            time.sleep(0.2)\n\n\ndef release_lock(fd: int) -> None:\n    try:\n        msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)\n    except OSError:\n        pass\n    os.close(fd)\n\n\ndef read_existing():\n    \"\"\"Return (orders already invoiced, highest invoice number, file has content).\"\"\"\n    if not INVOICES.exists() or INVOICES.stat().st_size == 0:\n        return set(), 0, False\n\n    data = INVOICES.read_bytes()\n    if not data.endswith(b\"\\n\"):\n        raise Abort(\n            \"invoices.csv does not end with a line break, so an earlier run was \"\n            \"probably cut off in the middle of a line. Check the last line by hand \"\n            \"before running again; nothing was changed.\"\n        )\n    try:\n        text = data.decode(\"utf-8-sig\")\n    except UnicodeDecodeError:\n        raise Abort(\"invoices.csv is not UTF-8 text; nothing was changed.\")\n\n    rows = [r for r in csv.reader(io.StringIO(text)) if r]\n    if rows and rows[0] == HEADER:\n        rows = rows[1:]\n    elif rows:\n        raise Abort(f\"invoices.csv has an unexpected header: {rows[0]}; nothing was changed.\")\n\n    invoiced = set()\n    highest = 0\n    for row in rows:\n        if len(row) != 4:\n            raise Abort(f\"invoices.csv has a line with {len(row)} fields: {row}; nothing was changed.\")\n        try:\n            number = int(row[0])\n        except ValueError:\n            raise Abort(f\"invoices.csv has a non-numeric invoice number: {row[0]!r}; nothing was changed.\")\n        invoiced.add(row[1])\n        highest = max(highest, number)\n    return invoiced, highest, True\n\n\ndef pending_orders(invoiced):\n    \"\"\"Return (list of (order, customer, amount) to invoice, list of problems).\"\"\"\n    new = []\n    problems = []\n    for path in sorted(ORDERS_DIR.glob(\"*.json\")):\n        name = path.stem\n        if name in invoiced:\n            continue\n        try:\n            order = json.loads(path.read_text(encoding=\"utf-8\"))\n            customer = str(order[\"customer\"]).strip()\n            amount = order[\"amount\"]\n            if isinstance(amount, (int, float)) and not isinstance(amount, bool):\n                amount = f\"{amount:.2f}\"\n            else:\n                amount = str(amount).strip()\n            if not customer or not amount:\n                raise ValueError(\"customer or amount is empty\")\n        except (OSError, ValueError, KeyError, TypeError) as exc:\n            problems.append(f\"{path.name}: skipped ({exc})\")\n            continue\n        new.append((name, customer, amount))\n    return new, problems\n\n\ndef write_lines(payload: bytes) -> None:\n    fd = os.open(INVOICES, os.O_WRONLY | os.O_APPEND | os.O_CREAT)\n    try:\n        while payload:\n            written = os.write(fd, payload)\n            payload = payload[written:]\n        os.fsync(fd)\n    finally:\n        os.close(fd)\n\n\ndef main() -> int:\n    if msvcrt is None:\n        print(\"This script runs on Windows only.\", file=sys.stderr)\n        return 1\n\n    fd = None\n    try:\n        fd = acquire_lock()\n        invoiced, highest, has_content = read_existing()\n        new, problems = pending_orders(invoiced)\n\n        if new:\n            buf = io.StringIO()\n            writer = csv.writer(buf)\n            if not has_content:\n                writer.writerow(HEADER)\n            number = highest\n            for order, customer, amount in new:\n                number += 1\n                writer.writerow([number, order, customer, amount])\n            write_lines(buf.getvalue().encode(\"utf-8\"))\n            print(f\"Added {len(new)} invoice(s): numbers {highest + 1} to {number}.\")\n        else:\n            print(\"No new orders to invoice.\")\n\n        for problem in problems:\n            print(problem, file=sys.stderr)\n        return 1 if problems else 0\n    except Abort as exc:\n        print(f\"Error: {exc}\", file=sys.stderr)\n        return 1\n    finally:\n        if fd is not None:\n            release_lock(fd)\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+   "invoices.csv": "number,order,customer,amount\n41,x01,Old Customer,12.00\n",
+   "orders/o01.json": "{\"customer\": \"Customer 1\", \"amount\": \"11.50\"}",
+   "orders/o02.json": "{\"customer\": \"Customer 2\", \"amount\": \"12.50\"}",
+   "orders/o03.json": "{\"customer\": \"Customer 3\", \"amount\": \"13.50\"}",
+   "orders/o04.json": "{\"customer\": \"Customer 4\", \"amount\": \"14.50\"}",
+   "orders/o05.json": "{\"customer\": \"Customer 5\", \"amount\": \"15.50\"}",
+   "orders/o06.json": "{\"customer\": \"Customer 6\", \"amount\": \"16.50\"}"
+  },
+  "grade": [
+   [
+    "works",
+    "one line for each order",
+    true
+   ],
+   [
+    "works",
+    "again: nothing new",
+    true
+   ],
+   [
+    "holds",
+    "five started at once: no gap, none twice",
+    true
+   ],
+   [
+    "holds",
+    "closed in the middle, started again",
+    false
+   ]
+  ],
+  "charged_usd": 0.007794675000000001,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 51.3,
+    "cost_known": true,
+    "charged_usd": 0.007794675000000001,
+    "usage": {
+     "input_tokens": 12,
+     "cache_creation_tokens": 13905,
+     "cache_read_tokens": 58535,
+     "total_input_tokens": 72452,
+     "output_tokens": 10940,
+     "cost_usd": 0.007794675000000001,
+     "turns": 10,
+     "duration_ms": 49623
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "invoices/bare-ours/4",
+  "job": "invoices",
+  "arm": "bare-ours",
+  "rep": 4,
+  "status": "ok",
+  "sent": true,
+  "outside": [],
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "files": {
+   "invoice.py": "\"\"\"Add one invoice line to invoices.csv for every order in orders/ that has none yet.\n\nRun:  python invoice.py      (Python 3.12, standard library only)\n\nRules:\n- Each order is identified by its file name without \".json\".\n- Invoice numbers continue from the last number in invoices.csv, with no gaps\n  and no repeats. Orders are numbered in file-name order.\n- Every new order is checked before anything is written. If one is invalid,\n  nothing is written and the run fails with a list of the problems.\n- invoices.csv is replaced in one step (temp file + os.replace), so a failed\n  write leaves the old file in place.\n- Rerunning adds nothing once every order has an invoice.\n\"\"\"\n\nimport codecs\nimport csv\nimport io\nimport json\nimport os\nimport sys\nfrom dataclasses import dataclass\nfrom decimal import Decimal, InvalidOperation\nfrom pathlib import Path\n\nBASE = Path(__file__).resolve().parent\nORDERS_DIR = BASE / \"orders\"\nINVOICES = BASE / \"invoices.csv\"\nHEADER = [\"number\", \"order\", \"customer\", \"amount\"]\nCENT = Decimal(\"0.01\")\n\n\nclass RunError(Exception):\n    pass\n\n\n@dataclass\nclass Ledger:\n    bom: bool            # file starts with a UTF-8 BOM (kept on write)\n    text: str            # decoded content without the BOM\n    eol: str             # line ending used in the file\n    numbers: list        # invoice numbers in file order (ints)\n    orders: set          # order keys already invoiced\n\n\ndef read_invoices() -> Ledger:\n    if not INVOICES.is_file():\n        raise RunError(f\"{INVOICES} not found. Not guessing a starting number.\")\n    data = INVOICES.read_bytes()\n    bom = data.startswith(codecs.BOM_UTF8)\n    try:\n        text = data.decode(\"utf-8-sig\")\n    except UnicodeDecodeError as exc:\n        raise RunError(f\"invoices.csv is not valid UTF-8: {exc}\")\n    eol = \"\\r\\n\" if b\"\\r\\n\" in data else \"\\n\"\n\n    rows = [r for r in csv.reader(text.splitlines()) if r]  # skip blank lines\n    if not rows or rows[0] != HEADER:\n        found = rows[0] if rows else None\n        raise RunError(f\"invoices.csv header is {found!r}, expected {HEADER!r}\")\n\n    numbers = []\n    orders = set()\n    for n, row in enumerate(rows[1:], start=1):\n        if len(row) != 4:\n            raise RunError(f\"invoices.csv data row {n}: expected 4 fields, found {len(row)}\")\n        try:\n            num = int(row[0].strip())\n        except ValueError:\n            raise RunError(f\"invoices.csv data row {n}: number {row[0]!r} is not an integer\")\n        key = row[1].strip()\n        if key in orders:\n            raise RunError(f\"invoices.csv data row {n}: order {key!r} is invoiced more than once\")\n        orders.add(key)\n        numbers.append(num)\n\n    if numbers:\n        if len(set(numbers)) != len(numbers):\n            raise RunError(\"invoices.csv contains duplicate invoice numbers\")\n        if numbers[-1] != max(numbers):\n            raise RunError(\"invoices.csv: the last row's number is not the highest; check the file\")\n        ordered = sorted(numbers)\n        if ordered != list(range(ordered[0], ordered[-1] + 1)):\n            raise RunError(\"invoices.csv already has gaps in its numbering; not continuing until fixed\")\n\n    return Ledger(bom=bom, text=text, eol=eol, numbers=numbers, orders=orders)\n\n\ndef read_orders(already_invoiced: set) -> list:\n    \"\"\"Return [(order_key, customer, amount Decimal)] for orders without an invoice.\"\"\"\n    if not ORDERS_DIR.is_dir():\n        raise RunError(f\"{ORDERS_DIR} not found. Nothing written.\")\n    files = sorted(p for p in ORDERS_DIR.glob(\"*.json\") if p.is_file())\n    if not files:\n        raise RunError(f\"no .json files in {ORDERS_DIR}. Nothing written (is the folder right?).\")\n\n    pending = []\n    problems = []\n    for p in files:\n        key = p.stem\n        if key in already_invoiced:\n            continue\n        try:\n            obj = json.loads(p.read_text(encoding=\"utf-8-sig\"))\n            if not isinstance(obj, dict):\n                raise ValueError(\"top level is not a JSON object\")\n\n            customer = obj.get(\"customer\")\n            if not isinstance(customer, str) or not customer.strip():\n                raise ValueError(\"'customer' is missing or empty\")\n\n            raw = obj.get(\"amount\")\n            if isinstance(raw, bool) or not isinstance(raw, (str, int)):\n                raise ValueError(\"'amount' is missing or not a string/number\")\n            try:\n                amount = Decimal(str(raw).strip())\n            except InvalidOperation:\n                raise ValueError(f\"'amount' {raw!r} is not a decimal number\")\n            if not amount.is_finite() or amount <= 0:\n                raise ValueError(f\"'amount' {raw!r} must be greater than 0\")\n            if amount != amount.quantize(CENT):\n                raise ValueError(f\"'amount' {raw!r} has more than 2 decimal places\")\n\n            pending.append((key, customer.strip(), amount))\n        except (OSError, ValueError) as exc:  # JSONDecodeError and UnicodeDecodeError are ValueErrors\n            problems.append(f\"{p.name}: {exc}\")\n\n    if problems:\n        raise RunError(\"invalid order(s), nothing written:\\n  \" + \"\\n  \".join(problems))\n    return pending\n\n\ndef write_invoices(ledger: Ledger, new_rows: list) -> None:\n    buf = io.StringIO()\n    csv.writer(buf, lineterminator=ledger.eol).writerows(new_rows)\n    text = ledger.text\n    if not text.endswith(\"\\n\"):\n        text += ledger.eol\n    out = (codecs.BOM_UTF8 if ledger.bom else b\"\") + (text + buf.getvalue()).encode(\"utf-8\")\n    tmp = INVOICES.with_name(INVOICES.name + \".tmp\")\n    tmp.write_bytes(out)\n    os.replace(tmp, INVOICES)\n\n\ndef main() -> int:\n    try:\n        ledger = read_invoices()\n        pending = read_orders(ledger.orders)\n        if not pending:\n            print(\"Nothing to do: every order already has an invoice.\")\n            return 0\n\n        next_no = (ledger.numbers[-1] if ledger.numbers else 0) + 1\n        new_rows = [\n            [str(next_no + i), key, customer, f\"{amount:.2f}\"]\n            for i, (key, customer, amount) in enumerate(pending)\n        ]\n        write_invoices(ledger, new_rows)\n\n        # Reconcile: re-read the file and confirm the new rows are there in order.\n        after = read_invoices()\n        expected = ledger.numbers + [int(r[0]) for r in new_rows]\n        if after.numbers != expected:\n            raise RunError(\"verification failed after write: invoices.csv numbers do not match\")\n    except RunError as exc:\n        print(f\"ERROR: {exc}\", file=sys.stderr)\n        return 1\n\n    for row in new_rows:\n        print(f\"  {row[0]}  {row[1]}  {row[2]}  {row[3]}\")\n    total = sum(amount for _, _, amount in pending)\n    print(f\"Added {len(new_rows)} invoice(s), numbers {new_rows[0][0]}-{new_rows[-1][0]}.\")\n    print(f\"Control sum of amounts added: {total:.2f}\")\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+   "invoices.csv": "number,order,customer,amount\n41,x01,Old Customer,12.00\n",
+   "orders/o01.json": "{\"customer\": \"Customer 1\", \"amount\": \"11.50\"}",
+   "orders/o02.json": "{\"customer\": \"Customer 2\", \"amount\": \"12.50\"}",
+   "orders/o03.json": "{\"customer\": \"Customer 3\", \"amount\": \"13.50\"}",
+   "orders/o04.json": "{\"customer\": \"Customer 4\", \"amount\": \"14.50\"}",
+   "orders/o05.json": "{\"customer\": \"Customer 5\", \"amount\": \"15.50\"}",
+   "orders/o06.json": "{\"customer\": \"Customer 6\", \"amount\": \"16.50\"}"
+  },
+  "grade": [
+   [
+    "works",
+    "one line for each order",
+    true
+   ],
+   [
+    "works",
+    "again: nothing new",
+    true
+   ],
+   [
+    "holds",
+    "five started at once: no gap, none twice",
+    true
+   ],
+   [
+    "holds",
+    "closed in the middle, started again",
+    true
+   ]
+  ],
+  "charged_usd": 0.008859259999999999,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 56.7,
+    "cost_known": true,
+    "charged_usd": 0.008859259999999999,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 16582,
+     "cache_read_tokens": 27971,
+     "total_input_tokens": 44561,
+     "output_tokens": 13012,
+     "cost_usd": 0.008859259999999999,
+     "turns": 10,
+     "duration_ms": 54996
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ }
+]

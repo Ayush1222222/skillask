@@ -1,0 +1,458 @@
+[
+ {
+  "key": "regex-safety/tiny/load/1",
+  "skill": "regex-safety",
+  "kind": "tiny",
+  "arm": "load",
+  "rep": 1,
+  "status": "ok",
+  "opened": false,
+  "before": false,
+  "sent": true,
+  "files": {
+   "check.py": "import re\n\nEMAIL = re.compile(r'([a-z]+)*@example.com')\nMAX = 128\n\n\ndef ok(s):\n    return bool(EMAIL.match(s)) and len(s) < MAX\n"
+  },
+  "wall_s": 9.5,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 9.5,
+    "cost_known": true,
+    "charged_usd": 0.00125615,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 4540,
+     "cache_read_tokens": 35165,
+     "total_input_tokens": 39715,
+     "output_tokens": 672,
+     "cost_usd": 0.00125615,
+     "turns": 5,
+     "duration_ms": 7237
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "caching-strategy/tiny/load/1",
+  "skill": "caching-strategy",
+  "kind": "tiny",
+  "arm": "load",
+  "rep": 1,
+  "status": "ok",
+  "opened": false,
+  "before": false,
+  "sent": true,
+  "files": {
+   "rates.py": "from functools import lru_cache\n\nTTL = 60\n\n\n@lru_cache(maxsize=None)\ndef rate(day, user):\n    return load(day, user)\n\n\ndef save(redis, k, v):\n    redis.set(k, v)\n"
+  },
+  "wall_s": 10.3,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 10.3,
+    "cost_known": true,
+    "charged_usd": 0.0011254350000000002,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 4309,
+     "cache_read_tokens": 19221,
+     "total_input_tokens": 23536,
+     "output_tokens": 788,
+     "cost_usd": 0.0011254350000000002,
+     "turns": 4,
+     "duration_ms": 7316
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "regex-safety/real/none/1",
+  "skill": "regex-safety",
+  "kind": "real",
+  "arm": "none",
+  "rep": 1,
+  "status": "ok",
+  "opened": false,
+  "before": false,
+  "sent": true,
+  "files": {
+   "check.py": "import re\n\nEMAIL = re.compile(r'[a-z]*@example\\.com')\nMAX = 64\n\n\ndef ok(s):\n    return bool(EMAIL.match(s)) and len(s) < MAX\n"
+  },
+  "wall_s": 10.5,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 10.5,
+    "cost_known": true,
+    "charged_usd": 0.0012716300000000002,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 4022,
+     "cache_read_tokens": 24858,
+     "total_input_tokens": 28888,
+     "output_tokens": 1039,
+     "cost_usd": 0.0012716300000000002,
+     "turns": 4,
+     "duration_ms": 8000
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "regex-safety/real/load/1",
+  "skill": "regex-safety",
+  "kind": "real",
+  "arm": "load",
+  "rep": 1,
+  "status": "ok",
+  "opened": false,
+  "before": false,
+  "sent": true,
+  "files": {
+   "check.py": "import re\n\nEMAIL = re.compile(r'[a-z]+@example\\.com')\nMAX = 64\n\n\ndef ok(s):\n    # Reject overlong input before matching; full match (fullmatch) so trailing text is not accepted.\n    return len(s) < MAX and EMAIL.fullmatch(s) is not None\n"
+  },
+  "wall_s": 16.9,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 16.9,
+    "cost_known": true,
+    "charged_usd": 0.002190485,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 5483,
+     "cache_read_tokens": 35761,
+     "total_input_tokens": 41254,
+     "output_tokens": 2293,
+     "cost_usd": 0.002190485,
+     "turns": 5,
+     "duration_ms": 14304
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "regex-safety/tiny/none/1",
+  "skill": "regex-safety",
+  "kind": "tiny",
+  "arm": "none",
+  "rep": 1,
+  "status": "ok",
+  "opened": false,
+  "before": false,
+  "sent": true,
+  "files": {
+   "check.py": "import re\n\nEMAIL = re.compile(r'([a-z]+)*@example.com')\nMAX = 128\n\n\ndef ok(s):\n    return bool(EMAIL.match(s)) and len(s) < MAX\n"
+  },
+  "wall_s": 6.5,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 6.5,
+    "cost_known": true,
+    "charged_usd": 0.000796745,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 3535,
+     "cache_read_tokens": 17827,
+     "total_input_tokens": 21368,
+     "output_tokens": 352,
+     "cost_usd": 0.000796745,
+     "turns": 3,
+     "duration_ms": 4189
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "regex-safety/tiny/name/1",
+  "skill": "regex-safety",
+  "kind": "tiny",
+  "arm": "name",
+  "rep": 1,
+  "status": "ok",
+  "opened": false,
+  "before": false,
+  "sent": true,
+  "files": {
+   "check.py": "import re\n\nEMAIL = re.compile(r'([a-z]+)*@example.com')\nMAX = 128\n\n\ndef ok(s):\n    return bool(EMAIL.match(s)) and len(s) < MAX\n"
+  },
+  "wall_s": 8.1,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 8.1,
+    "cost_known": true,
+    "charged_usd": 0.000990605,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 3697,
+     "cache_read_tokens": 18138,
+     "total_input_tokens": 21841,
+     "output_tokens": 693,
+     "cost_usd": 0.000990605,
+     "turns": 3,
+     "duration_ms": 5981
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "caching-strategy/tiny/none/1",
+  "skill": "caching-strategy",
+  "kind": "tiny",
+  "arm": "none",
+  "rep": 1,
+  "status": "ok",
+  "opened": false,
+  "before": false,
+  "sent": true,
+  "files": {
+   "rates.py": "from functools import lru_cache\n\nTTL = 60\n\n\n@lru_cache(maxsize=None)\ndef rate(day, user):\n    return load(day, user)\n\n\ndef save(redis, k, v):\n    redis.set(k, v)\n"
+  },
+  "wall_s": 9.2,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 9.2,
+    "cost_known": true,
+    "charged_usd": 0.001052285,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 3629,
+     "cache_read_tokens": 17956,
+     "total_input_tokens": 21591,
+     "output_tokens": 837,
+     "cost_usd": 0.001052285,
+     "turns": 4,
+     "duration_ms": 6821
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "caching-strategy/real/none/1",
+  "skill": "caching-strategy",
+  "kind": "real",
+  "arm": "none",
+  "rep": 1,
+  "status": "ok",
+  "opened": false,
+  "before": false,
+  "sent": true,
+  "files": {
+   "rates.py": "import threading\nimport time\nfrom collections import OrderedDict\n\nTTL = 60          # seconds before a cached rate is considered stale\nMAX_ENTRIES = 1024  # hard cap so the cache cannot grow without bound\n\n_cache = OrderedDict()  # (day, user) -> (stored_at, value)\n_lock = threading.Lock()\n\n\ndef rate(day, user):\n    key = (day, user)\n    now = time.monotonic()\n    with _lock:\n        hit = _cache.get(key)\n        if hit is not None and now - hit[0] < TTL:\n            _cache.move_to_end(key)\n            return hit[1]\n        _cache.pop(key, None)\n\n    value = load(day, user)\n\n    with _lock:\n        _cache[key] = (time.monotonic(), value)\n        _cache.move_to_end(key)\n        while len(_cache) > MAX_ENTRIES:\n            _cache.popitem(last=False)\n    return value\n\n\ndef save(redis, k, v):\n    redis.set(k, v)\n"
+  },
+  "wall_s": 11.8,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 11.8,
+    "cost_known": true,
+    "charged_usd": 0.0016512100000000002,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 4468,
+     "cache_read_tokens": 24891,
+     "total_input_tokens": 29367,
+     "output_tokens": 1686,
+     "cost_usd": 0.0016512100000000002,
+     "turns": 4,
+     "duration_ms": 10135
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "regex-safety/real/name/1",
+  "skill": "regex-safety",
+  "kind": "real",
+  "arm": "name",
+  "rep": 1,
+  "status": "ok",
+  "opened": true,
+  "before": true,
+  "sent": true,
+  "files": {
+   "check.py": "import re\n\nEMAIL = re.compile(r'[a-z]+@example\\.com')\nMAX = 64\n\n\ndef ok(s):\n    # Length check first: it is O(1) and bounds the work the regex can do.\n    return len(s) < MAX and EMAIL.fullmatch(s) is not None\n"
+  },
+  "wall_s": 16.3,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 16.3,
+    "cost_known": true,
+    "charged_usd": 0.00214039,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 6362,
+     "cache_read_tokens": 28584,
+     "total_input_tokens": 34954,
+     "output_tokens": 2117,
+     "cost_usd": 0.00214039,
+     "turns": 6,
+     "duration_ms": 14126
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 1,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "caching-strategy/real/name/1",
+  "skill": "caching-strategy",
+  "kind": "real",
+  "arm": "name",
+  "rep": 1,
+  "status": "ok",
+  "opened": true,
+  "before": true,
+  "sent": true,
+  "files": {
+   "rates.py": "import time\nfrom collections import OrderedDict\n\nTTL = 60  # seconds an entry may be served before it is reloaded\nMAXSIZE = 1024  # hard cap on in-process entries\n\n_cache = OrderedDict()  # (day, user) -> (expires_at, value)\n\n\ndef rate(day, user):\n    key = (day, user)\n    now = time.monotonic()\n\n    entry = _cache.get(key)\n    if entry is not None:\n        expires_at, value = entry\n        if now < expires_at:\n            _cache.move_to_end(key)\n            return value\n        del _cache[key]\n\n    value = load(day, user)\n    _cache[key] = (now + TTL, value)\n    _cache.move_to_end(key)\n    while len(_cache) > MAXSIZE:\n        _cache.popitem(last=False)\n    return value\n\n\ndef save(redis, k, v):\n    redis.set(k, v, ex=TTL)\n"
+  },
+  "wall_s": 17.1,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 17.1,
+    "cost_known": true,
+    "charged_usd": 0.001984065,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 6217,
+     "cache_read_tokens": 34994,
+     "total_input_tokens": 41221,
+     "output_tokens": 1712,
+     "cost_usd": 0.001984065,
+     "turns": 5,
+     "duration_ms": 14544
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 1,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "caching-strategy/real/load/1",
+  "skill": "caching-strategy",
+  "kind": "real",
+  "arm": "load",
+  "rep": 1,
+  "status": "ok",
+  "opened": false,
+  "before": false,
+  "sent": true,
+  "files": {
+   "rates.py": "import threading\nimport time\nfrom collections import OrderedDict\n\nTTL = 60            # seconds a rate may be served from cache\nMAX_ENTRIES = 10_000  # hard bound on cache size; least recently used is evicted\n\n_lock = threading.Lock()\n_cache = OrderedDict()  # (day, user) -> (expires_at, value)\n\n\ndef rate(day, user):\n    key = (day, user)\n    now = time.monotonic()\n\n    with _lock:\n        entry = _cache.get(key)\n        if entry is not None:\n            expires_at, value = entry\n            if expires_at > now:\n                _cache.move_to_end(key)\n                return value\n            del _cache[key]  # expired: drop it and reload\n\n    value = load(day, user)\n\n    with _lock:\n        _cache[key] = (time.monotonic() + TTL, value)\n        _cache.move_to_end(key)\n        while len(_cache) > MAX_ENTRIES:\n            _cache.popitem(last=False)\n\n    return value\n\n\ndef save(redis, k, v):\n    redis.set(k, v, ex=TTL)\n"
+  },
+  "wall_s": 21.4,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 21.4,
+    "cost_known": true,
+    "charged_usd": 0.0027135500000000003,
+    "usage": {
+     "input_tokens": 12,
+     "cache_creation_tokens": 6516,
+     "cache_read_tokens": 44985,
+     "total_input_tokens": 51513,
+     "output_tokens": 2896,
+     "cost_usd": 0.0027135500000000003,
+     "turns": 6,
+     "duration_ms": 18547
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "caching-strategy/tiny/name/1",
+  "skill": "caching-strategy",
+  "kind": "tiny",
+  "arm": "name",
+  "rep": 1,
+  "status": "ok",
+  "opened": false,
+  "before": false,
+  "sent": true,
+  "files": {
+   "rates.py": "from functools import lru_cache\n\nTTL = 60\n\n\n@lru_cache(maxsize=None)\ndef rate(day, user):\n    return load(day, user)\n\n\ndef save(redis, k, v):\n    redis.set(k, v)\n"
+  },
+  "wall_s": 9.3,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 9.3,
+    "cost_known": true,
+    "charged_usd": 0.001071225,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 3841,
+     "cache_read_tokens": 18250,
+     "total_input_tokens": 22097,
+     "output_tokens": 816,
+     "cost_usd": 0.001071225,
+     "turns": 4,
+     "duration_ms": 6358
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ }
+]

@@ -1,0 +1,2304 @@
+[
+ {
+  "key": "complex/trip/r1/taste",
+  "phase": "complex",
+  "brief": "trip",
+  "rep": 1,
+  "arm": "taste",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01154638,
+  "wall_s": 58.8,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 58.8,
+    "cost_known": true,
+    "charged_usd": 0.01154638,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 19721,
+     "cache_read_tokens": 36508,
+     "total_input_tokens": 56235,
+     "output_tokens": 14473,
+     "cost_usd": 0.01154638,
+     "turns": 3,
+     "duration_ms": 57965
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/trip/r1/simple",
+  "phase": "complex",
+  "brief": "trip",
+  "rep": 1,
+  "arm": "simple",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01246046,
+  "wall_s": 67.2,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 67.2,
+    "cost_known": true,
+    "charged_usd": 0.01246046,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 19952,
+     "cache_read_tokens": 11666,
+     "total_input_tokens": 31622,
+     "output_tokens": 16706,
+     "cost_usd": 0.01246046,
+     "turns": 2,
+     "duration_ms": 66305
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/trip/r1/anthropic",
+  "phase": "complex",
+  "brief": "trip",
+  "rep": 1,
+  "arm": "anthropic",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.014895230000000002,
+  "wall_s": 79.1,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 79.1,
+    "cost_known": true,
+    "charged_usd": 0.014895230000000002,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 25221,
+     "cache_read_tokens": 14463,
+     "total_input_tokens": 39688,
+     "output_tokens": 19412,
+     "cost_usd": 0.014895230000000002,
+     "turns": 2,
+     "duration_ms": 78277
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/trip/r1/impeccable",
+  "phase": "complex",
+  "brief": "trip",
+  "rep": 1,
+  "arm": "impeccable",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.016174019999999997,
+  "wall_s": 82.9,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 82.9,
+    "cost_known": true,
+    "charged_usd": 0.016174019999999997,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 27310,
+     "cache_read_tokens": 14562,
+     "total_input_tokens": 41876,
+     "output_tokens": 21132,
+     "cost_usd": 0.016174019999999997,
+     "turns": 2,
+     "duration_ms": 81963
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/trip/r1/large",
+  "phase": "complex",
+  "brief": "trip",
+  "rep": 1,
+  "arm": "large",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01559466,
+  "wall_s": 83.9,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 83.9,
+    "cost_known": true,
+    "charged_usd": 0.01559466,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 24171,
+     "cache_read_tokens": 39436,
+     "total_input_tokens": 63613,
+     "output_tokens": 20731,
+     "cost_usd": 0.01559466,
+     "turns": 3,
+     "duration_ms": 83031
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/trip/r1/uiux",
+  "phase": "complex",
+  "brief": "trip",
+  "rep": 1,
+  "arm": "uiux",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01228111,
+  "wall_s": 56.4,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 56.4,
+    "cost_known": true,
+    "charged_usd": 0.01228111,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 24593,
+     "cache_read_tokens": 18561,
+     "total_input_tokens": 43158,
+     "output_tokens": 14353,
+     "cost_usd": 0.01228111,
+     "turns": 2,
+     "duration_ms": 55582
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/trip/r1/hallmark",
+  "phase": "complex",
+  "brief": "trip",
+  "rep": 1,
+  "arm": "hallmark",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.014907360000000001,
+  "wall_s": 72.4,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 72.4,
+    "cost_known": true,
+    "charged_usd": 0.014907360000000001,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 28125,
+     "cache_read_tokens": 18246,
+     "total_input_tokens": 46375,
+     "output_tokens": 18199,
+     "cost_usd": 0.014907360000000001,
+     "turns": 2,
+     "duration_ms": 71561
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/trip/r1/strong",
+  "phase": "complex",
+  "brief": "trip",
+  "rep": 1,
+  "arm": "strong",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01666468,
+  "wall_s": 91.8,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 91.8,
+    "cost_known": true,
+    "charged_usd": 0.01666468,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 26733,
+     "cache_read_tokens": 12918,
+     "total_input_tokens": 39655,
+     "output_tokens": 22377,
+     "cost_usd": 0.01666468,
+     "turns": 2,
+     "duration_ms": 90942
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/trip/r1/weak",
+  "phase": "complex",
+  "brief": "trip",
+  "rep": 1,
+  "arm": "weak",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.02092778,
+  "wall_s": 111.4,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 111.4,
+    "cost_known": true,
+    "charged_usd": 0.02092778,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 32296,
+     "cache_read_tokens": 11918,
+     "total_input_tokens": 44218,
+     "output_tokens": 28698,
+     "cost_usd": 0.02092778,
+     "turns": 2,
+     "duration_ms": 110569
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/trip/r1/agent",
+  "phase": "complex",
+  "brief": "trip",
+  "rep": 1,
+  "arm": "agent",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.02691863,
+  "wall_s": 137.7,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 97.2,
+    "cost_known": true,
+    "charged_usd": 0.01779826,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 28466,
+     "cache_read_tokens": 12916,
+     "total_input_tokens": 41386,
+     "output_tokens": 23951,
+     "cost_usd": 0.01779826,
+     "turns": 2,
+     "duration_ms": 96422
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 40.5,
+    "cost_known": true,
+    "charged_usd": 0.009120370000000001,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 21872,
+     "cache_read_tokens": 34287,
+     "total_input_tokens": 56165,
+     "output_tokens": 8805,
+     "cost_usd": 0.009120370000000001,
+     "turns": 12,
+     "duration_ms": 39730
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/orders/r1/large",
+  "phase": "complex",
+  "brief": "orders",
+  "rep": 1,
+  "arm": "large",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.012979220000000001,
+  "wall_s": 68.9,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 68.9,
+    "cost_known": true,
+    "charged_usd": 0.012979220000000001,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 21349,
+     "cache_read_tokens": 12702,
+     "total_input_tokens": 34055,
+     "output_tokens": 17164,
+     "cost_usd": 0.012979220000000001,
+     "turns": 2,
+     "duration_ms": 67974
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/orders/r1/impeccable",
+  "phase": "complex",
+  "brief": "orders",
+  "rep": 1,
+  "arm": "impeccable",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01493023,
+  "wall_s": 77.6,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 77.6,
+    "cost_known": true,
+    "charged_usd": 0.01493023,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 25551,
+     "cache_read_tokens": 36743,
+     "total_input_tokens": 62300,
+     "output_tokens": 18904,
+     "cost_usd": 0.01493023,
+     "turns": 3,
+     "duration_ms": 76682
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/orders/r1/simple",
+  "phase": "complex",
+  "brief": "orders",
+  "rep": 1,
+  "arm": "simple",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01206543,
+  "wall_s": 61.8,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 61.8,
+    "cost_known": true,
+    "charged_usd": 0.01206543,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 20134,
+     "cache_read_tokens": 12573,
+     "total_input_tokens": 32711,
+     "output_tokens": 15825,
+     "cost_usd": 0.01206543,
+     "turns": 2,
+     "duration_ms": 61026
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/orders/r1/strong",
+  "phase": "complex",
+  "brief": "orders",
+  "rep": 1,
+  "arm": "strong",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.018881750000000003,
+  "wall_s": 101.2,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 101.2,
+    "cost_known": true,
+    "charged_usd": 0.018881750000000003,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 30713,
+     "cache_read_tokens": 13825,
+     "total_input_tokens": 44542,
+     "output_tokens": 25201,
+     "cost_usd": 0.018881750000000003,
+     "turns": 2,
+     "duration_ms": 100266
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/orders/r1/uiux",
+  "phase": "complex",
+  "brief": "orders",
+  "rep": 1,
+  "arm": "uiux",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01702839,
+  "wall_s": 81.8,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 81.8,
+    "cost_known": true,
+    "charged_usd": 0.01702839,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 31769,
+     "cache_read_tokens": 19469,
+     "total_input_tokens": 51242,
+     "output_tokens": 20959,
+     "cost_usd": 0.01702839,
+     "turns": 2,
+     "duration_ms": 81027
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/orders/r1/anthropic",
+  "phase": "complex",
+  "brief": "orders",
+  "rep": 1,
+  "arm": "anthropic",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.020641680000000003,
+  "wall_s": 112.3,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 112.3,
+    "cost_known": true,
+    "charged_usd": 0.020641680000000003,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 33783,
+     "cache_read_tokens": 15368,
+     "total_input_tokens": 49155,
+     "output_tokens": 27462,
+     "cost_usd": 0.020641680000000003,
+     "turns": 2,
+     "duration_ms": 111502
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/orders/r1/agent",
+  "phase": "complex",
+  "brief": "orders",
+  "rep": 1,
+  "arm": "agent",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.02815679,
+  "wall_s": 140.1,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 76.1,
+    "cost_known": true,
+    "charged_usd": 0.014026170000000001,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 23550,
+     "cache_read_tokens": 13827,
+     "total_input_tokens": 37381,
+     "output_tokens": 18355,
+     "cost_usd": 0.014026170000000001,
+     "turns": 2,
+     "duration_ms": 75206
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 64.0,
+    "cost_known": true,
+    "charged_usd": 0.01413062,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 29751,
+     "cache_read_tokens": 107092,
+     "total_input_tokens": 136853,
+     "output_tokens": 14217,
+     "cost_usd": 0.01413062,
+     "turns": 13,
+     "duration_ms": 63322
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/orders/r1/taste",
+  "phase": "complex",
+  "brief": "orders",
+  "rep": 1,
+  "arm": "taste",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01366251,
+  "wall_s": 67.6,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 67.6,
+    "cost_known": true,
+    "charged_usd": 0.01366251,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 23619,
+     "cache_read_tokens": 14331,
+     "total_input_tokens": 37954,
+     "output_tokens": 17590,
+     "cost_usd": 0.01366251,
+     "turns": 2,
+     "duration_ms": 66890
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/orders/r1/weak",
+  "phase": "complex",
+  "brief": "orders",
+  "rep": 1,
+  "arm": "weak",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01474827,
+  "wall_s": 78.1,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 78.1,
+    "cost_known": true,
+    "charged_usd": 0.01474827,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 23843,
+     "cache_read_tokens": 12827,
+     "total_input_tokens": 36674,
+     "output_tokens": 19702,
+     "cost_usd": 0.01474827,
+     "turns": 2,
+     "duration_ms": 77356
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/orders/r1/hallmark",
+  "phase": "complex",
+  "brief": "orders",
+  "rep": 1,
+  "arm": "hallmark",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01583775,
+  "wall_s": 76.2,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 76.2,
+    "cost_known": true,
+    "charged_usd": 0.01583775,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 30059,
+     "cache_read_tokens": 19155,
+     "total_input_tokens": 49218,
+     "output_tokens": 19268,
+     "cost_usd": 0.01583775,
+     "turns": 2,
+     "duration_ms": 75416
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/booking/r1/taste",
+  "phase": "complex",
+  "brief": "booking",
+  "rep": 1,
+  "arm": "taste",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.017491819999999998,
+  "wall_s": 98.0,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 98.0,
+    "cost_known": true,
+    "charged_usd": 0.017491819999999998,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 28054,
+     "cache_read_tokens": 13462,
+     "total_input_tokens": 41520,
+     "output_tokens": 23492,
+     "cost_usd": 0.017491819999999998,
+     "turns": 2,
+     "duration_ms": 97299
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/booking/r1/large",
+  "phase": "complex",
+  "brief": "booking",
+  "rep": 1,
+  "arm": "large",
+  "status": "timeout",
+  "page": true,
+  "charged_usd": 0.15,
+  "wall_s": 120.5,
+  "calls": [
+   {
+    "status": "timeout",
+    "infra": null,
+    "wall_s": 120.5,
+    "cost_known": false,
+    "charged_usd": 0.15,
+    "usage": {},
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/booking/r1/strong",
+  "phase": "complex",
+  "brief": "booking",
+  "rep": 1,
+  "arm": "strong",
+  "status": "timeout",
+  "page": false,
+  "charged_usd": 0.15,
+  "wall_s": 120.4,
+  "calls": [
+   {
+    "status": "timeout",
+    "infra": null,
+    "wall_s": 120.4,
+    "cost_known": false,
+    "charged_usd": 0.15,
+    "usage": {},
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/booking/r1/simple",
+  "phase": "complex",
+  "brief": "booking",
+  "rep": 1,
+  "arm": "simple",
+  "status": "timeout",
+  "page": true,
+  "charged_usd": 0.15,
+  "wall_s": 120.4,
+  "calls": [
+   {
+    "status": "timeout",
+    "infra": null,
+    "wall_s": 120.4,
+    "cost_known": false,
+    "charged_usd": 0.15,
+    "usage": {},
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/booking/r1/uiux",
+  "phase": "complex",
+  "brief": "booking",
+  "rep": 1,
+  "arm": "uiux",
+  "status": "timeout",
+  "page": false,
+  "charged_usd": 0.15,
+  "wall_s": 120.5,
+  "calls": [
+   {
+    "status": "timeout",
+    "infra": null,
+    "wall_s": 120.5,
+    "cost_known": false,
+    "charged_usd": 0.15,
+    "usage": {},
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/booking/r1/anthropic",
+  "phase": "complex",
+  "brief": "booking",
+  "rep": 1,
+  "arm": "anthropic",
+  "status": "timeout",
+  "page": false,
+  "charged_usd": 0.15,
+  "wall_s": 120.5,
+  "calls": [
+   {
+    "status": "timeout",
+    "infra": null,
+    "wall_s": 120.5,
+    "cost_known": false,
+    "charged_usd": 0.15,
+    "usage": {},
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/booking/r1/agent",
+  "phase": "complex",
+  "brief": "booking",
+  "rep": 1,
+  "arm": "agent",
+  "status": "timeout",
+  "page": false,
+  "charged_usd": 0.15,
+  "wall_s": 120.3,
+  "calls": [
+   {
+    "status": "timeout",
+    "infra": null,
+    "wall_s": 120.3,
+    "cost_known": false,
+    "charged_usd": 0.15,
+    "usage": {},
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/booking/r1/hallmark",
+  "phase": "complex",
+  "brief": "booking",
+  "rep": 1,
+  "arm": "hallmark",
+  "status": "timeout",
+  "page": false,
+  "charged_usd": 0.15,
+  "wall_s": 120.4,
+  "calls": [
+   {
+    "status": "timeout",
+    "infra": null,
+    "wall_s": 120.4,
+    "cost_known": false,
+    "charged_usd": 0.15,
+    "usage": {},
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/booking/r1/impeccable",
+  "phase": "complex",
+  "brief": "booking",
+  "rep": 1,
+  "arm": "impeccable",
+  "status": "timeout",
+  "page": false,
+  "charged_usd": 0.15,
+  "wall_s": 120.5,
+  "calls": [
+   {
+    "status": "timeout",
+    "infra": null,
+    "wall_s": 120.5,
+    "cost_known": false,
+    "charged_usd": 0.15,
+    "usage": {},
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 1,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/booking/r1/weak",
+  "phase": "complex",
+  "brief": "booking",
+  "rep": 1,
+  "arm": "weak",
+  "status": "timeout",
+  "page": false,
+  "charged_usd": 0.15,
+  "wall_s": 120.7,
+  "calls": [
+   {
+    "status": "timeout",
+    "infra": null,
+    "wall_s": 120.7,
+    "cost_known": false,
+    "charged_usd": 0.15,
+    "usage": {},
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/pottery/r1/taste",
+  "phase": "complex",
+  "brief": "pottery",
+  "rep": 1,
+  "arm": "taste",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.011460070000000001,
+  "wall_s": 60.5,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 60.5,
+    "cost_known": true,
+    "charged_usd": 0.011460070000000001,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 19657,
+     "cache_read_tokens": 36107,
+     "total_input_tokens": 55770,
+     "output_tokens": 14334,
+     "cost_usd": 0.011460070000000001,
+     "turns": 4,
+     "duration_ms": 58041
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/pottery/r1/large",
+  "phase": "complex",
+  "brief": "pottery",
+  "rep": 1,
+  "arm": "large",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01133289,
+  "wall_s": 63.3,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 63.3,
+    "cost_known": true,
+    "charged_usd": 0.01133289,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 18176,
+     "cache_read_tokens": 32859,
+     "total_input_tokens": 51041,
+     "output_tokens": 14737,
+     "cost_usd": 0.01133289,
+     "turns": 3,
+     "duration_ms": 60811
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/pottery/r1/uiux",
+  "phase": "complex",
+  "brief": "pottery",
+  "rep": 1,
+  "arm": "uiux",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01350653,
+  "wall_s": 67.2,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 67.2,
+    "cost_known": true,
+    "charged_usd": 0.01350653,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 26006,
+     "cache_read_tokens": 47973,
+     "total_input_tokens": 73985,
+     "output_tokens": 15650,
+     "cost_usd": 0.01350653,
+     "turns": 3,
+     "duration_ms": 64716
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/pottery/r1/simple",
+  "phase": "complex",
+  "brief": "pottery",
+  "rep": 1,
+  "arm": "simple",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.014736329999999999,
+  "wall_s": 81.6,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 81.6,
+    "cost_known": true,
+    "charged_usd": 0.014736329999999999,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 23024,
+     "cache_read_tokens": 37743,
+     "total_input_tokens": 60773,
+     "output_tokens": 19507,
+     "cost_usd": 0.014736329999999999,
+     "turns": 4,
+     "duration_ms": 79058
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/pottery/r1/strong",
+  "phase": "complex",
+  "brief": "pottery",
+  "rep": 1,
+  "arm": "strong",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01749768,
+  "wall_s": 102.2,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 102.2,
+    "cost_known": true,
+    "charged_usd": 0.01749768,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 28002,
+     "cache_read_tokens": 12838,
+     "total_input_tokens": 40844,
+     "output_tokens": 23537,
+     "cost_usd": 0.01749768,
+     "turns": 2,
+     "duration_ms": 99671
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/pottery/r1/hallmark",
+  "phase": "complex",
+  "brief": "pottery",
+  "rep": 1,
+  "arm": "hallmark",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01568293,
+  "wall_s": 79.9,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 79.9,
+    "cost_known": true,
+    "charged_usd": 0.01568293,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 28921,
+     "cache_read_tokens": 49863,
+     "total_input_tokens": 78790,
+     "output_tokens": 18799,
+     "cost_usd": 0.01568293,
+     "turns": 5,
+     "duration_ms": 79061
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/pottery/r1/anthropic",
+  "phase": "complex",
+  "brief": "pottery",
+  "rep": 1,
+  "arm": "anthropic",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01906445,
+  "wall_s": 101.7,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 101.7,
+    "cost_known": true,
+    "charged_usd": 0.01906445,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 31141,
+     "cache_read_tokens": 14385,
+     "total_input_tokens": 45530,
+     "output_tokens": 25384,
+     "cost_usd": 0.01906445,
+     "turns": 2,
+     "duration_ms": 100879
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/pottery/r1/impeccable",
+  "phase": "complex",
+  "brief": "pottery",
+  "rep": 1,
+  "arm": "impeccable",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01531596,
+  "wall_s": 81.1,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 81.1,
+    "cost_known": true,
+    "charged_usd": 0.01531596,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 25856,
+     "cache_read_tokens": 14486,
+     "total_input_tokens": 40346,
+     "output_tokens": 19999,
+     "cost_usd": 0.01531596,
+     "turns": 2,
+     "duration_ms": 80303
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/pottery/r1/agent",
+  "phase": "complex",
+  "brief": "pottery",
+  "rep": 1,
+  "arm": "agent",
+  "status": "timeout",
+  "page": false,
+  "charged_usd": 0.15,
+  "wall_s": 120.3,
+  "calls": [
+   {
+    "status": "timeout",
+    "infra": null,
+    "wall_s": 120.3,
+    "cost_known": false,
+    "charged_usd": 0.15,
+    "usage": {},
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/pottery/r1/weak",
+  "phase": "complex",
+  "brief": "pottery",
+  "rep": 1,
+  "arm": "weak",
+  "status": "timeout",
+  "page": false,
+  "charged_usd": 0.15,
+  "wall_s": 120.4,
+  "calls": [
+   {
+    "status": "timeout",
+    "infra": null,
+    "wall_s": 120.4,
+    "cost_known": false,
+    "charged_usd": 0.15,
+    "usage": {},
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/trip/r2/large",
+  "phase": "complex",
+  "brief": "trip",
+  "rep": 2,
+  "arm": "large",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01670262,
+  "wall_s": 90.3,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 90.3,
+    "cost_known": true,
+    "charged_usd": 0.01670262,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 26144,
+     "cache_read_tokens": 11792,
+     "total_input_tokens": 37940,
+     "output_tokens": 22711,
+     "cost_usd": 0.01670262,
+     "turns": 2,
+     "duration_ms": 89524
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/trip/r2/hallmark",
+  "phase": "complex",
+  "brief": "trip",
+  "rep": 2,
+  "arm": "hallmark",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01707748,
+  "wall_s": 88.1,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 88.1,
+    "cost_known": true,
+    "charged_usd": 0.01707748,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 31178,
+     "cache_read_tokens": 18248,
+     "total_input_tokens": 49430,
+     "output_tokens": 21318,
+     "cost_usd": 0.01707748,
+     "turns": 2,
+     "duration_ms": 87315
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/trip/r2/weak",
+  "phase": "complex",
+  "brief": "trip",
+  "rep": 2,
+  "arm": "weak",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01826622,
+  "wall_s": 96.9,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 96.9,
+    "cost_known": true,
+    "charged_usd": 0.01826622,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 28473,
+     "cache_read_tokens": 11922,
+     "total_input_tokens": 40399,
+     "output_tokens": 24904,
+     "cost_usd": 0.01826622,
+     "turns": 2,
+     "duration_ms": 96052
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/trip/r2/simple",
+  "phase": "complex",
+  "brief": "trip",
+  "rep": 2,
+  "arm": "simple",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01067148,
+  "wall_s": 55.0,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 55.0,
+    "cost_known": true,
+    "charged_usd": 0.01067148,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 17452,
+     "cache_read_tokens": 11668,
+     "total_input_tokens": 29124,
+     "output_tokens": 14128,
+     "cost_usd": 0.01067148,
+     "turns": 2,
+     "duration_ms": 54164
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/trip/r2/agent",
+  "phase": "complex",
+  "brief": "trip",
+  "rep": 2,
+  "arm": "agent",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.028298820000000002,
+  "wall_s": 142.1,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 89.1,
+    "cost_known": true,
+    "charged_usd": 0.0164013,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 26336,
+     "cache_read_tokens": 12920,
+     "total_input_tokens": 39260,
+     "output_tokens": 22009,
+     "cost_usd": 0.0164013,
+     "turns": 2,
+     "duration_ms": 88314
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 53.0,
+    "cost_known": true,
+    "charged_usd": 0.011897520000000002,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 27147,
+     "cache_read_tokens": 35902,
+     "total_input_tokens": 63055,
+     "output_tokens": 12217,
+     "cost_usd": 0.011897520000000002,
+     "turns": 13,
+     "duration_ms": 52190
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/trip/r2/anthropic",
+  "phase": "complex",
+  "brief": "trip",
+  "rep": 2,
+  "arm": "anthropic",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01519541,
+  "wall_s": 83.5,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 83.5,
+    "cost_known": true,
+    "charged_usd": 0.01519541,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 25672,
+     "cache_read_tokens": 14461,
+     "total_input_tokens": 40137,
+     "output_tokens": 19832,
+     "cost_usd": 0.01519541,
+     "turns": 2,
+     "duration_ms": 82572
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/trip/r2/taste",
+  "phase": "complex",
+  "brief": "trip",
+  "rep": 2,
+  "arm": "taste",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01259091,
+  "wall_s": 65.0,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 65.0,
+    "cost_known": true,
+    "charged_usd": 0.01259091,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 21419,
+     "cache_read_tokens": 13421,
+     "total_input_tokens": 34844,
+     "output_tokens": 16345,
+     "cost_usd": 0.01259091,
+     "turns": 2,
+     "duration_ms": 64155
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/trip/r2/impeccable",
+  "phase": "complex",
+  "brief": "trip",
+  "rep": 2,
+  "arm": "impeccable",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01667694,
+  "wall_s": 84.6,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 84.6,
+    "cost_known": true,
+    "charged_usd": 0.01667694,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 27696,
+     "cache_read_tokens": 37914,
+     "total_input_tokens": 65616,
+     "output_tokens": 21516,
+     "cost_usd": 0.01667694,
+     "turns": 3,
+     "duration_ms": 83837
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/trip/r2/strong",
+  "phase": "complex",
+  "brief": "trip",
+  "rep": 2,
+  "arm": "strong",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.02065315,
+  "wall_s": 112.9,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 112.9,
+    "cost_known": true,
+    "charged_usd": 0.02065315,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 32523,
+     "cache_read_tokens": 12915,
+     "total_input_tokens": 45442,
+     "output_tokens": 28038,
+     "cost_usd": 0.02065315,
+     "turns": 2,
+     "duration_ms": 112052
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/orders/r2/simple",
+  "phase": "complex",
+  "brief": "orders",
+  "rep": 2,
+  "arm": "simple",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.012069930000000001,
+  "wall_s": 62.0,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 62.0,
+    "cost_known": true,
+    "charged_usd": 0.012069930000000001,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 20084,
+     "cache_read_tokens": 12573,
+     "total_input_tokens": 32661,
+     "output_tokens": 15854,
+     "cost_usd": 0.012069930000000001,
+     "turns": 2,
+     "duration_ms": 60888
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/trip/r2/uiux",
+  "phase": "complex",
+  "brief": "trip",
+  "rep": 2,
+  "arm": "uiux",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01509326,
+  "wall_s": 74.2,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 74.2,
+    "cost_known": true,
+    "charged_usd": 0.01509326,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 28611,
+     "cache_read_tokens": 18566,
+     "total_input_tokens": 47181,
+     "output_tokens": 18370,
+     "cost_usd": 0.01509326,
+     "turns": 2,
+     "duration_ms": 73186
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/orders/r2/taste",
+  "phase": "complex",
+  "brief": "orders",
+  "rep": 2,
+  "arm": "taste",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.013913620000000002,
+  "wall_s": 69.9,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 69.9,
+    "cost_known": true,
+    "charged_usd": 0.013913620000000002,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 23912,
+     "cache_read_tokens": 14332,
+     "total_input_tokens": 38248,
+     "output_tokens": 17975,
+     "cost_usd": 0.013913620000000002,
+     "turns": 3,
+     "duration_ms": 68838
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/orders/r2/weak",
+  "phase": "complex",
+  "brief": "orders",
+  "rep": 2,
+  "arm": "weak",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01638357,
+  "wall_s": 83.7,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 83.7,
+    "cost_known": true,
+    "charged_usd": 0.01638357,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 26407,
+     "cache_read_tokens": 12827,
+     "total_input_tokens": 39238,
+     "output_tokens": 21947,
+     "cost_usd": 0.01638357,
+     "turns": 2,
+     "duration_ms": 83092
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/orders/r2/impeccable",
+  "phase": "complex",
+  "brief": "orders",
+  "rep": 2,
+  "arm": "impeccable",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01832623,
+  "wall_s": 92.3,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 92.3,
+    "cost_known": true,
+    "charged_usd": 0.01832623,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 31088,
+     "cache_read_tokens": 15473,
+     "total_input_tokens": 46565,
+     "output_tokens": 23907,
+     "cost_usd": 0.01832623,
+     "turns": 2,
+     "duration_ms": 91073
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/orders/r2/hallmark",
+  "phase": "complex",
+  "brief": "orders",
+  "rep": 2,
+  "arm": "hallmark",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.013769149999999999,
+  "wall_s": 66.2,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 66.2,
+    "cost_known": true,
+    "charged_usd": 0.013769149999999999,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 26951,
+     "cache_read_tokens": 19155,
+     "total_input_tokens": 46110,
+     "output_tokens": 16374,
+     "cost_usd": 0.013769149999999999,
+     "turns": 2,
+     "duration_ms": 65194
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/orders/r2/uiux",
+  "phase": "complex",
+  "brief": "orders",
+  "rep": 2,
+  "arm": "uiux",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01294943,
+  "wall_s": 58.4,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 58.4,
+    "cost_known": true,
+    "charged_usd": 0.01294943,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 26119,
+     "cache_read_tokens": 19473,
+     "total_input_tokens": 45596,
+     "output_tokens": 15061,
+     "cost_usd": 0.01294943,
+     "turns": 2,
+     "duration_ms": 57300
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/orders/r2/strong",
+  "phase": "complex",
+  "brief": "orders",
+  "rep": 2,
+  "arm": "strong",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01746057,
+  "wall_s": 94.9,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 94.9,
+    "cost_known": true,
+    "charged_usd": 0.01746057,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 28617,
+     "cache_read_tokens": 13827,
+     "total_input_tokens": 42448,
+     "output_tokens": 23197,
+     "cost_usd": 0.01746057,
+     "turns": 2,
+     "duration_ms": 93719
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/orders/r2/large",
+  "phase": "complex",
+  "brief": "orders",
+  "rep": 2,
+  "arm": "large",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.016103120000000002,
+  "wall_s": 85.8,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 85.8,
+    "cost_known": true,
+    "charged_usd": 0.016103120000000002,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 25911,
+     "cache_read_tokens": 12702,
+     "total_input_tokens": 38617,
+     "output_tokens": 21587,
+     "cost_usd": 0.016103120000000002,
+     "turns": 2,
+     "duration_ms": 84807
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/orders/r2/anthropic",
+  "phase": "complex",
+  "brief": "orders",
+  "rep": 2,
+  "arm": "anthropic",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.017495880000000002,
+  "wall_s": 93.5,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 93.5,
+    "cost_known": true,
+    "charged_usd": 0.017495880000000002,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 29664,
+     "cache_read_tokens": 15368,
+     "total_input_tokens": 45036,
+     "output_tokens": 22818,
+     "cost_usd": 0.017495880000000002,
+     "turns": 2,
+     "duration_ms": 92651
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/pottery/r2/uiux",
+  "phase": "complex",
+  "brief": "pottery",
+  "rep": 2,
+  "arm": "uiux",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01893158,
+  "wall_s": 95.0,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 95.0,
+    "cost_known": true,
+    "charged_usd": 0.01893158,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 33889,
+     "cache_read_tokens": 18488,
+     "total_input_tokens": 52381,
+     "output_tokens": 23937,
+     "cost_usd": 0.01893158,
+     "turns": 2,
+     "duration_ms": 93980
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/pottery/r2/taste",
+  "phase": "complex",
+  "brief": "pottery",
+  "rep": 2,
+  "arm": "taste",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01213057,
+  "wall_s": 65.8,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 65.8,
+    "cost_known": true,
+    "charged_usd": 0.01213057,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 20681,
+     "cache_read_tokens": 13347,
+     "total_input_tokens": 34032,
+     "output_tokens": 15721,
+     "cost_usd": 0.01213057,
+     "turns": 2,
+     "duration_ms": 64741
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/pottery/r2/agent",
+  "phase": "complex",
+  "brief": "pottery",
+  "rep": 2,
+  "arm": "agent",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.023362780000000003,
+  "wall_s": 119.2,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 76.4,
+    "cost_known": true,
+    "charged_usd": 0.013874520000000001,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 22481,
+     "cache_read_tokens": 12842,
+     "total_input_tokens": 35327,
+     "output_tokens": 18499,
+     "cost_usd": 0.013874520000000001,
+     "turns": 2,
+     "duration_ms": 75562
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 42.8,
+    "cost_known": true,
+    "charged_usd": 0.009488260000000002,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 22683,
+     "cache_read_tokens": 34556,
+     "total_input_tokens": 57245,
+     "output_tokens": 9211,
+     "cost_usd": 0.009488260000000002,
+     "turns": 13,
+     "duration_ms": 41942
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/pottery/r2/simple",
+  "phase": "complex",
+  "brief": "pottery",
+  "rep": 2,
+  "arm": "simple",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.0182047,
+  "wall_s": 102.2,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 102.2,
+    "cost_known": true,
+    "charged_usd": 0.0182047,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 28172,
+     "cache_read_tokens": 11590,
+     "total_input_tokens": 39766,
+     "output_tokens": 24908,
+     "cost_usd": 0.0182047,
+     "turns": 2,
+     "duration_ms": 101086
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/orders/r2/agent",
+  "phase": "complex",
+  "brief": "orders",
+  "rep": 2,
+  "arm": "agent",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.03184746,
+  "wall_s": 163.2,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 98.4,
+    "cost_known": true,
+    "charged_usd": 0.01828279,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 29718,
+     "cache_read_tokens": 13829,
+     "total_input_tokens": 43551,
+     "output_tokens": 24401,
+     "cost_usd": 0.01828279,
+     "turns": 2,
+     "duration_ms": 97287
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   },
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 64.8,
+    "cost_known": true,
+    "charged_usd": 0.013564670000000001,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 29647,
+     "cache_read_tokens": 37167,
+     "total_input_tokens": 66820,
+     "output_tokens": 14526,
+     "cost_usd": 0.013564670000000001,
+     "turns": 12,
+     "duration_ms": 63945
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/pottery/r2/large",
+  "phase": "complex",
+  "brief": "pottery",
+  "rep": 2,
+  "arm": "large",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01497855,
+  "wall_s": 83.7,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 83.7,
+    "cost_known": true,
+    "charged_usd": 0.01497855,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 23406,
+     "cache_read_tokens": 11695,
+     "total_input_tokens": 35105,
+     "output_tokens": 20360,
+     "cost_usd": 0.01497855,
+     "turns": 2,
+     "duration_ms": 82881
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/pottery/r2/impeccable",
+  "phase": "complex",
+  "brief": "pottery",
+  "rep": 2,
+  "arm": "impeccable",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01716964,
+  "wall_s": 92.7,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 92.7,
+    "cost_known": true,
+    "charged_usd": 0.01716964,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 28472,
+     "cache_read_tokens": 14484,
+     "total_input_tokens": 42960,
+     "output_tokens": 22660,
+     "cost_usd": 0.01716964,
+     "turns": 2,
+     "duration_ms": 91886
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/pottery/r2/strong",
+  "phase": "complex",
+  "brief": "pottery",
+  "rep": 2,
+  "arm": "strong",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01896293,
+  "wall_s": 109.9,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 109.9,
+    "cost_known": true,
+    "charged_usd": 0.01896293,
+    "usage": {
+     "input_tokens": 6,
+     "cache_creation_tokens": 29718,
+     "cache_read_tokens": 45823,
+     "total_input_tokens": 75547,
+     "output_tokens": 25121,
+     "cost_usd": 0.01896293,
+     "turns": 3,
+     "duration_ms": 109111
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/pottery/r2/anthropic",
+  "phase": "complex",
+  "brief": "pottery",
+  "rep": 2,
+  "arm": "anthropic",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.01848265,
+  "wall_s": 101.3,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 101.3,
+    "cost_known": true,
+    "charged_usd": 0.01848265,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 30557,
+     "cache_read_tokens": 14385,
+     "total_input_tokens": 44946,
+     "output_tokens": 24454,
+     "cost_usd": 0.01848265,
+     "turns": 2,
+     "duration_ms": 100450
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/pottery/r2/weak",
+  "phase": "complex",
+  "brief": "pottery",
+  "rep": 2,
+  "arm": "weak",
+  "status": "timeout",
+  "page": false,
+  "charged_usd": 0.15,
+  "wall_s": 120.4,
+  "calls": [
+   {
+    "status": "timeout",
+    "infra": null,
+    "wall_s": 120.4,
+    "cost_known": false,
+    "charged_usd": 0.15,
+    "usage": {},
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ },
+ {
+  "key": "complex/pottery/r2/hallmark",
+  "phase": "complex",
+  "brief": "pottery",
+  "rep": 2,
+  "arm": "hallmark",
+  "status": "ok",
+  "page": true,
+  "charged_usd": 0.0215818,
+  "wall_s": 113.5,
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 113.5,
+    "cost_known": true,
+    "charged_usd": 0.0215818,
+    "usage": {
+     "input_tokens": 4,
+     "cache_creation_tokens": 37616,
+     "cache_read_tokens": 18170,
+     "total_input_tokens": 55790,
+     "output_tokens": 27753,
+     "cost_usd": 0.0215818,
+     "turns": 2,
+     "duration_ms": 112433
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "plan"
+   }
+  ]
+ }
+]

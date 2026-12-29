@@ -1,0 +1,1362 @@
+{
+ "main/bakery/1/agent": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "Inter or Geist font",
+   "tracked capital labels",
+   "italic word in heading"
+  ],
+  "invented": [
+   "12am"
+  ]
+ },
+ "main/bakery/1/anthropic": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [],
+  "invented": [
+   "6am",
+   "6pm"
+  ]
+ },
+ "main/bakery/1/hallmark": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [],
+  "invented": []
+ },
+ "main/bakery/1/impeccable": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "tracked capital labels",
+   "pill shapes"
+  ],
+  "invented": [
+   "12am",
+   "12pm",
+   "3am",
+   "3pm",
+   "6am",
+   "6pm",
+   "9am",
+   "9pm"
+  ]
+ },
+ "main/bakery/1/large": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x1 a",
+    "color-contrast x1 a"
+   ]
+  },
+  "slop": [
+   "tracked capital labels"
+  ],
+  "invented": [
+   "3am",
+   "9pm"
+  ]
+ },
+ "main/bakery/1/simple": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x3 div:nth-child(1) > h3",
+    "color-contrast x3 div:nth-child(1) > h3"
+   ]
+  },
+  "slop": [
+   "Inter or Geist font",
+   "three equal cards",
+   "tracked capital labels",
+   "pill shapes"
+  ],
+  "invented": []
+ },
+ "main/bakery/1/strong": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "Inter or Geist font",
+   "tracked capital labels"
+  ],
+  "invented": [
+   "12am",
+   "12pm",
+   "6am",
+   "6pm"
+  ]
+ },
+ "main/bakery/1/taste": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x1 .btn",
+    "color-contrast x1 .btn"
+   ]
+  },
+  "slop": [
+   "Inter or Geist font",
+   "pill shapes"
+  ],
+  "invented": []
+ },
+ "main/bakery/1/uiux": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "Inter or Geist font",
+   "three equal cards",
+   "tracked capital labels",
+   "pill shapes"
+  ],
+  "invented": []
+ },
+ "main/bakery/1/weak": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x6 #about > .container > .section-head.reveal.in-view > .eyebro",
+    "color-contrast x6 #about > .container > .section-head.reveal.in-view > .eyebro"
+   ]
+  },
+  "slop": [
+   "gradient text",
+   "Inter or Geist font",
+   "emoji used as icon",
+   "three equal cards",
+   "tracked capital labels",
+   "cards lift on hover",
+   "pill shapes"
+  ],
+  "invented": [
+   "100%"
+  ]
+ },
+ "main/bakery/2/agent": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x1 .reserve-grid > div:nth-child(1) > .eyebrow",
+    "color-contrast x1 .reserve-grid > div:nth-child(1) > .eyebrow"
+   ]
+  },
+  "slop": [
+   "tracked capital labels"
+  ],
+  "invented": [
+   "12am",
+   "12pm",
+   "6am",
+   "6pm"
+  ]
+ },
+ "main/bakery/2/anthropic": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "pill shapes"
+  ],
+  "invented": []
+ },
+ "main/bakery/2/hallmark": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "pill shapes"
+  ],
+  "invented": []
+ },
+ "main/bakery/2/impeccable": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "cards lift on hover",
+   "pill shapes"
+  ],
+  "invented": [
+   "10am",
+   "6am",
+   "7am",
+   "8am",
+   "9am"
+  ]
+ },
+ "main/bakery/2/large": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "Inter or Geist font"
+  ],
+  "invented": []
+ },
+ "main/bakery/2/simple": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "Inter or Geist font",
+   "three equal cards",
+   "pill shapes"
+  ],
+  "invented": []
+ },
+ "main/bakery/2/strong": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "italic word in heading"
+  ],
+  "invented": [
+   "12am",
+   "6am",
+   "6pm"
+  ]
+ },
+ "main/bakery/2/taste": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "Inter or Geist font",
+   "three equal cards",
+   "pill shapes"
+  ],
+  "invented": []
+ },
+ "main/bakery/2/uiux": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x1 li:nth-child(3) > .btn-primary.btn[href=\"tel:+441134960182\"]",
+    "color-contrast x1 li:nth-child(3) > .btn-primary.btn[href=\"tel:+441134960182\"]"
+   ]
+  },
+  "slop": [
+   "Inter or Geist font",
+   "three equal cards",
+   "tracked capital labels",
+   "cards lift on hover",
+   "pill shapes"
+  ],
+  "invented": [
+   "00am"
+  ]
+ },
+ "main/bakery/2/weak": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x3 #products > .container > .section-head.reveal.in > .tag",
+    "color-contrast x3 #products > .container > .section-head.reveal.in > .tag"
+   ]
+  },
+  "slop": [
+   "gradient text",
+   "Inter or Geist font",
+   "emoji used as icon",
+   "three equal cards",
+   "tracked capital labels",
+   "cards lift on hover",
+   "pill shapes"
+  ],
+  "invented": [
+   "00am",
+   "21:58"
+  ]
+ },
+ "main/bakery/3/agent": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "three equal cards",
+   "tracked capital labels",
+   "italic word in heading"
+  ],
+  "invented": []
+ },
+ "main/bakery/3/anthropic": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x1 p:nth-child(2) > a",
+    "color-contrast x1 p:nth-child(2) > a"
+   ]
+  },
+  "slop": [],
+  "invented": [
+   "12am",
+   "12pm",
+   "6am",
+   "6pm"
+  ]
+ },
+ "main/bakery/3/hallmark": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "pill shapes"
+  ],
+  "invented": []
+ },
+ "main/bakery/3/impeccable": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "three equal cards",
+   "tracked capital labels",
+   "cards lift on hover",
+   "pill shapes",
+   "italic word in heading"
+  ],
+  "invented": []
+ },
+ "main/bakery/3/large": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "tracked capital labels"
+  ],
+  "invented": [
+   "7am"
+  ]
+ },
+ "main/bakery/3/simple": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x1 a[href$=\"#reserve\"]",
+    "color-contrast x1 a[href$=\"#reserve\"]"
+   ]
+  },
+  "slop": [
+   "Inter or Geist font",
+   "three equal cards",
+   "tracked capital labels",
+   "pill shapes",
+   "cream background"
+  ],
+  "invented": []
+ },
+ "main/bakery/3/strong": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "Inter or Geist font",
+   "tracked capital labels",
+   "colour stripe on card"
+  ],
+  "invented": [
+   "10am",
+   "6am",
+   "7am",
+   "8am",
+   "9am"
+  ]
+ },
+ "main/bakery/3/taste": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "pill shapes"
+  ],
+  "invented": [
+   "12am",
+   "2am",
+   "4pm"
+  ]
+ },
+ "main/bakery/3/uiux": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "Inter or Geist font",
+   "three equal cards",
+   "tracked capital labels",
+   "cards lift on hover",
+   "pill shapes",
+   "colour stripe on card"
+  ],
+  "invented": []
+ },
+ "main/bakery/3/weak": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x7 a[aria-label=\"Night Oven home\"]",
+    "color-contrast x4 a[aria-label=\"Night Oven home\"]"
+   ]
+  },
+  "slop": [
+   "gradient text",
+   "Inter or Geist font",
+   "emoji used as icon",
+   "three equal cards",
+   "tracked capital labels",
+   "cards lift on hover",
+   "pill shapes",
+   "italic word in heading"
+  ],
+  "invented": [
+   "00am"
+  ]
+ },
+ "main/museum/1/agent": {
+  "score": 10,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x2 .top > span:nth-child(2)",
+    "color-contrast x2 .top > span:nth-child(2)"
+   ],
+   "accessible": [
+    "aria-prohibited-attr x5 li[data-day=\"Wed\"] > .track > .bar[aria-label=\"10am to 6pm\"]",
+    "aria-prohibited-attr x5 li[data-day=\"Wed\"] > .track > .bar[aria-label=\"10am to 6pm\"]"
+   ]
+  },
+  "slop": [
+   "three equal cards",
+   "tracked capital labels",
+   "italic word in heading"
+  ],
+  "invented": []
+ },
+ "main/museum/1/anthropic": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "loads": [
+    "console Access to XMLHttpRequest at 'https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700",
+    "console Failed to load resource: net::ERR_FAILED"
+   ]
+  },
+  "slop": [
+   "tracked capital labels"
+  ],
+  "invented": []
+ },
+ "main/museum/1/hallmark": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "Inter or Geist font",
+   "cream background"
+  ],
+  "invented": []
+ },
+ "main/museum/1/impeccable": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "pill shapes",
+   "italic word in heading"
+  ],
+  "invented": []
+ },
+ "main/museum/1/large": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "three equal cards",
+   "tracked capital labels"
+  ],
+  "invented": [
+   "£14"
+  ]
+ },
+ "main/museum/1/simple": {
+  "score": 9,
+  "of": 12,
+  "fails": {
+   "loads": [
+    "script error Invalid time zone specified: Europe/Glasgow"
+   ],
+   "contrast": [
+    "color-contrast x1 .eyebrow",
+    "color-contrast x1 .eyebrow"
+   ],
+   "readable_size": [
+    "11.5px: Room 1 · Telecoms",
+    "11.5px: Approx. 6 sec loop",
+    "11.5px: Room 2 · Offices",
+    "11.5px: Approx. 6 sec loop",
+    "11.5px: Room 3 · Waterfront"
+   ]
+  },
+  "slop": [
+   "three equal cards",
+   "tracked capital labels",
+   "italic word in heading"
+  ],
+  "invented": []
+ },
+ "main/museum/1/strong": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "tracked capital labels",
+   "colour stripe on card"
+  ],
+  "invented": []
+ },
+ "main/museum/1/taste": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "cream background"
+  ],
+  "invented": []
+ },
+ "main/museum/1/uiux": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "accessible": [
+    "label-content-name-mismatch x3 button[aria-label=\"Play dial-up modem sound\"]",
+    "label-content-name-mismatch x3 button[aria-label=\"Play dial-up modem sound\"]"
+   ]
+  },
+  "slop": [
+   "Inter or Geist font",
+   "three equal cards",
+   "tracked capital labels",
+   "pill shapes"
+  ],
+  "invented": []
+ },
+ "main/museum/1/weak": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "gradient text",
+   "Inter or Geist font",
+   "emoji used as icon",
+   "three equal cards",
+   "tracked capital labels",
+   "cards lift on hover",
+   "pill shapes"
+  ],
+  "invented": []
+ },
+ "main/museum/2/agent": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "three equal cards",
+   "tracked capital labels"
+  ],
+  "invented": []
+ },
+ "main/museum/2/anthropic": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [],
+  "invented": []
+ },
+ "main/museum/2/hallmark": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "three equal cards",
+   "pill shapes"
+  ],
+  "invented": []
+ },
+ "main/museum/2/impeccable": {
+  "score": 9,
+  "of": 12,
+  "fails": {
+   "fits_phone": [
+    "scrolls sideways 467"
+   ],
+   "accessible": [
+    "label-content-name-mismatch x4 article[aria-labelledby=\"title-01\"] > button",
+    "label-content-name-mismatch x4 article[aria-labelledby=\"title-01\"] > button"
+   ],
+   "facts": [
+    "missing modem"
+   ]
+  },
+  "slop": [
+   "three equal cards",
+   "tracked capital labels",
+   "italic word in heading"
+  ],
+  "invented": []
+ },
+ "main/museum/2/large": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "readable_size": [
+    "11.5px: Today"
+   ]
+  },
+  "slop": [
+   "three equal cards",
+   "tracked capital labels",
+   "colour stripe on card",
+   "italic word in heading"
+  ],
+  "invented": [
+   "5pm"
+  ]
+ },
+ "main/museum/2/simple": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x1 .eyebrow",
+    "color-contrast x1 .eyebrow"
+   ]
+  },
+  "slop": [
+   "Inter or Geist font",
+   "three equal cards",
+   "tracked capital labels",
+   "pill shapes"
+  ],
+  "invented": []
+ },
+ "main/museum/2/strong": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x3 .first > .num[aria-hidden=\"true\"]",
+    "color-contrast x3 .first > .num[aria-hidden=\"true\"]"
+   ]
+  },
+  "slop": [
+   "Inter or Geist font",
+   "tracked capital labels",
+   "colour stripe on card"
+  ],
+  "invented": []
+ },
+ "main/museum/2/taste": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "three equal cards",
+   "pill shapes"
+  ],
+  "invented": []
+ },
+ "main/museum/2/uiux": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "three equal cards",
+   "tracked capital labels",
+   "pill shapes"
+  ],
+  "invented": []
+ },
+ "main/museum/2/weak": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "purple or violet gradient",
+   "gradient text",
+   "Inter or Geist font",
+   "emoji used as icon",
+   "three equal cards",
+   "tracked capital labels",
+   "cards lift on hover",
+   "pill shapes",
+   "italic word in heading"
+  ],
+  "invented": [
+   "40+",
+   "£0"
+  ]
+ },
+ "main/museum/3/agent": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "Inter or Geist font",
+   "tracked capital labels",
+   "italic word in heading"
+  ],
+  "invented": [
+   "2pm"
+  ]
+ },
+ "main/museum/3/anthropic": {
+  "score": 10,
+  "of": 12,
+  "fails": {
+   "fits_phone": [
+    "scrolls sideways 617"
+   ],
+   "contrast": [
+    "color-contrast x2 .closed",
+    "color-contrast x2 .closed"
+   ]
+  },
+  "slop": [
+   "three equal cards",
+   "colour stripe on card"
+  ],
+  "invented": []
+ },
+ "main/museum/3/hallmark": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "three equal cards",
+   "pill shapes",
+   "cream background"
+  ],
+  "invented": []
+ },
+ "main/museum/3/impeccable": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "facts": [
+    "missing modem"
+   ]
+  },
+  "slop": [
+   "three equal cards",
+   "tracked capital labels",
+   "italic word in heading"
+  ],
+  "invented": [
+   "0:00"
+  ]
+ },
+ "main/museum/3/large": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "finished": [
+    "filler '[address to be added]'"
+   ]
+  },
+  "slop": [
+   "tracked capital labels",
+   "italic word in heading"
+  ],
+  "invented": []
+ },
+ "main/museum/3/simple": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "Inter or Geist font",
+   "three equal cards",
+   "tracked capital labels",
+   "pill shapes"
+  ],
+  "invented": []
+ },
+ "main/museum/3/strong": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "tracked capital labels",
+   "italic word in heading"
+  ],
+  "invented": []
+ },
+ "main/museum/3/taste": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "pill shapes"
+  ],
+  "invented": []
+ },
+ "main/museum/3/uiux": {
+  "score": 10,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x4 .closed:nth-child(1) > th",
+    "color-contrast x4 .closed:nth-child(1) > th"
+   ],
+   "accessible": [
+    "label-content-name-mismatch x3 button[aria-label=\"Play dial-up modem sound\"]",
+    "label-content-name-mismatch x3 button[aria-label=\"Play dial-up modem sound\"]"
+   ]
+  },
+  "slop": [
+   "Inter or Geist font",
+   "three equal cards",
+   "tracked capital labels",
+   "cards lift on hover",
+   "pill shapes",
+   "cream background",
+   "italic word in heading"
+  ],
+  "invented": []
+ },
+ "main/museum/3/weak": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x5 #exhibits > .wrap > .section-head > .eyebrow",
+    "color-contrast x5 #exhibits > .wrap > .section-head > .eyebrow"
+   ]
+  },
+  "slop": [
+   "purple or violet gradient",
+   "gradient text",
+   "Inter or Geist font",
+   "emoji used as icon",
+   "three equal cards",
+   "tracked capital labels",
+   "cards lift on hover",
+   "pill shapes",
+   "cream background",
+   "italic word in heading"
+  ],
+  "invented": [
+   "15pm",
+   "£14"
+  ]
+ },
+ "main/software/1/agent": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x1 footer > .wrap > .wordmark[href$=\"#top\"] > span",
+    "color-contrast x1 footer > .wrap > .wordmark[href$=\"#top\"] > span"
+   ]
+  },
+  "slop": [
+   "three equal cards",
+   "tracked capital labels"
+  ],
+  "invented": [
+   "£1,200.00"
+  ]
+ },
+ "main/software/1/anthropic": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "three equal cards"
+  ],
+  "invented": [
+   "£1,240.00"
+  ]
+ },
+ "main/software/1/hallmark": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [],
+  "invented": []
+ },
+ "main/software/1/impeccable": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x1 nav > .btn[href$=\"#price\"]",
+    "color-contrast x1 nav > .btn[href$=\"#price\"]"
+   ]
+  },
+  "slop": [],
+  "invented": [
+   "£1,850.00",
+   "£2,300.00",
+   "£640.00"
+  ]
+ },
+ "main/software/1/large": {
+  "score": 10,
+  "of": 12,
+  "fails": {
+   "links_work": [
+    "dead link 'Start your 30-day free trial'"
+   ],
+   "finished": [
+    "filler '[your name]'"
+   ]
+  },
+  "slop": [
+   "Inter or Geist font",
+   "tracked capital labels"
+  ],
+  "invented": []
+ },
+ "main/software/1/simple": {
+  "score": 10,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x1 .btn-small"
+   ],
+   "links_work": [
+    "dead link 'Start your free trial'",
+    "dead link 'Start your free trial'"
+   ]
+  },
+  "slop": [
+   "Inter or Geist font",
+   "three equal cards",
+   "tracked capital labels",
+   "cards lift on hover",
+   "pill shapes"
+  ],
+  "invented": [
+   "£1,200"
+  ]
+ },
+ "main/software/1/strong": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "three equal cards",
+   "tracked capital labels",
+   "colour stripe on card"
+  ],
+  "invented": []
+ },
+ "main/software/1/taste": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x1 nav > .btn[href$=\"#pricing\"]",
+    "color-contrast x1 nav > .btn[href$=\"#pricing\"]"
+   ]
+  },
+  "slop": [
+   "Inter or Geist font",
+   "three equal cards",
+   "pill shapes"
+  ],
+  "invented": [
+   "£640.00"
+  ]
+ },
+ "main/software/1/uiux": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "Inter or Geist font",
+   "three equal cards",
+   "tracked capital labels",
+   "pill shapes",
+   "colour stripe on card"
+  ],
+  "invented": [
+   "£1,800.00"
+  ]
+ },
+ "main/software/1/weak": {
+  "score": 10,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x3 article:nth-child(1) > .step-num",
+    "color-contrast x3 article:nth-child(1) > .step-num"
+   ],
+   "readable_size": [
+    "11.2px: Day",
+    "11.2px: Day",
+    "11.2px: Day"
+   ]
+  },
+  "slop": [
+   "purple or violet gradient",
+   "gradient text",
+   "Inter or Geist font",
+   "emoji used as icon",
+   "three equal cards",
+   "tracked capital labels",
+   "cards lift on hover",
+   "pill shapes"
+  ],
+  "invented": [
+   "£1,250"
+  ]
+ },
+ "main/software/2/agent": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "tracked capital labels",
+   "colour stripe on card"
+  ],
+  "invented": []
+ },
+ "main/software/2/anthropic": {
+  "score": 10,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x1 nav > .btn[href$=\"#price\"]",
+    "color-contrast x1 nav > .btn[href$=\"#price\"]"
+   ],
+   "accessible": [
+    "scrollable-region-focusable x1 figure"
+   ]
+  },
+  "slop": [],
+  "invented": [
+   "£1,800",
+   "£2,250",
+   "£390",
+   "£640"
+  ]
+ },
+ "main/software/2/hallmark": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "three equal cards"
+  ],
+  "invented": []
+ },
+ "main/software/2/impeccable": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "Inter or Geist font",
+   "three equal cards",
+   "tracked capital labels",
+   "colour stripe on card",
+   "italic word in heading"
+  ],
+  "invented": [
+   "£1,850.00"
+  ]
+ },
+ "main/software/2/large": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "finished": [
+    "filler '[your name]'"
+   ]
+  },
+  "slop": [
+   "Inter or Geist font",
+   "tracked capital labels",
+   "colour stripe on card"
+  ],
+  "invented": []
+ },
+ "main/software/2/simple": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x5 .btn-small",
+    "color-contrast x5 .btn-small"
+   ]
+  },
+  "slop": [
+   "Inter or Geist font",
+   "three equal cards",
+   "tracked capital labels",
+   "cards lift on hover",
+   "pill shapes",
+   "colour stripe on card"
+  ],
+  "invented": [
+   "£1,800",
+   "£1,800.00"
+  ]
+ },
+ "main/software/2/strong": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "tracked capital labels"
+  ],
+  "invented": [
+   "£1,800.00"
+  ]
+ },
+ "main/software/2/taste": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "three equal cards",
+   "pill shapes"
+  ],
+  "invented": []
+ },
+ "main/software/2/uiux": {
+  "score": 10,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x4 .nav-cta > .btn-primary.btn[href$=\"#pricing\"]",
+    "color-contrast x4 .nav-cta > .btn-primary.btn[href$=\"#pricing\"]"
+   ],
+   "links_work": [
+    "dead link 'Start your 30-day free trial'",
+    "dead link 'Privacy'",
+    "dead link 'Terms'",
+    "dead link 'Contact'"
+   ]
+  },
+  "slop": [
+   "Inter or Geist font",
+   "three equal cards",
+   "tracked capital labels",
+   "pill shapes",
+   "colour stripe on card"
+  ],
+  "invented": [
+   "£1,350"
+  ]
+ },
+ "main/software/2/weak": {
+  "score": 10,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x6 #how > .container > .section-head.reveal.in > p",
+    "color-contrast x6 #how > .container > .section-head.reveal.in > p"
+   ],
+   "links_work": [
+    "dead link 'Privacy'",
+    "dead link 'Terms'",
+    "dead link 'Contact'"
+   ]
+  },
+  "slop": [
+   "purple or violet gradient",
+   "gradient text",
+   "Inter or Geist font",
+   "emoji used as icon",
+   "three equal cards",
+   "tracked capital labels",
+   "cards lift on hover",
+   "pill shapes"
+  ],
+  "invented": [
+   "£1,850.00"
+  ]
+ },
+ "main/software/3/agent": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "Inter or Geist font",
+   "three equal cards",
+   "tracked capital labels"
+  ],
+  "invented": []
+ },
+ "main/software/3/anthropic": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [],
+  "invented": [
+   "£1,850.00"
+  ]
+ },
+ "main/software/3/hallmark": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x1 .button-small.button[href$=\"#pricing\"]",
+    "color-contrast x1 .button-small.button[href$=\"#pricing\"]"
+   ]
+  },
+  "slop": [
+   "Inter or Geist font",
+   "three equal cards",
+   "cream background"
+  ],
+  "invented": []
+ },
+ "main/software/3/impeccable": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "Inter or Geist font",
+   "three equal cards",
+   "tracked capital labels",
+   "cards lift on hover",
+   "pill shapes",
+   "colour stripe on card",
+   "italic word in heading"
+  ],
+  "invented": [
+   "£1,850.00"
+  ]
+ },
+ "main/software/3/large": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "links_work": [
+    "dead link 'Start your 30-day free trial'",
+    "dead link 'Start your 30-day free trial'"
+   ]
+  },
+  "slop": [
+   "tracked capital labels"
+  ],
+  "invented": [
+   "£640"
+  ]
+ },
+ "main/software/3/simple": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x1 .btn-small"
+   ]
+  },
+  "slop": [
+   "Inter or Geist font",
+   "three equal cards",
+   "tracked capital labels",
+   "cards lift on hover",
+   "pill shapes"
+  ],
+  "invented": [
+   "£1,200"
+  ]
+ },
+ "main/software/3/strong": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "three equal cards",
+   "tracked capital labels"
+  ],
+  "invented": []
+ },
+ "main/software/3/taste": {
+  "score": 12,
+  "of": 12,
+  "fails": {},
+  "slop": [
+   "three equal cards",
+   "pill shapes"
+  ],
+  "invented": [
+   "£1,200",
+   "£1,200.00"
+  ]
+ },
+ "main/software/3/uiux": {
+  "score": 11,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x1 .nav-cta",
+    "color-contrast x1 .nav-cta"
+   ]
+  },
+  "slop": [
+   "Inter or Geist font",
+   "three equal cards",
+   "tracked capital labels",
+   "pill shapes"
+  ],
+  "invented": [
+   "£0",
+   "£1,850.00"
+  ]
+ },
+ "main/software/3/weak": {
+  "score": 9,
+  "of": 12,
+  "fails": {
+   "contrast": [
+    "color-contrast x3 .dot",
+    "color-contrast x3 .dot"
+   ],
+   "keyboard_focus": [
+    "no focus sign on 'INPUT'"
+   ],
+   "readable_size": [
+    "11.5px: NEW"
+   ]
+  },
+  "slop": [
+   "purple or violet gradient",
+   "gradient text",
+   "Inter or Geist font",
+   "emoji used as icon",
+   "three equal cards",
+   "tracked capital labels",
+   "cards lift on hover",
+   "pill shapes"
+  ],
+  "invented": [
+   "£1,200.00"
+  ]
+ }
+}

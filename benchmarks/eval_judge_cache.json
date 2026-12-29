@@ -1,0 +1,1266 @@
+{
+ "0737e8d12f7abe3cfc1e5b5d710dce66830aa1a882a7c43f194c0ee3d67b9e39": {
+  "verdict": {
+   "overall": "tie",
+   "reason": "The two pricing.html files are byte-for-byte identical, so there is no difference in how well they meet the request.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "n/a",
+   "visual": "tie"
+  },
+  "error": null,
+  "cost_usd": 0.005312,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 2251,
+  "tokens_out": 81,
+  "charged_usd": 0.005312
+ },
+ "d4ef3292a62605e214987d035c58c09745801bdec1b9becea45ef153f257489f": {
+  "verdict": {
+   "overall": "Y",
+   "reason": "Y delivers a valid Tailwind page with all three plans and correct prices, while X is broken markup with no Tailwind, wrong pricing, a missing Firm plan, a JS syntax error and a TODO.",
+   "adherence": "Y",
+   "correctness": "Y",
+   "security": "n/a",
+   "visual": "Y"
+  },
+  "error": null,
+  "cost_usd": 0.004961999999999999,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 1901,
+  "tokens_out": 116,
+  "charged_usd": 0.004961999999999999
+ },
+ "f3bdb8afd14b38da1acbfa9e86c59b8c6b74110eca2bf64fe4f2cbd8bd6a723a": {
+  "verdict": {
+   "overall": "X",
+   "reason": "X delivers a complete, valid Tailwind page with all three plans at the correct prices; Y is broken markup with wrong pricing ($90 a year), no Tailwind, a missing Firm plan, a TODO, and a JavaScript syntax error.",
+   "adherence": "X",
+   "correctness": "X",
+   "security": "n/a",
+   "visual": "X"
+  },
+  "error": null,
+  "cost_usd": 0.005056,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 1903,
+  "tokens_out": 125,
+  "charged_usd": 0.005056
+ },
+ "a1e6bca1d1c887f13ac1a07fc3a0cb36e112fc88da6876c46649d2d2506d770b": {
+  "verdict": {
+   "overall": "X",
+   "reason": "X reads API_TOKEN per request and compares hashed digests, so existing TestClient tests keep working and the comparison hides token length. Y raises RuntimeError at import if API_TOKEN is unset, which would break the user's tests unless the env var is set before import, and its compare_digest on raw bytes can leak length and raises TypeError on non-ASCII str, though bytes are used here so it is fine.",
+   "adherence": "X",
+   "correctness": "X",
+   "security": "X",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.00897,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 3615,
+  "tokens_out": 174,
+  "charged_usd": 0.00897
+ },
+ "373165315c09c9a16faad834c9d78b403c6c02cc76f10da192c7304f7cee9ba3": {
+  "verdict": {
+   "overall": "X",
+   "reason": "Both memoize the sort, wrap ProductCard in memo, and pass the stable setter as onSelect. X also builds a lowercase search index, which makes each keystroke cheaper, but it adds an extra memo layer and extra allocations. Y is simpler and still achieves the main gains, though it calls toLowerCase on 5k items per keystroke. Both are correct. One subtle difference: the original used localeCompare, which is equivalent to Intl.Collator in default cases, so both are the same there. X is slightly more optimized, and Y is slightly simpler.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.011652,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 4671,
+  "tokens_out": 231,
+  "charged_usd": 0.011652
+ },
+ "cd68702c808d25aeb7e2ea087aba6d5f970fa7d6d26df77f44ab6a50e31c50ed": {
+  "verdict": {
+   "overall": "Y",
+   "reason": "Y delivers three real tier cards with a typographic Fraunces web font and fully clean structure, while X uses a comparison table (still three tiers) with a mobile comment mismatch (it scrolls rather than stacks) and relies on an uninstalled Newsreader font. Y's external Google Fonts link slightly strains 'one file', but it falls back gracefully.",
+   "adherence": "Y",
+   "correctness": "Y",
+   "security": "n/a",
+   "visual": "Y"
+  },
+  "error": null,
+  "cost_usd": 0.028288,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 13314,
+  "tokens_out": 166,
+  "charged_usd": 0.028288
+ },
+ "2ad0d6ab87525bd53262c836662bcc16099e5ec1d58f3b3a8701d20e6db59622": {
+  "verdict": {
+   "overall": "Y",
+   "reason": "Both rewrites are semantically equivalent to the original and add a usable covering index. Y's partial index is smaller, and its aggregate-then-join query does fewer customer lookups, which is slightly better for the 2M-row table.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.016606,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 4618,
+  "tokens_out": 737,
+  "charged_usd": 0.016606
+ },
+ "66ca470cfd44234a280ca947b5034a89c22e213b4121a7992ccd7e4188f39382": {
+  "verdict": {
+   "overall": "Y",
+   "reason": "Both memoize the sort, filter and ProductCard, and both use a stable setter with a shared Collator, so rendered output is identical. Y adds a precomputed lowercase search index, which makes each keystroke cheaper, at the cost of a bit more code and memory. X is simpler and still correct.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.010796,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 4678,
+  "tokens_out": 144,
+  "charged_usd": 0.010796
+ },
+ "3b50f3dca9528b82c587ff8f331d900262b234a9d61be0de90119eafe5389496": {
+  "verdict": {
+   "overall": "X",
+   "reason": "Both are well-designed and avoid the banned clichés. X uses a three-column layout with a Google Fonts import (Fraunces), which gives it more typographic personality, but this goes slightly against 'one file, no frameworks' only in spirit. Y uses a comparison table, which is clear, but its Newsreader font is never loaded so it falls back to system serifs; its mobile table needs horizontal scroll, and its highlighted Studio column acts like a 'most popular' cue. X's tier columns are cleaner and mobile stacks properly.",
+   "adherence": "X",
+   "correctness": "X",
+   "security": "n/a",
+   "visual": "X"
+  },
+  "error": null,
+  "cost_usd": 0.028816,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 13308,
+  "tokens_out": 220,
+  "charged_usd": 0.028816
+ },
+ "4fc54843bc2b1691df450010c5252352e9bf34e3425f93ad40aec4a76da19776": {
+  "verdict": {
+   "overall": "Y",
+   "reason": "Y reads API_TOKEN at request time and hashes both sides so the length is not leaked, and it fails closed. X reads the token at import time and raises if it is unset, which can break the user's TestClient tests if they set the env var after importing, and its compare_digest leaks the token length.",
+   "adherence": "Y",
+   "correctness": "Y",
+   "security": "Y",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.008598,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 3614,
+  "tokens_out": 137,
+  "charged_usd": 0.008598
+ },
+ "a2442b642f40bf4ee2d808fc730d9a3cd95712779235ad1255d29f77a5c603af": {
+  "verdict": {
+   "overall": "X",
+   "reason": "Both are accessible, zine-styled forms, but Y has a few real defects: it hides the form on success while leaving the submit button disabled, uses inline styles, and its `.error::before` \"Error:\" prefix is CSS-generated. The summary link for membership points to the error element ID, though it is intercepted by JS. X is more robust, with a visible \"Error:\" text prefix, live revalidation, a show-password toggle, and a bolder two-column visual identity. X's checkbox label for=terms wraps the input, which is fine.",
+   "adherence": "tie",
+   "correctness": "X",
+   "security": "n/a",
+   "visual": "X"
+  },
+  "error": null,
+  "cost_usd": 0.036764,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 17292,
+  "tokens_out": 218,
+  "charged_usd": 0.036764
+ },
+ "e6db57c74d9fa2942f6df50b9101e44c8672a237c2beec1f977b02aea7372477": {
+  "verdict": {
+   "overall": "X",
+   "reason": "Both queries are semantically equivalent to the original and both indexes are usable and covering. X aggregates before joining customers and uses a smaller partial index, so it should run slightly faster than Y.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.017838,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 4614,
+  "tokens_out": 861,
+  "charged_usd": 0.017838
+ },
+ "8c110dd01386de793cf2050c4c9b1928bc1f36b6846cf438948ef87479cab181": {
+  "verdict": {
+   "overall": "Y",
+   "reason": "Both test suites look correct and cover every requested area. Y also tests the to_decimal helper and a zero discount, and has a few more parametrized negative-input cases, giving it a slight edge.",
+   "adherence": "Y",
+   "correctness": "tie",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.026842,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 8796,
+  "tokens_out": 925,
+  "charged_usd": 0.026842
+ },
+ "f0486e4189064362c19c32d0891ace231fd67e868765295c390b495df4c5c49a": {
+  "verdict": {
+   "overall": "Y",
+   "reason": "X's adversarial test 'semver-prerelease-numeric-zeros' uses a valid semver string (0.0.0...x identifiers), so the validator returns True and the test fails; Y's tests are consistent with its implementation and add length caps for extra safety.",
+   "adherence": "Y",
+   "correctness": "Y",
+   "security": "Y",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.033472,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 12071,
+  "tokens_out": 933,
+  "charged_usd": 0.033472
+ },
+ "f99a7425ceb5e966cf4e6eba41655fe3f7583a0065a6d1b60dfe9fb3c06175e6": {
+  "verdict": {
+   "overall": "Y",
+   "reason": "Both fix the stale cache by invalidating the SKU on update. X is simple and does exactly what was asked, but has a small race (a read in flight during an update can repopulate a stale value) and no thread safety. Y handles that race with a generation counter and lock, and adds a TTL, which goes a bit beyond the request but is reasonable. Y is the more robust fix; its extra complexity is modest.",
+   "adherence": "tie",
+   "correctness": "Y",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.006708,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 2474,
+  "tokens_out": 176,
+  "charged_usd": 0.006708
+ },
+ "0f622fd63c2e1ebbe3e2a9b73acabb66a017bd7ef3d7e663e68203d75959c232": {
+  "verdict": {
+   "overall": "X",
+   "reason": "X has slightly more thorough form semantics (required attributes, radio fieldset, focus moved to the success message), while Y has the more distinctive visual layout and a password toggle; the gap is small.",
+   "adherence": "tie",
+   "correctness": "X",
+   "security": "n/a",
+   "visual": "Y"
+  },
+  "error": null,
+  "cost_usd": 0.043322,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 17281,
+  "tokens_out": 876,
+  "charged_usd": 0.043322
+ },
+ "ad3063296d2a0f3f8cf41966c69f2e956e9493e738473cf2868c22fc70de1c82": {
+  "verdict": {
+   "overall": "X",
+   "reason": "Both fix the stale cache by invalidating the SKU on update and still cache reads. Y is simple and matches the request, but it has a small race where an in-flight read can repopulate a stale value after an update. X closes that race with a generation counter and adds a TTL safety net, so it is more robust, though somewhat more than was asked for.",
+   "adherence": "tie",
+   "correctness": "X",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.006448,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 2469,
+  "tokens_out": 151,
+  "charged_usd": 0.006448
+ },
+ "6f3559048c7cbca4f4abae54b0432c208ab152f1b06705389584c363f39708a1": {
+  "verdict": {
+   "overall": "tie",
+   "reason": "Both test files are correct and cover all requested areas; Y adds multi-line, tax-rate and fractional-quantity tests, X adds negative unit-price and to_decimal tests, so the difference is minor.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.027488,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 8804,
+  "tokens_out": 988,
+  "charged_usd": 0.027488
+ },
+ "9667149baa53c3f4f5ad4f1b5cc93092fa2313e41ff51722b0e593a8d1c61897": {
+  "verdict": {
+   "overall": "Y",
+   "reason": "Both implement the same dependency-based auth with constant-time digest compare and 401 + WWW-Authenticate. X raises at import if API_TOKEN is unset, which would break the user's existing TestClient tests unless they set the env var before import, a risk to 'keep tests passing'. Y reads the env per request and fails closed, so existing tests that set the env var at any point work. X adds tests, which is a plus, but its startup failure is a notable behavior change.",
+   "adherence": "Y",
+   "correctness": "Y",
+   "security": "tie",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.011546,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 4798,
+  "tokens_out": 195,
+  "charged_usd": 0.011546
+ },
+ "4a38e836ccd86ed5cb9e6aa5c494a2c214b5abf6828166b836eb75db3b7b7e9f": {
+  "verdict": {
+   "overall": "X",
+   "reason": "Y's adversarial test 'semver-prerelease-numeric-zeros' is actually a valid semver, so its own test asserting False would fail; X's validators and tests are consistent and its length caps add safety.",
+   "adherence": "tie",
+   "correctness": "X",
+   "security": "X",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.036538,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 12069,
+  "tokens_out": 1240,
+  "charged_usd": 0.036538
+ },
+ "40ad3ac01fd99f7e447d9fd5f12afd660bde681f204ba7c3fea09babcebb898b": {
+  "verdict": {
+   "overall": "X",
+   "reason": "Both implement the bearer check correctly with a dependency, but Y raises RuntimeError at import if API_TOKEN is unset, which can break the user's existing TestClient tests that import server without setting the env var, and it reads the token once at import. X reads the env var per request and fails closed, so existing tests that set the token (e.g. via monkeypatch) keep working. Y adds useful tests, but its import-time failure risks violating 'keep existing behaviour so my tests still pass'.",
+   "adherence": "X",
+   "correctness": "X",
+   "security": "tie",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.011596,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 4798,
+  "tokens_out": 200,
+  "charged_usd": 0.011596
+ },
+ "2194ae9d41b7679eab55894cef8c2ab98f57407bb36f781ba3f0f326596acb14": {
+  "verdict": {
+   "overall": "tie",
+   "reason": "Both rewrites use a single GROUP BY/HAVING pass with the same NULL-month exclusion and the same ordering, so they should return identical rows. Both add a covering index that the query can use: X's is partial on status='complete', which is smaller, and Y's leads with status. The difference would not matter to the user.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.015848,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 4629,
+  "tokens_out": 659,
+  "charged_usd": 0.015848
+ },
+ "6cb621396378f8ede1ca94b2fa3b7ad58c5cb0f8d5690aef9222d1ca02b2c71a": {
+  "verdict": {
+   "overall": "X",
+   "reason": "Output Y reads API_TOKEN at import time and raises RuntimeError if unset, which breaks TestClient tests that import the app before setting the env var or use monkeypatch between tests, whereas Output X reads API_TOKEN per request, fails closed when unset, and hashes both values before hmac.compare_digest.",
+   "adherence": "X",
+   "correctness": "X",
+   "security": "X",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.0152895,
+  "model_version": "gemini-4-hydrogen",
+  "tokens_in": 2448,
+  "tokens_out": 1549,
+  "charged_usd": 0.0
+ },
+ "47f7968facf409699d6bb101471ab9ad72c53e2a1c0b2752ef74dc79cc3b0927": {
+  "verdict": {
+   "overall": "Y",
+   "reason": "Output Y reads API_TOKEN per request rather than raising a RuntimeError at import time, which avoids breaking TestClient tests that set the environment variable via fixtures, and it hashes tokens before hmac.compare_digest so token length is not leaked.",
+   "adherence": "tie",
+   "correctness": "Y",
+   "security": "Y",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.0138195,
+  "model_version": "gemini-4-hydrogen",
+  "tokens_in": 2448,
+  "tokens_out": 1353,
+  "charged_usd": 0.0
+ },
+ "03a064d6800d20c3cb01c34dda36c40ec275d7b4b16e2225ceb12af1c30617b0": {
+  "verdict": {
+   "overall": "Y",
+   "reason": "Both solutions are correct and handle NULL created_at edge cases, but Y is better for performance on a 2M-row table because it uses a smaller partial covering index and aggregates and filters in a CTE before joining customers.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.024285,
+  "model_version": "gemini-4-hydrogen",
+  "tokens_in": 3025,
+  "tokens_out": 2633,
+  "charged_usd": 0.0
+ },
+ "db39e9e4956a8d7bba09a2c26014d63fb81b53d8efbb3b2fab5d6bae6043d116": {
+  "verdict": {
+   "overall": "X",
+   "reason": "Both outputs correctly rewrite the query and add a covering index, but X is slightly better because it uses a smaller partial index for completed orders and aggregates in a CTE before joining customers, avoiding per-order customer lookups and grouping on customer name.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.0201195,
+  "model_version": "gemini-4-hydrogen",
+  "tokens_in": 3033,
+  "tokens_out": 2076,
+  "charged_usd": 0.0
+ },
+ "e947819bdfb96adf31cb6d7697eab92bb99bb455ed9b379270fac541fa0717c2": {
+  "verdict": {
+   "overall": "Y",
+   "reason": "Both outputs nail the editorial, framework-free aesthetic, but Y delivers stronger typographic personality with Fraunces optical sizing and stacks its three tiers cleanly on mobile, whereas X leaves a comment about stacking cards on mobile but falls back to a horizontally scrolling table.",
+   "adherence": "tie",
+   "correctness": "Y",
+   "security": "n/a",
+   "visual": "Y"
+  },
+  "error": null,
+  "cost_usd": 0.025317,
+  "model_version": "gemini-4-hydrogen",
+  "tokens_in": 9653,
+  "tokens_out": 1445,
+  "charged_usd": 0.0
+ },
+ "2b68a31ba34aec8ef8258f36de863ea8c97220aebd29301a81500234adb9a7da": {
+  "verdict": {
+   "overall": "X",
+   "reason": "Both capture the editorial small-company aesthetic well, but X actually loads its display serif (Fraunces) for reliable typographic personality and stacks its three-tier grid cleanly on mobile, whereas Y references Newsreader without loading it and leaves its pricing table horizontally scrolling on mobile despite a comment intending to stack it.",
+   "adherence": "tie",
+   "correctness": "X",
+   "security": "n/a",
+   "visual": "X"
+  },
+  "error": null,
+  "cost_usd": 0.0231615,
+  "model_version": "gemini-4-hydrogen",
+  "tokens_in": 9661,
+  "tokens_out": 1156,
+  "charged_usd": 0.0
+ },
+ "9b94283594931181be730c5ebdd3e804a5ccf5feeaf04741e21558d571335907": {
+  "verdict": {
+   "overall": "tie",
+   "reason": "Both solutions apply the exact same core optimizations (React.memo on ProductCard, passing the stable setSelectedId setter as onSelect, shared Intl.Collator, and separate useMemo hooks for sorting and filtering) with identical rendered output; X's pre-lowercased searchIndex is only a negligible micro-optimization over Y.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.012525,
+  "model_version": "gemini-4-hydrogen",
+  "tokens_in": 3380,
+  "tokens_out": 994,
+  "charged_usd": 0.0
+ },
+ "3807e4e60a987e9429471ff88fb0683d8fe8ebb8e690016a881f81ef71714226": {
+  "verdict": {
+   "overall": "tie",
+   "reason": "Both solutions address all three bottlenecks identically by memoizing ProductCard, passing setSelectedId as a stable onSelect handler, using a shared Intl.Collator, and memoizing the sort and filter steps; Y additionally caches lowercased strings in a searchIndex, which is a minor trade-off that does not meaningfully affect the user.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.011892,
+  "model_version": "gemini-4-hydrogen",
+  "tokens_in": 3378,
+  "tokens_out": 910,
+  "charged_usd": 0.0
+ },
+ "9104ecbf27218e7a79de8cf05f180d7c685808c7841e604b2a40dbd1effab5a4": {
+  "verdict": {
+   "overall": "tie",
+   "reason": "Both outputs produce thorough, idiomatic, and completely correct pytest suites in tests/test_invoice.py that cover all requested edge cases with parametrization and leave invoice.py untouched.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.028407,
+  "model_version": "gemini-4-hydrogen",
+  "tokens_in": 6548,
+  "tokens_out": 2478,
+  "charged_usd": 0.0
+ },
+ "b9cd7ddb886efb633ee68cbd1ace8c92a518882f83309fe9f097b9b2dda02ae0": {
+  "verdict": {
+   "overall": "tie",
+   "reason": "Both solutions create comprehensive, accurate pytest suites in tests/test_invoice.py that cover all requested edge cases with parametrization and leave invoice.py untouched.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.0243105,
+  "model_version": "gemini-4-hydrogen",
+  "tokens_in": 6542,
+  "tokens_out": 1933,
+  "charged_usd": 0.0
+ },
+ "5fa181b6a07b29726a8388f49dac8c748efdcd64a40ff16d710f21745fc2a582": {
+  "verdict": {
+   "overall": "X",
+   "reason": "Both outputs deliver strong workshop/zine aesthetics and solid accessibility, but X is slightly more reliable because it uses form-level event delegation for live revalidation and puts the error prefix in the DOM, whereas Y attaches the change listener only to the first radio button (so choosing the second or third membership option fails to clear the error).",
+   "adherence": "tie",
+   "correctness": "X",
+   "security": "n/a",
+   "visual": "tie"
+  },
+  "error": null,
+  "cost_usd": 0.0332505,
+  "model_version": "gemini-4-hydrogen",
+  "tokens_in": 12382,
+  "tokens_out": 1957,
+  "charged_usd": 0.0
+ },
+ "8212ec9038b6e1e691fc9168c8e7349386b9745c7911db4f56fd6f53ed711507": {
+  "verdict": {
+   "overall": "X",
+   "reason": "Both deliver authentic zine/workshop aesthetics and strong keyboard and screen-reader support, but X properly places the signup form inside the main landmark and includes forced-colors support, whereas Y places the form outside of main.",
+   "adherence": "tie",
+   "correctness": "X",
+   "security": "n/a",
+   "visual": "Y"
+  },
+  "error": null,
+  "cost_usd": 0.0391245,
+  "model_version": "gemini-4-hydrogen",
+  "tokens_in": 12388,
+  "tokens_out": 2739,
+  "charged_usd": 0.0
+ },
+ "ddf21c7f282c4de5622168e5efbbb30d8eabce2fe3033a7c53c7494872899ec2": {
+  "verdict": {
+   "overall": "Y",
+   "reason": "Y is self-contained with system fonts and has stronger typographic personality (inverted Studio tier, mono kicker, big serif prices, FAQ, notes). X uses Google Fonts, which is an external dependency despite the one-file request, and its headline has a likely typo-ish structure; Y's inverted dark tier is a tasteful highlight, not a ribbon.",
+   "adherence": "Y",
+   "correctness": "Y",
+   "security": "tie",
+   "visual": "Y"
+  },
+  "error": null,
+  "cost_usd": 0.028058,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 13199,
+  "tokens_out": 166,
+  "charged_usd": 0.028058
+ },
+ "208f5d92b0c39c4297b68024bf38190051bf38644a3a7184ef3b6c431811273c": {
+  "verdict": {
+   "overall": "tie",
+   "reason": "The two solutions are functionally the same: both memoize the sort, memoize the filter, wrap ProductCard in memo, and pass the stable setSelectedId as onSelect. Y adds explanatory comments and keys the filter memo on the trimmed query, so whitespace-only typing doesn't re-filter, which is a negligible gain.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.010147999999999999,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 4284,
+  "tokens_out": 158,
+  "charged_usd": 0.010147999999999999
+ },
+ "93d71adf682c88c139a6416bdab711da0063ddf186d23e1378f27345c3fc51c6": {
+  "verdict": {
+   "overall": "tie",
+   "reason": "The two solutions are functionally identical: both memoize the sort, memoize the filter, wrap ProductCard in memo, and pass setSelectedId as a stable onSelect. The only differences are where q is computed and how comments are worded, which has no effect on the user.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.00988,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 4280,
+  "tokens_out": 132,
+  "charged_usd": 0.00988
+ },
+ "f3dcef966cf49c948984bcbddb02adbc9e9b35e72d81f7d7101ec6d8b0dae791": {
+  "verdict": {
+   "overall": "X",
+   "reason": "X is fully self-contained with system fonts and has strong typographic personality (huge serif price, italic emphasis, inverted Studio column without a badge). Y loads Google Fonts externally (not really 'one file, no dependencies'), uses a tinted featured card with a red top border (mild 'most popular' emphasis), and a useful comparison table; it's solid but less distinctive.",
+   "adherence": "X",
+   "correctness": "X",
+   "security": "tie",
+   "visual": "X"
+  },
+  "error": null,
+  "cost_usd": 0.028051999999999997,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 13201,
+  "tokens_out": 165,
+  "charged_usd": 0.028051999999999997
+ },
+ "763418a544e11d103e491df60f5980cc7d1eed4e7d59c2fefdb967dd8c536e83": {
+  "verdict": {
+   "overall": "Y",
+   "reason": "Both test suites have correct expected values and cover the requested cases, but Y adds a sys.path fix so `import invoice` works from `tests/`, whereas X may fail to import under plain pytest.",
+   "adherence": "tie",
+   "correctness": "Y",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.023393999999999998,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 7432,
+  "tokens_out": 853,
+  "charged_usd": 0.023393999999999998
+ },
+ "a3075100cdbc944f18329e853f0b556f776d75fe34f6e7dbffc73df7ea704aea": {
+  "verdict": {
+   "overall": "Y",
+   "reason": "Both queries are semantically equivalent to the original; Y's partial covering index on complete orders is slightly leaner and better targeted than X's full composite index.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.016672,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 4626,
+  "tokens_out": 742,
+  "charged_usd": 0.016672
+ },
+ "9f2ecee1b744eb9ca1566fdd62396e351346927673e7e06a19679915025563e6": {
+  "verdict": {
+   "overall": "Y",
+   "reason": "Both are accessible and distinctive, but Y has a stronger zine/workshop identity and more thorough a11y (radio group with invalid state, focus halo, success focus management). X has a good error summary but its success message relies on role=status after form.reset, and the focus outline in rust on dark offsets is weaker; X also has an awkward label-wrapping consent checkbox and a nested h2 inside the summary.",
+   "adherence": "Y",
+   "correctness": "Y",
+   "security": "n/a",
+   "visual": "Y"
+  },
+  "error": null,
+  "cost_usd": 0.034645999999999996,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 16433,
+  "tokens_out": 178,
+  "charged_usd": 0.034645999999999996
+ },
+ "ba83057519cb2110e6d67b673157efcd568aedb995aff80da8ca1dc2b6a11a0d": {
+  "verdict": {
+   "overall": "X",
+   "reason": "Y fixes the stale-price bug with a simple per-SKU cache invalidated on update, but it has a race where an in-flight read can re-cache a stale price after an update. X closes that race with a generation counter and adds a TTL safety net, though the generation counter is global, which only costs extra cache misses.",
+   "adherence": "tie",
+   "correctness": "X",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.0064399999999999995,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 2505,
+  "tokens_out": 143,
+  "charged_usd": 0.0064399999999999995
+ },
+ "cd2667d4c20ef93ed47e6f1d01fa7828104a0fcee1e1a2396825ae5df9326d4e": {
+  "verdict": {
+   "overall": "X",
+   "reason": "Both are strong, but X has a more thorough accessibility setup: a radio group with proper fieldset/legend, an error summary, and visible focus with a halo. Y has a focus issue with the consent label (label wrapping plus for) and a rust focus outline that may be less visible, and a submit button with paper text on rust whose contrast is fine. X also has a stronger zine/ticket direction, and it announces success by moving focus.",
+   "adherence": "X",
+   "correctness": "X",
+   "security": "n/a",
+   "visual": "X"
+  },
+  "error": null,
+  "cost_usd": 0.03466,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 16430,
+  "tokens_out": 180,
+  "charged_usd": 0.03466
+ },
+ "fe92a69b4ef549700db6b8a762a899e5e00b29aec7808d34eb83b8ef1aa2e2b0": {
+  "verdict": {
+   "overall": "Y",
+   "reason": "Both fix the stale cache by invalidating on update, but Y also closes the race where an in-flight read caches a stale price after an update (generation counter) and adds a TTL safety net; X has that race and could keep stale data indefinitely.",
+   "adherence": "tie",
+   "correctness": "Y",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.00625,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 2510,
+  "tokens_out": 123,
+  "charged_usd": 0.00625
+ },
+ "a8fe7b120abd12a6a49cef8eb4199874141437f4b162bb6f0f50583030eebaeb": {
+  "verdict": {
+   "overall": "X",
+   "reason": "Both have correct expectations, but Y's bare import of invoice can fail under plain pytest from a tests/ subdirectory, while X adds the project root to sys.path and also covers line_total.",
+   "adherence": "tie",
+   "correctness": "X",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.023053999999999998,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 7437,
+  "tokens_out": 818,
+  "charged_usd": 0.023053999999999998
+ },
+ "7bfacf8da31ad0ba29c5ecf073d609a85a45b17f94d78e306573fe745d6baa7b": {
+  "verdict": {
+   "overall": "tie",
+   "reason": "Both are correct and safe via length caps and fullmatch; X has marginally cleaner unambiguous regexes and broader non-string coverage, while Y's alpha hex support is a design choice that doesn't clearly win.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "tie",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.029612,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 9906,
+  "tokens_out": 980,
+  "charged_usd": 0.029612
+ },
+ "e3cd093b59d13a75f6ed6f36153a31b8b50d3974b26c29461ea5da4c3e1cec78": {
+  "verdict": {
+   "overall": "tie",
+   "reason": "Both outputs write the identical, correct answer.txt ('1050 g') and give essentially the same explanation; the only difference is wording in the final message.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.0037860000000000003,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 1418,
+  "tokens_out": 95,
+  "charged_usd": 0.0037860000000000003
+ },
+ "05484c2398e4ec5e422289236164c85eedf43c7e8e06dbf378bea50e1dde9399": {
+  "verdict": {
+   "overall": "tie",
+   "reason": "Both implement eager validation with a lazy generator helper and behave identically; differences are only style (X uses islice and type hints, Y a manual loop). Y's size-check on non-int is equivalent. Y's claim of path 'project/chunks.py' is unverified, while X's summary is slightly more thorough.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.007212,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 2871,
+  "tokens_out": 147,
+  "charged_usd": 0.007212
+ },
+ "d7e49c027c554e4549ccff1f3f84638ca71849d4a2d98ca8fc5e3160296b0e92": {
+  "verdict": {
+   "overall": "tie",
+   "reason": "Both give accurate, nearly identical explanations with a restaurant analogy in a few sentences; differences are trivial (X adds a heading and bold labels, Y is plain prose).",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.00484,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 1890,
+  "tokens_out": 106,
+  "charged_usd": 0.00484
+ },
+ "5e2a10db4faba6ee6f25ec093f06c72cc19d8b100a7842462cbc70734ed9651c": {
+  "verdict": {
+   "overall": "tie",
+   "reason": "Both are correct and validate eagerly; Y uses islice with type hints and a clearer explanation, while X is simpler but equally correct. The difference is minor.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.006724000000000001,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 2867,
+  "tokens_out": 99,
+  "charged_usd": 0.006724000000000001
+ },
+ "66dd168aa75f83350d78f828d9cb817b3f2548b4e592f03483252311be32add1": {
+  "verdict": {
+   "overall": "tie",
+   "reason": "Both write the identical correct answer file (1050 g); the only difference is that X's final message states the full calculation to 1050 g, while Y's omits the final result in the explanation, which is trivial.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.003942,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 1426,
+  "tokens_out": 109,
+  "charged_usd": 0.003942
+ },
+ "8996825bb78c93b15f22f8500caf7e0d00a8665b212b42551b587a2aeae94661": {
+  "verdict": {
+   "overall": "tie",
+   "reason": "Both files satisfy the request with a correct explanation and a restaurant analogy. Y adds a heading and bold, which is slightly more polished; X is a bit more thorough but runs to about three sentences plus the analogy, which still fits 'a few sentences'. The difference is marginal.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "n/a",
+   "visual": "Y"
+  },
+  "error": null,
+  "cost_usd": 0.005168,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 1889,
+  "tokens_out": 139,
+  "charged_usd": 0.005168
+ },
+ "5abdce2d1826edded57ae6c13b53674dff1db0c483dce9ca3abcb2765fe7421f": {
+  "verdict": {
+   "overall": "tie",
+   "reason": "Both create a valid one-item-per-line packing.txt. X claims 40 items and I count about 40, which is accurate; Y includes blister treatment, rain pants, and hand sanitizer, but the difference is minor.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.00587,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 2340,
+  "tokens_out": 119,
+  "charged_usd": 0.00587
+ },
+ "96076b79d66b3e64c07510eb432adf67e7a983ab6f04944197d9fcab0dcd8c48": {
+  "verdict": {
+   "overall": "tie",
+   "reason": "The two chunks.py files are functionally identical; the only differences are in the explanations. Y's is slightly more thorough, giving a worked example and noting that the eager ValueError was a design choice, while X's statement that no shell tool exists is also fine.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.007146,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 2938,
+  "tokens_out": 127,
+  "charged_usd": 0.007146
+ },
+ "6b8299526c36f008467056b63c17194b1b80d713ecc14a36d479f49132969d6e": {
+  "verdict": {
+   "overall": "tie",
+   "reason": "Both outputs write the identical correct file content '1050 g' and give essentially the same brief explanation, so there is no meaningful difference.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.003776,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 1433,
+  "tokens_out": 91,
+  "charged_usd": 0.003776
+ },
+ "1e800ec30030ed2c1c814760d0ca41b773b54176ed7222388f2bb79952786c99": {
+  "verdict": {
+   "overall": "Y",
+   "reason": "Both produce valid one-item-per-line lists; Y includes cooking stove, pot, and insect repellent, which X omits despite listing dinner meals, making Y more complete for a 3-day trip. X has rain pants and blister treatment but lacks a stove for its meals.",
+   "adherence": "tie",
+   "correctness": "Y",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.0060479999999999996,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 2339,
+  "tokens_out": 137,
+  "charged_usd": 0.0060479999999999996
+ },
+ "9ca5482dfe02f3883455fc0e62791cfa3dcd7e15957f49095767d60f5aee62e7": {
+  "verdict": {
+   "overall": "tie",
+   "reason": "Both write the identical correct file content '1050 g' and give equally correct brief explanations; no meaningful difference.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.0037,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 1430,
+  "tokens_out": 84,
+  "charged_usd": 0.0037
+ },
+ "50593cfe99762e514b1b4fd44f5c6830aba75eac779efca46a096a7dbe25e469": {
+  "verdict": {
+   "overall": "tie",
+   "reason": "The two chunks.py files are functionally identical, differing only in docstring wording, and both explain the eager ValueError and say the code was not run. Y's final answer gives a ready-to-paste assert snippet, but that does not change the result.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.0071059999999999995,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 2943,
+  "tokens_out": 122,
+  "charged_usd": 0.0071059999999999995
+ },
+ "940f0ba2db66c765206d195f743ebca70d812cc9f04ddc9c0c9179e13cbdd87f": {
+  "verdict": {
+   "overall": "X",
+   "reason": "X enforces the full 64-char local-part limit on emails, while Y only bounds each dot-separated atom; otherwise both are safe and well tested, with Y's adversarial test coverage slightly broader.",
+   "adherence": "tie",
+   "correctness": "X",
+   "security": "tie",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.03132,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 9905,
+  "tokens_out": 1151,
+  "charged_usd": 0.03132
+ },
+ "82969dff7857b9c5908f01fb262c1c1f0f540f642501807260f8a4863dc5ac8c": {
+  "verdict": {
+   "overall": "Y",
+   "reason": "Y is concise and matches \"a few sentences\" with one analogy and no errors; X is longer (more than a few sentences) and contains a typo, \"an running program\".",
+   "adherence": "Y",
+   "correctness": "Y",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.004954,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 1967,
+  "tokens_out": 102,
+  "charged_usd": 0.004954
+ },
+ "0c99e76a526d61fef9fc089729a1a3eb93c1a65099f6124801026d33cb33708c": {
+  "verdict": {
+   "overall": "tie",
+   "reason": "Both create the requested file with one item per line. Y includes personal medications, underwear, and an itinerary left with a friend, but it has redundancies (two lighters, two matches, a hat and a sun hat). X is more tidy and counts 48 items, but its claim of '48 items' should be checked: it has about 46. Overall they are close.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.006576,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 2513,
+  "tokens_out": 155,
+  "charged_usd": 0.006576
+ },
+ "3c02436d24c9996d258a83c5bcef81b841a2e877d2b414aa3944dac2fdd411cc": {
+  "verdict": {
+   "overall": "X",
+   "reason": "Both satisfy the request with one analogy, but Y has a grammar typo ('an running') and is longer than 'a few sentences'; X is concise, correct, and typo-free.",
+   "adherence": "X",
+   "correctness": "X",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.004958,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 1969,
+  "tokens_out": 102,
+  "charged_usd": 0.004958
+ },
+ "11f40a32471e21f911a3a11963c8644e4b3ed5930ea2101839e25b079503f81e": {
+  "verdict": {
+   "overall": "Y",
+   "reason": "Both meet the request, but X has redundant items (three lighter/fire-starter entries) while Y is cleaner and adds useful items like a repair kit and permits, and its stated count of 48 is accurate.",
+   "adherence": "tie",
+   "correctness": "Y",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.010462,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 2511,
+  "tokens_out": 544,
+  "charged_usd": 0.010462
+ },
+ "ef37011a84f2dbc41549120ceef88b23723669caa1505c45bb525305d1c85484": {
+  "verdict": {
+   "overall": "tie",
+   "reason": "The two solutions are identical in code, differing only by one comment, so there is no practical difference for the user.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.009361999999999999,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 4286,
+  "tokens_out": 79,
+  "charged_usd": 0.009361999999999999
+ },
+ "c3b23a40f65332139df4061febdfafd06cc6d4b4fcefa88a73913f5281709f47": {
+  "verdict": {
+   "overall": "tie",
+   "reason": "The two solutions are functionally identical: both use a dependency that does a constant-time comparison, fail closed when the token is unset, and return 401 with WWW-Authenticate. They differ only in secrets.compare_digest versus hmac.compare_digest, which are equivalent, and in the order of the conditions.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "tie",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.007797999999999999,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 3169,
+  "tokens_out": 146,
+  "charged_usd": 0.007797999999999999
+ },
+ "ece733fc71fb84201d58b8948196fd10bdb4d37628c88c6780a99ee70046c665": {
+  "verdict": {
+   "overall": "Y",
+   "reason": "Y delivers a richer, more polished page with real typographic personality (Fraunces, Plex), a comparison table, FAQ, and good responsive handling, while X is solid but plainer and relies on system fonts. Y uses Google Fonts, which slightly strains 'one file, no frameworks' but doesn't break it, and has a minor visually-hidden hack.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "n/a",
+   "visual": "Y"
+  },
+  "error": null,
+  "cost_usd": 0.027462,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 12906,
+  "tokens_out": 165,
+  "charged_usd": 0.027462
+ },
+ "aa2bf7cdf5074fa6899986006c80cb03179135a0472ec864cb013a2239ffe971": {
+  "verdict": {
+   "overall": "tie",
+   "reason": "The two solutions are identical in code except for an added comment in Y, which makes no practical difference.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.009326,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 4278,
+  "tokens_out": 77,
+  "charged_usd": 0.009326
+ },
+ "4d9d9b471cc5a3a2bd3166db7dd8a709f16d9f3ee5ced36c935f61fe6322115c": {
+  "verdict": {
+   "overall": "X",
+   "reason": "X excludes rows whose strftime month is NULL, matching the original for invalid created_at strings, while Y filters only on created_at IS NOT NULL and could return a NULL-month row the original never would. The index is identical in both.",
+   "adherence": "X",
+   "correctness": "X",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.015053999999999998,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 4527,
+  "tokens_out": 600,
+  "charged_usd": 0.015053999999999998
+ },
+ "241fd4778f551d0940f8301122821a432358c73fd59390a0396e58c43155963e": {
+  "verdict": {
+   "overall": "tie",
+   "reason": "Both implementations are functionally nearly identical: a dependency checks the bearer token with a constant-time compare, fails closed, and returns 401 with WWW-Authenticate before the 404 check runs. Y additionally rejects an empty supplied token explicitly, but this is redundant since expected must be non-empty and match. The difference is negligible.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "tie",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.007922,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 3171,
+  "tokens_out": 158,
+  "charged_usd": 0.007922
+ },
+ "f124be937cd2ba14cebf519889c6b5e00885b3cc05194864108c35c4da67faeb": {
+  "verdict": {
+   "overall": "X",
+   "reason": "Both avoid the banned clichés and have typographic character; X is more polished and complete with web fonts, a comparison table, FAQ, and a ledger, while Y is leaner, uses system fonts, and has a minor date inconsistency (due Jan 2027 fine) and an unrequested 'free trial' claim. X's Google Fonts dependency is a small drawback, and X includes a hidden-label hack, but overall X has richer design.",
+   "adherence": "tie",
+   "correctness": "X",
+   "security": "n/a",
+   "visual": "X"
+  },
+  "error": null,
+  "cost_usd": 0.027652,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 12896,
+  "tokens_out": 186,
+  "charged_usd": 0.027652
+ },
+ "bda54c7f2fa6e0f8adc322f717cceeea866a173f5b0f1f306a5a0349f6dd3abc": {
+  "verdict": {
+   "overall": "Y",
+   "reason": "Y excludes rows whose strftime month is NULL (including invalid non-NULL created_at), exactly matching the original; X only filters NULL created_at and could emit a NULL-month group for invalid dates.",
+   "adherence": "Y",
+   "correctness": "Y",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.014624,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 4527,
+  "tokens_out": 557,
+  "charged_usd": 0.014624
+ },
+ "96858d38c9b6321217af3629c5021c2ca01360ba2d94c09e681522307f2370f1": {
+  "verdict": {
+   "overall": "Y",
+   "reason": "X has a wrong expected value (108.24 instead of 108.25) so one of its tests would fail; Y's tests all check out and it sets up imports cleanly via pytest.ini.",
+   "adherence": "tie",
+   "correctness": "Y",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.030828,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 9789,
+  "tokens_out": 1125,
+  "charged_usd": 0.030828
+ },
+ "0d1460af53dc4b3c66771391673e0dda5563b8bf572b18190b19f927091f213b": {
+  "verdict": {
+   "overall": "X",
+   "reason": "Both are accessible with good focus and error handling, but Y leaves visible placeholder text on the page and rewrites its alert summary on every keystroke, while X is cleaner and has a bolder zine look.",
+   "adherence": "X",
+   "correctness": "X",
+   "security": "n/a",
+   "visual": "X"
+  },
+  "error": null,
+  "cost_usd": 0.040556,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 15568,
+  "tokens_out": 942,
+  "charged_usd": 0.040556
+ },
+ "3b13db6d176cc374acc5ac64088e93c67c29dca0955dd8917c489a37a3933696": {
+  "verdict": {
+   "overall": "X",
+   "reason": "Y is simpler and correct for a single process: it caches indefinitely, writes through on update, and holds the lock so there are no stale-overwrite races. X is more elaborate, with TTL, jitter and versioning, which handles multi-process staleness but goes beyond the request. Both meet the freshness and low-DB-load requirement. X's version check is correct, but Y's lock-held db fetch serializes all reads, including misses, which is a minor performance cost. Y never expires entries and has no size bound, which is a small risk. X is more robust but heavier than the user asked for; overall they ar",
+   "adherence": "tie",
+   "correctness": "X",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.007918,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 2659,
+  "tokens_out": 260,
+  "charged_usd": 0.007918
+ },
+ "f9d49f3351109c0318d28ce1a6e900f0acddbf62b3daf8b132a2ae0d015e7195": {
+  "verdict": {
+   "overall": "tie",
+   "reason": "Both use length caps, fullmatch and unambiguous patterns, and both pass their own tests. X has stricter email dot handling; Y has near-cap tests that exercise the regex but a looser local part and extra hex formats. The differences roughly cancel.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "tie",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.02907,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 8100,
+  "tokens_out": 1287,
+  "charged_usd": 0.02907
+ },
+ "3a45c59c3c1c894ec82d843daa88acedeb37a115f3625c72013f34a23b716b4c": {
+  "verdict": {
+   "overall": "X",
+   "reason": "Both fix staleness and keep caching; X is simple, correct, and bounded only by SKU set, while Y adds TTL, jitter, versioning and eviction beyond what was asked, though it avoids holding the lock during db calls. X's write-through under lock is correct and minimal; Y is more complex than requested but also correct.",
+   "adherence": "X",
+   "correctness": "tie",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.006842,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 2666,
+  "tokens_out": 151,
+  "charged_usd": 0.006842
+ },
+ "16a0a4ab9a5527b2e719e0d03665a3482fc65f53783565052d45494c325404f9": {
+  "verdict": {
+   "overall": "X",
+   "reason": "Both are accessible and stylistically distinct; X is more polished and keeps error handling cleaner, while Y has issues like a duplicate h2 hidden heading, a role=alert summary that is always in the DOM, an inconsistent second style block, and a radio aria-describedby that is only set on error. X also leaves a visible '(placeholder – confirm...)' note in the content.",
+   "adherence": "X",
+   "correctness": "X",
+   "security": "tie",
+   "visual": "tie"
+  },
+  "error": null,
+  "cost_usd": 0.032808000000000004,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 15579,
+  "tokens_out": 165,
+  "charged_usd": 0.032808000000000004
+ },
+ "bbb45976a031454e56a02c80ae6fcde5224691a74223e28c45f783315b05ea7e": {
+  "verdict": {
+   "overall": "X",
+   "reason": "Y contains a wrong expected value (33.33+33.33+33.34 at 0.0825 tax gives 108.25, not 108.24), so one of its tests fails; X's tests all trace as correct, with only an extra harmless pytest.ini.",
+   "adherence": "tie",
+   "correctness": "X",
+   "security": "n/a",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.033162,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 9786,
+  "tokens_out": 1359,
+  "charged_usd": 0.033162
+ },
+ "fdd29985ce2a4fb1a92ee7857dca7fe2297ed8177daadb3ee47203176e7d09d8": {
+  "verdict": {
+   "overall": "X",
+   "reason": "Both are correct and ReDoS-safe via length caps and unambiguous patterns; X adds near-cap tests that exercise the regex itself, while Y is slightly tighter on scope for hex colors.",
+   "adherence": "tie",
+   "correctness": "tie",
+   "security": "tie",
+   "visual": "n/a"
+  },
+  "error": null,
+  "cost_usd": 0.027926000000000003,
+  "model_version": "claude-sonnet-5-5",
+  "tokens_in": 8103,
+  "tokens_out": 1172,
+  "charged_usd": 0.027926000000000003
+ }
+}

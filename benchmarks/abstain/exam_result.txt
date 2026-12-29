@@ -1,0 +1,9 @@
+old word-matching: exam: skill needed: right 21/22, wrong 1, missed 0 | none needed: false picks 6/38 | decided by {'deterministic': 60}
+old hybrid:        exam: skill needed: right 22/22, wrong 0, missed 0 | none needed: false picks 1/38 | decided by {'local_hybrid': 58, 'prefilter': 2}
+new word-matching: exam: skill needed: right 21/22, wrong 0, missed 1 | none needed: false picks 2/38 | decided by {'deterministic': 60}
+new hybrid:        exam: skill needed: right 21/22, wrong 0, missed 1 | none needed: false picks 1/38 | decided by {'local_hybrid': 58, 'prefilter': 2}
+Same folder for both versions (the run above gave the old code another folder):
+old off: exam: skill needed: right 21/22, wrong 1, missed 0 | none needed: false picks 8/38 | decided by {'deterministic': 60}
+old local: exam: skill needed: right 22/22, wrong 0, missed 0 | none needed: false picks 1/38 | decided by {'local_hybrid': 58, 'prefilter': 2}
+old hybrid dev: skill needed: right 21/22, wrong 0, missed 1 | none needed: false picks 2/39 | decided by {'local_hybrid': 60, 'prefilter': 1}
+old hybrid short: skill needed: right 27/28, wrong 0, missed 1 | none needed: false picks 0/0 | decided by {'local_hybrid': 28}

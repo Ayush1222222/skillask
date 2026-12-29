@@ -1,0 +1,12 @@
+option      mean scored 4 or 5  1 vs simple    bakery   museum   orders  pottery software     trip
+weak        4.60    5/6      4  0     +1.80         5        5        3     none        5        5
+agent       3.60    5/6      4  0     +0.80         2        4        4     none        4        4
+strong      3.33    6/6      1  0     +0.67         3        3        3        5        3        3
+uiux        3.00    6/6      3  1     +0.33         1        4        2        3        4        4
+impeccable  2.67    6/6      1  0     +0.00         4        3        2        3        2        2
+simple      2.67    6/6      1  0     +0.00         2        3        2        2        3        4
+hallmark    2.33    6/6      0  0     -0.33         2        2        3        2        3        2
+large       2.33    6/6      0  0     -0.33         2        2        3        3        2        2
+anthropic   2.33    6/6      0  1     -0.33         1        2        3        2        3        3
+taste       2.17    6/6      0  1     -0.50         3        2        2        3        2        1
+none = the option made no page in time; - = not scored

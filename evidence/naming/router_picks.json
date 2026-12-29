@@ -1,0 +1,160 @@
+[
+ {
+  "skill": "dockerfile-hardening",
+  "kind": "real",
+  "got": []
+ },
+ {
+  "skill": "dockerfile-hardening",
+  "kind": "tiny",
+  "got": []
+ },
+ {
+  "skill": "bash-script-safety",
+  "kind": "real",
+  "got": [
+   "bash-script-safety"
+  ]
+ },
+ {
+  "skill": "bash-script-safety",
+  "kind": "tiny",
+  "got": []
+ },
+ {
+  "skill": "sql-query-optimizer",
+  "kind": "real",
+  "got": [
+   "sql-query-optimizer"
+  ]
+ },
+ {
+  "skill": "sql-query-optimizer",
+  "kind": "tiny",
+  "got": []
+ },
+ {
+  "skill": "react-perf-audit",
+  "kind": "real",
+  "got": [
+   "react-perf-audit"
+  ]
+ },
+ {
+  "skill": "react-perf-audit",
+  "kind": "tiny",
+  "got": []
+ },
+ {
+  "skill": "error-handling-observability",
+  "kind": "real",
+  "got": []
+ },
+ {
+  "skill": "error-handling-observability",
+  "kind": "tiny",
+  "got": []
+ },
+ {
+  "skill": "typescript-strictness",
+  "kind": "real",
+  "got": [
+   "typescript-strictness"
+  ]
+ },
+ {
+  "skill": "typescript-strictness",
+  "kind": "tiny",
+  "got": []
+ },
+ {
+  "skill": "accessibility-audit",
+  "kind": "real",
+  "got": []
+ },
+ {
+  "skill": "accessibility-audit",
+  "kind": "tiny",
+  "got": []
+ },
+ {
+  "skill": "github-actions-ci",
+  "kind": "real",
+  "got": []
+ },
+ {
+  "skill": "github-actions-ci",
+  "kind": "tiny",
+  "got": [
+   "github-actions-ci"
+  ]
+ },
+ {
+  "skill": "backend-api-hardening",
+  "kind": "real",
+  "got": []
+ },
+ {
+  "skill": "backend-api-hardening",
+  "kind": "tiny",
+  "got": []
+ },
+ {
+  "skill": "python-async-correctness",
+  "kind": "real",
+  "got": [
+   "python-async-correctness"
+  ]
+ },
+ {
+  "skill": "python-async-correctness",
+  "kind": "tiny",
+  "got": []
+ },
+ {
+  "skill": "terraform-review",
+  "kind": "real",
+  "got": [
+   "terraform-review"
+  ]
+ },
+ {
+  "skill": "terraform-review",
+  "kind": "tiny",
+  "got": []
+ },
+ {
+  "skill": "landing-copy-deslop",
+  "kind": "real",
+  "got": [
+   "landing-copy-deslop"
+  ]
+ },
+ {
+  "skill": "landing-copy-deslop",
+  "kind": "tiny",
+  "got": []
+ },
+ {
+  "skill": "regex-safety",
+  "kind": "real",
+  "got": [
+   "regex-safety"
+  ]
+ },
+ {
+  "skill": "regex-safety",
+  "kind": "tiny",
+  "got": []
+ },
+ {
+  "skill": "caching-strategy",
+  "kind": "real",
+  "got": []
+ },
+ {
+  "skill": "caching-strategy",
+  "kind": "tiny",
+  "got": []
+ }
+]

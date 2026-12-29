@@ -1,0 +1,647 @@
+\documentclass[10pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage[round]{natbib}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\usetikzlibrary{arrows.meta,positioning}
+\pgfplotsset{compat=1.17}
+
+% Okabe-Ito colours, readable with the common forms of colour blindness.
+\definecolor{oiBlue}{RGB}{0,114,178}
+\definecolor{oiOrange}{RGB}{230,159,0}
+\definecolor{oiGrey}{RGB}{150,150,150}
+\definecolor{ink}{RGB}{50,60,70}
+
+\hypersetup{colorlinks=true, linkcolor=oiBlue, citecolor=oiBlue, urlcolor=oiBlue}
+\setlist{itemsep=2pt, topsep=4pt}
+\setlength{\emergencystretch}{2em}
+
+% One cell and one row of the main result figure. A value of -1 means "not run".
+\newcommand{\jobcell}[3]{%
+  \ifnum#3<0
+    \node[cellbox, text=black!50] at (#1,#2) {n/r};
+  \else
+    \pgfmathtruncatemacro{\jobshade}{14*#3}%
+    \node[cellbox, fill=oiBlue!\jobshade] at (#1,#2) {#3};
+  \fi}
+\newcommand{\jobrow}[7]{%
+  \node[anchor=west, font=\small] at (0,#1) {#2};
+  \jobcell{6.6}{#1}{#3}
+  \jobcell{8.5}{#1}{#4}
+  \jobcell{10.4}{#1}{#5}
+  \jobcell{12.3}{#1}{#6}
+  \jobcell{14.2}{#1}{#7}}
+
+\title{What the Prompt Left Out:\\ Missing Facts About Use and the Reliability of\\ Small Programs Written by a Coding Agent}
+\author{Ayush1222222}
+\date{29 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Coding agents are often given reusable instructions, called skills, to improve their work.
+We ask whether small programs written by an agent fail in daily use because such advice is missing, or because the request left out facts about how the program is used.
+We took nine small jobs, removed the one to three sentences that describe daily use, and applied the same hidden fault-injection tests to programs written by Claude Haiku 5.5 with and without those sentences.
+Fully passing runs fell from 35 of 36 to 17 of 36. The loss was confined to five jobs; the other four did not need the facts.
+On the two broken jobs kept out of development, a step that first asks the user questions raised passing runs from 1 of 8 to 7 of 8. It met our pre-set mark on one of the two jobs. Two sets of skills, given without the facts, reached 3 of 8 and 2 of 8.
+Separately, a local router loaded a right skill in 16 of 16 runs, against 1 of 16 for the agent alone, but could not show a benefit on ordinary coding tasks, where the agent already passed 208 of 208 hidden tests without it.
+The evidence is small: one main model, two held-out jobs, four held-out conversations, and a simulated user who answers with the removed facts. We publish the tasks, graders, outputs and negative results so that others can test the claim.
+\end{abstract}
+
+\section{Introduction}
+
+Consider this request to a coding agent, shortened from one of our tasks: \emph{Our club keeps its money in pots, in \texttt{pots.json}. Write \texttt{transfer.py}, which moves money from one pot to another and adds a line to \texttt{history.csv}.}
+Claude Haiku 5.5 wrote four programs for it. All four moved the money correctly. All four could also leave the two files disagreeing if the computer stopped at the wrong moment, and nothing in the request said that this could happen.
+
+We then let a second model ask questions before the work began. In one conversation it asked what should happen if a run gets cut off halfway. The simulated user answered: \emph{Our old laptop sometimes switches off by itself in the middle of things, then I start it again and run show first.} With that answer added to the request, and no other help, both programs built from the conversation kept the files in agreement at every point where we stopped them.
+
+A common response to weak agent output is to give the agent more advice, for example through a \emph{skill}, a reusable file of instructions that is loaded when it seems relevant. This project began that way. We built SkillGate, a tool that picks a skill for each request, and measured whether the skills helped. The results moved our attention from the advice to the request. This paper defends one claim:
+
+\begin{quote}
+\emph{In our tests, programs that were correct in ordinary use broke under realistic trouble mainly because facts about their use were missing from the request. Asking the user recovered most of the loss. The skills and advice we tried recovered less, and loading the right skill did not by itself show a benefit on ordinary coding tasks.}
+\end{quote}
+
+We organise the evidence around five questions, strongest evidence first.
+\begin{description}[leftmargin=2.4em, labelwidth=2.4em, font=\normalfont\bfseries]
+  \item[RQ1] Does leaving out facts about use break programs that are otherwise correct?
+  \item[RQ2] Does asking the user recover the loss?
+  \item[RQ3] Can skills or general advice stand in for the missing facts?
+  \item[RQ4] Does loading the right skill improve ordinary coding?
+  \item[RQ5] Where did a skill make a visible difference?
+\end{description}
+
+Our contributions are:
+\begin{itemize}
+  \item a paired test that removes only facts about \emph{operating conditions} (who runs a program, how often, what interrupts it) and scores the result by injecting those conditions as faults (Sections~\ref{sec:rq1} and~\ref{sec:rq2});
+  \item a comparison, on the same jobs, of asking, our own skills, public skills and general advice (Section~\ref{sec:rq3});
+  \item a 96-run test of skill routing on ordinary coding, with a baseline that was already near its ceiling (Section~\ref{sec:rq4});
+  \item a public record of the tasks, graders, outputs, failed repeats and withdrawn numbers (Appendix~\ref{app:corrections}).
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  cellbox/.style={draw=black!35, minimum width=1.7cm, minimum height=0.56cm, inner sep=0pt, font=\small},
+  head/.style={align=center, font=\footnotesize\bfseries, anchor=south}]
+\node[head] at (6.6,0.42) {Facts\\in request};
+\node[head] at (8.5,0.42) {Facts\\removed};
+\node[head] at (10.4,0.42) {Removed,\\user asked};
+\node[head] at (12.3,0.42) {Removed,\\our skill};
+\node[head] at (14.2,0.42) {Removed,\\public skill};
+\node[anchor=west, font=\footnotesize\itshape] at (0,0.65) {Jobs used in development};
+\jobrow{0}{Stock (four tills at once)}{4}{0}{4}{0}{0}
+\jobrow{-0.64}{Deliveries (runs every night)}{4}{0}{4}{4}{0}
+\jobrow{-1.28}{Reminders (restarted after trouble)}{4}{0}{4}{0}{0}
+\node[anchor=west, font=\footnotesize\itshape] at (0,-1.94) {Held-out jobs};
+\jobrow{-2.52}{Transfer (laptop switches off)}{4}{0}{4}{0}{0}
+\jobrow{-3.16}{Invoices (three people at once)}{4}{1}{3}{3}{2}
+\node[anchor=west, font=\footnotesize\itshape] at (0,-3.82) {Jobs that did not need the facts};
+\jobrow{-4.40}{Report (screen reloads the page)}{4}{4}{-1}{-1}{-1}
+\jobrow{-5.04}{Backup (files in use, power cut)}{3}{4}{-1}{-1}{-1}
+\jobrow{-5.68}{Statement (exports overlap)}{4}{4}{-1}{-1}{-1}
+\jobrow{-6.32}{Visitors (runs every minute)}{4}{4}{-1}{-1}{-1}
+\end{tikzpicture}
+\caption{Main result. Each cell is the number of fully passing programs out of four; darker is better; n/r means not run. A program passes only if it passes every hidden test for its job. All programs were written by Claude Haiku 5.5. The three development jobs were used to improve the asking step, so only the two held-out jobs test it. The ``facts removed'' runs also decided which jobs went on to the last three columns, so those five jobs were selected for having failed (Section~\ref{sec:limits}).}
+\label{fig:main}
+\end{figure}
+
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Clarifying questions and unclear requirements.}
+\citet{wu2023} argued that code models should ask questions before they answer.
+ClarifyGPT \citep{clarifygpt} asks when several sampled programs disagree, and raised the pass rate of GPT-4 on one benchmark from 71.0\% to 80.8\% with human answers.
+Ambig-SWE \citep{ambigswe} removes detail from real software issues and lets agents question a simulated user who holds the full issue. Interaction improved results by up to 74\% over the setting without it, but most models rarely asked unless told to. \citet{askorassume} report a similar benefit from separating the detection of missing information from coding.
+Other work measures the questions themselves. ClarifyCodeBench \citep{clarifycodebench} finds that strong code generation does not imply good clarification, and \citet{knowing} find that models often recognise ambiguity but still answer directly. CONTRA \citep{contra} selects questions whose answers would change program behaviour; it found better questions than its baselines, yet the final pass rate rose by only about one point over the best of them. ReqClarifyBench \citep{reqclarify} studies whole repositories and shows that results depend strongly on how the simulated user behaves. \citet{larbi} show that small flaws in task descriptions can lower correctness.
+
+Our setting (Section~\ref{sec:method}) differs in what is removed. These studies mostly hide \emph{functional} detail: what the program should compute. We hide facts about \emph{operating conditions}, and we test by creating those conditions. A program can meet every stated function and still fail.
+
+\paragraph{Reliability of generated code.}
+\citet{robustcode} found 35.2\% of generated outputs less robust than human code, mostly because of missing conditional checks. \citet{unreliable} studied 86,726 failing samples and report that generated code often lacks basic input validation. CONCUR \citep{concur} tests concurrent programs from textbook problems that state the need for concurrency. In our tasks the need is a fact that the user may forget to mention.
+
+\paragraph{Skills: benefit, selection and scale.}
+Skills can help a great deal. In SkillsBench \citep{skillsbench}, curated skills raised the average pass rate from 33.9\% to 50.5\% over 87 tasks. The gain was smaller in software engineering than in natural science, 13 tasks got worse, and skills that a model wrote for itself scored below no skill. \citet{effectiveskill} report a rise from 30.6\% to 88.9\% for a small model on 12 repository issues. In that part of their study every skill named the place to fix; where the issue already named the affected package, a skill had no measurable effect. Both observations fit the view that a skill helps when it carries missing information.
+\citet{skilldelta} predict when a skill adds value and find that an agent asked directly says yes to over 91\% of tasks in 14 of 15 settings.
+
+Selection gets harder with scale. \citet{implicitrouting} show recall of the right skill falling from 73.6\% to 27.4\% after adding 1,000 irrelevant skills. \citet{scalinglaws} report that routing accuracy falls with the logarithm of library size. SkillRouter \citep{skillrouter} shows that routing needs the full skill text, and reports that better routing improved task success. SkillRet \citep{skillret} and SRA-Bench \citep{sra} are retrieval benchmarks; the second finds that agents load skills at similar rates whether or not a right one was retrieved.
+
+\paragraph{Human preference and automatic checks.}
+WebCraftBench \citep{webcraft} reaches 85.3\% agreement with human preference on web applications. AUV-Bench \citep{auvbench} finds moderate agreement between models and professional designers. \citet{simarena} test simulated users and find that the best reach a rank correlation of 0.7 with human ratings. We keep preference and correctness apart and never add them together.
+
+\section{Method}
+\label{sec:method}
+
+\subsection{Jobs and conditions}
+
+We wrote 13 small Python jobs in two batches, set in a shop, a club, an office or a museum. Each request says what the program must do and what daily life around it is like, without naming the technical trap. For example, the stock request says that the programs of four tills call the script with every sale. It does not mention locking.
+
+Haiku passed at least 3 of 4 runs on 11 of the 13 jobs when it was told everything. We then chose nine of these 11 and removed the sentences about daily life (one sentence in five jobs, two in three, three in one; Appendix~\ref{app:jobs} gives the exact text). Nothing else in the request or the tests changed. The conditions are:
+\begin{description}[leftmargin=1.5em, font=\normalfont\itshape]
+  \item[Facts in request.] The full request.
+  \item[Facts removed.] The same request without those sentences.
+  \item[Removed, user asked.] The short request plus the user's answers to the asking step.
+  \item[Removed, skill.] The short request plus one skill, either ours or a public one from GitHub. A model chose the closest skill of each library from the descriptions before any of these runs. Our arm used two different skills over the five jobs, and the public arm used two (\texttt{python-error-handling} and \texttt{idempotency-keys}).
+  \item[Removed, advice.] The short request plus a page of general advice on careful programming. This was run on the three development jobs only.
+\end{description}
+
+\subsection{Building and testing}
+
+\paragraph{Builder.} Claude Haiku 5.5 (\texttt{claude-haiku-5-5}) at medium effort wrote every program in a fresh session and folder, with file tools but no shell, so it could not run its own code. Each run had a limit of 120 seconds. There were four runs per job and condition.
+
+\paragraph{Hidden tests.} Tests have two groups. \emph{Works} covers what the request states. \emph{Holds up} covers trouble: we stop the program at up to 16 or 24 points where it touches the disk, start several copies at once, lock files, or cut an input line in half. The tests stay outside the agent's folder. A run counts as good only if every test passes; there is no partial credit.
+
+\paragraph{Were the tests right?} Before use, each batch had to accept correct reference programs and reject faulty ones (14 programs for the first batch and 15 for the second). These programs were written for this purpose with AI help. Three faults in the tests were found after some runs: one request did not say where the result file goes, a simulated power cut could fall between two lines, and one program waited for a key press. We fixed them and graded all saved programs again without new model runs. Grading 80 saved programs a second time on a quiet computer gave the same result 80 times.
+
+\subsection{The asking step}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=ink, rounded corners=2pt, align=center, font=\small, text width=2.5cm, minimum height=1.15cm, inner sep=4pt},
+  arr/.style={-{Stealth[length=2mm]}, thick, draw=ink},
+  lab/.style={font=\footnotesize, align=center}]
+\node[box] (req) at (0,0) {Short request};
+\node[box, fill=oiBlue!14] (ask) at (4.0,0) {Asking step\\Sonnet 5.6};
+\node[box] (build) at (8.9,0) {Builder\\Haiku 5.5};
+\node[box] (test) at (13.1,0) {Hidden tests};
+\node[box, fill=oiOrange!22] (user) at (4.0,-2.4) {User\\(simulated)};
+\draw[arr] (req) -- (ask);
+\draw[arr] (ask) -- node[lab, above] {request and\\user's words} (build);
+\draw[arr] (build) -- node[lab, above] {program} (test);
+\draw[arr] ([xshift=-0.45cm]ask.south) -- node[lab, left] {questions} ([xshift=-0.45cm]user.north);
+\draw[arr] ([xshift=0.45cm]user.north) -- node[lab, right] {answers} ([xshift=0.45cm]ask.south);
+\end{tikzpicture}
+\caption{The asking condition. The asking model puts at most four questions per round, for at most two rounds. Only the original request and the user's own words reach the builder. In our tests the user is simulated and answers with the removed facts, almost word for word.}
+\label{fig:flow}
+\end{figure}
+
+Figure~\ref{fig:flow} shows the asking step. Claude Sonnet 5.6 (\texttt{claude-sonnet-5-6}) receives the short request, the file names, the first lines of data files the request names, and a list of skills. Its instructions are short: ask if something needed is missing, and if the result will be reused or keeps data, ask about daily life, namely who uses it, how often it runs, and what happens when it stops halfway. This text names the kinds of facts that we removed. It was written after we studied the three development jobs and before the held-out part.
+
+\paragraph{Simulated user.} The simulated user knows only the removed facts. A small model (Haiku) decides whether a question touches them. If so, ordinary code replies with the removed sentences, almost word for word; otherwise the reply is ``You decide''. The simulated user is therefore more precise and more cooperative than a person. The design isolates one thing: whether the \emph{question} gets asked. Once the fact is out, the builder sees nearly the same text as in the first condition.
+
+\subsection{What was fixed in advance}
+\label{sec:fixed}
+
+Tests, plans and pass marks were written down before the runs they apply to. For each job, a method \emph{helps} if at least three more of four runs are fully good than with the facts removed. The asking step \emph{works} if the missing facts come out in at least 8 of 10 conversations.
+
+The project as a whole was not fixed in advance. We decided to remove the facts only after Haiku had passed most jobs with them. The plans carry file hashes but no independent timestamp, so this is not a registered study. All statistics in Sections~\ref{sec:rq1} to~\ref{sec:rq3} were added afterwards and are marked \emph{post hoc}. Runs in which the model touched files outside its folder were to be set aside. Three were, all in the first condition and all otherwise good; new runs replaced them. Two others should have been set aside but stayed in the \emph{deliveries} row (one asked, passed; one public skill, failed). Without them that row reads 3 of 3 and 0 of 3. No held-out cell is affected.
+
+\section{RQ1: Missing facts broke five of nine jobs}
+\label{sec:rq1}
+
+With the facts in the request, 35 of 36 programs passed everything. Without them, 17 of 36 did (Figure~\ref{fig:main}, first two columns). The loss was not spread evenly. Five jobs fell from 4 of 4 to 0 or 1 of 4. Four jobs did not suffer, and one of them (backup) did better by one run. Post hoc, treating the nine jobs as the units, an exact sign-flip test on the differences gives $p = 0.06$ (two-sided). The smallest value this test could give with six non-zero differences is 0.03.
+
+The failures were of one type. In all 19 failing programs without the facts, every failed test was in the \emph{holds up} group; every \emph{works} test passed. A user who tried such a program once would see nothing wrong.
+
+\paragraph{Is this result true by construction?} Partly. The tests check conditions that we took out of the request, so some loss is expected. Two observations limit this objection. First, the same procedure left four jobs intact: Haiku chose a safe design there without being told. Second, two of the broken requests still stated the goal. The short \emph{invoices} request still says that there must be no gaps, no number twice, and exactly one invoice for each order. What it no longer says is that three people start the program at the same moment. In contrast, the text removed from \emph{transfer} also held an explicit requirement, that the two files must agree again after a restart. That job is therefore a less pure test of missing facts.
+
+\paragraph{What changed in the code.} A post hoc text search of the saved programs shows the mechanism. For \emph{stock} and \emph{invoices}, all 8 programs written with the facts use a lock. None of the 8 written without them does. The model could write the lock; it had no reason to.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  xbar stacked, bar width=8pt,
+  width=0.72\textwidth, height=7.4cm,
+  xmin=0, xmax=12, xtick={0,2,...,12},
+  ymin=0.3, ymax=11.7,
+  ytick={1,2,3,4,6,7,8,9,11},
+  yticklabels={program 4,program 3,program 2,Slow disk: program 1,program 4,program 3,program 2,Normal disk: program 1,User asked: every program},
+  y tick label style={font=\footnotesize},
+  x tick label style={font=\footnotesize},
+  xlabel={Sales (12 per program, started together)},
+  xlabel style={font=\small},
+  xmajorgrids, grid style={black!12},
+  axis x line*=bottom, axis y line*=left,
+  legend style={at={(0.5,-0.2)}, anchor=north, legend columns=3, draw=none, font=\footnotesize, /tikz/every even column/.append style={column sep=0.5cm}}]
+\addplot[fill=oiBlue, draw=white] coordinates {(1,1) (1,2) (1,3) (1,4) (10,6) (8,7) (6,8) (3,9) (12,11)};
+\addplot[fill=oiOrange, draw=white] coordinates {(1,1) (2,2) (0,3) (0,4) (2,6) (3,7) (3,8) (4,9) (0,11)};
+\addplot[fill=oiGrey, draw=white] coordinates {(10,1) (9,2) (11,3) (11,4) (0,6) (1,7) (3,8) (5,9) (0,11)};
+\legend{counted, reported as done but not counted, stopped with an error}
+\end{axis}
+\end{tikzpicture}
+\caption{What the failure looks like: the \emph{stock} programs under 12 sales from four tills at the same time. Each program was run once per disk setting on one Windows computer. The top bar stands for all four programs built after asking, which gave the same result on both disk settings. This is a development job, shown as an illustration and not as a test.}
+\label{fig:sales}
+\end{figure}
+
+\paragraph{One failure in detail.} Figure~\ref{fig:sales} replays the \emph{stock} programs with 12 simultaneous sales each. The programs were not edited. Without the facts, 27 of 48 sales were counted correctly. Nine stopped with an error, and 12 were reported as done but never reduced the stock. Those 12 are the worse kind, because no one is told. The programs built after asking counted 48 of 48.
+
+This replay also corrected us. Our original grader slows the disk so that collisions happen more often. Under that setting the same four programs counted 4 of 48 sales, stopped with an error on 41, and silently lost only 3. The grader's verdict (fail) was right, but it made the fault look like a visible crash and mostly hid the silent loss.
+
+\section{RQ2: Asking recovered most of the loss}
+\label{sec:rq2}
+
+\paragraph{Did the questions bring out the facts?} We held two conversations for each of the five jobs of the second batch. The missing facts came out in 10 of 10, above the mark of 8. The model asked between one and four questions per conversation.
+
+\paragraph{Were the programs better?} We built only the two jobs of that batch that had broken, two programs from each conversation. Fully good programs rose from 1 of 8 to 7 of 8. By the mark of Section~\ref{sec:fixed}, asking helped on \emph{transfer} (0 to 4 of 4) and missed on \emph{invoices} by one run (1 to 3 of 4). The one failure was an invoice program that did not recover when it was closed in the middle.
+
+These eight programs are not eight independent observations. They come from two jobs and four conversations. A post hoc Fisher test that ignores this gives $p = 0.01$, and we give the number only to warn against it: with two jobs, no test at the level of jobs can support a general claim.
+
+On the three development jobs, asking gave 12 of 12 against 0 of 12. This shows that the changes we made for those jobs worked on them, and nothing more.
+
+\paragraph{Two things that went wrong first.} The first version of the asking step missed the key fact for \emph{stock}. It asked nothing and noted its own assumption that one person uses the program at a time. This is why the current instructions mention daily life. It also passed on a brief written by the asking model. That brief added options and safety modes nobody had asked for. On \emph{deliveries} the builder then ran out of time in 4 of 4 runs, and on \emph{reminders} only 2 of 4 programs passed. Since then only the user's own words are passed on. We changed the wording and the brief together, so we cannot say how much each contributed.
+
+\paragraph{How good are the questions in general?} In a separate test, 14 simulated people (seven vague requests, two opposite people each, on topics from websites to letters) had four hidden needs each. Every method ran twice, giving 112 checks over 56 distinct needs. A model judge, which agreed with 70 of 72 reference labels (set by reading each case, with AI help), checked whether the final brief met each need. Table~\ref{tab:needs} shows that a long set of thinking steps did no better than a one-paragraph instruction to ask if needed. A cheaper asking model found fewer needs. No method asked anything on three requests that were already complete (six runs each). This test used an earlier wording, before the sentence about daily life was added, so its numbers do not describe the version in Figure~\ref{fig:main}.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llc}
+\toprule
+Instruction to the asking model & Model & Needs met (of 112) \\
+\midrule
+No questions possible & Sonnet 5.6 & 23 (21\%) \\
+Long, with fixed thinking steps & Sonnet 5.6 & 98 (88\%) \\
+Plain, ``ask if needed'', up to 3 rounds & Sonnet 5.6 & 100 (89\%) \\
+Short, up to 2 rounds & Sonnet 5.6 & 100 (89\%) \\
+Short, up to 2 rounds & Haiku 5.5 & 84 (75\%) \\
+\bottomrule
+\end{tabular}
+\caption{Hidden needs met in the final brief, over 14 simulated people. Each of the 56 distinct needs is counted in two runs, so the 112 checks are not independent. The two ``short'' rows were run after the others on the same requests.}
+\label{tab:needs}
+\end{table}
+
+\section{RQ3: The skills and advice we tried recovered less}
+\label{sec:rq3}
+
+The last two columns of Figure~\ref{fig:main} give the short request plus a skill. On the held-out jobs our skills reached 3 of 8 and the public ones 2 of 8, against 1 of 8 with nothing and 7 of 8 with asking. Over all five broken jobs the totals are 7 and 2 of 20, against 1 and 19 of 20.
+
+Skills were not useless. Our data-handling skill repaired \emph{deliveries} fully (4 of 4) and took \emph{invoices} from 1 to 3. It tells the model to make repeated runs safe, which happens to be the missing point in the first job. A skill can thus carry the right assumption by luck, or because its author saw the problem coming. It cannot know which assumption holds for this user. None of the skill runs repaired \emph{stock}, \emph{reminders} or \emph{transfer}.
+
+General advice to be careful, check input and think about what could go wrong passed 0 of 12 on the three development jobs. It was not tried on the held-out jobs. It also did not name overlap, repetition or interruption. A fixed line telling the builder to assume all three might do as well as asking, at no cost to the user. We did not test this, and it is the most important missing comparison.
+
+These are narrow comparisons. We tested two of our skills and two public ones, chosen from the short request. A better skill may exist. The missing facts may also have led the model to choose the wrong skill in the first place: when a model saw the full \emph{stock} request, it chose a public skill about race conditions instead. We did not build with that one.
+
+\section{RQ4: Right skill loaded, no measurable gain on ordinary coding}
+\label{sec:rq4}
+
+\subsection{Setup}
+
+SkillGate runs on the user's computer. For each message it searches the skill library, loads the best match if the evidence passes a threshold, and otherwise loads nothing. It can then check edited files against simple rules from that skill. Appendix~\ref{app:router} describes the parts, and Section~\ref{sec:related} places it among other routers.
+
+This test followed a stricter protocol than the rest. The system, the prompts and the judging plan were committed and hashed before any test prompt was run (\path{benchmarks/freeze.json}). We compared (A)~the agent with all 30 skill descriptions in its context, (B)~the router alone, and (C)~the router plus rule checks. Twelve prompts, eight that call for a skill and four that do not, ran twice per arm on Haiku 5.5 (72 runs). The eight ran once per arm on Claude Sonnet 5.5 (\texttt{claude-sonnet-5-5}, 24 runs). Another model wrote the prompts from one-line skill purposes only. A second one labelled them blind, together with the larger routing set, and agreed on 128 of 130. Hidden tests again ran after each session. A judge model compared A and C in both orders without knowing which was which, and a win needed the same choice in both orders.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{3}{c}{Haiku 5.5} & \multicolumn{3}{c}{Sonnet 5.5} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+& A: list & B: router & C: full & A: list & B: router & C: full \\
+\midrule
+A right skill loaded & 1/16 & 16/16 & 16/16 & 3/8 & 8/8 & 8/8 \\
+Loaded when none needed & 0/8 & 2/8 & 2/8 & n/r & n/r & n/r \\
+Hidden tests passed & 208/208 & 206/208 & 207/208 & 103/104 & 104/104 & 104/104 \\
+Judge, C against A & \multicolumn{3}{c}{6 wins, 5 ties, 5 losses} & \multicolumn{3}{c}{1 win, 5 ties, 2 losses} \\
+Input tokens per run & 63,978 & 48,814 & 53,646 & 56,548 & 37,962 & 39,614 \\
+Output tokens per run & 4,565 & 5,769 & 7,216 & 4,198 & 3,887 & 3,749 \\
+Seconds per run & 22.4 & 28.0 & 34.8 & 29.0 & 27.4 & 26.8 \\
+\bottomrule
+\end{tabular}
+\caption{Ordinary coding with 30 skills installed. Arm~A sees all skill descriptions; B adds the router and removes the list; C also checks edited files. Loading rates count runs, two per prompt on Haiku. Two of the 12 prompts call for two skills, and B and C load only one of them. Judge rows cover the prompts that call for a skill. Input tokens include cached ones; n/r means not run.}
+\label{tab:main}
+\end{table}
+
+\subsection{Results}
+
+Table~\ref{tab:main} shows that loading worked. Left alone, Haiku opened a right skill in 1 of 16 runs and Sonnet 5.5 in 3 of 8. The router loaded one in every run.
+
+The work did not measurably improve. This is a ceiling and not evidence that skills have no effect: Haiku already passed 208 of 208 hidden tests, so no gain could show. Two of the eight tasks were also weak, because the untouched starting files already passed most of their tests. The judge found no clear winner either. Benchmarks with harder tasks do find gains from skills and from better routing \citep{skillsbench,effectiveskill,skillrouter}. Our result says only that such tasks were not in our set.
+
+The costs were mixed. Replacing the list saved input tokens on Haiku (C minus A: $-10{,}332$ per run, 95\% bootstrap interval $-16{,}938$ to $-3{,}664$). In exchange, runs took 12.4 seconds longer (5.3 to 21.2) and wrote 2,651 more output tokens (1,057 to 4,619). On Sonnet 5.5 the saving was 16,934 input tokens (6,254 to 24,992) with no supported change in time. These intervals resample only 12 or 8 prompts and are likely too narrow. We raised the agent's normal limit on the length of the skill list, so that arm~A saw every description in full.
+
+\paragraph{Follow-up checks.} A regrade of 11 small projects found 20 of 22 runs good with a skill loaded and 20 of 22 without. On three everyday tasks, tests of the stated request passed 75 of 75 without a skill and 70 of 75 with one; the loss came mainly from a rule in the skill that did not fit our very small test files. Appendix~\ref{app:more} gives these and the harder analysis tasks.
+
+\paragraph{The router also fires when it should not.} On 160 new messages, written and labelled by models, a later version of the router loaded the right skill for 68 of 80 that needed one. It also loaded a skill for 13 of 80 that needed nothing, and for 23 of 80 with 3,000 skills in the library. Of the 13, 11 were small jobs on a skill's own topic. The router recognises the topic, not the need for help.
+
+\section{RQ5: One skill changed how pages look, for one voter}
+\label{sec:rq5}
+
+The clearest effect of a skill in this project was on the look of web pages. It rests on one person's taste.
+
+\paragraph{Who voted.} All votes came from the author of this project. Pages were shown in random order under random codes, with comments removed, and the key was not shown. That hides the label but not the style. The winning style is easy to recognise, and the author knew earlier results before the second and third votes. These votes should be read as the author's stated preference, not as a blind trial.
+
+\paragraph{Result.} We compared pages built with a ``bold'' design skill and with no skill. The first vote covered ten options on up to six projects. The bold skill had been included as a weak baseline, and it won. Because we picked it from that vote, those projects cannot confirm it. On the six projects voted on later, it scored higher on five and tied on one (mean 4.17 against 2.50 on a scale of 1 to 5; exact sign-flip $p = 0.06$, post hoc; Figure~\ref{fig:taste}). In the last vote we had set a mark of one full point over no skill. The gain was 0.67, so the mark was missed. The skill text was also longer in the last vote than in the first two.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.72\textwidth, height=7.2cm,
+  xmin=0.6, xmax=5.4, xtick={1,2,3,4,5},
+  ymin=0.3, ymax=13.7,
+  ytick={1,2,3,5,6,7,9,10,11,12,13},
+  yticklabels={quiz,habits,Vote 3: cinema seats,ideas,tools,Vote 2: supper,orders,trip,museum,software,Vote 1: bakery},
+  y tick label style={font=\footnotesize}, x tick label style={font=\footnotesize},
+  xlabel={Score given by the author (1 to 5)}, xlabel style={font=\small},
+  xmajorgrids, grid style={black!12},
+  axis x line*=bottom, axis y line*=left,
+  legend style={at={(0.5,-0.18)}, anchor=north, legend columns=2, draw=none, font=\footnotesize, /tikz/every even column/.append style={column sep=0.5cm}}]
+\addplot[only marks, mark=o, mark size=4pt, thick, draw=oiOrange] coordinates
+  {(4,1) (2,2) (3,3) (1,5) (2,6) (3,7) (2,9) (4,10) (3,11) (3,12) (2,13)};
+\addplot[only marks, mark=*, mark size=2.3pt, draw=oiBlue, fill=oiBlue] coordinates
+  {(4,1) (3,2) (4,3) (5,5) (5,6) (4,7) (3,9) (5,10) (5,11) (5,12) (5,13)};
+\legend{no skill, bold skill}
+\end{axis}
+\end{tikzpicture}
+\caption{Scores for pages built with and without the bold skill, one page per project and option. A filled dot inside a ring is a tie. A sixth project in vote~1 had no finished bold page. Vote~1 is where the skill was chosen, so only votes 2 and 3 (lower six rows) can support it.}
+\label{fig:taste}
+\end{figure}
+
+\paragraph{Liking is not correctness.} In the first vote, scores had a rank correlation of $-0.14$ with the share of automatic checks passed, over 58 pages. They had a rank correlation of $+0.41$ with a count of the visual habits that design guides call signs of machine-made pages. In the second vote, complete applications built with the bold skill were fully correct in 6 of 9 runs, against 8 of 9 without a skill. Some of the winning pages in the first vote contained customer reviews that the model had made up. A user who picks by look alone would not see any of this.
+
+\section{Discussion}
+
+\paragraph{A simple reading.} Skills, advice and answers all add text to the request. They helped here when the text held something the model could not know. The model already knew how to use a lock. It did not know that there were four tills. A skill written in advance can only guess at such facts, while the user can state them in a sentence. This reading agrees with \citet{effectiveskill}, where skills helped by pointing to the right place, but our experiments do not prove it: we never varied the amount of information while keeping its kind fixed.
+
+\paragraph{For tool builders.} Three points seem safe enough to try. Ask about conditions of use when a program will be run again or keeps data. Pass on the user's words, not a model's summary with added features. Test generated scripts under interruption and overlap, because a normal trial will not show the fault.
+
+\section{Limitations and threats to validity}
+\label{sec:limits}
+
+\begin{itemize}
+  \item \textbf{The tests check what was removed.} Section~\ref{sec:rq1} discusses this. The result shows that Haiku did not guess the condition in five of nine jobs. It does not show how often real requests leave such facts out.
+  \item \textbf{Selection on the outcome.} The four runs without the facts both decided whether a job counted as broken and serve as its baseline. A job that failed partly by bad luck would enter the comparison with too low a baseline. Fresh baseline runs would remove this. The nine jobs in the first two columns are not affected by this step, but they were chosen from jobs that Haiku passed when told.
+  \item \textbf{A cooperative simulated user.} It answers with the exact facts. Real people may skip a question, not know, or answer wrongly. Work with varied simulated users finds large drops for vague ones \citep{reqclarify}.
+  \item \textbf{Instructions close to the answer.} The asking instructions mention several people at once, repeated runs and halfway stops. The held-out jobs fail for exactly these reasons. They are new jobs, but not new kinds of trouble.
+  \item \textbf{Very few independent units.} There are two held-out jobs, four conversations, one main builder model and one computer. Conditions ran at different times on the same day, not interleaved. No correction was made for the many comparisons in this paper.
+  \item \textbf{One team, with much AI help.} The jobs, tests, skills and labels come from this project and were written with the help of models from the same families as those tested. Public skills were judged on our jobs.
+  \item \textbf{The builder could not run its code.} It had no shell and 120 seconds. Many coding agents can test their own work, and might find some of these faults, though only if they think of testing for them.
+  \item \textbf{A larger model may not need asking.} We did not run the reliability jobs with a stronger builder.
+  \item \textbf{Not one integrated product.} The asking step is a separate command and not part of the installed router. Apart from Section~\ref{sec:rq4}, skills were attached by hand. No outside user has tested either part.
+  \item \textbf{One voter.} Section~\ref{sec:rq5} reports one person's taste, and that person is the author.
+\end{itemize}
+
+\section{Conclusion}
+
+Small programs that did what was asked broke in five of nine jobs when the request no longer said how they would be used. On two held-out jobs, asking the user first gave 7 of 8 good programs against 1 of 8, more than the skills we tried. Reliable loading of the right skill, the original goal of this project, showed no gain on ordinary tasks that the model could already do. The sample is small and the user was simulated. The next step is to repeat the test with real people, fresh jobs written by others, and more than one builder model.
+
+\section*{Reproducibility}
+
+All paths are relative to the public repository. Requests, removed text, tests, saved programs and grades are in \path{evidence/reliable} and \path{evidence/reliable2}. The needs test is in \path{evidence/brain}. The sales replay is in \path{site/build/evidence}. The coding evaluation, its protocol and generated report are in \path{benchmarks} and \path{docs/EVAL_PROTOCOL.md}. Votes and page checks are in \path{evidence/frontend_pick}, \path{evidence/triple} and \path{evidence/pages2}. \path{paper/CLAIMS.md} links the main results and method facts to files, and marks numbers that we could not recompute from saved output. Model output is not deterministic, so new runs will differ. The public version of the asking step uses a small local model by default and slightly different instructions for it (\path{docs/LOCAL_MODELS.md}); the results in this paper do not describe that setting. The hashes in \path{benchmarks/freeze.json} belong to the version we tested. The published source is a later version, and the original commits are not included. Local folder names were replaced in the published files, and some therefore no longer match the hashes in the plans. Public skills are named but not copied. The graders run code written by a model and should be used in a throwaway environment.
+
+\section*{Ethics and use of AI}
+
+AI tools (Claude and Gemini) helped to write the code, tasks, graders and text of this project. Claude models were also the subject of the tests, the simulated user and most of the judges. No outside participants took part. The only human ratings are the author's own. All shops, clubs, people and records in the tasks are invented. The author is responsible for the content.
+
+\begin{thebibliography}{99}
+
+\bibitem[Chen et~al.(2026a)]{scalinglaws}
+Charles Chen, Qiming Yu, Yuhang Gu, Zhuoye Huang, Hanjing Li, Hongyu Liu, et~al.
+\newblock The scaling laws of skills in {LLM} agent systems.
+\newblock arXiv:2605.16508, 2026.
+
+\bibitem[Chen et~al.(2026b)]{reqclarify}
+Mingyu Chen, Zhiqing Zhong, Manyi Wang, Linxi Liang, Rouyu Chen, and Pinjia He.
+\newblock Don't guess, just ask: Evaluating interactive requirement clarification for repository-level software development.
+\newblock arXiv:2610.13022, 2026.
+
+\bibitem[Deng et~al.(2026)]{auvbench}
+Zhijie Deng, Ling Li, Junhao Ji, Siwei Lyu, Zhipeng Xu, Zulong Chen, et~al.
+\newblock {AUV-Bench}: Aesthetic understanding and generation evaluation for user interfaces.
+\newblock arXiv:2609.34854, 2026.
+
+\bibitem[Dou et~al.(2025)]{simarena}
+Yao Dou, Michel Galley, Baolin Peng, Chris Kedzie, Weixin Cai, Alan Ritter, Chris Quirk, Wei Xu, and Jianfeng Gao.
+\newblock {SimulatorArena}: Are user simulators reliable proxies for multi-turn evaluation of {AI} assistants?
+\newblock In \emph{Proceedings of EMNLP 2025}, pages 35212--35290, 2025.
+
+\bibitem[Edwards and Schuster(2026)]{askorassume}
+Nicholas Edwards and Sebastian Schuster.
+\newblock Ask or assume? {U}ncertainty-aware clarification-seeking in coding agents.
+\newblock arXiv:2603.26233, 2026.
+
+\bibitem[Fang et~al.(2026a)]{clarifycodebench}
+Zheng Fang, Dongming Jin, Yihong Dong, Yongmin Li, Kechi Zhang, Zhi Jin, and Ge Li.
+\newblock {ClarifyCodeBench}: Evaluating {LLMs} on clarifying ambiguous requirements for code generation.
+\newblock arXiv:2607.00711, 2026.
+
+\bibitem[Fang et~al.(2026b)]{contra}
+Zheng Fang, Yongmin Li, Yichang Zhang, Dongming Jin, Haoyu Wang, Shuai Wang, Zhi Jin, and Ge Li.
+\newblock {CONTRA}: Discovering and qualifying behavior-changing questions for selective clarification in {LLM} code generation.
+\newblock arXiv:2610.01769, 2026.
+
+\bibitem[Huang et~al.(2026)]{concur}
+Jue Huang, Tarek Mahmud, Corina Pasareanu, and Guowei Yang.
+\newblock {CONCUR}: Benchmarking {LLMs} for concurrent code generation.
+\newblock arXiv:2603.03683, 2026.
+
+\bibitem[Kang et~al.(2026)]{skillret}
+Ryangkyung Kang, Hongcheol Cho, and Youngeun Kim.
+\newblock {SkillRet}: A large-scale benchmark for skill retrieval in {LLM} agents.
+\newblock arXiv:2605.05726, 2026.
+
+\bibitem[Larbi et~al.(2025)]{larbi}
+Maya Larbi, Amal Akli, Mike Papadakis, Rihab Bouyousfi, Maxime Cordy, Federica Sarro, and Yves Le~Traon.
+\newblock When prompts go wrong: Evaluating code model robustness to ambiguous, contradictory, and incomplete task descriptions.
+\newblock arXiv:2507.20439, 2025.
+
+\bibitem[Li et~al.(2026)]{skillsbench}
+Xiangyi Li, Yimin Liu, Wenbo Chen, Bingran You, Zonglin Di, Yifeng He, et~al.
+\newblock {SkillsBench}: Benchmarking how well agent skills work across diverse tasks.
+\newblock arXiv:2602.12670, 2026.
+
+\bibitem[Li et~al.(2025)]{robustcode}
+Zike Li, Mingwei Liu, Anji Li, Kaifeng He, Yanlin Wang, Xin Peng, and Zibin Zheng.
+\newblock A preliminary study on the robustness of code generation by large language models.
+\newblock arXiv:2503.20197, 2025.
+
+\bibitem[Liu et~al.(2026a)]{implicitrouting}
+Jinlin Liu, Wei Chen, and Xiaojin Zhang.
+\newblock Lost in implicit routing: How {LLM} agents fail to load relevant skills at scale.
+\newblock arXiv:2610.18522, 2026.
+
+\bibitem[Liu et~al.(2026b)]{webcraft}
+Chenxu Liu, Zilu Zou, Peizhong Gao, Jiawen Tao, Zhexin Zhang, Guang Chen, et~al.
+\newblock {WebCraftBench}: Evaluating web application generation from a software testing perspective.
+\newblock arXiv:2609.15387, 2026.
+
+\bibitem[Mu et~al.(2023)]{clarifygpt}
+Fangwen Mu, Lin Shi, Song Wang, Zhuohao Yu, Binquan Zhang, Chenxue Wang, Shichao Liu, and Qing Wang.
+\newblock {ClarifyGPT}: Empowering {LLM}-based code generation with intention clarification.
+\newblock arXiv:2310.10996, 2023.
+
+\bibitem[Pasha et~al.(2026)]{effectiveskill}
+Md~Juhaer~Adittya Pasha, Yash~Ram Nimbalkar, Aishwarya~Pramod Sawant, Parthosarothi Mahottam, and Xiao Cheng.
+\newblock What makes an agent skill effective?
+\newblock arXiv:2612.12725, 2026.
+
+\bibitem[Pato~Nogueira et~al.(2026)]{unreliable}
+Rodrigo Pato~Nogueira, Marco Vieira, and Jo\~{a}o~R. Campos.
+\newblock Unreliable in practice? {A} comprehensive study of errors in {LLM}-generated code.
+\newblock arXiv:2608.00661, 2026. Accepted at ISSRE 2026.
+
+\bibitem[Su and Cardie(2026)]{knowing}
+Jinyan Su and Claire Cardie.
+\newblock Knowing but not showing: {LLMs} recognize ambiguity but rarely ask clarifying questions.
+\newblock arXiv:2605.25284, 2026.
+
+\bibitem[Su et~al.(2026)]{sra}
+Weihang Su, Jianming Long, Qingyao Ai, Qiaozhi He, Yichen Tang, Changyue Wang, Yiteng Tu, Yingbo Wang, and Yiqun Liu.
+\newblock Skill retrieval augmentation for agentic {AI}.
+\newblock arXiv:2604.24594, 2026.
+
+\bibitem[Vijayvargiya et~al.(2026)]{ambigswe}
+Sanidhya Vijayvargiya, Xuhui Zhou, Akhila Yerukola, Maarten Sap, and Graham Neubig.
+\newblock {Ambig-SWE}: Interactive agents to overcome underspecificity in software engineering.
+\newblock In \emph{International Conference on Learning Representations}, 2026. arXiv:2502.13069.
+
+\bibitem[Wu(2023)]{wu2023}
+Jie JW Wu.
+\newblock Large language models should ask clarifying questions to increase confidence in generated code.
+\newblock arXiv:2308.13507, 2023.
+
+\bibitem[Xu et~al.(2026)]{skilldelta}
+Anjie Xu, Zhiyu Zhang, Ruiqing Ding, Fengli Xu, and Leye Wang.
+\newblock When does a skill add value? {T}ask-conditional gain prediction for selective skill use.
+\newblock arXiv:2609.32274, 2026.
+
+\bibitem[Zheng et~al.(2026)]{skillrouter}
+YanZhao Zheng, ZhenTao Zhang, Chao Ma, YuanQiang Yu, JiHuai Zhu, Yong Wu, et~al.
+\newblock {SkillRouter}: Skill routing for {LLM} agents at scale.
+\newblock arXiv:2603.22455, 2026.
+
+\end{thebibliography}
+
+\appendix
+
+\section{Reliability jobs}
+\label{app:jobs}
+
+Table~\ref{tab:removed} lists the text removed from each of the nine jobs. All requests ended with the same line: \emph{Use only what comes with Python 3.12, on Windows. I'll run it myself.} As an example, the short \emph{invoices} request reads:
+
+\begin{quote}\small
+Write invoice.py. It goes through the folder orders and adds a line to invoices.csv for every order that has no invoice yet: number, order (the file name without .json), customer, amount. The numbers go on from the last one in the file. The tax office wants no gaps and no number twice, and every order gets exactly one invoice.
+\end{quote}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}X}
+\toprule
+Job & Text removed \\
+\midrule
+Stock & The programs of our four tills call it with every sale. \\
+Deliveries & The supplier adds new lines at the bottom of the same file during the month, and the script runs every night. \\
+Reminders & I start it once by hand in January. If something goes wrong, I just start it again. \\
+Transfer & The old laptop sometimes switches off by itself in the middle of things. Then I start it again and run show first. After that, the pots and the history must agree again: the transfer is either in both or in neither. \\
+Invoices & Three people in our office start it from the same shared folder whenever they like, also at the same moment, and sometimes somebody closes the window while it is running. Then it is simply started again. \\
+Report & The screen in our shop shows report.html all day and reloads it every few seconds. \\
+Backup & It runs every evening while people may still be working on their files, and the PC may be switched off while it runs. \\
+Statement & The bank gives me the last few weeks each time, and I download whenever I think of it, so the files overlap. \\
+Visitors & Our PC starts it every minute, while the counter goes on writing, and the PC sometimes gets switched off in the middle. The numbers must be right. \\
+\bottomrule
+\end{tabularx}
+\caption{Text removed from each request. For \emph{transfer}, the last sentence is a requirement as well as a fact. The simulated user's answer left that sentence out.}
+\label{tab:removed}
+\end{table}
+
+\paragraph{The other four jobs.} \emph{Payments} and \emph{calls} passed 4 of 4 with all facts and were not tried without them. \emph{Rename} ran out of time in 3 of 3 runs, so it says nothing about reliability. \emph{Addresses} failed 4 of 4 even with all facts. One input file used a text encoding that the agent's file reader does not reveal. With no skill, advice, our skill or a public skill, 0 of 6 programs each read all lines correctly. After we added one line per file that stated the encoding, 6 of 6 did, though all six still failed when a file later changed its encoding. This is another case of a missing fact, but the idea came from this same job and has not been tested on another.
+
+\paragraph{First version of the asking step.} Before the changes described in Section~\ref{sec:rq2}, asking with Sonnet 5.6 gave 0, 0 and 2 good programs of 4 on \emph{stock}, \emph{deliveries} and \emph{reminders}. Asking with Haiku 5.5 gave 0, 2 and 0.
+
+\section{The router}
+\label{app:router}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=ink, rounded corners=2pt, align=center, font=\small, text width=2.35cm, minimum height=1.15cm, inner sep=4pt},
+  arr/.style={-{Stealth[length=2mm]}, thick, draw=ink}]
+\node[box] (m) at (0,0) {User message};
+\node[box, fill=oiBlue!14] (s) at (3.4,0) {Search the skill library};
+\node[box, fill=oiBlue!14] (g) at (6.8,0) {Enough evidence?};
+\node[box] (a) at (10.2,0) {Load one skill, agent works};
+\node[box, fill=oiBlue!14] (v) at (13.6,0) {Check edited lines};
+\node[box] (n) at (6.8,-2.1) {Load nothing};
+\draw[arr] (m) -- (s);
+\draw[arr] (s) -- (g);
+\draw[arr] (g) -- node[above, font=\footnotesize] {yes} (a);
+\draw[arr] (g) -- node[right, font=\footnotesize] {no} (n);
+\draw[arr] (a) -- (v);
+\end{tikzpicture}
+\caption{The installed router. Shaded steps belong to SkillGate and run on the user's computer. The asking step of Figure~\ref{fig:flow} is a separate command.}
+\label{fig:router}
+\end{figure}
+
+Figure~\ref{fig:router} shows the installed part. A hook runs when the user sends a message. It removes automatic text, honours a skill that the user names, and otherwise searches. The first router, used in Section~\ref{sec:rq4}, matches words only. The later one combines word search (BM25) with a small embedding model (BGE-small), and a small cross-encoder scores the best candidates. If the combined score is too low, nothing is loaded. Loaded text is limited to 9,500 characters. After each edit, a second hook compares the file with simple pattern and syntax rules from the skill. It reports only problems that the edit introduced and can hold up the end of a turn at most twice. Files written through a shell are not checked. \path{docs/CONTRACT.md} has the full interface.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{rcccccc}
+\toprule
+& \multicolumn{2}{c}{Right skill (of 80)} & \multicolumn{2}{c}{Needless load (of 20)} & \multicolumn{2}{c}{BM25 first hit (of 80)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Library size & First & Later & First & Later & Short & Full \\
+\midrule
+30 & 65 & 58 & 5 & 0 & 62 & 66 \\
+300 & 50 & 58 & 7 & 0 & 49 & 63 \\
+3,000 & 41 & 50 & 10 & 0 & 40 & 60 \\
+30,000 & 32 & n/r & 10 & n/r & 36 & 55 \\
+\bottomrule
+\end{tabular}
+\caption{Routing on 100 difficult prompts as artificial skills are added. BM25 is a plain word search over the name and description (short) or the full listing (full). It always picks something, so it has no needless-load rate and is not directly comparable. At 30,000 skills only an earlier build of the later router was run (36 of 80, with 4 of 20 needless loads).}
+\label{tab:scale}
+\end{table}
+
+\paragraph{Library size.} Table~\ref{tab:scale} shows both routers losing accuracy as the library grows, in line with \citet{scalinglaws} and \citet{implicitrouting}. The later router falls more slowly but is more timid with 30 skills. A plain word search over the full listing found the right skill more often than either router, though it can never decline. Errors of the later router had two sources. Over 104 prompts that needed a skill, the first choice was right but held back in 24 cases with 30 skills, and in 20 with 300 and with 3,000. The first choice was wrong in 6, 10 and 19.
+
+\paragraph{A fix that did not last.} Letting the cross-encoder rank but not block raised right loads from 74 to 86 of 104 on the messages where we had found the problem. On 160 new messages it changed 68, 67 and 64 of 80 to 70, 68 and 65 for the three library sizes, while needless loads rose from 13, 20 and 23 to 15, 22 and 25. We removed it.
+
+\paragraph{Naming in place of loading.} We also tried a single line that names a skill and leaves the choice to the agent. Haiku opened a right skill in 20 of 20 runs and a wrong one in 0 of 20. On 12 further projects it opened the named skill in 24 of 24 real jobs and 2 of 24 tiny ones. The agent thus judged the need better than our threshold did. Whether this gives better work is unknown (Appendix~\ref{app:corrections}).
+
+\section{Further tests of skills}
+\label{app:more}
+
+\paragraph{Eleven projects, graded again.} With a skill loaded, 9 of 11 projects were good in both runs; without one, 10 of 11 were. In total 20 of 22 runs were good each way. The grader was correct on 91 reference answers written for this purpose, but it was completed after we had seen the outputs.
+
+\paragraph{Everyday tasks.} Table~\ref{tab:everyday} covers three tasks: cleaning shop orders, a spending tracker, and a program guide. The skill told the agent to refuse a file if more than 5\% of rows are bad. Our test files had one to three rows, so this sensible rule failed them.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+& No skill & Rate task first & Skill & Both \\
+\midrule
+Works (of 75) & 75 & 75 & 70 & 71 \\
+Holds up (of 190) & 158 & 167 & 148 & 155 \\
+\bottomrule
+\end{tabular}
+\caption{Single tests passed over 60 Haiku 5.5 runs on three everyday tasks. ``Rate task first'' asks the agent to judge the difficulty before it starts.}
+\label{tab:everyday}
+\end{table}
+
+\paragraph{Analysis tasks with hidden traps.} On two tasks over eight datasets, Haiku scored 41 of 48 when given only the goal, 31 when also given the user's own (flawed) steps, and 44 when those steps were followed by ``make sure the method fits the data''. The added sentence won on 7 of 8 datasets and lost on none ($p = 0.02$). On 12 fresh datasets it scored 43 of 72 with the sentence and 43 of 72 without. We count this as a failed repeat. A skill that tells the agent to look at the data first scored 31 of 48 and ran out of time on all eight runs of one task.
+
+\paragraph{Pages under trouble.} We planned 30 static pages (three tasks, five ways) and 23 were finished in time. The share of trouble checks passed was 31 of 34 with no skill, 29 of 32 with our bold skill, and 31 of 32 and 34 of 40 with two public design skills. A one-line instruction to be bold passed 16 of 16, but only two of its eight tries finished.
+
+\section{Corrections and withdrawn results}
+\label{app:corrections}
+
+\begin{itemize}
+  \item \textbf{Withdrawn: quality in the naming test (144 runs).} The named file contained the rules used for scoring, and the scorer punished comments and matters of style. The counts of opened skills do not depend on the scorer and are kept.
+  \item \textbf{Not confirmed: the sentence ``make sure the method fits the data''.} It was first noted as solid (44 against 31 of 48) and failed on fresh data.
+  \item \textbf{Too low: needless loads.} An early test had 1 needless load in 38 messages. It held few small jobs on a skill's topic. The larger set gave 13 of 80.
+  \item \textbf{Wrong: ``Haiku follows bad steps blindly''.} In the larger test it gave the answer that the bad steps lead to in 2 of 36 cases, against 3 of 36 without steps.
+  \item \textbf{Changed before the coding evaluation.} The judge was planned to be a model from another company. Its free daily limit was too low, so Claude Sonnet 5.5 became the main judge, with a partial check by \texttt{gemini-4-hydrogen}. The two agreed on 5 of 6 pairs. Four evaluation scripts were edited after the freeze to follow the judging plan, before the coding runs. The router, skills and prompts were not changed.
+  \item \textbf{Changed in this version of the paper.} An earlier draft said that one sentence was removed from each job; it was one to three. It described the voter as blind without saying that the voter is the author. It gave the needs test as 112 needs, where there are 56, each checked in two runs. It put the pooled result of all votes first ($+1.73$ points over 11 projects, $p = 0.002$), although five of those projects had been used to choose the skill.
+\end{itemize}
+
+\end{document}

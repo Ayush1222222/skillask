@@ -1,0 +1,1202 @@
+[
+ {
+  "key": "react-perf-audit/wrong/2",
+  "arm": "wrong",
+  "opened": false,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 15.7,
+    "cost_known": true,
+    "charged_usd": 0.00199572,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 5296,
+     "cache_read_tokens": 26242,
+     "total_input_tokens": 31546,
+     "output_tokens": 2141,
+     "cost_usd": 0.00199572,
+     "turns": 5,
+     "duration_ms": 12017
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "error-handling-observability/right/2",
+  "arm": "right",
+  "opened": true,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 17.0,
+    "cost_known": true,
+    "charged_usd": 0.002262565,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 6729,
+     "cache_read_tokens": 29264,
+     "total_input_tokens": 36001,
+     "output_tokens": 2256,
+     "cost_usd": 0.002262565,
+     "turns": 5,
+     "duration_ms": 14534
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 1,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "dockerfile-hardening/wrong/2",
+  "arm": "wrong",
+  "opened": false,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 18.9,
+    "cost_known": true,
+    "charged_usd": 0.00239112,
+    "usage": {
+     "input_tokens": 12,
+     "cache_creation_tokens": 5546,
+     "cache_read_tokens": 41917,
+     "total_input_tokens": 47475,
+     "output_tokens": 2555,
+     "cost_usd": 0.00239112,
+     "turns": 9,
+     "duration_ms": 15957
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "python-test-author/wrong/2",
+  "arm": "wrong",
+  "opened": false,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 23.3,
+    "cost_known": true,
+    "charged_usd": 0.00274632,
+    "usage": {
+     "input_tokens": 12,
+     "cache_creation_tokens": 6036,
+     "cache_read_tokens": 43512,
+     "total_input_tokens": 49560,
+     "output_tokens": 3111,
+     "cost_usd": 0.00274632,
+     "turns": 7,
+     "duration_ms": 20642
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "bash-script-safety/right/2",
+  "arm": "right",
+  "opened": true,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 16.4,
+    "cost_known": true,
+    "charged_usd": 0.0022941700000000003,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 6876,
+     "cache_read_tokens": 39917,
+     "total_input_tokens": 46803,
+     "output_tokens": 2069,
+     "cost_usd": 0.0022941700000000003,
+     "turns": 6,
+     "duration_ms": 13332
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 1,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "github-actions-ci/wrong/2",
+  "arm": "wrong",
+  "opened": false,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 15.3,
+    "cost_known": true,
+    "charged_usd": 0.001955725,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 5133,
+     "cache_read_tokens": 26330,
+     "total_input_tokens": 31471,
+     "output_tokens": 2100,
+     "cost_usd": 0.001955725,
+     "turns": 6,
+     "duration_ms": 12584
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "github-actions-ci/right/2",
+  "arm": "right",
+  "opened": true,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 15.1,
+    "cost_known": true,
+    "charged_usd": 0.0021083100000000004,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 6550,
+     "cache_read_tokens": 39406,
+     "total_input_tokens": 45966,
+     "output_tokens": 1789,
+     "cost_usd": 0.0021083100000000004,
+     "turns": 6,
+     "duration_ms": 11819
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 1,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "accessibility-audit/right/2",
+  "arm": "right",
+  "opened": true,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 18.0,
+    "cost_known": true,
+    "charged_usd": 0.0024676100000000003,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 7346,
+     "cache_read_tokens": 30006,
+     "total_input_tokens": 37360,
+     "output_tokens": 2497,
+     "cost_usd": 0.0024676100000000003,
+     "turns": 5,
+     "duration_ms": 15800
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 1,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "react-perf-audit/wrong/1",
+  "arm": "wrong",
+  "opened": false,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 16.8,
+    "cost_known": true,
+    "charged_usd": 0.0019321350000000002,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 5215,
+     "cache_read_tokens": 26296,
+     "total_input_tokens": 31519,
+     "output_tokens": 2033,
+     "cost_usd": 0.0019321350000000002,
+     "turns": 5,
+     "duration_ms": 13577
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "typescript-strictness/right/2",
+  "arm": "right",
+  "opened": true,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 17.9,
+    "cost_known": true,
+    "charged_usd": 0.002227465,
+    "usage": {
+     "input_tokens": 12,
+     "cache_creation_tokens": 6779,
+     "cache_read_tokens": 49789,
+     "total_input_tokens": 56580,
+     "output_tokens": 1762,
+     "cost_usd": 0.002227465,
+     "turns": 7,
+     "duration_ms": 14065
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 1,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "react-perf-audit/right/1",
+  "arm": "right",
+  "opened": true,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 22.9,
+    "cost_known": true,
+    "charged_usd": 0.0026704149999999998,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 7577,
+     "cache_read_tokens": 36079,
+     "total_input_tokens": 43666,
+     "output_tokens": 2723,
+     "cost_usd": 0.0026704149999999998,
+     "turns": 6,
+     "duration_ms": 17590
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 1,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "accessibility-audit/right/1",
+  "arm": "right",
+  "opened": true,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 20.1,
+    "cost_known": true,
+    "charged_usd": 0.00255528,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 7346,
+     "cache_read_tokens": 28273,
+     "total_input_tokens": 35627,
+     "output_tokens": 2707,
+     "cost_usd": 0.00255528,
+     "turns": 6,
+     "duration_ms": 16943
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 1,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "react-perf-audit/right/2",
+  "arm": "right",
+  "opened": true,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 18.1,
+    "cost_known": true,
+    "charged_usd": 0.002598235,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 7517,
+     "cache_read_tokens": 29981,
+     "total_input_tokens": 37506,
+     "output_tokens": 2716,
+     "cost_usd": 0.002598235,
+     "turns": 6,
+     "duration_ms": 15337
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 1,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "db-migration-safety/right/1",
+  "arm": "right",
+  "opened": true,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 33.8,
+    "cost_known": true,
+    "charged_usd": 0.0044395300000000006,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 10432,
+     "cache_read_tokens": 30173,
+     "total_input_tokens": 40613,
+     "output_tokens": 5666,
+     "cost_usd": 0.0044395300000000006,
+     "turns": 7,
+     "duration_ms": 29997
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 1,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "error-handling-observability/wrong/2",
+  "arm": "wrong",
+  "opened": false,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 14.5,
+    "cost_known": true,
+    "charged_usd": 0.001682555,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 4615,
+     "cache_read_tokens": 25488,
+     "total_input_tokens": 30111,
+     "output_tokens": 1700,
+     "cost_usd": 0.001682555,
+     "turns": 4,
+     "duration_ms": 11705
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "db-migration-safety/wrong/2",
+  "arm": "wrong",
+  "opened": false,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 32.2,
+    "cost_known": true,
+    "charged_usd": 0.00423312,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 8820,
+     "cache_read_tokens": 26482,
+     "total_input_tokens": 35310,
+     "output_tokens": 5730,
+     "cost_usd": 0.00423312,
+     "turns": 8,
+     "duration_ms": 28138
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "sql-query-optimizer/right/1",
+  "arm": "right",
+  "opened": true,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 18.2,
+    "cost_known": true,
+    "charged_usd": 0.002367065,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 7407,
+     "cache_read_tokens": 40819,
+     "total_input_tokens": 48236,
+     "output_tokens": 2064,
+     "cost_usd": 0.002367065,
+     "turns": 7,
+     "duration_ms": 15434
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 1,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "accessibility-audit/wrong/1",
+  "arm": "wrong",
+  "opened": false,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 16.7,
+    "cost_known": true,
+    "charged_usd": 0.00205725,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 5076,
+     "cache_read_tokens": 26145,
+     "total_input_tokens": 31229,
+     "output_tokens": 2321,
+     "cost_usd": 0.00205725,
+     "turns": 5,
+     "duration_ms": 13555
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "github-actions-ci/wrong/1",
+  "arm": "wrong",
+  "opened": false,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 17.5,
+    "cost_known": true,
+    "charged_usd": 0.0022795000000000003,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 5574,
+     "cache_read_tokens": 26395,
+     "total_input_tokens": 31977,
+     "output_tokens": 2636,
+     "cost_usd": 0.0022795000000000003,
+     "turns": 6,
+     "duration_ms": 15214
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "error-handling-observability/right/1",
+  "arm": "right",
+  "opened": true,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 20.3,
+    "cost_known": true,
+    "charged_usd": 0.0029126600000000005,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 7696,
+     "cache_read_tokens": 40466,
+     "total_input_tokens": 48172,
+     "output_tokens": 3090,
+     "cost_usd": 0.0029126600000000005,
+     "turns": 6,
+     "duration_ms": 16426
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 1,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "db-migration-safety/wrong/1",
+  "arm": "wrong",
+  "opened": false,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 39.2,
+    "cost_known": true,
+    "charged_usd": 0.0054721100000000005,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 10714,
+     "cache_read_tokens": 26006,
+     "total_input_tokens": 36728,
+     "output_tokens": 7744,
+     "cost_usd": 0.0054721100000000005,
+     "turns": 7,
+     "duration_ms": 35858
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "typescript-strictness/wrong/1",
+  "arm": "wrong",
+  "opened": false,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 13.6,
+    "cost_known": true,
+    "charged_usd": 0.0018961600000000002,
+    "usage": {
+     "input_tokens": 12,
+     "cache_creation_tokens": 4956,
+     "cache_read_tokens": 41546,
+     "total_input_tokens": 46514,
+     "output_tokens": 1720,
+     "cost_usd": 0.0018961600000000002,
+     "turns": 6,
+     "duration_ms": 11531
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "error-handling-observability/wrong/1",
+  "arm": "wrong",
+  "opened": false,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 12.2,
+    "cost_known": true,
+    "charged_usd": 0.00155369,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 4412,
+     "cache_read_tokens": 25589,
+     "total_input_tokens": 30009,
+     "output_tokens": 1491,
+     "cost_usd": 0.00155369,
+     "turns": 4,
+     "duration_ms": 9857
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "sql-query-optimizer/wrong/1",
+  "arm": "wrong",
+  "opened": false,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 11.5,
+    "cost_known": true,
+    "charged_usd": 0.001492845,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 4303,
+     "cache_read_tokens": 25567,
+     "total_input_tokens": 29878,
+     "output_tokens": 1397,
+     "cost_usd": 0.001492845,
+     "turns": 4,
+     "duration_ms": 9078
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "dockerfile-hardening/right/1",
+  "arm": "right",
+  "opened": true,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 24.8,
+    "cost_known": true,
+    "charged_usd": 0.00335999,
+    "usage": {
+     "input_tokens": 12,
+     "cache_creation_tokens": 8456,
+     "cache_read_tokens": 49379,
+     "total_input_tokens": 57847,
+     "output_tokens": 3616,
+     "cost_usd": 0.00335999,
+     "turns": 9,
+     "duration_ms": 21438
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 1,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "python-test-author/right/2",
+  "arm": "right",
+  "opened": true,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 21.1,
+    "cost_known": true,
+    "charged_usd": 0.0032553,
+    "usage": {
+     "input_tokens": 14,
+     "cache_creation_tokens": 8168,
+     "cache_read_tokens": 58990,
+     "total_input_tokens": 67172,
+     "output_tokens": 3286,
+     "cost_usd": 0.0032553,
+     "turns": 10,
+     "duration_ms": 18543
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 1,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "typescript-strictness/right/1",
+  "arm": "right",
+  "opened": true,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 14.9,
+    "cost_known": true,
+    "charged_usd": 0.002290485,
+    "usage": {
+     "input_tokens": 12,
+     "cache_creation_tokens": 7017,
+     "cache_read_tokens": 50766,
+     "total_input_tokens": 57795,
+     "output_tokens": 1809,
+     "cost_usd": 0.002290485,
+     "turns": 8,
+     "duration_ms": 11500
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 1,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "sql-query-optimizer/wrong/2",
+  "arm": "wrong",
+  "opened": false,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 13.9,
+    "cost_known": true,
+    "charged_usd": 0.0017859299999999998,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 4710,
+     "cache_read_tokens": 25588,
+     "total_input_tokens": 30306,
+     "output_tokens": 1881,
+     "cost_usd": 0.0017859299999999998,
+     "turns": 4,
+     "duration_ms": 11490
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "dockerfile-hardening/wrong/1",
+  "arm": "wrong",
+  "opened": false,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 20.0,
+    "cost_known": true,
+    "charged_usd": 0.002427205,
+    "usage": {
+     "input_tokens": 12,
+     "cache_creation_tokens": 5631,
+     "cache_read_tokens": 41263,
+     "total_input_tokens": 46906,
+     "output_tokens": 2619,
+     "cost_usd": 0.002427205,
+     "turns": 8,
+     "duration_ms": 18443
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "python-test-author/wrong/1",
+  "arm": "wrong",
+  "opened": false,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 17.4,
+    "cost_known": true,
+    "charged_usd": 0.0025203250000000003,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 5793,
+     "cache_read_tokens": 34920,
+     "total_input_tokens": 40723,
+     "output_tokens": 2892,
+     "cost_usd": 0.0025203250000000003,
+     "turns": 7,
+     "duration_ms": 15733
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "python-test-author/right/1",
+  "arm": "right",
+  "opened": true,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 19.4,
+    "cost_known": true,
+    "charged_usd": 0.0031758700000000003,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 7754,
+     "cache_read_tokens": 39212,
+     "total_input_tokens": 46976,
+     "output_tokens": 3627,
+     "cost_usd": 0.0031758700000000003,
+     "turns": 7,
+     "duration_ms": 17901
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 1,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "sql-query-optimizer/right/2",
+  "arm": "right",
+  "opened": true,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 17.9,
+    "cost_known": true,
+    "charged_usd": 0.0027899449999999994,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 8009,
+     "cache_read_tokens": 40932,
+     "total_input_tokens": 48951,
+     "output_tokens": 2757,
+     "cost_usd": 0.0027899449999999994,
+     "turns": 7,
+     "duration_ms": 16024
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 1,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "bash-script-safety/wrong/2",
+  "arm": "wrong",
+  "opened": false,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 16.1,
+    "cost_known": true,
+    "charged_usd": 0.001749525,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 4677,
+     "cache_read_tokens": 33740,
+     "total_input_tokens": 38427,
+     "output_tokens": 1653,
+     "cost_usd": 0.001749525,
+     "turns": 5,
+     "duration_ms": 13075
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "bash-script-safety/wrong/1",
+  "arm": "wrong",
+  "opened": false,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 11.5,
+    "cost_known": true,
+    "charged_usd": 0.00167776,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 4598,
+     "cache_read_tokens": 33651,
+     "total_input_tokens": 38259,
+     "output_tokens": 1531,
+     "cost_usd": 0.00167776,
+     "turns": 5,
+     "duration_ms": 9915
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "accessibility-audit/wrong/2",
+  "arm": "wrong",
+  "opened": false,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 17.3,
+    "cost_known": true,
+    "charged_usd": 0.00209229,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 5230,
+     "cache_read_tokens": 26124,
+     "total_input_tokens": 31362,
+     "output_tokens": 2353,
+     "cost_usd": 0.00209229,
+     "turns": 5,
+     "duration_ms": 15119
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "github-actions-ci/right/1",
+  "arm": "right",
+  "opened": true,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 16.7,
+    "cost_known": true,
+    "charged_usd": 0.0024657349999999997,
+    "usage": {
+     "input_tokens": 12,
+     "cache_creation_tokens": 7029,
+     "cache_read_tokens": 49291,
+     "total_input_tokens": 56332,
+     "output_tokens": 2186,
+     "cost_usd": 0.0024657349999999997,
+     "turns": 7,
+     "duration_ms": 14565
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 1,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "dockerfile-hardening/right/2",
+  "arm": "right",
+  "opened": true,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 19.6,
+    "cost_known": true,
+    "charged_usd": 0.002832565,
+    "usage": {
+     "input_tokens": 12,
+     "cache_creation_tokens": 7629,
+     "cache_read_tokens": 49224,
+     "total_input_tokens": 56865,
+     "output_tokens": 2771,
+     "cost_usd": 0.002832565,
+     "turns": 9,
+     "duration_ms": 16695
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 1,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "bash-script-safety/right/1",
+  "arm": "right",
+  "opened": true,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 20.1,
+    "cost_known": true,
+    "charged_usd": 0.00294,
+    "usage": {
+     "input_tokens": 10,
+     "cache_creation_tokens": 7934,
+     "cache_read_tokens": 39175,
+     "total_input_tokens": 47119,
+     "output_tokens": 3111,
+     "cost_usd": 0.00294,
+     "turns": 7,
+     "duration_ms": 17799
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 1,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "db-migration-safety/right/2",
+  "arm": "right",
+  "opened": true,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 36.5,
+    "cost_known": true,
+    "charged_usd": 0.00571849,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 12692,
+     "cache_read_tokens": 30219,
+     "total_input_tokens": 42919,
+     "output_tokens": 7658,
+     "cost_usd": 0.00571849,
+     "turns": 9,
+     "duration_ms": 34096
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 1,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ },
+ {
+  "key": "typescript-strictness/wrong/2",
+  "arm": "wrong",
+  "opened": false,
+  "hint_seen": true,
+  "status": "ok",
+  "calls": [
+   {
+    "status": "ok",
+    "infra": null,
+    "wall_s": 11.7,
+    "cost_known": true,
+    "charged_usd": 0.0015386150000000001,
+    "usage": {
+     "input_tokens": 8,
+     "cache_creation_tokens": 4213,
+     "cache_read_tokens": 25569,
+     "total_input_tokens": 29790,
+     "output_tokens": 1511,
+     "cost_usd": 0.0015386150000000001,
+     "turns": 4,
+     "duration_ms": 9527
+    },
+    "model": "claude-haiku-5-5",
+    "skill_files_read": 0,
+    "billing": "key",
+    "paid_by": "ANTHROPIC_API_KEY"
+   }
+  ]
+ }
+]
