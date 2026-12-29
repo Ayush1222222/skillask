@@ -8,7 +8,7 @@ SkillGate asks for that detail first, then finds a skill that fits.</p>
 
 <p align="center">
 <a href="#install">Install</a> ·
-<a href="#website">Website</a> ·
+<a href="https://ayush1222222.github.io/skillgate/">Website</a> ·
 <a href="paper/skillgate.pdf">Paper</a> ·
 <a href="docs/MCP.md">Docs</a>
 </p>
@@ -95,11 +95,15 @@ Your agent may add up to three questions of its own. Then it starts with your re
 - **Finds a skill, or none.** From its own library, or from GitHub if you say yes. Most of its own skills are not tested yet, and a GitHub skill is a stranger's text, so read it first.
 - **Needs no extra key.** The agent you already use does the thinking. SkillGate sends nothing you typed anywhere else, unless you choose GitHub or another model.
 
+<a name="start-in-3-minutes"></a>
+
 ## Website
 
-<p align="center"><img src="docs/images/website.png" width="880" alt="The SkillGate website: the words It asks before Claude builds, next to a large white coin with an orange S"></p>
+<p align="center"><a href="https://ayush1222222.github.io/skillgate/"><img src="docs/images/website.png" width="880" alt="The SkillGate website: the words It asks before Claude builds, next to a large white coin with an orange S"></a></p>
 
-Watch the shop break, then try your own request. The site runs on your computer and is not hosted online. You need Git and [Python 3.11 or newer](https://www.python.org/downloads/):
+**[Open the website](https://ayush1222222.github.io/skillgate/)** and watch the shop break.
+
+To use "Try it" with your own request, run the site on your computer. You need Git and [Python 3.11 or newer](https://www.python.org/downloads/):
 
 ```bash
 git clone https://github.com/Ayush1222222/skillgate
