@@ -81,6 +81,7 @@ flowchart LR
 | `src/skillask/brain.py` | One round of asking: builds the prompt, checks the answer, writes the final message |
 | `src/skillask/providers.py` | Finds local models, reads the settings, talks to each kind of server |
 | `src/skillask/web.py` | The website and the JSON API |
+| `src/skillask/in_page.py` | The same code inside the public website, in the visitor's browser |
 | `src/skillask/brain_cli.py`, `cli.py`, `doctor.py` | The commands |
 | `src/skillask/catalogue.json` | The skills the asking step can name |
 | `src/skillask/mcp_server.py` | The tools for coding agents. See [MCP.md](MCP.md) |
@@ -125,6 +126,7 @@ If any step fails, the result is `not_asked` with the reason, and your message i
 | `ollama`, or `openai` with an address on this computer | Nothing, unless you name one of Ollama's cloud models yourself. The automatic choice skips them | |
 | `skillask mcp` without `SKILLASK_PROVIDER` | Nothing by SkillAsk. Your agent sees the chat, as always | |
 | GitHub search, if you choose it | Up to five words | GitHub |
+| The public website | Nothing you type. If you press Search GitHub, up to five words that you see and can change. GitHub Pages hosts the site | GitHub |
 | `openai` with another address, any named service, `claude-code` | Your request, answers, remembered taste, the skill list, and from the terminal a short summary of the folder's files | The service you set |
 | `skillask route` and the hooks | Nothing by default. `SKILLASK_RERANKER` and `SKILLASK_EMBEDDINGS` can send prompt text if you set them to a remote service | The service you set |
 | `POST /api/route` | Nothing, whatever `.env` says | |

@@ -1,10 +1,10 @@
 name: website
 
-# Puts site/ on GitHub Pages, unchanged, and skill-gains/ next to it at /gains/. "Try it" needs SkillAsk on your own computer.
+# Puts site/ on GitHub Pages, skill-gains/ next to it at /gains/, and the engine that runs SkillAsk itself in the visitor's browser.
 on:
   push:
     branches: [main]
-    paths: ["site/**", "skill-gains/**", ".github/workflows/site.yml"]
+    paths: ["site/**", "skill-gains/**", "src/**", "registry/skills/**", ".github/workflows/site.yml"]
   workflow_dispatch:
 
 permissions:
@@ -37,6 +37,10 @@ jobs:
           # A new address for every version, so that no browser mixes a new page with old styles or scripts.
           sed -i -E "s/(href|src)=\"(style\.css|app\.js|data\.js)\"/\1=\"\2?v=${GITHUB_SHA:-local}\"/g" ../public/index.html ../public/gains/index.html
           test "$(cat ../public/index.html ../public/gains/index.html | grep -o '?v=' | wc -l)" = 5
+      - name: SkillAsk's own code, for the skill finder in the page
+        run: |
+          npm ci --ignore-scripts --prefix site/build
+          python3 site/build/engine.py public
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:

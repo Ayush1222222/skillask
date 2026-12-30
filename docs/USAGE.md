@@ -62,9 +62,19 @@ skillask uninstall --project /path/to/project
 
 The router matches English software words. The checks look at whole files, not only at the change. Files written by shell commands aren't checked.
 
+## The public website
+
+[The website](https://ayush1222222.github.io/skillask/) does the whole job in your browser: the fixed questions, a skill, and a message to paste into your agent. It runs the same Python code as the installed version, with [Pyodide](https://pyodide.org), so there is no server and no model. The first time it loads about 6 MB.
+
+- You choose the skill. The best match is ticked, and that isn't always right.
+- Instead of a model that writes extra questions, the message tells your own agent to ask one to three. Untick it if you don't want that. We haven't tested yet how well this pasted version works; our tests were of the installed one.
+- GitHub lets each internet address search about 60 pages an hour without an account. When that is used up, the page says so.
+
+<a name="the-website-on-your-computer"></a>
+
 ## The website on your computer
 
-To get questions made for your request, run the site on your computer with a model. You need Git and [Python 3.11 or newer](https://www.python.org/downloads/):
+To have a local model write questions for your request, run the site on your computer. You need Git and [Python 3.11 or newer](https://www.python.org/downloads/):
 
 ```bash
 git clone https://github.com/Ayush1222222/skillask

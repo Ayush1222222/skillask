@@ -28,6 +28,7 @@ It is made for one person on their own computer. It has no sign-in, so don't put
 - The MCP server uses a key only when `SKILLASK_PROVIDER` names a service. The agent never sees the key.
 - The MCP server keeps a small record for `skillask used`: the first 80 characters of a request, the skills found and the one given. No answers and no skill text. It stays in `~/.skillask/logs`. `skillask used --clear` deletes it and `SKILLASK_HISTORY=off` stops it.
 - The website's server and `skillask think` don't store your request. `think` remembers answers about taste (look and style) in the log folder, to ask less next time.
+- The public website has no server of ours. What you type stays in the page. Only Search GitHub sends something: up to five words that you see first, from your browser to GitHub.
 - With a remote provider your request, your answers and a short summary of the files in the folder are sent to it. The web page sends no file summary.
 
 ## Skills

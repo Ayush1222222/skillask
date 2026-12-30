@@ -225,9 +225,32 @@ addEventListener('scroll', stuck, { passive: true }); stuck();
 // Everything a person or a model wrote goes through textContent, never through HTML.
 function make(tag, props = {}, ...inside) { const e = Object.assign(document.createElement(tag), props); e.append(...inside); return e; }
 
+// SkillAsk's own code, running in this browser. Published pages have it next to them; `skillask serve` and the one-file page don't.
+let worker = null;
+const calls = new Map();
+async function startFinder() {
+  const reply = await fetch('engine.json', { cache: 'no-cache' });
+  if (!reply.ok) throw new Error('no engine here');
+  const w = new Worker(new URL((await reply.json()).worker, document.baseURI), { type: 'module' });
+  await new Promise((yes, no) => {
+    const late = setTimeout(() => { w.terminate(); no(new Error('too slow')); }, 120000);
+    w.onerror = (e) => { clearTimeout(late); no(e); };
+    w.onmessage = ({ data }) => {
+      if (data.ready) { clearTimeout(late); yes(); } else if (!data.id) { clearTimeout(late); no(new Error(data.failed)); }
+      else { const [good, bad] = calls.get(data.id); calls.delete(data.id); if (data.failed) bad(new Error(data.failed)); else good(data.got); }
+    };
+  });
+  return w;
+}
+const warm = () => { worker ||= location.protocol === 'file:' ? Promise.reject(new Error('one file')) : startFinder(); worker.catch(() => { worker = null; }); };
+async function finder(name, ...given) {
+  const w = await worker, id = Math.random().toString(36).slice(2);
+  return new Promise((yes, no) => { calls.set(id, [yes, no]); w.postMessage({ id, name, given }); });
+}
+
 function tryIt() {
   const state = $('#try-state'), hint = $('#try-hint'), panel = $('#answer'), form = $('#try-form'), text = $('#try-text'), out = $('#try-out'), go = form.querySelector('button');
-  let answers = [], round = 0, call = null, model = false;
+  let answers = [], round = 0, call = null, model = false, turn = 0, served = false;
   const place = (m) => m.local ? 'on this computer' : `at ${m.label}, outside this computer`;
 
   // Only the site on a person's own computer can have a model behind it.
@@ -239,6 +262,7 @@ function tryIt() {
       got = reply.ok && await reply.json();
     } catch { /* there is no server behind this page */ }
     if (!got || typeof got.ready !== 'boolean') return;
+    served = true;
     const live = $('link[rel=canonical]').href; // this server has no gains page
     for (const a of document.querySelectorAll('a[href^="gains/"]')) a.href = live + a.getAttribute('href');
     model = got.ready;
@@ -274,7 +298,7 @@ function tryIt() {
   }
 
   function over() {
-    return make('button', { className: 'plain', type: 'button', textContent: 'Start over', onclick: () => { answers = []; round = 0; panel.hidden = true; out.replaceChildren(); text.focus(); } });
+    return make('button', { className: 'plain', type: 'button', textContent: 'Start over', onclick: () => { turn += 1; answers = []; round = 0; panel.hidden = true; out.replaceChildren(); text.focus(); } });
   }
   const by = (got) => make('p', { className: 'by', textContent: `Answered by ${got.model.model} ${place(got.model)}${got.seconds ? `, in ${Math.round(got.seconds)} seconds` : ''}.` });
   function show(title, ...inside) { const h = make('h3', { tabIndex: -1, textContent: title }); out.replaceChildren(h, ...inside); panel.scrollIntoView({ behavior: 'instant' }); h.focus({ preventScroll: true }); }
@@ -316,19 +340,85 @@ function tryIt() {
       return make('label', { className: 'pick' }, pick, make('span', { textContent: label }));
     });
     const sheet = make('form', {}, make('fieldset', {}, make('legend', { textContent: 'Is this new, or a change?' }), make('div', {}, ...kinds)), box,
-      make('button', { className: 'btn', type: 'submit', textContent: 'Make my message' }), over());
-    sheet.addEventListener('submit', (e) => { e.preventDefault(); finished(request, f.answers().filter((a) => a.answer !== 'You decide')); });
+      make('button', { className: 'btn', type: 'submit', textContent: served ? 'Make my message' : 'Find a skill' }), over());
+    sheet.addEventListener('submit', (e) => { e.preventDefault(); const said = f.answers().filter((a) => a.answer !== 'You decide'); if (served) finished(request, said); else pickSkill(request, said); });
+    if (!served) warm();
     draw(guess);
     show('Skip what doesn’t matter to you', sheet);
   }
 
-  function finished(request, said) { // the same message as brain.for_claude
-    const message = make('pre', { tabIndex: 0, textContent: request + (said.length ? '\n\nMore about what I need:\n' + said.map((a) => `- ${a.question} ${a.answer}`).join('\n') : '') });
-    const copy = make('button', { className: 'btn', type: 'button', textContent: 'Copy' });
+  // The skill step. The person chooses; the list comes from SkillAsk's router, and from GitHub if they press the button.
+  async function pickSkill(request, said) {
+    const mine = turn += 1;
+    let small = false;
+    const done = (skill) => finished(request, said, skill, '', !small);
+    const alone = (textContent) => make('button', { className: 'plain first', type: 'button', textContent, onclick: () => { turn += 1; done(null); } });
+    state.textContent = 'Looking for a skill that fits.';
+    show('One moment', make('p', {}, 'SkillAsk is starting in your browser. The first time it loads about 6 MB.'), alone('Go on without a skill'), over());
+    let got;
+    try { got = await finder('look', request); } catch {
+      if (mine === turn) finished(request, said, null, location.protocol === 'file:' ? 'The skill finder only runs on the live website.' : 'The skill finder could not start in this browser, so there is no skill in this message.');
+      return;
+    }
+    if (mine !== turn) return;
+    small = got.small;
+    let chosen = got.best === 'none' ? null : got.best;
+    const names = new Map(), list = make('div');
+    function option(id, title, about, extra) {
+      const pick = make('input', { type: 'radio', name: 'skill', value: id || '', checked: id === chosen });
+      pick.addEventListener('change', () => { chosen = id; });
+      names.set(id, { title, about, extra });
+      return make('div', {}, make('label', { className: 'pick skill' }, pick, make('span', {}, make('b', { textContent: title }), about && make('span', { textContent: about }), extra && make('small', { textContent: extra }))));
+    }
+    const best = got.skills.filter((s) => s.id === got.best), rest = got.skills.filter((s) => s.id !== got.best);
+    list.append(...best.map((s) => option(s.id, s.id, s.about, `Best match in SkillAsk’s library. ${s.record}`)), option(null, 'No skill', got.small ? 'This job looks too small for one.' : best.length ? '' : 'None in SkillAsk’s library clearly fits.', ''));
+    if (rest.length) list.append(make('details', {}, make('summary', { textContent: 'Others that share words with your request' }), ...rest.map((s) => option(s.id, s.id, s.about, `SkillAsk’s library. ${s.record}`))));
+    const words = make('input', { type: 'text', maxLength: 120, autocomplete: 'off', value: got.words.join(' ') }), note = make('p', { className: 'by' }), hub = make('div');
+    note.setAttribute('role', 'status');
+    const go = make('button', { className: 'btn', type: 'button', textContent: 'Search GitHub' });
+    go.onclick = async () => {
+      go.disabled = true; note.textContent = 'Searching GitHub. This takes a few seconds.';
+      let reply;
+      try { reply = await finder('search', words.value); } catch { reply = { problem: 'the search failed' }; }
+      go.disabled = false;
+      if (mine !== turn) return;
+      if (reply.problem) { note.textContent = `Nothing to show: ${reply.problem}.`; return; }
+      if (names.has(chosen) && hub.contains(sheet.querySelector('input[name=skill]:checked'))) { chosen = null; list.querySelector('input[value=""]').checked = true; }
+      note.textContent = `${reply.found.length} found. Strangers wrote these, so read one before you use it.`;
+      hub.replaceChildren(...reply.found.map((s) => {
+        const row = option(s.url, s.name, s.about, `${s.repo} on GitHub, ${s.stars.toLocaleString('en')} ${s.stars === 1 ? 'star' : 'stars'}, ${s.licence}`);
+        if (s.url.startsWith('https://github.com/')) row.append(make('a', { className: 'read', href: s.url, target: '_blank', rel: 'noopener noreferrer', textContent: 'Read it' }));
+        return row;
+      }));
+    };
+    words.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); go.click(); } });
+    const sheet = make('form', {}, make('fieldset', {}, make('legend', { textContent: 'Which skill should guide the work?' }), list),
+      make('fieldset', {}, make('legend', { textContent: 'Or look for one on GitHub' }), make('div', {}, make('label', { className: 'own' }, 'Only these words are sent to GitHub', words), make('p', { className: 'send' }, go), note, hub)),
+      make('button', { className: 'btn', type: 'submit', textContent: 'Make my message' }), over());
+    sheet.addEventListener('submit', (e) => { e.preventDefault(); done(chosen && { id: chosen, ...names.get(chosen) }); });
+    state.textContent = `Your request: ${request.length > 90 ? request.slice(0, 90) + '…' : request}`;
+    show('Pick a skill, or none', make('p', {}, 'A skill is a page of instructions that your agent reads before it starts.'), sheet);
+  }
+
+  async function finished(request, said, skill = null, problem = '', ask = true) {
+    const mine = turn += 1;
+    const plain = request + (said.length ? '\n\nMore about what I need:\n' + said.map((a) => `- ${a.question} ${a.answer}`).join('\n') : ''); // the same message as brain.for_claude
+    const message = make('pre', { tabIndex: 0, textContent: plain }), copy = make('button', { className: 'btn', type: 'button', textContent: 'Copy' });
     message.setAttribute('aria-label', 'Your message'); copy.setAttribute('aria-live', 'polite'); copies(copy, message);
-    state.textContent = said.length ? 'Done.' : 'You skipped every question, so this is your request as you wrote it.';
-    show('Give your coding agent this', message, copy, over(),
-      make('p', { className: 'by' }, 'These were the fixed questions. Installed, SkillAsk also has your agent ask questions made for your request, and looks for a skill that fits. ', make('a', { href: '#install', textContent: 'Install SkillAsk' })));
+    const more = make('input', { type: 'checkbox', checked: ask });
+    const write = async () => {
+      let text = '';
+      try { text = await finder('message', request, said, skill ? skill.id : '', more.checked); } catch { /* the plain message stays */ }
+      if (text) message.textContent = text;
+      return !!text;
+    };
+    const full = !served && !problem && await write();
+    if (mine !== turn) return;
+    more.addEventListener('change', write);
+    state.textContent = 'Done.';
+    const used = make('p', { className: 'used' }, make('b', { textContent: full && skill ? skill.title : 'No skill' }), full && skill ? ` ${skill.extra}` : ` ${problem}`);
+    show('Paste this into your coding agent', used, message, ...(full ? [make('label', { className: 'pick' }, more, make('span', { textContent: 'Let my agent ask me a few questions of its own first' }))] : []), copy, over(),
+      make('p', { className: 'by' }, 'Installed, SkillAsk does this inside your agent, without copy and paste. ', make('a', { href: '#install', textContent: 'Install SkillAsk' })));
   }
 
   function result(got) {
@@ -346,7 +436,7 @@ function tryIt() {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!text.value.trim() || go.disabled) return;
-    answers = []; round = 0; panel.hidden = false;
+    turn += 1; answers = []; round = 0; panel.hidden = false;
     if (model) { send(); panel.scrollIntoView({ behavior: 'instant' }); } else fixed();
   });
   text.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });

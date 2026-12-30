@@ -28,6 +28,8 @@ npm ci
 python make.py
 ```
 
+The skill finder in the page runs the code in `src/` with Pyodide. `python engine.py <folder>` puts it in a folder with the built site. The website is published that way, and the engine isn't kept in the repo. Where it is missing, as with `skillask serve`, the page works without it.
+
 ## Rules for changes
 
 - Core code uses the standard library and PyYAML. Ask before adding a dependency.

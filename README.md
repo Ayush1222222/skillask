@@ -33,7 +33,7 @@ Two programs, the same 12 sales. On the left nobody asked whether several people
 
 A **skill** is a page of instructions that an agent reads before it starts. SkillAsk needs no extra key.
 
-[**Try the questions in your browser**](https://ayush1222222.github.io/skillask/) first, without installing anything.
+[**Use it on the website**](https://ayush1222222.github.io/skillask/), without installing anything: it asks, finds a skill and gives you a message to paste into your agent.
 
 <a name="start-in-3-minutes"></a>
 
