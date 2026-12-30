@@ -22,11 +22,13 @@ flowchart LR
 
 **A small model calls almost anything a fit.** So it first names what the job makes and what the skill makes, and says whether that is the same kind of thing. If not, the fit can't be more than "only related".
 
+**Services with a key get the same questions in another form.** Several refuse a form with counts in it ("exactly five"), so `providers.py` says the counts in words, repeats the form in the message, and asks for less when a service refuses. `decide.py` checks every answer, whoever gave it.
+
 There is no list of kinds of jobs. `question_skill.md` adds hints only when the request names a job that it knows. Code sends a question back if it is about technology, repeats an earlier one or copies an example.
 
 | Where | Model |
 |---|---|
-| The app | Qwen3.5 4B, 2.7 GB, with [llama.cpp](https://github.com/ggml-org/llama.cpp) inside the app |
+| The app | Qwen3.5 4B, 2.7 GB, with [llama.cpp](https://github.com/ggml-org/llama.cpp) inside the app. Or a model of OpenAI, Anthropic, Google Gemini, OpenRouter, Groq, Mistral or DeepSeek with your own key, chosen under *Brain* |
 | `skillask serve` | Yours. Without a setting, `qwen3.5:4b` in Ollama |
 | MCP server | Your coding agent, with the same method (`how_to_ask`) |
 
@@ -111,6 +113,7 @@ flowchart LR
 | `src/skillask/mind.py`, `decide.py`, `question_skill.md` | The order of thinking, and what the model is asked at each step |
 | `src/skillask/library.py`, `library.json` | The 440 skills to choose from. `app/library.py` makes the list |
 | `src/skillask/desktop.py`, `engine.py` | The app's window, and Qwen inside it |
+| `src/skillask/own_key.py` | Which brain the app uses, and your keys, encrypted by Windows |
 | `src/skillask/app/` | The app's pages |
 | `src/skillask/web.py`, `in_page.py` | The small server behind those pages, and the JSON API |
 | `app/` | Builds the Windows app and its installer |
@@ -142,7 +145,7 @@ If any step fails, the result is `not_asked` with the reason, and your message i
 
 | From | To | Trust |
 |---|---|---|
-| Browser page | `web.py` | None. Address, origin, type, size and every field are checked. A page can't name a model, address, key or file |
+| Browser page | `web.py` | None. Address, origin, type, size and every field are checked. A page can't name an address or a file. Only in the app can it give a key for one of seven known services and pick a model there, and it never gets a key back |
 | Model | `brain.py` | None. Its answer is data: checked, shortened, shown as text, never run. A skill that isn't in the catalogue becomes `none` |
 | `.env` and environment | `providers.py` | Full. Whoever can change them decides where your text goes |
 | Other programs on this computer | `web.py` | They can use the API like you can |
@@ -158,7 +161,8 @@ If any step fails, the result is `not_asked` with the reason, and your message i
 | `ollama`, or `openai` with an address on this computer | Nothing, unless you name one of Ollama's cloud models yourself. The automatic choice skips them | |
 | `skillask mcp` without `SKILLASK_PROVIDER` | Nothing by SkillAsk. Your agent sees the chat, as always | |
 | GitHub search, if you choose it | Up to five words | GitHub |
-| The app | Nothing you type. It downloads Qwen once, and fetches the text of a library skill that was picked. If you press Search GitHub, up to five words that you see and can change | Hugging Face, GitHub |
+| The app with Qwen | Nothing you type. It downloads Qwen once, and fetches the text of a library skill that was picked. If you press Search GitHub, up to five words that you see and can change | Hugging Face, GitHub |
+| The app with your own key | Your request, your answers and the short list of skills | The service you chose |
 | `openai` with another address, any named service, `claude-code` | Your request, answers, remembered taste, the skill list, and from the terminal a short summary of the folder's files | The service you set |
 | `skillask route` and the hooks | Nothing by default. `SKILLASK_RERANKER` and `SKILLASK_EMBEDDINGS` can send prompt text if you set them to a remote service | The service you set |
 | `POST /api/route` | Nothing, whatever `.env` says | |

@@ -1,8 +1,9 @@
 // The app's window. mind.py decides what happens next; this shows it. Text from people, Qwen and GitHub only goes through textContent.
+// A key goes from its field to the app and never comes back.
 const $ = (s) => document.querySelector(s), main = $('#main'), YOU = 'You decide', ENOUGH = 80;
 const make = (tag, props = {}, ...inside) => { const e = Object.assign(document.createElement(tag), props); e.append(...inside.filter(Boolean)); return e; };
 const press = (className, textContent, onclick) => make('button', { type: 'button', className, textContent, onclick });
-const outside = (href, textContent) => href?.startsWith('https://github.com/') ? make('a', { href, textContent, target: '_blank', rel: 'noopener noreferrer' }) : '';
+const outside = (href, textContent) => /^https:\/\/github\.com\//.test(href) ? make('a', { href, textContent, target: '_blank', rel: 'noopener noreferrer' }) : '';
 let turn = 0, call = null, pinned = null, open = '', state = { step: '' }, library = null, draft = '';
 
 async function post(path, body, signal) {
@@ -18,12 +19,15 @@ const run = async (name, ...given) => (await post('/api/run', { name, given })).
 function screen(kind, ...inside) {
   turn += 1; call?.abort(); call = null; onkeydown = null;
   main.className = kind; main.replaceChildren(...inside); main.scrollTop = 0;
-  $('#to-library').toggleAttribute('aria-current', kind === 'shelf');
+  $('#to-library').toggleAttribute('aria-current', kind === 'shelf'); $('#to-brain').toggleAttribute('aria-current', kind === 'brain');
   for (const b of document.querySelectorAll('#jobs button[data-id]')) b.toggleAttribute('aria-current', b.dataset.id === open);
   return turn;
 }
 
-/** The coin. Its rim fills with how sure Qwen is, and the notch is where it stops asking. */
+/** Who thinks right now, by name. */
+const thinker = () => state.step === 'service' ? state.name : 'Qwen';
+
+/** The coin. Its rim fills with how sure it is, and the notch is where it stops asking. */
 function coin(cf = null, busy = false) {
   const round = 2 * Math.PI * 44, box = make('div', { className: `coin${busy ? ' busy' : ''}` });
   box.setAttribute('aria-hidden', 'true');
@@ -34,7 +38,7 @@ ${cf === null ? '' : `<path d="M50 1v10" stroke="#fff" stroke-width="2.4" transf
   return box;
 }
 
-// ---------------------------------------------------------------- Qwen itself
+// ---------------------------------------------------------------- the brain
 
 async function look(body = {}) {
   const before = state.step;
@@ -42,11 +46,12 @@ async function look(body = {}) {
   const line = $('#qwen'), chip = (state.device || '').replace(/ Laptop GPU|\(R\)|\(TM\)/g, '');
   const says = {
     missing: ['', 'Not on this computer yet'], loading: ['busy', `Downloading, ${Math.floor((state.progress || 0) * 100)}%`], checking: ['busy', 'Checking the download'], starting: ['busy', 'Waking up'],
-    ready: ['on', `Ready, on ${chip}`], resting: ['', 'Resting. It wakes when you ask'], failed: ['', state.problem], gone: ['', 'The app stopped answering'],
+    ready: ['on', `Ready, on ${chip}`], resting: ['', 'Resting. It wakes when you ask'], failed: ['', state.problem], gone: ['', 'The app stopped answering'], service: ['on', `Your text goes to ${state.label}`],
     outside: state.ready ? ['on', state.chosen?.local ? 'Runs on this computer' : `Answers from ${state.chosen?.label}, outside this computer`] : ['', state.message],
   }[state.step] || ['', ''];
   line.className = `qwen ${says[0]}`;
   if (line.dataset.says !== says[1]) { line.dataset.says = says[1]; line.replaceChildren(make('b', { textContent: state.name || state.chosen?.model || 'No model' }), says[1]); }
+  $('#to-brain').hidden = state.step === 'outside';
   const without = (step) => ['missing', 'loading', 'checking'].includes(step);
   if (main.className === 'home' && without(before) !== without(state.step)) home();
   else if (main.className === 'home' && without(state.step)) progress();
@@ -71,12 +76,13 @@ function home() {
   if (['missing', 'loading', 'checking'].includes(state.step)) {
     screen('home', coin(), make('div', { className: 'get' }, make('h1', { textContent: 'First, the brain' }),
       make('p', { textContent: 'SkillAsk thinks with Qwen, an open AI model. It downloads once from Hugging Face and then runs on this computer, so what you type stays here.' }),
-      make('div', { className: 'load' }, make('i')), make('p', { className: 'note' }), press('btn', '', () => look({ do: state.step === 'missing' ? 'load' : 'pause' }))));
+      make('div', { className: 'load' }, make('i')), make('p', { className: 'note' }), make('div', { className: 'foot' }, press('btn', '', () => look({ do: state.step === 'missing' ? 'load' : 'pause' })), press('link', 'Use a key of your own instead', () => brains('openai')))));
     progress();
     return;
   }
   const text = make('textarea', { id: 'text', rows: 1, maxLength: 8000, required: true, value: draft, placeholder: 'An online shop for my pottery' }), under = make('div', { className: 'under' });
   if (pinned) under.append(`With the skill ${pinned.name}`, press('link', 'Remove it', () => { pinned = null; home(); }));
+  if (state.step === 'service') under.append(`What you type goes to ${state.label}, which may charge you for it.`);
   text.oninput = () => { draft = text.value; };
   const form = make('form', {}, make('label', { htmlFor: 'text', textContent: 'Say it in your own words. A few are enough.' }), make('div', { className: 'ask' }, text, make('button', { className: 'btn', textContent: 'Ask me' })), under);
   form.onsubmit = (e) => { e.preventDefault(); const request = text.value.trim(); if (request) { draft = ''; think({ request, decisions: [], confidence: 0 }, { request }); } };
@@ -97,7 +103,7 @@ async function think(s, body) {
   const doing = 'request' in body ? 'Reading your request' : body.do === 'construct' ? 'Writing a skill for you' : body.do === 'enough' ? 'Looking for a skill' : 'Thinking about your answer';
   const more = make('p', { className: 'about', textContent: s.request }), mine = screen('', make('div', { className: 'talk' }, make('div', {}, more, make('h1', { textContent: doing }), make('div', { className: 'foot' }, press('link', 'Stop', home))), gauge(s, true)));
   $('h1').setAttribute('role', 'status');
-  if (state.step !== 'ready' && state.step !== 'outside') more.after(make('p', { className: 'about', textContent: 'Qwen is waking up first. That can take a little while.' }));
+  if (['resting', 'starting'].includes(state.step)) more.after(make('p', { className: 'about', textContent: 'Qwen is waking up first. That can take a little while.' }));
   call = new AbortController();
   try {
     const got = await post('/api/talk', body, call.signal);
@@ -137,16 +143,16 @@ function done(s, chosen) {
   const text = make('pre', { tabIndex: 0, textContent: 'Putting it together' }), copy = press('btn', 'Copy the message'), note = make('p', { textContent: 'Paste it into Claude Code, Cursor or any other coding agent.' });
   text.setAttribute('aria-label', 'The message'); copy.disabled = true; note.setAttribute('role', 'status');
   const swap = (c) => done(s, c), others = [written, ...found].filter((c) => c && c.id !== chosen?.id);
-  const card = (c) => make('li', {}, make('b', { textContent: c.name }), make('p', { textContent: c.about }), make('p', { className: 'from', textContent: c.id === 'written' ? 'Written by Qwen for this job' : origin(c) }), make('p', { className: 'do' }, press('link', 'Use this one', () => swap(c)), outside(c.url, 'Read it')));
+  const card = (c) => make('li', {}, make('b', { textContent: c.name }), make('p', { textContent: c.about }), make('p', { className: 'from', textContent: c.id === 'written' ? `Written by ${s.by || 'Qwen'} for this job` : origin(c) }), make('p', { className: 'do' }, press('link', 'Use this one', () => swap(c)), outside(c.url, 'Read it')));
   const words = make('input', { maxLength: 120 }), hub = make('ul', { className: 'others' }), heard = make('p', {}), go = make('button', { className: 'btn', textContent: 'Search' });
   words.setAttribute('aria-label', 'Words to search GitHub for'); heard.setAttribute('role', 'status');
   const search = make('form', { className: 'search' }, words, go);
   const body = make('div', { className: 'chosen' }, make('h2', { textContent: chosen ? chosen.name : 'No skill' }), chosen && make('p', { textContent: routed && s.choice?.why || chosen.about }),
-    make('p', { className: 'from', textContent: !chosen ? 'Your agent gets your request and answers only.' : own ? 'Written by Qwen from your answers. Nobody has tested it, so read it first.' : origin(chosen) }));
+    make('p', { className: 'from', textContent: !chosen ? 'Your agent gets your request and answers only.' : own ? `Written by ${s.by || 'Qwen'} from your answers. Nobody has tested it, so read it first.` : origin(chosen) }));
   const mine = screen('', make('div', { className: 'done' }, make('div', {}, make('p', { className: 'about', textContent: s.request }),
-    make('h1', { textContent: own ? 'Nothing fitted, so Qwen wrote you a skill' : routed ? 'This skill fits' : chosen ? 'Your skill, your answers' : 'Ready without a skill' }), body,
+    make('h1', { textContent: own ? 'Nothing fitted, so you got your own skill' : routed ? 'This skill fits' : chosen ? 'Your skill, your answers' : 'Ready without a skill' }), body,
     make('details', { className: 'block' }, make('summary', { textContent: 'Use another skill' }), make('ul', { className: 'others' }, ...others.map(card)),
-      make('div', { className: 'foot' }, s.understood && !written && press('link', 'Have Qwen write one', () => think(s, { id: s.id, do: 'construct' })), press('link', 'Browse the library', shelf), chosen && press('link', 'Use none', () => swap(null))),
+      make('div', { className: 'foot' }, s.understood && !written && press('link', `Have ${thinker()} write one`, () => think(s, { id: s.id, do: 'construct' })), press('link', 'Browse the library', shelf), chosen && press('link', 'Use none', () => swap(null))),
       make('p', { className: 'from', textContent: 'Or search GitHub. Only these words are sent.' }), search, heard, hub),
     s.asked.length > 0 && make('details', { className: 'block' }, make('summary', { textContent: `Your ${s.asked.length === 1 ? 'answer' : `${s.asked.length} answers`}` }), make('dl', {}, ...s.asked.flatMap((a) => [make('dt', { textContent: a.question }), make('dd', { textContent: a.answer })])))),
   make('section', { className: 'message' }, make('h2', { textContent: 'For your coding agent' }), text, copy, note)));
@@ -200,7 +206,7 @@ async function shelf() {
       const points = words.map((w) => s.name.toLowerCase().includes(w) ? 3 : s.about.toLowerCase().includes(w) ? 1 : 0);
       return points.includes(0) ? null : [points.reduce((a, b) => a + b, s.repo === 'SkillAsk' ? .5 : 0), s];
     }).filter(Boolean).sort((a, b) => b[0] - a[0] || a[1].name.localeCompare(b[1].name)).map(([, s]) => s);
-    count.textContent = got.length ? `${got.length} ${got.length === 1 ? 'skill' : 'skills'}` : 'Nothing here. Start a job, and Qwen writes a skill for it.';
+    count.textContent = got.length ? `${got.length} ${got.length === 1 ? 'skill' : 'skills'}` : 'Nothing here. Start a job, and SkillAsk writes a skill for it.';
     list.replaceChildren(...got.slice(0, shown).map((s) => make('li', {}, make('h2', { textContent: s.name }), make('div', {}, make('p', { textContent: s.about }), make('p', { className: 'from', textContent: origin(s) }),
       make('p', { className: 'do' }, press('link', 'Use it for a job', () => { pinned = s; home(); }), outside(s.url, 'Read it'))))));
     more.hidden = got.length <= shown;
@@ -211,6 +217,59 @@ async function shelf() {
   }));
   find.oninput = () => { shown = 40; draw(); };
   draw(); find.focus();
+}
+
+// ---------------------------------------------------------------- choosing the brain
+
+/** Qwen, or a service with the person's own key. `on` is the one shown at the side. */
+async function brains(on) {
+  open = '';
+  const list = make('div', { className: 'pick' }), side = make('section', { className: 'one' });
+  const mine = screen('brain', make('div', { className: 'brains' }, make('h1', { textContent: 'Who does the thinking?' }), make('div', { className: 'pair' }, list, side)));
+  let all;
+  const tell = async (body) => { all = await post('/api/brain', body); await look(); return all; };
+  const inUse = (id) => all.use === id;
+  function rows() {
+    list.replaceChildren(...[{ id: 'qwen', label: 'Qwen' }, ...all.services].map((s) => {
+      const b = press('', '', () => { on = s.id; rows(); detail(); });
+      b.append(make('span', { textContent: s.label }), make('small', { textContent: inUse(s.id) ? 'In use' : s.id === 'qwen' ? 'Free, on this computer' : s.key ? 'Key saved' : '' }));
+      b.toggleAttribute('aria-current', s.id === on); return b;
+    }));
+  }
+  function detail(models) {
+    const s = all.services.find((x) => x.id === on), said = make('p', {}); said.setAttribute('role', 'status');
+    if (!s) {
+      const away = ['missing', 'loading', 'checking'].includes(all.qwen.step);
+      side.replaceChildren(make('h2', { textContent: 'Qwen' }), make('p', { textContent: `An open AI model that runs inside the app. It costs nothing, and what you type stays on this computer.${away ? ` It is a download of ${all.qwen.gigabytes} GB, once.` : ''}` }),
+        inUse('qwen') && !away ? make('p', { textContent: 'It is in use now.' }) : press('btn', inUse('qwen') ? 'Go to the download' : 'Use Qwen', async () => { try { if (!inUse('qwen')) await tell({ do: 'use', service: 'qwen' }); if (mine === turn) home(); } catch (e) { said.textContent = e.message; } }), said);
+      return;
+    }
+    const key = make('input', { id: 'key', type: 'password', autocomplete: 'off', spellcheck: false, maxLength: 600, placeholder: s.key ? 'Paste another key to replace it' : `Paste your ${s.label} key` }), go = make('button', { className: 'btn', textContent: 'Check key' });
+    const form = make('form', {}, make('label', { htmlFor: 'key', textContent: s.key ? 'Your key is saved' : 'Your key' }), make('div', { className: 'keyed' }, key, go)), choice = make('div', {});
+    const ask = async (body, wait) => {
+      go.disabled = true; said.textContent = wait;
+      try { const got = await tell(body); if (mine === turn && on === s.id) { rows(); detail(got.models); } } catch (e) { if (mine === turn) { go.disabled = false; said.textContent = `${e.message}.`; } }
+    };
+    form.onsubmit = (e) => { e.preventDefault(); const given = key.value; key.value = ''; if (given.trim()) ask({ do: 'models', service: s.id, key: given }, `Asking ${s.label} whether it takes this key.`); };
+    side.replaceChildren(make('h2', { textContent: s.label }), make('p', { textContent: `Your request and your answers go to ${s.label}. It charges you for them by its own prices, and a job takes several questions.` }), form, said, choice,
+      make('div', { className: 'foot' }, make('a', { className: 'link', href: s.page, target: '_blank', rel: 'noopener noreferrer', textContent: `Get a key from ${s.label}` }), s.key && press('link', 'Remove my key', () => ask({ do: 'forget', service: s.id }, 'Removing it.'))));
+    if (models) {
+      const find = make('input', { id: 'which', type: 'search', autocomplete: 'off', placeholder: `Search ${models.length} models` }), names = make('div', { className: 'names' });
+      const draw = () => {
+        const words = find.value.toLowerCase().split(/\s+/).filter(Boolean), got = models.filter((m) => words.every((w) => m.toLowerCase().includes(w)));
+        names.replaceChildren(...got.slice(0, 80).map((m) => { const b = press('', m, async () => { try { await tell({ do: 'use', service: s.id, model: m }); if (mine === turn) home(); } catch (e) { said.textContent = e.message; } }); b.toggleAttribute('aria-current', inUse(s.id) && m === s.model); return b; }),
+          ...(got.length > 80 ? [make('p', { textContent: `${got.length - 80} more. Type to find them.` })] : []));
+      };
+      find.oninput = draw; draw(); choice.append(make('label', { htmlFor: 'which', textContent: 'Pick the model that should think' }), find, names); find.focus();
+    } else if (s.key) {
+      choice.append(make('p', { textContent: inUse(s.id) ? `${s.model} is in use now.` : s.model ? `Last used with ${s.model}.` : 'Now pick a model.' }), make('div', { className: 'foot' },
+        !inUse(s.id) && s.model && press('btn', `Use ${s.model}`, async () => { try { await tell({ do: 'use', service: s.id, model: s.model }); if (mine === turn) home(); } catch (e) { said.textContent = e.message; } }),
+        press(inUse(s.id) || s.model ? 'link' : 'btn', inUse(s.id) ? 'Pick another model' : 'Pick a model', () => ask({ do: 'models', service: s.id }, `Asking ${s.label} for its models.`))));
+    } else key.focus();
+  }
+  try { all = await post('/api/brain', {}); } catch (e) { side.replaceChildren(make('p', { textContent: e.message })); return; }
+  if (mine !== turn) return;
+  on ||= all.use; rows(); detail();
 }
 
 // ---------------------------------------------------------------- earlier jobs
@@ -230,5 +289,5 @@ $('#forget').onclick = (e) => {
   if (b.dataset.sure) { delete b.dataset.sure; b.textContent = 'Delete all'; home(); past({ forget: 'all' }); return; }
   b.dataset.sure = 1; b.textContent = 'Really delete all?'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'Delete all'; }, 4000);
 };
-$('#new').onclick = home; $('#to-library').onclick = shelf;
+$('#new').onclick = home; $('#to-library').onclick = shelf; $('#to-brain').onclick = () => brains();
 past(); home();

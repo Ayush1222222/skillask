@@ -1,7 +1,8 @@
 """The app and its small JSON API, for the person at this computer only. The window (desktop.py) and `skillask serve` show it.
 
 What a page may send is a request, answers and a round number. The model, its address, the key, files and skills are
-set by whoever starts the server. Only the app keeps earlier jobs, in one file on this computer that its window can empty.
+set by whoever starts the server. In the app, its person may also give a key for one of seven known services and pick a
+model there. The page can't name an address, and it never gets a key back. Only the app keeps earlier jobs, in one file on this computer that its window can empty.
 """
 
 from __future__ import annotations
@@ -22,7 +23,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
-from . import brain, brain_cli, github_skills, in_page, library, mind, providers
+from . import brain, brain_cli, github_skills, in_page, library, mind, own_key, providers
 from .engine import Engine
 
 PORT = 8765
@@ -106,8 +107,9 @@ class Server(ThreadingHTTPServer):
     allow_reuse_address = sys.platform != "win32"  # on Windows it would let another program share the port
     request_queue_size = 32
 
-    def __init__(self, port: int = PORT, provider: str = "", model: str = "", site: Path | None = None, engine: Engine | None = None, keep: Path | None = None):
+    def __init__(self, port: int = PORT, provider: str = "", model: str = "", site: Path | None = None, engine: Engine | None = None, keep: Path | None = None, brains: own_key.Brains | None = None):
         self.engine, self.keep = engine, keep  # Qwen inside the app, and the file with earlier jobs
+        self.brains = brains  # only in the app: Qwen, or a service with the person's own key
         self.wanted = (provider, model)
         self.files = site_files(site or APP)
         self.thinking = threading.BoundedSemaphore(THINKING)
@@ -173,7 +175,7 @@ class Server(ThreadingHTTPServer):
         if not self.thinking.acquire(blocking=False):
             raise WebError(429, "The model is still busy with earlier requests. Try again in a moment.")
         try:
-            provider = None if self.engine else self.choose()
+            provider = (self.brains.provider() if self.brains else None) if self.engine else self.choose()
             if state is None:
                 state = mind.begin(request)
             elif body.get("do") == "enough" and state["ask"]:
@@ -184,7 +186,8 @@ class Server(ThreadingHTTPServer):
                 state = mind.answered(state, _words(body["answer"], "answer", MAX_ANSWER))
             else:
                 raise WebError(400, "that conversation doesn't wait for this")
-            state = mind.think(state, (lambda call: self.engine.ask(call, stopped)) if self.engine else (lambda call: providers.ask(provider, call["messages"], call["schema"], seconds=SECONDS, stopped=stopped)))
+            state = mind.think(state, (lambda call: self.engine.ask(call, stopped)) if provider is None else (lambda call: providers.ask(provider, call["messages"], call["schema"], seconds=SECONDS, stopped=stopped)))
+            state["by"] = provider.model if provider else "Qwen"
         except providers.BrainError as error:
             raise WebError(503, str(error)) from None
         finally:
@@ -247,7 +250,35 @@ class Server(ThreadingHTTPServer):
             self.engine.stop_loading.set()
         elif do == "wake" and self.engine.step in ("resting", "failed"):
             self.engine.wake()
+        if self.brains and (at := self.brains.provider()):
+            return {"step": "service", "name": at.model, "label": at.label}
         return self.engine.state()
+
+    def brain(self, body: Any) -> dict[str, Any]:
+        """Which brain the app uses. `models` checks a new key or uses the kept one, `use` picks a model, `forget` drops a key."""
+        if not self.brains or not self.engine:
+            raise WebError(404, "not found")
+        body = _fields(body, {"do", "service", "key", "model"})
+        do, kind, found = body.get("do"), str(body.get("service")), None
+        if do is not None and kind not in own_key.SERVICES and not (do == "use" and kind == own_key.QWEN):
+            raise WebError(400, "there is no such service")
+        try:
+            if do == "models":
+                found = self.brains.list_models(kind, body.get("key") or "")
+            elif do == "use":
+                model = "" if kind == own_key.QWEN else _words(body.get("model"), "model", 200).strip()
+                self.brains.choose(kind, model)
+            elif do == "forget":
+                self.brains.forget(kind)
+            elif do is not None:
+                raise WebError(400, "there is no such step")
+        except ValueError as error:
+            raise WebError(400, str(error)) from None
+        except providers.BrainError as error:
+            raise WebError(502, f"{own_key.SERVICES[kind][0]}: {error}") from None
+        if do in ("use", "forget") and self.engine.wanted != (self.brains.use == own_key.QWEN):
+            self.engine.want(self.brains.use == own_key.QWEN)
+        return self.brains.state() | {"qwen": self.engine.state()} | ({"models": found} if found is not None else {})
 
     def run(self, body: Any) -> dict[str, Any]:
         """The steps that need no model. The same names as in finder.js, which runs them in the browser."""
@@ -415,7 +446,7 @@ class Handler(BaseHTTPRequestHandler):
             self.reply({"ok": True, "name": "skillask", "version": version()})
         elif path == "/api/models":
             self.reply(self.server.models())
-        elif path in ("/api/think", "/api/route", "/api/talk", "/api/run", "/api/jobs", "/api/qwen"):
+        elif path in ("/api/think", "/api/route", "/api/talk", "/api/run", "/api/jobs", "/api/qwen", "/api/brain"):
             raise WebError(405, "use POST")
         elif path in self.server.files:
             file = self.server.files[path]
@@ -434,6 +465,8 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(self.server.jobs(self.body()))
         elif path == "/api/qwen":
             self.reply(self.server.qwen(self.body()))
+        elif path == "/api/brain":
+            self.reply(self.server.brain(self.body()))
         elif path == "/api/route":
             self.reply(self.server.route(self.body()))
         else:

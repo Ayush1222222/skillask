@@ -10,6 +10,7 @@ from typing import Any
 
 from . import web
 from .engine import Engine, folder
+from .own_key import Brains
 
 
 class Bridge:
@@ -75,9 +76,10 @@ def main() -> int:
         return 0
     import webview
 
-    engine = Engine()
+    engine, brains = Engine(), Brains(folder() / "brain.json")
+    engine.wanted = brains.provider() is None
     try:
-        with web.Server(0, engine=engine, keep=folder() / "jobs.json") as server:
+        with web.Server(0, engine=engine, keep=folder() / "jobs.json", brains=brains) as server:
             threading.Thread(target=server.serve_forever, kwargs={"poll_interval": 0.2}, daemon=True).start()
             webview.create_window("SkillAsk", f"http://127.0.0.1:{server.server_port}/", js_api=Bridge(), width=1280, height=860, min_size=(760, 600), background_color="#ff5200", text_select=True)
             if engine.model():

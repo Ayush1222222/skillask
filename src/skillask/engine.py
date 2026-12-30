@@ -65,7 +65,7 @@ class Engine:
         self.key, self.port, self.device, self.used = "", 0, "", 0.0
         self.step, self.progress, self.problem = "missing", 0.0, ""
         self.stop_loading = threading.Event()
-        self.closed = False
+        self.closed, self.wanted = False, True  # not wanted: a service with a key does the thinking
         if self.model():
             self.step = "resting"
 
@@ -137,6 +137,8 @@ class Engine:
 
     def wake(self) -> None:
         """Starts Qwen in the background, so that it is ready when the first request is written."""
+        if not self.wanted:
+            return
         threading.Thread(target=self._try_start, daemon=True).start()
 
     def _try_start(self) -> None:
@@ -229,6 +231,20 @@ class Engine:
                 self.used = time.monotonic()
                 if self.process and self.process.poll() is not None:
                     self.step = "resting"  # it crashed. The next question starts it again
+
+    def want(self, yes: bool) -> None:
+        """Whether Qwen is the one that thinks. If not, it leaves the memory."""
+        self.wanted = yes
+        if yes and self.model():
+            self.wake()
+        elif not yes:
+            threading.Thread(target=self._rest, daemon=True).start()
+
+    def _rest(self) -> None:
+        with self.asking, self.lock:  # after the answer it is working on
+            if not self.wanted and self.process:
+                self.stop()
+                self.step = "resting"
 
     def _ask(self, call: dict[str, Any], stopped: Callable[[], bool] | None) -> str:
         body = {"messages": call["messages"], "stream": False, "temperature": 0, "max_tokens": call["max_tokens"], "chat_template_kwargs": {"enable_thinking": False},

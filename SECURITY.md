@@ -13,7 +13,7 @@ The app is a window around the same small server that `skillask serve` starts, o
 | Someone on the network | It listens on 127.0.0.1 only. There is no setting to change that |
 | A website that points its own name at your computer (DNS rebinding) | The `Host` must be `127.0.0.1` or `localhost` with the right port |
 | Another website that calls the API | `Origin` and `Sec-Fetch-Site` are checked, only `application/json` is accepted, and no other site is ever given permission |
-| A page that makes the server fetch an address or read a file | Unknown fields are refused. The model, address, key and files come only from the person who starts the server |
+| A page that makes the server fetch an address or read a file | Unknown fields are refused. The address and files come only from the person who starts the server, and so do the model and key. In the app its window can also give a key, but only for one of seven services whose addresses are fixed in the code |
 | Reading other files through the address | Only a fixed list of site files is served |
 | Harmful text from a model | It is checked, shortened, and shown as text. The page's security policy blocks scripts from elsewhere |
 | Too much work | Bodies up to 64 KB, 10 seconds to send one, 2 model calls and 32 connections at a time, a time limit for each model call |
@@ -26,10 +26,11 @@ The app is a window around the same small server that `skillask serve` starts, o
 - Keys come from the environment or `.env`. They are sent only in a header to the provider they belong to, and never over unprotected `http` to another computer.
 - `SKILLASK_API_KEY` goes only to the service named in `SKILLASK_PROVIDER`, or to `SKILLASK_BASE_URL` if you set one. A provider named with `--provider` does not get it.
 - The MCP server uses a key only when `SKILLASK_PROVIDER` names a service. The agent never sees the key.
+- **A key typed into the app** is checked with its service, encrypted by Windows for your account (DPAPI) and kept in `%LOCALAPPDATA%\SkillAsk\brain.json`. The window never gets it back. A program that runs as you could still open it. The app ignores keys in the environment and in `.env`.
 - The MCP server keeps a small record for `skillask used`: the first 80 characters of a request, the skills found and the one given. No answers and no skill text. It stays in `~/.skillask/logs`. `skillask used --clear` deletes it and `SKILLASK_HISTORY=off` stops it.
 - The app keeps your finished jobs, with your answers, in `%LOCALAPPDATA%\SkillAsk\jobs.json` until you delete them there. `skillask serve` and `skillask think` don't store your request. `think` remembers answers about taste (look and style) in the log folder, to ask less next time.
 - **Qwen in the app** runs in a second program, llama.cpp, on 127.0.0.1 with a random port and a random key for each start. It ends when the app ends. Its version is fixed and checked when the app is built, and the model is checked after its download.
-- The app goes online for three things, each after you press a button: Qwen from Hugging Face, the text of a library skill from GitHub, and Search GitHub, which sends up to five words that you see first. A library skill is also fetched when it was chosen for your job.
+- With Qwen, the app goes online for three things, each after you press a button: Qwen from Hugging Face, the text of a library skill from GitHub, and Search GitHub, which sends up to five words that you see first. A library skill is also fetched when it was chosen for your job. With your own key, your request and answers also go to the service you chose.
 - The installer isn't signed. `SHA256SUMS.txt` in each release has the checksums, and GitHub builds it in the open from this repo.
 - The website only presents SkillAsk. It has no form and sends nothing you type.
 - Skills in the library that aren't SkillAsk's own were written by others. The message marks them, and tells your agent to treat them as advice only. We didn't read all of them.

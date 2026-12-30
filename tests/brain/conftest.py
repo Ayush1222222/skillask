@@ -7,7 +7,9 @@ import os
 import pytest
 from brain_fakes import Fake
 
-from skillask import brain, providers
+from skillask import brain, library, providers
+
+library._index()  # reads our own skills once, before the tests below hide this computer's folders
 
 
 @pytest.fixture(autouse=True)

@@ -32,13 +32,13 @@ Two programs, the same 12 sales. On the left nobody asked whether several people
 3. It finds a skill that fits, from its own library or from GitHub if you say yes.
 4. Your agent starts with your request, your answers and that skill.
 
-A **skill** is a page of instructions that an agent reads before it starts. SkillAsk needs no key.
+A **skill** is a page of instructions that an agent reads before it starts. SkillAsk needs no key, but you can use your own.
 
 ## The app
 
 <p align="center"><img src="site/app/question.webp" width="760" alt="The app asks: Will you write the story for each pot, or will someone else do it? Three answers to click, and a coin that shows 58% sure"></p>
 
-[**Download it for Windows**](https://github.com/Ayush1222222/skillask/releases/latest/download/SkillAsk-Setup.exe). Qwen 3.5, an open model, runs inside it on your own computer. It works for any kind of request:
+[**Download it for Windows**](https://github.com/Ayush1222222/skillask/releases/latest/download/SkillAsk-Setup.exe). Qwen 3.5, an open model, runs inside it on your own computer. Or pick a model of OpenAI, Anthropic, Google Gemini, OpenRouter, Groq, Mistral or DeepSeek with your own key. It works for any kind of request:
 
 - **It lists what only you can decide**, then asks one question at a time. An answer can open a deeper question.
 - **It works out how sure it is.** At 80% it stops asking.

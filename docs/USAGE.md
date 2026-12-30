@@ -7,11 +7,12 @@ The [README](../README.md) covers the install. The MCP server has [its own page]
 For Windows 10 (version 1809) or 11, 64-bit. Say what you want built, answer its questions, and copy one message to your coding agent.
 
 - **First start.** It asks, then downloads Qwen 3.5 4B (2.7 GB) from Hugging Face. You can pause. The file is used only if its checksum is right.
-- **Speed.** It uses an NVIDIA, Radeon RX or Pro, or Arc graphics card with at least 4 GB. On an RTX 4050 laptop the first question took about 7 seconds, the next ones 2, and writing a skill about 10. Otherwise it uses half of the processor and is much slower. It leaves small built-in graphics chips alone, because one hung on us.
+- **Speed.** It uses an NVIDIA, Radeon RX or Pro, or Arc graphics card with at least 4 GB. On an RTX 4050 laptop the first question took about 7 seconds, the next ones 2, and writing a skill about 10. Otherwise it uses half of the processor: on the same laptop the first question then took about 46 seconds, tried once. It leaves small built-in graphics chips alone, because one hung on us.
+- **Your own key instead of Qwen.** Under *Brain*, choose OpenAI, Anthropic, Google Gemini, OpenRouter, Groq, Mistral or DeepSeek, paste your key and pick a model. Then nothing has to be downloaded, and your request and answers go to that service, which charges you. SkillAsk never picks a paid model for you. Windows encrypts the key for your account, in `%LOCALAPPDATA%\SkillAsk\brain.json`, and *Remove my key* deletes it. We tried this with stand-ins that follow each service's documentation, not with a paid call.
 - **Memory.** Qwen takes about 3 GB of graphics memory. It leaves after ten quiet minutes and when you close the window.
 - **You have the last word.** Every answer can be your own words or "Let the agent decide this". You can stop the questions, take another skill, or search GitHub.
-- **A skill that Qwen wrote is not tested.** Read it first. In one of our tries it turned a wish for reminders into a rule nobody had asked for.
-- **Earlier jobs** are in `%LOCALAPPDATA%\SkillAsk\jobs.json`, at most 200. *Delete all* removes them. Uninstalling asks whether to delete them and Qwen.
+- **A skill that a model wrote is not tested.** Read it first. In one of our tries Qwen turned a wish for reminders into a rule nobody had asked for.
+- **Earlier jobs** are in `%LOCALAPPDATA%\SkillAsk\jobs.json`, at most 200. *Delete all* removes them. Uninstalling asks whether to delete them, Qwen and your keys.
 - **On another computer without internet:** use `SkillAsk-no-installer.zip` and put `Qwen3.5-4B-Q4_K_M.gguf` in a folder `models` next to `SkillAsk.exe`.
 
 ## What was used

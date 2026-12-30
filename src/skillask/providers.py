@@ -38,6 +38,7 @@ SERVERS = (("LM Studio", "http://127.0.0.1:1234/v1"), ("Jan", "http://127.0.0.1:
 
 PROBE = 1.5  # seconds to wait for a server on this computer to list its models
 CONNECT = 5.0
+LISTING = 15.0  # seconds for a service to list its models
 TRIES = 3  # attempts to connect. A request that was sent is never repeated: it may have cost money
 MAX_REPLY = 2_000_000
 MAX_ANSWER = 1500  # tokens, enough for four questions and the brief
@@ -58,7 +59,7 @@ class BadAnswer(BrainError):
 
 
 class Status(BrainError):
-    MEANING = {401: "the key was refused", 403: "the key was refused", 404: "it doesn't know this model or address",
+    MEANING = {400: "it refused the request. The key, the credit or this model may be the reason", 413: "the request is too large for this model or account", 401: "the key was refused", 403: "the key was refused", 404: "it doesn't know this model or address",
                402: "the account has no credit left", 429: "it is too busy or a limit was reached"}
 
     def __init__(self, code: int):
@@ -129,7 +130,7 @@ def fetch(url: str, headers: dict[str, str], body: Any = None, *, seconds: float
     threading.Thread(target=watch, daemon=True, name="skillask-deadline").start()
     try:
         data = None if body is None else json.dumps(body).encode("utf-8")
-        connection.request("POST" if data else "GET", parts.path or "/", data,
+        connection.request("POST" if data else "GET", (parts.path or "/") + (f"?{parts.query}" if parts.query else ""), data,
                            {"content-type": "application/json", "user-agent": "skillask", "connection": "close", **headers})
         with connection.getresponse() as reply:
             code, text = reply.status, reply.read(MAX_REPLY + 1)
@@ -228,6 +229,44 @@ def find(ollama_only: bool = False) -> list[Found]:
     places = [("ollama", "Ollama", _own_ollama()), *(("openai", label, url) for label, url in SERVERS if not ollama_only)]
     with ThreadPoolExecutor(len(places)) as pool:
         return [f for f in pool.map(look, places) if f]
+
+
+# --------------------------------------------------------------------------- services with a key
+
+_NO_TALK = re.compile(r"embed|whisper|tts|audio|speech|voice|transcri|realtime|live|image|imagen|dall-e|sora|veo|video|lyria|moderat|guard|rerank|ocr|robotics|aqa|davinci|babbage|turbo-instruct", re.I)
+
+
+def service(kind: str, key: str, model: str) -> Provider:
+    """One service, from what the person chose in the app. Settings, `.env` and the environment play no part."""
+    if kind == "anthropic":
+        return Provider(kind, "Anthropic", model, False, ANTHROPIC, key)
+    label, address = SERVICES[kind]
+    return Provider("openai", label, model, False, address, key)
+
+
+def service_models(kind: str, key: str) -> list[str]:
+    """The models a key can use, without those that don't answer in text. Raises Status when the key is refused."""
+    at = service(kind, key, "")
+    if kind == "anthropic":
+        return [str(m["id"]) for m in _items(fetch(ANTHROPIC.replace("/messages", "/models?limit=1000"), _anthropic(key), seconds=LISTING), "data") if m.get("id")]
+    if kind == "openrouter":  # shows its list to anyone, so the key is checked on its own
+        fetch(f"{at.url}/key", _bearer(key), seconds=LISTING)
+    try:
+        found = _items(fetch(f"{at.url}/models", _bearer(key), seconds=LISTING), "data")
+    except Status as error:
+        raise (Status(401) if error.code == 400 else error) from None  # Google says 400 to a wrong key
+    names = []
+    for m in sorted(found, key=lambda m: -m["created"] if isinstance(m.get("created"), int) else 0):
+        name, can, out = str(m.get("id") or "").removeprefix("models/"), m.get("capabilities"), m.get("architecture")
+        if not name or isinstance(can, dict) and can.get("completion_chat") is False:
+            continue
+        if isinstance(out, dict) and isinstance(out.get("output_modalities"), list):
+            talks = out["output_modalities"] == ["text"]
+        else:
+            talks = not _NO_TALK.search(name)
+        if talks:
+            names.append(name)
+    return list(dict.fromkeys(names))
 
 
 # --------------------------------------------------------------------------- choosing
@@ -333,6 +372,31 @@ def _bearer(key: str) -> dict[str, str]:
     return {"authorization": f"Bearer {key}"} if key else {}
 
 
+def _anthropic(key: str) -> dict[str, str]:
+    return {"x-api-key": key, "anthropic-version": "2026-10-21"}
+
+
+def _plain(schema: Any) -> Any:
+    """The form without counts and limits, which services refuse. They are said in words instead, and the answer is checked anyway."""
+    if isinstance(schema, list):
+        return [_plain(s) for s in schema]
+    if not isinstance(schema, dict):
+        return schema
+    limits = {k: schema[k] for k in ("minItems", "maxItems", "minimum", "maximum") if k in schema}
+    out = {k: {name: _plain(s) for name, s in v.items()} if k == "properties" else _plain(v) for k, v in schema.items() if k not in limits}
+    if "enum" in out and "type" not in out:
+        out["type"] = "string"
+    if limits:
+        low, high = limits.get("minItems", limits.get("minimum")), limits.get("maxItems", limits.get("maximum"))
+        what = " items" if "minItems" in limits or "maxItems" in limits else ""
+        out["description"] = (f"exactly {low}" if low == high else f"{low} to {high}" if None not in (low, high) else f"at least {low}" if high is None else f"at most {high}") + what
+    return out
+
+
+def _with_form(messages: list[dict[str, str]], schema: dict[str, Any]) -> list[dict[str, str]]:
+    return [*messages[:-1], messages[-1] | {"content": f"{messages[-1]['content']}\n\nAnswer with one JSON object that fits this JSON schema, and nothing around it:\n{json.dumps(schema)}"}]
+
+
 def _text(value: Any) -> str:
     if not isinstance(value, str) or not value.strip():
         raise BadAnswer("the answer was empty")
@@ -365,14 +429,23 @@ def _ask_openai(p: Provider, messages: list[dict[str, str]], schema: dict[str, A
     # OpenAI's own newer models only know the second name, most local servers only the first.
     limit = "max_completion_tokens" if (urlsplit(p.url).hostname or "").endswith("openai.com") else "max_tokens"
     body: dict[str, Any] = {"model": p.model, "messages": messages, "stream": False, limit: MAX_THINKING}
-    form = {"type": "json_schema", "json_schema": {"name": "questions", "strict": True, "schema": schema}}
-    try:
-        reply = fetch(f"{p.url}/chat/completions", _bearer(p.key), body | {"response_format": form}, tries=TRIES, **options)
-    except Status as error:
-        if error.code not in (400, 422):
-            raise
-        # This server can't hold the model to a form. The instructions describe the form too, and the answer is checked.
-        reply = fetch(f"{p.url}/chat/completions", _bearer(p.key), body, tries=TRIES, **options)
+    if not p.local:
+        schema = _plain(schema)
+        body["messages"] = _with_form(messages, schema)
+    # Not every service or model can be held to a form. A refused request costs nothing, so the next one asks for less.
+    # The form is in the message too, and the answer is checked.
+    forms: list[dict[str, Any]] = [{"response_format": {"type": "json_schema", "json_schema": {"name": "questions", "strict": True, "schema": schema}}}, {"response_format": {"type": "json_object"}}, {}]
+    if "deepseek" in (urlsplit(p.url).hostname or ""):
+        forms = forms[1:]  # it only knows the second
+    elif p.local:
+        forms = [forms[0], forms[2]]
+    for form in forms:
+        try:
+            reply = fetch(f"{p.url}/chat/completions", _bearer(p.key), body | form, tries=TRIES, **options)
+            break
+        except Status as error:
+            if error.code not in (400, 422) or not form:
+                raise
     choice = reply["choices"][0]
     if choice.get("finish_reason") == "length":
         raise BadAnswer("the answer was cut off")
@@ -383,8 +456,14 @@ def _ask_openai(p: Provider, messages: list[dict[str, str]], schema: dict[str, A
 
 def _ask_anthropic(p: Provider, messages: list[dict[str, str]], schema: dict[str, Any], options: dict[str, Any]) -> str:
     body = {"model": p.model, "max_tokens": MAX_THINKING, "system": messages[0]["content"], "messages": messages[1:],
-            "output_config": {"effort": "medium", "format": {"type": "json_schema", "schema": schema}}}
-    reply = fetch(p.url, {"x-api-key": p.key, "anthropic-version": "2026-10-21"}, body, tries=TRIES, **options)
+            "output_config": {"effort": "medium", "format": {"type": "json_schema", "schema": _plain(schema)}}}
+    try:
+        reply = fetch(p.url, _anthropic(p.key), body, tries=TRIES, **options)
+    except Status as error:
+        if error.code != 400:
+            raise
+        del body["output_config"]["effort"]  # older models don't know it
+        reply = fetch(p.url, _anthropic(p.key), body, tries=TRIES, **options)
     if reply.get("stop_reason") == "refusal":
         raise BrainError("the model refused to answer")
     if reply.get("stop_reason") != "end_turn":

@@ -91,7 +91,7 @@ def read_understand(text: str, request: str) -> dict[str, Any]:
     got = _json(text)
     language, thing = brain._line(got.get("language"), 30), brain._line(got.get("thing"), 300) or brain._line(request, 300)
     decisions: list[dict[str, Any]] = []
-    for d in got.get("decisions") if isinstance(got.get("decisions"), list) else []:
+    for d in _list(got.get("decisions")):
         what = brain._line(d.get("decision"), 200) if isinstance(d, dict) else ""
         tech = _TECH.search(what)
         if what and not (tech and tech[0].lower() not in request.lower()) and not _runs(what, 6) & _runs(_RULES, 6) and not any(_same(what, k["what"], request) for k in decisions):
@@ -101,7 +101,7 @@ def read_understand(text: str, request: str) -> dict[str, Any]:
     if size == "tiny" and not _tiny(request):
         size = "change"  # a small model calls short requests small jobs, and then nobody would be asked anything
     return {"size": size, "language": language if language.isalpha() else "English", "thing": thing, "decisions": decisions[:5],
-            "search": [line for s in got.get("search") or [] if isinstance(s, str) and (line := brain._line(s, 60))][:3], "hints": hints(request), "raw": text}
+            "search": [line for s in _list(got.get("search")) if isinstance(s, str) and (line := brain._line(s, 60))][:3], "hints": hints(request), "raw": text}
 
 
 def _tiny(request: str) -> bool:
@@ -134,7 +134,7 @@ def read_question(text: str, request: str, asked: list[dict[str, Any]]) -> dict[
     """{"question", "options", "opened", "raw"}, or {"refused": the bad question, "why"}."""
     got = _json(text)
     question = brain._line(got.get("question"), 240)
-    options = list(dict.fromkeys(line for o in got.get("options") or [] if isinstance(o, str) and (line := brain._line(o, 120))))
+    options = list(dict.fromkeys(line for o in _list(got.get("options")) if isinstance(o, str) and (line := brain._line(o, 120))))[:4]
     first, mark, rest = question.partition("?")
     if mark and any(o.lower().strip(" .!?") in rest.lower() for o in options):
         question = first + mark  # a small model sometimes writes its answers behind the question too
@@ -194,8 +194,10 @@ def choose(request: str, understood: dict[str, Any], asked: list[dict[str, Any]]
 
 def read_choose(text: str, skills: list[dict[str, Any]]) -> dict[str, Any]:
     got = _json(text)
-    pick, fit = got.get("pick"), FITS.get(str(got.get("fit")), 0.0)
-    if got.get("same") is not True:
+    pick, fit = got.get("pick"), FITS.get(str(got.get("fit")).strip().lower(), 0.0)
+    if isinstance(pick, str) and pick.strip().isdecimal():
+        pick = int(pick)
+    if str(got.get("same")).lower() != "true":
         fit = min(fit, FITS["only related"])  # a small model calls a skill for one side of the job a fit
     good = isinstance(pick, int) and not isinstance(pick, bool) and 1 <= pick <= len(skills) and fit > 0
     return {"id": skills[pick - 1]["id"] if good else "", "why": re.sub(r"^(?:the )?skill (?:number |no\. ?|#)?\d+\b", "This skill", brain._line(got.get("why"), 240), flags=re.I), "need": brain._line(got.get("need"), 160), "fit": fit if good else 0.0}
@@ -222,7 +224,7 @@ def read_build(text: str) -> dict[str, Any] | None:
     from router.sanitizer import sanitize_line
 
     got = _json(text)
-    parts = {k: [line for x in got.get(k) or [] if isinstance(x, str) and (line := sanitize_line(x, 300))] for k in PARTS}
+    parts = {k: [line for x in _list(got.get(k)) if isinstance(x, str) and (line := sanitize_line(x, 300))] for k in PARTS}
     name, about = sanitize_line(str(got.get("name") or ""), 60), sanitize_line(str(got.get("about") or ""), 260)
     if not name or not parts["must"] or not parts["steps"]:
         return None
@@ -234,11 +236,23 @@ def read_build(text: str) -> dict[str, Any] | None:
 def _json(text: str) -> dict[str, Any]:
     """The first JSON object in the answer, or {}. A small model may add thoughts or stop too early."""
     text = re.sub(r"<think(?:ing)?>.*?</think(?:ing)?>", "", text, flags=re.S | re.I)
-    try:
-        got, _ = json.JSONDecoder().raw_decode(text, text.index("{"))
-    except (ValueError, RecursionError):
-        return {}
-    return got if isinstance(got, dict) else {}
+    at = text.find("{")
+    for _ in range(50):
+        if at < 0:
+            break
+        try:
+            got, _end = json.JSONDecoder().raw_decode(text, at)
+            if got:
+                return got
+        except (ValueError, RecursionError):
+            pass
+        at = text.find("{", at + 1)
+    return {}
+
+
+def _list(value: Any) -> list[Any]:
+    """Only a real list. Taking a text apart would give its letters."""
+    return value if isinstance(value, list) else []
 
 
 def _words(text: str) -> set[str]:

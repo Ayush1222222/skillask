@@ -38,6 +38,6 @@ Filename: "{app}\SkillAsk.exe"; Description: "Open SkillAsk"; Flags: nowait post
 procedure CurUninstallStepChanged(Step: TUninstallStep);
 begin
   if (Step = usPostUninstall) and DirExists(ExpandConstant('{localappdata}\SkillAsk')) and not UninstallSilent then
-    if MsgBox('Delete Qwen (2.7 GB) and your earlier jobs too?', mbConfirmation, MB_YESNO) = IDYES then
+    if MsgBox('Delete Qwen (2.7 GB), your earlier jobs and your saved keys too?', mbConfirmation, MB_YESNO) = IDYES then
       DelTree(ExpandConstant('{localappdata}\SkillAsk'), True, True, True);
 end;

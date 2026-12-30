@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "skillask"
-version = "0.2.0"
+version = "0.3.0"
 description = "Asks what a request forgot, picks a skill that fits, and hands both to your coding agent"
 readme = "README.md"
 license = "MIT"
