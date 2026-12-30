@@ -77,6 +77,7 @@ function jobs() {
 }
 function draw() {
   $('kind').value = kind; $('setup').value = setup;
+  if (kind !== ALL) history.replaceState(null, '', '#' + encodeURIComponent(kind)); else if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   for (const c of document.querySelectorAll('.col')) c.setAttribute('aria-pressed', c.dataset.kind === kind);
   models(); jobs();
 }
@@ -99,4 +100,11 @@ for (const k of [ALL, ...D.kinds.map(k => k.kind)]) $('kind').append(new Option(
 $('setup').append(new Option('All models', -1), ...D.setups.map((s, i) => [name(s), i]).sort((a, b) => a[0].localeCompare(b[0])).map(([t, i]) => new Option(t, i)));
 $('kind').onchange = e => { kind = e.target.value; draw(); };
 $('setup').onchange = e => { setup = +e.target.value; draw(); };
-columns(); notes(); draw();
+// A link such as gains/#Science opens that kind of job, and choosing one makes such a link.
+function follow() {
+  let want = ''; try { want = decodeURIComponent(location.hash.slice(1)); } catch { /* not one of ours */ }
+  if (!D.kinds.some(k => k.kind === want)) return false;
+  kind = want; draw(); $('look').scrollIntoView(); return true;
+}
+addEventListener('hashchange', follow);
+columns(); notes(); if (!follow()) draw();

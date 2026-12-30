@@ -3,6 +3,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import gsap from 'gsap';
 import REC from './recording.js';
+import FIXED from './questions.json';
 
 const $ = (s) => document.querySelector(s);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -215,29 +216,34 @@ function copies(button, source) {
     setTimeout(() => { button.textContent = 'Copy'; }, 1800);
   });
 }
-copies($('#copy'), $('#cmd'));
+for (const b of document.querySelectorAll('.copy')) { b.setAttribute('aria-live', 'polite'); copies(b, b.parentElement.querySelector('code')); }
 
-/* ---------- try it, with the model behind `skillask serve` ---------- */
+const bar = $('nav.site'), stuck = () => bar.classList.toggle('stuck', scrollY > 24);
+addEventListener('scroll', stuck, { passive: true }); stuck();
+
+/* ---------- try it: the fixed questions run in the page, a model behind `skillask serve` writes its own ---------- */
 // Everything a person or a model wrote goes through textContent, never through HTML.
 function make(tag, props = {}, ...inside) { const e = Object.assign(document.createElement(tag), props); e.append(...inside); return e; }
 
 function tryIt() {
-  const state = $('#try-state'), off = $('#try-off'), form = $('#try-form'), text = $('#try-text'), out = $('#try-out'), go = form.querySelector('button');
-  let answers = [], round = 0, call = null, idle = '';
+  const state = $('#try-state'), hint = $('#try-hint'), panel = $('#answer'), form = $('#try-form'), text = $('#try-text'), out = $('#try-out'), go = form.querySelector('button');
+  let answers = [], round = 0, call = null, model = false;
   const place = (m) => m.local ? 'on this computer' : `at ${m.label}, outside this computer`;
-  const again = () => make('button', { className: 'plain', type: 'button', textContent: 'Look again', onclick: look });
 
+  // Only the site on a person's own computer can have a model behind it.
   async function look() {
+    if (!['localhost', '127.0.0.1'].includes(location.hostname)) return;
     let got;
     try {
       const reply = await fetch('/api/models');
       got = reply.ok && await reply.json();
     } catch { /* there is no server behind this page */ }
     if (!got || typeof got.ready !== 'boolean') return;
-    off.hidden = true; form.hidden = !got.ready; out.replaceChildren();
-    if (got.ready) idle = got.chosen.local ? `${got.chosen.model} will ask. It runs on this computer, and what you type stays here.` : `${got.chosen.model} will ask. What you type goes to ${got.chosen.label}, outside this computer.`;
-    else { idle = `SkillAsk is running, but it has no model to ask: ${got.message}`; out.append(again()); }
-    state.textContent = idle;
+    const live = $('link[rel=canonical]').href; // this server has no gains page
+    for (const a of document.querySelectorAll('a[href^="gains/"]')) a.href = live + a.getAttribute('href');
+    model = got.ready;
+    hint.textContent = !got.ready ? `The fixed questions run in this page. For questions made for your request, SkillAsk needs a model: ${got.message}`
+      : got.chosen.local ? `${got.chosen.model} will ask. It runs on this computer, and what you type stays here.` : `${got.chosen.model} will ask. What you type goes to ${got.chosen.label}, outside this computer.`;
   }
 
   function wait(on) {
@@ -268,30 +274,64 @@ function tryIt() {
   }
 
   function over() {
-    return make('button', { className: 'plain', type: 'button', textContent: 'Start over', onclick: () => { answers = []; round = 0; form.hidden = false; out.replaceChildren(); state.textContent = idle; text.focus(); } });
+    return make('button', { className: 'plain', type: 'button', textContent: 'Start over', onclick: () => { answers = []; round = 0; panel.hidden = true; out.replaceChildren(); text.focus(); } });
   }
   const by = (got) => make('p', { className: 'by', textContent: `Answered by ${got.model.model} ${place(got.model)}${got.seconds ? `, in ${Math.round(got.seconds)} seconds` : ''}.` });
-  function show(title, ...inside) { const h = make('h3', { tabIndex: -1, textContent: title }); out.replaceChildren(h, ...inside); h.focus(); }
+  function show(title, ...inside) { const h = make('h3', { tabIndex: -1, textContent: title }); out.replaceChildren(h, ...inside); panel.scrollIntoView({ behavior: 'instant' }); h.focus({ preventScroll: true }); }
 
-  function questions(got) {
-    form.hidden = true;
-    state.textContent = got.questions.length === 1 ? 'One question.' : `${got.questions.length} questions.`;
-    const sheet = make('form'), read = got.questions.map((q, n) => {
+  // The form fields for a list of questions, and what reads the answers.
+  function fields(list) {
+    const sets = [], read = list.map((q, n) => {
       const picks = q.options.map((o) => make('input', { type: q.several ? 'checkbox' : 'radio', name: `q${n}`, value: o }));
       const own = make('input', { type: 'text', maxLength: 500, autocomplete: 'off' });
       if (!q.several) own.addEventListener('input', () => { if (own.value.trim()) picks.forEach((p) => { p.checked = false; }); });
       if (!q.several) picks.forEach((p) => p.addEventListener('change', () => { own.value = ''; }));
-      sheet.append(make('fieldset', {}, make('legend', { textContent: q.question + (q.several ? ' (pick any that fit)' : '') }),
+      sets.push(make('fieldset', {}, make('legend', { textContent: q.question + (q.several ? ' (pick any that fit)' : '') }),
         make('div', {}, ...picks.map((p) => make('label', { className: 'pick' }, p, make('span', { textContent: p.value }))), make('label', { className: 'own' }, 'Or in your own words', own))));
       return () => ({ question: q.question, answer: [...picks.filter((p) => p.checked).map((p) => p.value), own.value.trim()].filter(Boolean).join('; ').slice(0, 1000) || 'You decide' });
     });
-    sheet.append(make('button', { className: 'btn', type: 'submit', textContent: 'Send my answers' }), over());
-    sheet.addEventListener('submit', (e) => { e.preventDefault(); answers.push(...read.map((r) => r())); send(); });
+    return { sets, answers: () => read.map((r) => r()) };
+  }
+
+  function questions(got) {
+    state.textContent = got.questions.length === 1 ? 'One question.' : `${got.questions.length} questions.`;
+    const f = fields(got.questions), sheet = make('form', {}, ...f.sets, make('button', { className: 'btn', type: 'submit', textContent: 'Send my answers' }), over());
+    sheet.addEventListener('submit', (e) => { e.preventDefault(); answers.push(...f.answers()); send(); });
     show('Skip what doesn’t matter to you', sheet, by(got));
   }
 
+  // No model: the questions SkillAsk always asks, from must_ask.py.
+  function fixed() {
+    const request = text.value.trim(), visual = new RegExp(FIXED.visual, 'i').test(request);
+    const guess = /\b(fix|change|update|refactor|rename|remove|improve|migrate|upgrade|speed up|clean up)\b/i.test(request) ? 'change' : 'build';
+    let f;
+    const box = make('div'), draw = (kind) => {
+      f = fields(FIXED[kind].concat(kind === 'build' && visual ? FIXED.look : []));
+      box.replaceChildren(...f.sets);
+      state.textContent = `Your request: ${request.length > 90 ? request.slice(0, 90) + '…' : request}`;
+    };
+    const kinds = [['build', 'Something new'], ['change', 'A change to something I have']].map(([value, label]) => {
+      const pick = make('input', { type: 'radio', name: 'kind', value, checked: value === guess });
+      pick.addEventListener('change', () => draw(value));
+      return make('label', { className: 'pick' }, pick, make('span', { textContent: label }));
+    });
+    const sheet = make('form', {}, make('fieldset', {}, make('legend', { textContent: 'Is this new, or a change?' }), make('div', {}, ...kinds)), box,
+      make('button', { className: 'btn', type: 'submit', textContent: 'Make my message' }), over());
+    sheet.addEventListener('submit', (e) => { e.preventDefault(); finished(request, f.answers().filter((a) => a.answer !== 'You decide')); });
+    draw(guess);
+    show('Skip what doesn’t matter to you', sheet);
+  }
+
+  function finished(request, said) { // the same message as brain.for_claude
+    const message = make('pre', { tabIndex: 0, textContent: request + (said.length ? '\n\nMore about what I need:\n' + said.map((a) => `- ${a.question} ${a.answer}`).join('\n') : '') });
+    const copy = make('button', { className: 'btn', type: 'button', textContent: 'Copy' });
+    message.setAttribute('aria-label', 'Your message'); copy.setAttribute('aria-live', 'polite'); copies(copy, message);
+    state.textContent = said.length ? 'Done.' : 'You skipped every question, so this is your request as you wrote it.';
+    show('Give your coding agent this', message, copy, over(),
+      make('p', { className: 'by' }, 'These were the fixed questions. Installed, SkillAsk also has your agent ask questions made for your request, and looks for a skill that fits. ', make('a', { href: '#install', textContent: 'Install SkillAsk' })));
+  }
+
   function result(got) {
-    form.hidden = true;
     const asked = got.step === 'go', message = make('pre', { tabIndex: 0, textContent: got.message }), copy = make('button', { className: 'btn', type: 'button', textContent: 'Copy' });
     message.setAttribute('aria-label', 'Your message'); copy.setAttribute('aria-live', 'polite'); copies(copy, message);
     state.textContent = asked ? (answers.length ? 'Done.' : 'The model had no questions.') : `Not asked${round ? ' again' : ''}, because ${got.reason}`;
@@ -303,7 +343,13 @@ function tryIt() {
     show(asked ? 'Give your coding agent this' : answers.length ? 'Your request, with the answers you gave' : 'Your request, unchanged', message, copy, over(), ...rest);
   }
 
-  form.addEventListener('submit', (e) => { e.preventDefault(); if (text.value.trim() && !go.disabled) { answers = []; round = 0; send(); } });
-  if (location.protocol.startsWith('http')) look();
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!text.value.trim() || go.disabled) return;
+    answers = []; round = 0; panel.hidden = false;
+    if (model) { send(); panel.scrollIntoView({ behavior: 'instant' }); } else fixed();
+  });
+  text.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
+  look();
 }
 tryIt();

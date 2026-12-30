@@ -8,7 +8,8 @@ SkillAsk asks for that detail first, then finds a skill that fits.</p>
 
 <p align="center">
 <a href="#install">Install</a> ·
-<a href="https://ayush1222222.github.io/skillask/">Website</a> ·
+<a href="https://ayush1222222.github.io/skillask/">Try it</a> ·
+<a href="https://ayush1222222.github.io/skillask/gains/">Skill gains</a> ·
 <a href="paper/skillask.pdf">Paper</a> ·
 <a href="docs/MCP.md">Docs</a>
 </p>
@@ -118,9 +119,11 @@ Your agent also writes one to three questions made for your request. For a shop:
 
 <p align="center"><a href="https://ayush1222222.github.io/skillask/"><img src="docs/images/website.png" width="880" alt="The SkillAsk website: the words It asks before Claude builds, next to a large white coin with an orange S"></a></p>
 
-**[Open the website](https://ayush1222222.github.io/skillask/)** and watch the shop break.
+**[Open the website](https://ayush1222222.github.io/skillask/)** and type what you want built. It asks the fixed questions right in the page and gives you a message for your coding agent. Nothing to install, and what you type stays in your browser.
 
-To use "Try it" with your own request, run the site on your computer. You need Git and [Python 3.11 or newer](https://www.python.org/downloads/):
+**[Skill gains](https://ayush1222222.github.io/skillask/gains/)** shows how much skills help, by kind of job and by model, from public SkillsBench runs. Source: [skill-gains/](skill-gains/).
+
+To get questions made for your request, run the site on your computer with a model. You need Git and [Python 3.11 or newer](https://www.python.org/downloads/):
 
 ```bash
 git clone https://github.com/Ayush1222222/skillask
@@ -130,7 +133,7 @@ python -m venv .venv
 .venv/bin/skillask serve       # Windows: .venv\Scripts\skillask serve
 ```
 
-Open http://127.0.0.1:8765. "Try it" also needs a model: install [Ollama](https://ollama.com/download) and run `ollama pull qwen3:1.7b` (1.4 GB, free).
+Open http://127.0.0.1:8765. For the model, install [Ollama](https://ollama.com/download) and run `ollama pull qwen3:1.7b` (1.4 GB, free).
 
 ## Does it work?
 
@@ -152,7 +155,7 @@ All results, also those against us: [findings](docs/FINDINGS.md). Sources of the
 ## Options
 
 - **Your own key:** OpenAI, Anthropic, OpenRouter, Groq, Gemini, Mistral or DeepSeek, or your Claude Code sign-in. Your request then goes to that service and may cost money or use your plan. Tested against stand-ins, not with a real paid call. [How to set it](docs/MCP.md#use-your-own-key-and-model)
-- **A local model:** You don't need one for the MCP server, because your agent writes the questions. The terminal command `skillask think` and the website's "Try it" have no agent, so they need a model. Ollama, LM Studio, Jan, llama.cpp and vLLM are found by themselves in the terminal and on the website. Only Ollama was tried for real. [All settings](.env.example)
+- **A local model:** You don't need one for the MCP server, because your agent writes the questions. The terminal command `skillask think` and the website on your computer have no agent, so they need a model. Ollama, LM Studio, Jan, llama.cpp and vLLM are found by themselves in the terminal and on the website. Only Ollama was tried for real. [All settings](.env.example)
 - **Skills from GitHub:** [how the search works, and what is sent](docs/MCP.md#skills-from-github)
 
 Settings go in the `"env"` part of the JSON or in `~/.skillask/.env`. In a clone, they go in its `.env`.
@@ -224,4 +227,4 @@ Send the answers and the `round` you got back to continue. There are at most 2 r
 
 Critical readers are the most useful help right now: [CONTRIBUTING.md](CONTRIBUTING.md).
 
-[MIT license](LICENSE). The fonts and scripts in `site/` have their own licenses in `site/licenses/`. Product names and logos belong to their owners.
+[MIT license](LICENSE). The fonts and scripts in `site/` have their own licenses in `site/licenses/`, and the fonts and data in `skill-gains/` have theirs in `skill-gains/licenses/`. Product names and logos belong to their owners.
