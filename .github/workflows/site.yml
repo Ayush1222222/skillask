@@ -35,7 +35,7 @@ jobs:
           cd skill-gains
           cp -r index.html app.js data.js style.css logo.svg fonts licenses ../public/gains/
           # A new address for every version, so that no browser mixes a new page with old styles or scripts.
-          sed -i -E "s/(href|src)=\"((\.\./)?style\.css|app\.js|data\.js)\"/\1=\"\2?v=${GITHUB_SHA:-local}\"/g" ../public/index.html ../public/gains/index.html
+          sed -i -E "s#(href|src)=\"((\.\./)?style\.css|app\.js|data\.js)\"#\1=\"\2?v=${GITHUB_SHA:-local}\"#g" ../public/index.html ../public/gains/index.html
           test "$(cat ../public/index.html ../public/gains/index.html | grep -o '?v=' | wc -l)" = 5
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
