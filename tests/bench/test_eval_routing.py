@@ -184,11 +184,11 @@ def test_missing_freeze_or_suite_stops_the_run(tmp_path):
 
 def test_environment_cannot_change_the_measured_config(monkeypatch):
     before = common.router_settings()
-    monkeypatch.setenv("SKILLGATE_THRESHOLD", "0.9")
-    monkeypatch.setenv("SKILLGATE_RERANKER", "anthropic")
+    monkeypatch.setenv("SKILLASK_THRESHOLD", "0.9")
+    monkeypatch.setenv("SKILLASK_RERANKER", "anthropic")
     assert common.router_settings() == before
     assert before["embeddings"] == before["reranker"] == "off"
-    assert common.router_env()["SKILLGATE_THRESHOLD"] == str(before["threshold"])
+    assert common.router_env()["SKILLASK_THRESHOLD"] == str(before["threshold"])
 
 
 # --- statistics and overlap ----------------------------------------------------------------------

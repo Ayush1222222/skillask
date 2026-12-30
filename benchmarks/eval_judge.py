@@ -107,7 +107,7 @@ class Redactor:
         any_id = "|".join(map(re.escape, ids))
         rule = "|".join(map(re.escape, rule_ids))
         self.patterns = [(name, re.compile(pattern, re.I), new) for name, pattern, new in (
-            ("skillgate", r"\bskill[ _-]?gate\b", "the guidelines"),
+            ("skillgate", r"\bskill[ _-]?gate\b|\bskillask\b", "the guidelines"),
             ("skill id", rf"(?<![\w-])(?:the )?[`\"'*]*(?:{any_id})[`\"'*]* (?:skill|rules?|guidelines|checks?)\b", "the guidelines"),
             ("skill id", rf"\b(?:skill|rules? of|rule)[: ]+[`\"'*]*(?:{any_id})\b[`\"'*]*", "the guidelines"),
             ("rule id", rf"(?<![\w-])[`\"'*]*(?:{rule})[`\"'*]* (?:rule|check|warning|violation|error)s?\b", "a guideline"),

@@ -1,4 +1,4 @@
-"""``skillgate daemon``: keep the offline router loaded for the prompt hook.
+"""``skillask daemon``: keep the offline router loaded for the prompt hook.
 
 Runs in the foreground until it is stopped, idle, or its source code changes. It only answers
 callers whose router settings and source folder equal its own; everyone else is told to route
@@ -78,7 +78,7 @@ def _take_lock(folder: Path) -> int:
     while not client.try_lock(handle):
         if time.monotonic() > deadline:
             os.close(handle)
-            raise DaemonError("a daemon is already running; stop it with: skillgate daemon --stop")
+            raise DaemonError("a daemon is already running; stop it with: skillask daemon --stop")
         time.sleep(0.02)
     return handle
 
@@ -89,7 +89,7 @@ def _take_lock(folder: Path) -> int:
 def source_stamp() -> dict[str, tuple[int, int]]:
     """Every Python file the hooks and router run, with its time and size."""
     found = {}
-    for package in ("router", "skillgate"):
+    for package in ("router", "skillask"):
         with os.scandir(Path(client.source_dir()) / package) as entries:
             for entry in entries:
                 if entry.name.endswith(".py"):
@@ -125,7 +125,7 @@ class Daemon:
         self.source = client.source_dir()
         self.config, self.settings = effective_settings(client.caller_settings())
         if self.settings is None:
-            raise DaemonError("SKILLGATE_* folders must be absolute paths to use the daemon")
+            raise DaemonError("SKILLASK_* folders must be absolute paths to use the daemon")
         if self.config.embeddings not in ("off", "local") or self.config.reranker not in ("off", "local"):
             raise DaemonError("the daemon only serves offline routing; remote embeddings and rerankers must be off")
         self.config.keys = {}
@@ -284,7 +284,7 @@ def serve(port: int = 0, idle_minutes: float = 30.0) -> str:
             listener.listen(MAX_CONNECTIONS)
             daemon.last_used = time.monotonic()
             daemon.publish(path, listener.getsockname()[1])
-            print(f"SkillGate daemon on 127.0.0.1:{listener.getsockname()[1]} (pid {os.getpid()})", flush=True)
+            print(f"SkillAsk daemon on 127.0.0.1:{listener.getsockname()[1]} (pid {os.getpid()})", flush=True)
             if threading.current_thread() is threading.main_thread():
                 signal.signal(signal.SIGTERM, lambda *_: setattr(daemon, "stopping", "terminated"))
             try:
@@ -300,7 +300,7 @@ def serve(port: int = 0, idle_minutes: float = 30.0) -> str:
 
 def stop(wait: float = 10.0) -> str:
     if not client.is_running():
-        return "SkillGate daemon is not running"
+        return "SkillAsk daemon is not running"
     if not (client.call("stop") or {}).get("ok"):
         raise DaemonError(f"the daemon does not answer; delete {client.discovery_file()} and it exits by itself")
     deadline = time.monotonic() + wait
@@ -308,12 +308,12 @@ def stop(wait: float = 10.0) -> str:
         if time.monotonic() > deadline:
             raise DaemonError("the daemon accepted the stop request but is still running")
         time.sleep(0.05)
-    return "SkillGate daemon stopped"
+    return "SkillAsk daemon stopped"
 
 
 def status_line() -> str:
     if not client.is_running():
-        return "Daemon:   not running (optional; start with: skillgate daemon)"
+        return "Daemon:   not running (optional; start with: skillask daemon)"
     info = client.call("status")
     if not info or not info.get("ok"):
         return "Daemon:   running, but it does not answer; prompts are routed in-process"

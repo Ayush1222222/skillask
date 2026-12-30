@@ -125,7 +125,7 @@ def test_typos_are_tolerated(registry, empty_dir):
 
 
 def test_threshold_is_configurable(registry, empty_dir, monkeypatch):
-    monkeypatch.setenv("SKILLGATE_THRESHOLD", "0.99")
+    monkeypatch.setenv("SKILLASK_THRESHOLD", "0.99")
     assert route("build a pricing page", empty_dir).selected_skills == []
 
 

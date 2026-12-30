@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from skillgate import brain, brain_cli, cli
+from skillask import brain, brain_cli, cli
 
 
 def question(text="Who reads it?", options=("Option 1", "Option 2"), topic="people", several=False):
@@ -18,8 +18,8 @@ def thought(*questions, skill="none"):
 
 @pytest.fixture
 def model(monkeypatch, tmp_path):
-    monkeypatch.setenv("SKILLGATE_LOG_DIR", str(tmp_path / "logs"))
-    monkeypatch.setenv("SKILLGATE_PROVIDER", "claude-code")
+    monkeypatch.setenv("SKILLASK_LOG_DIR", str(tmp_path / "logs"))
+    monkeypatch.setenv("SKILLASK_PROVIDER", "claude-code")
     seen, replies = [], []
 
     def fake(system, message, schema, *_):
@@ -48,7 +48,7 @@ def test_asking_ends_after_two_rounds(model):
 
 
 def test_only_the_start_of_named_data_files_is_sent(tmp_path):
-    from skillgate import brain_cli
+    from skillask import brain_cli
     (tmp_path / "sales.csv").write_text("a,b\n1,2\n3,4\nPRIVATE,5\n")
     (tmp_path / "other.csv").write_text("NOT NAMED\n")
     (tmp_path / "api_key.txt").write_text("HIDDEN\n")
@@ -72,10 +72,10 @@ def test_empty_request_is_refused():
 
 
 def test_no_api_key_or_session_setting_reaches_the_call(monkeypatch):
-    for name in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL", "CLAUDE_CODE_USE_BEDROCK", "CLAUDECODE", "SKILLGATE_MODE"):
+    for name in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL", "CLAUDE_CODE_USE_BEDROCK", "CLAUDECODE", "SKILLASK_MODE"):
         monkeypatch.setenv(name, "x")
     env = brain.plan_env()
-    assert not [k for k in env if k.startswith(("ANTHROPIC", "SKILLGATE")) or k in {"CLAUDECODE", "CLAUDE_CODE_USE_BEDROCK"}]
+    assert not [k for k in env if k.startswith(("ANTHROPIC", "SKILLASK")) or k in {"CLAUDECODE", "CLAUDE_CODE_USE_BEDROCK"}]
 
 
 @pytest.mark.parametrize("typed, expected", [
@@ -109,7 +109,7 @@ def test_bad_state_is_a_plain_error(tmp_path, capsys):
     state = tmp_path / "state.json"
     state.write_text("not json", encoding="utf-8")
     assert cli.main(["think", "--state", str(state)]) == 1
-    assert capsys.readouterr().err.startswith("skillgate: ")
+    assert capsys.readouterr().err.startswith("skillask: ")
 
 
 def test_catalogue_is_complete():

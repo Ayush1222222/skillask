@@ -1,4 +1,4 @@
-"""``skillgate daemon`` lifetime, failures and access."""
+"""``skillask daemon`` lifetime, failures and access."""
 
 import json
 import os
@@ -24,7 +24,7 @@ def ask_route(server, **env):
     return server.ask(ROUTE.format(cwd=str(server.home.project)), **env)
 
 
-@pytest.mark.parametrize("file", ["router/scoring.py", "skillgate/hooks.py"])
+@pytest.mark.parametrize("file", ["router/scoring.py", "skillask/hooks.py"])
 def test_code_change_stops_the_daemon(server, file):
     server.start()
     path = server.home.root / "src" / file
@@ -94,9 +94,9 @@ def test_wrong_token_and_garbage_get_no_answer(server):
 
 def test_silent_daemon_falls_back_within_the_limit(home):
     """A listener that accepts and never answers, with the lock held."""
-    from skillgate import daemon_client
+    from skillask import daemon_client
 
-    folder = home.root / ".skillgate/daemon"
+    folder = home.root / ".skillask/daemon"
     folder.mkdir(parents=True)
     lock = os.open(folder / "daemon.lock", os.O_RDWR | os.O_CREAT)
     with socket.create_server(("127.0.0.1", 0)) as listener:
@@ -110,9 +110,9 @@ def test_silent_daemon_falls_back_within_the_limit(home):
 
 @pytest.mark.parametrize("content", ["", "{", "[]", '{"port": 1}', '{"port": "x", "token": "t"}', '{"port": 99999999, "token": "t"}'])
 def test_broken_discovery_file_is_ignored(home, content):
-    from skillgate import daemon_client
+    from skillask import daemon_client
 
-    folder = home.root / ".skillgate/daemon"
+    folder = home.root / ".skillask/daemon"
     folder.mkdir(parents=True)
     (folder / "daemon.json").write_text(content, encoding="utf-8")
     lock = os.open(folder / "daemon.lock", os.O_RDWR | os.O_CREAT)
@@ -142,5 +142,5 @@ def test_only_the_user_can_read_the_token(server):
 
 
 def test_relative_folders_are_refused(server):
-    done = server.cli("daemon", SKILLGATE_REGISTRY="registry/skills")
+    done = server.cli("daemon", SKILLASK_REGISTRY="registry/skills")
     assert done.returncode == 1 and "absolute" in done.stderr

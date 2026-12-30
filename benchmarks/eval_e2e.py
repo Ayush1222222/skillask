@@ -279,14 +279,14 @@ def read_outputs(ws: Path, before: dict[str, str]) -> tuple[dict[str, str], list
 def experiment_env(**extra: str) -> dict[str, str]:
     """The same for every arm: no session state, no unrelated API keys, shipped router settings."""
     env = {k: v for k, v in child_env().items()
-           if not k.upper().startswith("SKILLGATE_") and (k.upper() in _AUTH or not _SECRET.search(k))}
+           if not k.upper().startswith("SKILLASK_") and (k.upper() in _AUTH or not _SECRET.search(k))}
     return env | common.router_env() | {"SLASH_COMMAND_TOOL_CHAR_BUDGET": str(LISTING_CHARS), **extra}
 
 
 def daemon_running() -> bool:
     """A daemon would replace the routing path under test. It has no off switch, so it must not be running.
     (It also declines runs whose log folder differs from its own, as every run here does.)"""
-    from skillgate.daemon_client import is_running
+    from skillask.daemon_client import is_running
 
     return is_running()
 
@@ -357,8 +357,8 @@ class Evaluation:
         save_to.mkdir(parents=True)
         record = {"key": key, "phase": phase["phase"], "model_alias": phase["model"], "task": task["id"], "rep": rep,
                   "arm": arm, "position": position, "kind": task["kind"], "gold": task["gold"], "started_at": now()}
-        env = experiment_env(SKILLGATE_LOG_DIR=str(save_to / "logs"), SKILLGATE_STATE_DIR=str(save_to / "state"),
-                             SKILLGATE_CACHE_DIR=str(self.args.raw_dir / "eval_e2e_cache"))
+        env = experiment_env(SKILLASK_LOG_DIR=str(save_to / "logs"), SKILLASK_STATE_DIR=str(save_to / "state"),
+                             SKILLASK_CACHE_DIR=str(self.args.raw_dir / "eval_e2e_cache"))
         # Outside the repository, so its CLAUDE.md and .claude/ cannot reach any arm.
         root = Path(tempfile.mkdtemp(prefix="sgeval-")).resolve()
         ws, stream = root / "project", Stream()
@@ -516,18 +516,18 @@ def preflight(exe: str | None, tasks: list[dict]) -> tuple[list, list[str]]:
     if listing > LISTING_CHARS or max(len(s.listing()) for s in skills) > 1536:
         problems.append("Claude Code would shorten the skill listing of arm A")
     try:
-        from skillgate.verifier import new_violations  # noqa: F401
+        from skillask.verifier import new_violations  # noqa: F401
     except ImportError as error:
-        problems.append(f"skillgate.verifier.new_violations is unavailable: {error}")
+        problems.append(f"skillask.verifier.new_violations is unavailable: {error}")
     if daemon_running():
-        problems.append("a SkillGate daemon is running; stop it first (skillgate serve)")
+        problems.append("a SkillGate daemon is running; stop it first (skillask serve)")
     for arm in "BC":
         with tempfile.TemporaryDirectory(prefix="sgeval-", ignore_cleanup_errors=True) as tmp:
             ws = Path(tmp).resolve() / "project"
             ws.mkdir()
             problems += [f"{p} would leak into every arm" for p in arms.leaking_instructions(ws)] if arm == "B" else []
             try:
-                found = set_up_arm(arm, ws, experiment_env(SKILLGATE_LOG_DIR=tmp, SKILLGATE_STATE_DIR=tmp), by_id)
+                found = set_up_arm(arm, ws, experiment_env(SKILLASK_LOG_DIR=tmp, SKILLASK_STATE_DIR=tmp), by_id)
                 if found != HOOK_EVENTS[arm]:
                     problems.append(f"arm {arm} installs hooks {sorted(found)}, expected {sorted(HOOK_EVENTS[arm])}")
             except Exception as error:

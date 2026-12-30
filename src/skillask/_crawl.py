@@ -20,7 +20,7 @@ async def main() -> None:
     from crawl4ai.async_crawler_strategy import AsyncHTTPCrawlerStrategy
 
     job = json.load(sys.stdin)
-    web = HTTPCrawlerConfig(headers={"User-Agent": "skillgate", "Accept": "*/*"}, follow_redirects=False, downloads_path=sys.argv[2])
+    web = HTTPCrawlerConfig(headers={"User-Agent": "skillask", "Accept": "*/*"}, follow_redirects=False, downloads_path=sys.argv[2])
     run = CrawlerRunConfig(page_timeout=job["seconds"] * 1000)
     got, few = {}, asyncio.Semaphore(6)
 

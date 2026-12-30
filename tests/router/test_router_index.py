@@ -67,7 +67,7 @@ def test_corrupt_cache_is_rebuilt(registry, empty_dir, tmp_path):
 def test_unusable_cache_folder_falls_back_to_memory(registry, empty_dir, tmp_path, monkeypatch):
     blocked = tmp_path / "blocked"
     blocked.write_text("a file, not a folder", encoding="utf-8")
-    monkeypatch.setenv("SKILLGATE_CACHE_DIR", str(blocked))
+    monkeypatch.setenv("SKILLASK_CACHE_DIR", str(blocked))
     assert top(PROMPT, empty_dir) == "container-slim"
     assert load_skill("container-slim").body
 
@@ -121,7 +121,7 @@ def test_log_record_matches_the_contract_and_hides_the_prompt(registry, empty_di
     assert (record["session_id"], record["prompt_id"], record["winner"]) == ("s1", "p1", "container-slim")
     assert record["candidates"] == result.candidates and len(result.candidates) <= 5
     assert PROMPT not in log.read_text(encoding="utf-8")
-    monkeypatch.setenv("SKILLGATE_LOG_PROMPTS", "1")
+    monkeypatch.setenv("SKILLASK_LOG_PROMPTS", "1")
     route(PROMPT, empty_dir)
     assert json.loads(log.read_text(encoding="utf-8").splitlines()[-1])["prompt"] == PROMPT
 
@@ -191,9 +191,9 @@ def test_env_file_is_read_and_the_real_environment_wins(tmp_path):
     home = tmp_path / "h"
     home.mkdir()
     (home / ".env").write_text(
-        '# comment\nexport SKILLGATE_RERANKER="gemini"  # note\nSKILLGATE_THRESHOLD=0.7 # x\nGEMINI_API_KEY=\'from-file\'\nSKILLGATE_RERANK_TIMEOUT=99\n'
-        "SKILLGATE_EMBEDDINGS=nonsense\nSKILLGATE_RERANK_MODEL=\n", encoding="utf-8")
-    config = RouterConfig.from_env({"SKILLGATE_HOME": str(home), "SKILLGATE_THRESHOLD": "0.5"})
+        '# comment\nexport SKILLASK_RERANKER="gemini"  # note\nSKILLASK_THRESHOLD=0.7 # x\nGEMINI_API_KEY=\'from-file\'\nSKILLASK_RERANK_TIMEOUT=99\n'
+        "SKILLASK_EMBEDDINGS=nonsense\nSKILLASK_RERANK_MODEL=\n", encoding="utf-8")
+    config = RouterConfig.from_env({"SKILLASK_HOME": str(home), "SKILLASK_THRESHOLD": "0.5"})
     assert (config.reranker, config.threshold, config.keys, config.rerank_timeout) == ("gemini", 0.5, {"GEMINI_API_KEY": "from-file"}, 3.0)
     assert config.embeddings == "off" and config.log_dir == home / "logs"
     assert "from-file" not in repr(config)

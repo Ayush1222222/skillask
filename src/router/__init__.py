@@ -1,4 +1,4 @@
-"""SkillGate router: decide which skill, if any, a prompt needs.
+"""SkillAsk router: decide which skill, if any, a prompt needs.
 
     from router import route, load_skill, load_registry, RouteResult, Skill
 

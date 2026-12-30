@@ -14,9 +14,9 @@ PACKED_SKILLS = Path(__file__).resolve().parent / "_skills"  # only there when i
 
 
 def default_home() -> Path:
-    """The copy of the repository, or ``~/.skillgate`` when only the package is installed (for example with uvx)."""
+    """The copy of the repository, or ``~/.skillask`` when only the package is installed (for example with uvx)."""
     copy = Path(__file__).resolve().parents[2]
-    return copy if (copy / "registry" / "skills").is_dir() else Path.home() / ".skillgate"
+    return copy if (copy / "registry" / "skills").is_dir() else Path.home() / ".skillask"
 
 
 def default_registry(folder: Path) -> Path:
@@ -25,7 +25,7 @@ def default_registry(folder: Path) -> Path:
 
 
 def home() -> Path:
-    value = os.environ.get("SKILLGATE_HOME")
+    value = os.environ.get("SKILLASK_HOME")
     return Path(value).expanduser().absolute() if value else default_home()
 
 
@@ -60,21 +60,21 @@ def setting(name: str) -> str:
 
 def _folder(name: str, default: str) -> Path:
     value = setting(name)
-    # A relative value is relative to SKILLGATE_HOME, not to whatever project is open.
+    # A relative value is relative to SKILLASK_HOME, not to whatever project is open.
     return home() / (Path(value).expanduser() if value else default)
 
 
 def registry_dir() -> Path:
-    return _folder("SKILLGATE_REGISTRY", "") if setting("SKILLGATE_REGISTRY") else default_registry(home())
+    return _folder("SKILLASK_REGISTRY", "") if setting("SKILLASK_REGISTRY") else default_registry(home())
 
 
 def log_dir() -> Path:
-    return _folder("SKILLGATE_LOG_DIR", "logs")
+    return _folder("SKILLASK_LOG_DIR", "logs")
 
 
 def state_dir() -> Path:
-    return _folder("SKILLGATE_STATE_DIR", ".skillgate/state")
+    return _folder("SKILLASK_STATE_DIR", ".skillask/state")
 
 
 def disabled() -> bool:
-    return setting("SKILLGATE_DISABLED").strip().lower() in ("1", "true", "yes", "on")
+    return setting("SKILLASK_DISABLED").strip().lower() in ("1", "true", "yes", "on")

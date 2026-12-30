@@ -42,7 +42,7 @@ def shortlist(request: str) -> dict[str, Any]:
     from router import RouterConfig, route
 
     config = RouterConfig.from_env()
-    with tempfile.TemporaryDirectory(prefix="skillgate-", ignore_cleanup_errors=True) as empty:
+    with tempfile.TemporaryDirectory(prefix="skillask-", ignore_cleanup_errors=True) as empty:
         config.reranker, config.log_dir = "off", Path(empty)  # no remote stage, and the request isn't logged
         if config.embeddings != "local":
             config.embeddings = "off"

@@ -95,13 +95,13 @@ def install_arm_a(ws: Path, skills: list[RegistrySkill]) -> None:
 
 
 def install_arm_b(ws: Path, env: dict[str, str], python: str = sys.executable, extra: tuple[str, ...] = ()) -> None:
-    run = subprocess.run([python, "-m", "skillgate.cli", "install", "--project", str(ws), *extra],
+    run = subprocess.run([python, "-m", "skillask.cli", "install", "--project", str(ws), *extra],
                          env=env, capture_output=True, text=True, encoding="utf-8", errors="replace",
                          timeout=60, check=False)
     if run.returncode != 0:
-        raise RuntimeError(f"skillgate install failed ({run.returncode}): {(run.stderr or run.stdout)[-400:]}")
+        raise RuntimeError(f"skillask install failed ({run.returncode}): {(run.stderr or run.stdout)[-400:]}")
     if not hook_commands(ws, "UserPromptSubmit"):
-        raise RuntimeError("skillgate install left no UserPromptSubmit hook in .claude/settings.json")
+        raise RuntimeError("skillask install left no UserPromptSubmit hook in .claude/settings.json")
 
 
 def hook_commands(ws: Path, event: str) -> list[dict]:

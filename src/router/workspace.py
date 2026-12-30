@@ -14,7 +14,7 @@ from .models import Record
 SKIP_DIRS = {
     "node_modules", ".git", ".hg", ".svn", ".venv", "venv", "env", "__pycache__", ".next", ".nuxt", "dist", "build", "out",
     "target", "vendor", ".cache", ".tox", ".mypy_cache", ".pytest_cache", ".ruff_cache", "site-packages", "coverage",
-    ".skillgate", ".idea", ".vscode", "bower_components", ".terraform", ".gradle",
+    ".skillask", ".idea", ".vscode", "bower_components", ".terraform", ".gradle",
 }
 MAX_DEPTH = 3
 MAX_ENTRIES = 1500

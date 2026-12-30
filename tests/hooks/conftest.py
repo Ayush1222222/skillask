@@ -1,4 +1,4 @@
-"""A throw-away SKILLGATE_HOME with the real hook code and a stub router."""
+"""A throw-away SKILLASK_HOME with the real hook code and a stub router."""
 
 import json
 import os
@@ -35,7 +35,7 @@ def route(prompt, cwd, *, session_id=None, prompt_id=None, registry_dir=None, co
 
 def load_skill(skill_id, registry_dir=None):
     body = "Demo b\\u00f6dy \\u2713\\n" + "line of text\\n" * int(os.environ.get("STUB_LINES", "1"))
-    path = os.path.join(os.environ["SKILLGATE_HOME"], "registry", "skills", skill_id + ".md")
+    path = os.path.join(os.environ["SKILLASK_HOME"], "registry", "skills", skill_id + ".md")
     return NS(id=skill_id, name="Demo Skill", description="Demo work.", path=path, body=body, verification_rules=RULES)
 '''
 
@@ -46,13 +46,13 @@ class Home:
         self.project = root.parent / "project"
         self.project.mkdir()
         shutil.copytree(REPO / ".claude/hooks", root / ".claude/hooks", ignore=shutil.ignore_patterns("__pycache__"))
-        shutil.copytree(REPO / "src/skillgate", root / "src/skillgate", ignore=shutil.ignore_patterns("__pycache__"))
+        shutil.copytree(REPO / "src/skillask", root / "src/skillask", ignore=shutil.ignore_patterns("__pycache__"))
         (root / "src/router").mkdir()
         (root / "src/router/__init__.py").write_text(STUB_ROUTER, encoding="utf-8")
         (root / "registry/skills").mkdir(parents=True)
         (root / "registry/skills/demo.md").write_text("demo", encoding="utf-8")
-        self.env = {k: v for k, v in os.environ.items() if not k.startswith("SKILLGATE_")}
-        self.env["SKILLGATE_HOME"] = str(root)
+        self.env = {k: v for k, v in os.environ.items() if not k.startswith("SKILLASK_")}
+        self.env["SKILLASK_HOME"] = str(root)
 
     def raw(self, script, payload: bytes, args=(), **env):
         return subprocess.run(
@@ -87,7 +87,7 @@ class Home:
         return path
 
     def state(self, session="s1"):
-        return json.loads((self.root / ".skillgate/state" / f"{session}.json").read_text(encoding="utf-8"))
+        return json.loads((self.root / ".skillask/state" / f"{session}.json").read_text(encoding="utf-8"))
 
     def errors(self) -> str:
         path = self.root / "logs/hook_errors.log"

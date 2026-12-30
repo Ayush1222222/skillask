@@ -72,9 +72,9 @@ def test_task_set_shape():
 
 def test_child_env_drops_session_state_but_keeps_auth():
     env = bench_proc.child_env({"CLAUDE_CODE_SIMPLE": "1", "CLAUDECODE": "1", "CLAUDE_CODE_SESSION_ID": "x",
-                                "AI_AGENT": "x", "SKILLGATE_DISABLED": "1", "ANTHROPIC_BASE_URL": "u",
-                                "CLAUDE_CONFIG_DIR": "d", "PATH": "p"}, SKILLGATE_LOG_DIR="l")
-    assert env == {"ANTHROPIC_BASE_URL": "u", "CLAUDE_CONFIG_DIR": "d", "PATH": "p", "SKILLGATE_LOG_DIR": "l"}
+                                "AI_AGENT": "x", "SKILLASK_DISABLED": "1", "ANTHROPIC_BASE_URL": "u",
+                                "CLAUDE_CONFIG_DIR": "d", "PATH": "p"}, SKILLASK_LOG_DIR="l")
+    assert env == {"ANTHROPIC_BASE_URL": "u", "CLAUDE_CONFIG_DIR": "d", "PATH": "p", "SKILLASK_LOG_DIR": "l"}
 
 
 def test_timeout_kills_grandchildren(tmp_path):

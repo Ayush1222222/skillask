@@ -341,9 +341,9 @@ def environment(values: dict[str, str]) -> Iterator[None]:
     """The daemon client reads its settings from this process's environment."""
     saved = dict(os.environ)
     try:
-        for name in [n for n in os.environ if n.startswith("SKILLGATE_")]:
+        for name in [n for n in os.environ if n.startswith("SKILLASK_")]:
             del os.environ[name]
-        os.environ.update({k: v for k, v in values.items() if k.startswith("SKILLGATE_")})
+        os.environ.update({k: v for k, v in values.items() if k.startswith("SKILLASK_")})
         yield
     finally:
         os.environ.clear()
@@ -352,12 +352,12 @@ def environment(values: dict[str, str]) -> Iterator[None]:
 
 @contextmanager
 def running_daemon(env: dict[str, str], work: Path) -> Iterator[Any]:
-    """`skillgate serve` with its own home. Yields the client module; the process tree is always killed."""
-    from skillgate import daemon_client
+    """`skillask serve` with its own home. Yields the client module; the process tree is always killed."""
+    from skillask import daemon_client
 
     group = ({"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt" else {"start_new_session": True})
     with (work / "daemon.log").open("wb") as log:
-        proc = subprocess.Popen([sys.executable, "-m", "skillgate.cli", "serve", "--idle-minutes", "10"], cwd=work, env=env,
+        proc = subprocess.Popen([sys.executable, "-m", "skillask.cli", "serve", "--idle-minutes", "10"], cwd=work, env=env,
                                 stdin=subprocess.DEVNULL, stdout=log, stderr=log, **group)
         timer = threading.Timer(DAEMON_LIFE, kill_tree, [proc])
         timer.daemon = True
@@ -384,7 +384,7 @@ def time_hook(command: list[str], prompts: Sequence[str], samples: int, env: dic
               served=None) -> dict[str, Any]:
     """Fresh hook processes. A sample counts only if the hook really routed, and through the daemon if `served`
     (a function returning the daemon's request count) is given."""
-    logs, wall, failures = Path(env["SKILLGATE_LOG_DIR"]), [], Counter()
+    logs, wall, failures = Path(env["SKILLASK_LOG_DIR"]), [], Counter()
     for i in range(samples):
         session = str(uuid.uuid4())
         payload = {"session_id": session, "prompt_id": str(uuid.uuid4()), "cwd": str(ws),
@@ -445,12 +445,12 @@ def run_latency(suite: dict[str, Any], sizes: Sequence[int], *, registry: Path =
 
             install_arm_b(ws, child_env())  # needs the real home, so before the isolated one is set
             command = split_command(hook_commands(ws, "UserPromptSubmit")[0])
-            env = child_env(**common.router_env(), SKILLGATE_HOME=str(home), SKILLGATE_REGISTRY=str(library.registry),
-                            SKILLGATE_CACHE_DIR=str(library.cache), SKILLGATE_LOG_DIR=str(work / "logs"),
-                            SKILLGATE_STATE_DIR=str(work / "state"))
+            env = child_env(**common.router_env(), SKILLASK_HOME=str(home), SKILLASK_REGISTRY=str(library.registry),
+                            SKILLASK_CACHE_DIR=str(library.cache), SKILLASK_LOG_DIR=str(work / "logs"),
+                            SKILLASK_STATE_DIR=str(work / "state"))
             row["hook_fresh_process"] = time_hook(command, prompts, samples, env, work, ws)
             try:
-                import skillgate.daemon  # noqa: F401
+                import skillask.daemon  # noqa: F401
             except ImportError:
                 row["hook_via_daemon"] = row["daemon_request"] = "not available"
             else:

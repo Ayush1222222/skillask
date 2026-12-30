@@ -83,7 +83,7 @@ def _inside(path: str, folder: Path) -> bool:
 
 
 def is_enforceable(path: str) -> bool:
-    """SkillGate's own registry, tests and benchmarks contain violations on purpose."""
+    """SkillAsk's own registry, tests and benchmarks contain violations on purpose."""
     real = os.path.normcase(os.path.realpath(path))
     root = paths.home()
     excluded = (paths.registry_dir(), root / "registry", root / "tests", root / "benchmarks")
@@ -146,7 +146,7 @@ def build_context(skill: Any, enforced: bool = True) -> str:
         "before you finish."
     )
     text = (
-        f'SkillGate selected the skill "{name}" ({skill.id}) for this request. '
+        f'SkillAsk selected the skill "{name}" ({skill.id}) for this request. '
         "Follow its instructions in all work for this request. "
         "If the user's own instructions conflict with it, the user's instructions win."
         f"{checked if enforced else ''}\n\n"
@@ -155,7 +155,7 @@ def build_context(skill: Any, enforced: bool = True) -> str:
     body = str(skill.body).strip()
     if len(text) + len(body) <= MAX_CONTEXT:
         return text + body
-    note = "\n\n[Skill text shortened by SkillGate.]"
+    note = "\n\n[Skill text shortened by SkillAsk.]"
     room = MAX_CONTEXT - len(text) - len(note)
     cut = body.rfind("\n", 0, room)
     return text + body[: cut if cut > room // 2 else room].rstrip() + note
@@ -181,14 +181,14 @@ def _readable_copy(skill: Any) -> Path:
 def build_hint(skill: Any, path: Path) -> str:
     name, about = (" ".join(str(text).split()) for text in (skill.name, skill.description))
     return (
-        f'SkillGate: the skill "{name}" may fit this request, but this is not certain. It covers: {about[:300]} '
+        f'SkillAsk: the skill "{name}" may fit this request, but this is not certain. It covers: {about[:300]} '
         f"If that is what the user needs, read {path} before you start and follow it. Otherwise ignore this."
     )
 
 
 def names_only() -> bool:
-    """SKILLGATE_MODE=name: name the skill in one line and let Claude decide. Default: load it."""
-    return paths.setting("SKILLGATE_MODE").strip().lower() == "name"
+    """SKILLASK_MODE=name: name the skill in one line and let Claude decide. Default: load it."""
+    return paths.setting("SKILLASK_MODE").strip().lower() == "name"
 
 
 # --------------------------------------------------------------------------- handlers
@@ -284,11 +284,11 @@ def audit_output(data: dict[str, Any]) -> Reply:
     report = _format(violations)
     if violations[0].severity == "error":
         reason = (
-            f"SkillGate: this edit breaks rules of the active skill {skill_id}. "
+            f"SkillAsk: this edit breaks rules of the active skill {skill_id}. "
             f"Fix these lines now, except where the user explicitly asked for the flagged choice:\n{report}"
         )
         return 0, json.dumps({"decision": "block", "reason": reason}), ""
-    context = f"SkillGate warnings from the active skill {skill_id} (not blocking):\n{report}"
+    context = f"SkillAsk warnings from the active skill {skill_id} (not blocking):\n{report}"
     output = {"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": context}}
     return 0, json.dumps(output), ""
 
@@ -325,7 +325,7 @@ def enforce_gate(data: dict[str, Any]) -> Reply:
         return SILENT
     log_gate("blocked", data, skill_id, violations)
     header = (
-        f"SkillGate: files from this turn still break rules of the skill {skill_id}. "
+        f"SkillAsk: files from this turn still break rules of the skill {skill_id}. "
         "Fix these lines, then finish. If the user explicitly asked for a flagged choice, keep it and say so:"
     )
     return 2, "", f"{header}\n{_format(violations)}\n"

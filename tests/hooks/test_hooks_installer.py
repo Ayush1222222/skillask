@@ -4,16 +4,16 @@ import sys
 
 import pytest
 
-from skillgate import cli, installer, paths
+from skillask import cli, installer, paths
 
 
 @pytest.fixture
 def ready(home, monkeypatch):
     """In-process installer pointed at the temporary home and an isolated user folder."""
     for name in list(__import__("os").environ):
-        if name.startswith("SKILLGATE_"):
+        if name.startswith("SKILLASK_"):
             monkeypatch.delenv(name)
-    monkeypatch.setenv("SKILLGATE_HOME", str(home.root))
+    monkeypatch.setenv("SKILLASK_HOME", str(home.root))
     user = home.root.parent / "user"
     user.mkdir()
     monkeypatch.setattr(installer.Path, "home", classmethod(lambda cls: user))
@@ -197,7 +197,7 @@ def test_status_reports_enforcement_left_beside_router_only(ready, capsys):
     settings["hooks"]["Stop"] = [installer.desired_group("Stop")]
     put(ready, settings)
     assert run("status", "--project", str(ready.project)) == 1
-    assert "unexpected SkillGate hook under Stop" in capsys.readouterr().out
+    assert "unexpected SkillAsk hook under Stop" in capsys.readouterr().out
 
 
 def test_deleted_scripts_do_not_block(ready):
@@ -218,7 +218,7 @@ def test_cli_route_and_lint(ready, monkeypatch, capsys):
         encoding="utf-8",
     )
     def cli_run(*args):
-        code = "import sys; sys.path.insert(0, sys.argv.pop(1)); from skillgate.cli import main; sys.exit(main())"
+        code = "import sys; sys.path.insert(0, sys.argv.pop(1)); from skillask.cli import main; sys.exit(main())"
         return subprocess.run([sys.executable, "-I", "-c", code, str(ready.root / "src"), *args],
                               capture_output=True, env=ready.env, timeout=30)
 
@@ -231,9 +231,9 @@ def test_cli_route_and_lint(ready, monkeypatch, capsys):
 
 
 def test_dotenv_paths(ready, monkeypatch):
-    (ready.root / ".env").write_text('SKILLGATE_LOG_DIR="my logs"\nSKILLGATE_STATE_DIR=other # note\n', "utf-8")
+    (ready.root / ".env").write_text('SKILLASK_LOG_DIR="my logs"\nSKILLASK_STATE_DIR=other # note\n', "utf-8")
     paths._dotenv.cache_clear()
     assert paths.log_dir() == ready.root / "my logs"
     assert paths.state_dir() == ready.root / "other"
-    monkeypatch.setenv("SKILLGATE_LOG_DIR", str(ready.project))
+    monkeypatch.setenv("SKILLASK_LOG_DIR", str(ready.project))
     assert paths.log_dir() == ready.project

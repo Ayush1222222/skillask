@@ -38,8 +38,8 @@ def split_command(hook: dict) -> list[str]:
 
 def measure(work: Path, invocations: int) -> dict:
     log_dir = work / "logs"
-    env = child_env(SKILLGATE_LOG_DIR=str(log_dir), SKILLGATE_STATE_DIR=str(work / "state"),
-                    SKILLGATE_CACHE_DIR=str(work / "cache"))  # so the first call really is cold
+    env = child_env(SKILLASK_LOG_DIR=str(log_dir), SKILLASK_STATE_DIR=str(work / "state"),
+                    SKILLASK_CACHE_DIR=str(work / "cache"))  # so the first call really is cold
     spaces = {}
     for task in TASKS:
         ws = work / "ws" / task.id

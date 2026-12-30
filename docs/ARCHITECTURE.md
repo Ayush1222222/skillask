@@ -1,13 +1,13 @@
 # Architecture
 
-SkillGate has two parts that work alone. The **asking step** uses a language model to ask what a request left out. The **router** picks a skill for a prompt without a model. Python 3.11, standard library and PyYAML.
+SkillAsk has two parts that work alone. The **asking step** uses a language model to ask what a request left out. The **router** picks a skill for a prompt without a model. Python 3.11, standard library and PyYAML.
 
 ```mermaid
 flowchart LR
   person([You])
   subgraph pc[Your computer]
     page[Page in the browser]
-    cli[skillgate think]
+    cli[skillask think]
     web[web.py<br>127.0.0.1 only]
     brain[brain.py<br>questions, checks, message]
     prov[providers.py]
@@ -38,18 +38,18 @@ flowchart LR
 
 | File | Job |
 |---|---|
-| `src/skillgate/brain.py` | One round of asking: builds the prompt, checks the answer, writes the final message |
-| `src/skillgate/providers.py` | Finds local models, reads the settings, talks to each kind of server |
-| `src/skillgate/web.py` | The website and the JSON API |
-| `src/skillgate/brain_cli.py`, `cli.py`, `doctor.py` | The commands |
-| `src/skillgate/catalogue.json` | The skills the asking step can name |
-| `src/skillgate/mcp_server.py` | The tools for coding agents. See [MCP.md](MCP.md) |
-| `src/skillgate/gate.py`, `must_ask.py` | The order of a job, and the questions that are always asked |
-| `src/skillgate/shortlist.py` | The few skills worth considering, from the router |
-| `src/skillgate/github_skills.py`, `_crawl.py` | Searches GitHub for skills, with crawl4ai if it is installed |
+| `src/skillask/brain.py` | One round of asking: builds the prompt, checks the answer, writes the final message |
+| `src/skillask/providers.py` | Finds local models, reads the settings, talks to each kind of server |
+| `src/skillask/web.py` | The website and the JSON API |
+| `src/skillask/brain_cli.py`, `cli.py`, `doctor.py` | The commands |
+| `src/skillask/catalogue.json` | The skills the asking step can name |
+| `src/skillask/mcp_server.py` | The tools for coding agents. See [MCP.md](MCP.md) |
+| `src/skillask/gate.py`, `must_ask.py` | The order of a job, and the questions that are always asked |
+| `src/skillask/shortlist.py` | The few skills worth considering, from the router |
+| `src/skillask/github_skills.py`, `_crawl.py` | Searches GitHub for skills, with crawl4ai if it is installed |
 | `src/router/` | Picks a skill from `registry/skills/` |
-| `src/skillgate/hooks.py`, `verifier.py`, `installer.py`, `.claude/hooks/` | Claude Code: load the skill, check the written files |
-| `src/skillgate/daemon.py` | Optional: keeps the router loaded for the hooks |
+| `src/skillask/hooks.py`, `verifier.py`, `installer.py`, `.claude/hooks/` | Claude Code: load the skill, check the written files |
+| `src/skillask/daemon.py` | Optional: keeps the router loaded for the hooks |
 | `site/` | The website. Source in `site/build/` |
 
 ## One request
@@ -82,17 +82,17 @@ If any step fails, the result is `not_asked` with the reason, and your message i
 |---|---|---|
 | No settings | Nothing | |
 | `ollama`, or `openai` with an address on this computer | Nothing, unless you name one of Ollama's cloud models yourself. The automatic choice skips them | |
-| `skillgate mcp` without `SKILLGATE_PROVIDER` | Nothing by SkillGate. Your agent sees the chat, as always | |
+| `skillask mcp` without `SKILLASK_PROVIDER` | Nothing by SkillAsk. Your agent sees the chat, as always | |
 | GitHub search, if you choose it | Up to five words | GitHub |
 | `openai` with another address, any named service, `claude-code` | Your request, answers, remembered taste, the skill list, and from the terminal a short summary of the folder's files | The service you set |
-| `skillgate route` and the hooks | Nothing by default. `SKILLGATE_RERANKER` and `SKILLGATE_EMBEDDINGS` can send prompt text if you set them to a remote service | The service you set |
+| `skillask route` and the hooks | Nothing by default. `SKILLASK_RERANKER` and `SKILLASK_EMBEDDINGS` can send prompt text if you set them to a remote service | The service you set |
 | `POST /api/route` | Nothing, whatever `.env` says | |
 
-If the address is another computer in your network, that counts as leaving, and SkillGate says so.
+If the address is another computer in your network, that counts as leaving, and SkillAsk says so.
 
 ## Choices worth knowing
 
 - **No SDKs.** Three small HTTP formats don't justify three dependencies. The cost: we follow API changes by hand.
 - **Real time limit.** A slow server that sends a byte now and then would never reach a normal timeout, so a second thread closes the connection when time is up or you stop.
 - **Retry only the connection.** A request whose connection broke is not sent again, because it could cost twice. One round can still make up to 4 paid calls: the first try, one repair of an unusable answer, and each again if the server doesn't know the form.
-- **`skillgate serve` used to be the router daemon.** That is `skillgate daemon` now. The old flags still work, because a frozen benchmark uses them.
+- **`skillask serve` used to be the router daemon.** That is `skillask daemon` now. The old flags still work, because a frozen benchmark uses them.

@@ -289,8 +289,8 @@ def summarize_failures_aggregate(after: dict[str, Any]) -> None:
 
 
 def run_daemon_latency_check(size: int) -> dict[str, Any]:
-    """Measure warm `skillgate serve` daemon request latency (p50/p95) at `size`."""
-    from skillgate import daemon_client
+    """Measure warm `skillask serve` daemon request latency (p50/p95) at `size`."""
+    from skillask import daemon_client
 
     library, cache_v2, index, _ = build_v2_cache(size, progress=True)
     index.close()
@@ -305,13 +305,13 @@ def run_daemon_latency_check(size: int) -> dict[str, Any]:
         env = {
             **os.environ,
             "PYTHONPATH": str(SRC),
-            "SKILLGATE_HOME": str(home),
-            "SKILLGATE_REGISTRY": str(library.registry),
-            "SKILLGATE_CACHE_DIR": str(cache_v2),
-            "SKILLGATE_LOG_DIR": str(work / "logs"),
-            "SKILLGATE_STATE_DIR": str(work / "state"),
-            "SKILLGATE_EMBEDDINGS": "local",
-            "SKILLGATE_RERANKER": "local",
+            "SKILLASK_HOME": str(home),
+            "SKILLASK_REGISTRY": str(library.registry),
+            "SKILLASK_CACHE_DIR": str(cache_v2),
+            "SKILLASK_LOG_DIR": str(work / "logs"),
+            "SKILLASK_STATE_DIR": str(work / "state"),
+            "SKILLASK_EMBEDDINGS": "local",
+            "SKILLASK_RERANKER": "local",
         }
         with v1.environment(env), v1.running_daemon(env, work) as client:
             # Warm-up request

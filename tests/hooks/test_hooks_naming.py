@@ -1,10 +1,10 @@
-"""SKILLGATE_MODE=name: one line instead of the skill text, and rules only once Claude opens the file."""
+"""SKILLASK_MODE=name: one line instead of the skill text, and rules only once Claude opens the file."""
 
 import json
 
 import pytest
 
-NAME = {"SKILLGATE_MODE": "name"}
+NAME = {"SKILLASK_MODE": "name"}
 
 
 def said(done):
@@ -13,7 +13,7 @@ def said(done):
 
 
 def copy(home, name="demo.md"):
-    return home.root / ".skillgate/state/named" / name
+    return home.root / ".skillask/state/named" / name
 
 
 def read(home, path, **fields):
@@ -23,7 +23,7 @@ def read(home, path, **fields):
 
 
 def test_loading_is_still_the_default(home):
-    assert said(home.prompt()) == said(home.prompt(env={"SKILLGATE_MODE": "something else"}))
+    assert said(home.prompt()) == said(home.prompt(env={"SKILLASK_MODE": "something else"}))
     assert "Demo b\u00f6dy" in said(home.prompt()) and home.state()["active_skill"] == "demo"
     assert "named" not in home.state()
 
@@ -58,7 +58,7 @@ def test_nothing_is_said_when_no_skill_fits(home):
 
 def test_claude_is_never_pointed_at_the_rules(home):
     home.with_real_router()
-    text = said(home.prompt("make this Dockerfile smaller and safer", env={**NAME, "SKILLGATE_EMBEDDINGS": "off"}))
+    text = said(home.prompt("make this Dockerfile smaller and safer", env={**NAME, "SKILLASK_EMBEDDINGS": "off"}))
     path = home.state()["named"]["path"]
     assert path in text and str(home.root / "registry") not in text
     shown = open(path, encoding="utf-8").read()

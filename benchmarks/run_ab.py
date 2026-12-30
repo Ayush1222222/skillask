@@ -54,8 +54,8 @@ def write_atomic(path: Path, text: str) -> None:
 
 def router_settings() -> dict:
     """Effective router modes. Reads only these two names from .env, never the keys next to them."""
-    names = {"embeddings": "SKILLGATE_EMBEDDINGS", "reranker": "SKILLGATE_RERANKER"}
-    home = Path(os.environ.get("SKILLGATE_HOME") or REPO)
+    names = {"embeddings": "SKILLASK_EMBEDDINGS", "reranker": "SKILLASK_RERANKER"}
+    home = Path(os.environ.get("SKILLASK_HOME") or REPO)
     from_file = {}
     if (home / ".env").exists():
         for line in (home / ".env").read_text(encoding="utf-8").splitlines():
@@ -66,8 +66,8 @@ def router_settings() -> dict:
 
 
 def registry_dir() -> Path:
-    home = Path(os.environ.get("SKILLGATE_HOME") or REPO)
-    return Path(os.environ.get("SKILLGATE_REGISTRY") or home / "registry" / "skills")
+    home = Path(os.environ.get("SKILLASK_HOME") or REPO)
+    return Path(os.environ.get("SKILLASK_REGISTRY") or home / "registry" / "skills")
 
 
 def preflight(exe: str | None, tasks: list[Task]) -> tuple[list, list[str]]:
@@ -85,16 +85,16 @@ def preflight(exe: str | None, tasks: list[Task]) -> tuple[list, list[str]]:
         if task.positive and not (task.expected_skill in by_id and by_id[task.expected_skill].rules):
             problems.append(f"{task.id}: skill {task.expected_skill} is missing or has no rules")
     try:
-        from skillgate.verifier import check_file  # noqa: F401
+        from skillask.verifier import check_file  # noqa: F401
     except Exception as exc:
-        problems.append(f"skillgate.verifier unavailable: {exc}")
+        problems.append(f"skillask.verifier unavailable: {exc}")
     with tempfile.TemporaryDirectory(prefix="sgbench-") as tmp:
         ws = Path(tmp).resolve() / "ws"
         ws.mkdir()
         for path in arms.leaking_instructions(ws):
             problems.append(f"{path} would leak into the workspaces")
         try:
-            arms.install_arm_b(ws, child_env(SKILLGATE_LOG_DIR=tmp, SKILLGATE_STATE_DIR=tmp))
+            arms.install_arm_b(ws, child_env(SKILLASK_LOG_DIR=tmp, SKILLASK_STATE_DIR=tmp))
         except Exception as exc:
             problems.append(str(exc))
     return skills, problems
@@ -102,7 +102,7 @@ def preflight(exe: str | None, tasks: list[Task]) -> tuple[list, list[str]]:
 
 class Bench:
     def __init__(self, args, exe: str, tasks: list[Task], skills: list, run_dir: Path):
-        from skillgate.verifier import check_file
+        from skillask.verifier import check_file
 
         self.args, self.exe, self.tasks, self.run_dir = args, exe, tasks, run_dir
         self.skills = {s.id: s for s in skills}
@@ -134,7 +134,7 @@ class Bench:
                   "expected_skill": task.expected_skill, "session_id": session, "started_at": now()}
         # Outside the repository, so its CLAUDE.md and .claude/ cannot reach either arm.
         # One log folder per run: hook_errors.log carries no session id to join on.
-        env = child_env(SKILLGATE_LOG_DIR=str(save_to / "logs"), SKILLGATE_STATE_DIR=str(save_to / "state"))
+        env = child_env(SKILLASK_LOG_DIR=str(save_to / "logs"), SKILLASK_STATE_DIR=str(save_to / "state"))
         root = Path(tempfile.mkdtemp(prefix="sgbench-")).resolve()
         ws = root / "project"
         try:
@@ -223,7 +223,7 @@ def print_plan(args, exe: str | None, tasks: list[Task], problems: list[str]) ->
                              budget=args.max_budget_usd)
     print("\nBoth arms run this in a fresh temp workspace, with the prompt on stdin:\n  " + subprocess.list2cmdline(command))
     print("Arm A setup: 30 skills written to .claude/skills/<id>/SKILL.md, no hooks")
-    print("Arm B setup: python -m skillgate.cli install --project <workspace>, no skills")
+    print("Arm B setup: python -m skillask.cli install --project <workspace>, no skills")
     if not args.skip_latency:
         print(f"Then {args.latency_runs} timed router hook processes (no Claude calls)")
     print("\nPreflight: " + ("ready" if not problems else "a live run would stop because:"))

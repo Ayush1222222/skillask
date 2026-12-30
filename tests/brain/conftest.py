@@ -7,15 +7,15 @@ import os
 import pytest
 from brain_fakes import Fake
 
-from skillgate import brain, providers
+from skillask import brain, providers
 
 
 @pytest.fixture(autouse=True)
 def clean_settings(monkeypatch, tmp_path):
     for name in list(os.environ):
-        if name.startswith("SKILLGATE_") or name in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "OLLAMA_HOST"):
+        if name.startswith("SKILLASK_") or name in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "OLLAMA_HOST"):
             monkeypatch.delenv(name)
-    monkeypatch.setenv("SKILLGATE_HOME", str(tmp_path / "home"))
+    monkeypatch.setenv("SKILLASK_HOME", str(tmp_path / "home"))
     monkeypatch.setattr(providers, "SERVERS", ())  # and don't look at what runs on this computer
     monkeypatch.setattr(providers, "OLLAMA", "http://127.0.0.1:9")
 

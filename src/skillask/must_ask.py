@@ -1,4 +1,4 @@
-"""The questions SkillGate always asks. Code decides this, not a model, so nobody can forget or skip them.
+"""The questions SkillAsk always asks. Code decides this, not a model, so nobody can forget or skip them.
 
 In our tests the programs failed on daily life that nobody had mentioned: several people at once, a second run,
 a stop halfway. A question is left out only when the request already answers it, and that is checked word for word.
@@ -45,8 +45,8 @@ def questions(request: str, kind: str) -> list[dict[str, Any]]:
 
 
 def source_question(skill: dict[str, Any] | None, words: list[str]) -> dict[str, Any]:
-    own = [f"Use SkillGate's {skill['id']}"] if skill else []
-    about = f"SkillGate's best match is {skill['id']}: {skill['about'][:220]}" if skill else "None of SkillGate's own skills fits this."
+    own = [f"Use SkillAsk's {skill['id']}"] if skill else []
+    about = f"SkillAsk's best match is {skill['id']}: {skill['about'][:220]}" if skill else "None of SkillAsk's own skills fits this."
     sent = f' A GitHub search sends only these words: "{" ".join(words)}".' if words else ""
     return _question(SOURCE, "skill", f"Which skill should guide the work? {about}{sent}", *own, GITHUB, ONE_REPO, NO_SKILL)
 

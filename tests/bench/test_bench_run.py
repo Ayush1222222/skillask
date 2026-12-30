@@ -22,7 +22,7 @@ emit({"type": "system", "subtype": "init", "model": "fake-model", "session_id": 
 if arm_b:
     emit({"type": "system", "subtype": "hook_response", "hook_event": "UserPromptSubmit", "stdout": ""})
     if not os.environ.get("FAKE_ROUTER_CRASH"):
-        logs = pathlib.Path(os.environ["SKILLGATE_LOG_DIR"])
+        logs = pathlib.Path(os.environ["SKILLASK_LOG_DIR"])
         logs.mkdir(parents=True, exist_ok=True)
         (logs / "routes.jsonl").write_text(json.dumps({"session_id": "s1", "selected_skills": []}))
 if "pricing" in prompt:
@@ -43,15 +43,15 @@ def stubbed(tmp_path, monkeypatch):
             f"---\nid: {name}\nname: {name}\ndescription: d\nverification_rules:\n"
             f"  - {{id: no-bad, files: ['*.html'], severity: error}}\n---\nBody of {name}, long enough to match.\n",
             encoding="utf-8")
-    monkeypatch.setenv("SKILLGATE_REGISTRY", str(registry))
+    monkeypatch.setenv("SKILLASK_REGISTRY", str(registry))
     script = tmp_path / "fake_claude.py"
     script.write_text(FAKE_CLAUDE, encoding="utf-8")
 
-    verifier = types.ModuleType("skillgate.verifier")
+    verifier = types.ModuleType("skillask.verifier")
     verifier.check_file = lambda path, rules, content=None: [
         types.SimpleNamespace(line=i, rule_id="no-bad", severity="error")
         for i, line in enumerate(content.splitlines(), 1) if "BAD" in line]
-    monkeypatch.setitem(sys.modules, "skillgate.verifier", verifier)
+    monkeypatch.setitem(sys.modules, "skillask.verifier", verifier)
 
     def install_b(ws, env, python=None):
         (ws / ".claude").mkdir(parents=True)

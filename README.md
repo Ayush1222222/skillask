@@ -1,25 +1,25 @@
-<p align="center"><img src="site/logo.svg" width="112" alt="SkillGate logo: an orange S on a white coin"></p>
+<p align="center"><img src="site/logo.svg" width="112" alt="SkillAsk logo: an orange S on a white coin"></p>
 
-<h1 align="center">SkillGate</h1>
+<h1 align="center">SkillAsk</h1>
 
 <p align="center"><b>It asks before your agent builds.</b><br>
 You leave out one detail, and the program breaks on a busy day.<br>
-SkillGate asks for that detail first, then finds a skill that fits.</p>
+SkillAsk asks for that detail first, then finds a skill that fits.</p>
 
 <p align="center">
 <a href="#install">Install</a> ·
-<a href="https://ayush1222222.github.io/skillgate/">Website</a> ·
-<a href="paper/skillgate.pdf">Paper</a> ·
+<a href="https://ayush1222222.github.io/skillask/">Website</a> ·
+<a href="paper/skillask.pdf">Paper</a> ·
 <a href="docs/MCP.md">Docs</a>
 </p>
 
 <p align="center">
-<a href="https://github.com/Ayush1222222/skillgate/actions/workflows/tests.yml"><img src="https://github.com/Ayush1222222/skillgate/actions/workflows/tests.yml/badge.svg" alt="Status of the tests"></a>
+<a href="https://github.com/Ayush1222222/skillask/actions/workflows/tests.yml"><img src="https://github.com/Ayush1222222/skillask/actions/workflows/tests.yml/badge.svg" alt="Status of the tests"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-ff6a13" alt="MIT license"></a>
 <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.11+-ff6a13" alt="Python 3.11 or newer"></a>
 </p>
 
-<p align="center"><img src="docs/images/shop.gif" width="880" alt="Two shops make the same 12 sales. Nobody asked: 3 counted, 4 sold but never counted, 5 crashed. SkillGate asked first: all 12 counted."></p>
+<p align="center"><img src="docs/images/shop.gif" width="880" alt="Two shops make the same 12 sales. Nobody asked: 3 counted, 4 sold but never counted, 5 crashed. SkillAsk asked first: all 12 counted."></p>
 
 **Same request, 12 sales at once.** The left side is the worst of four programs built without the question. All four together counted 27 of 48 sales. The four built after asking counted 48 of 48.
 
@@ -27,10 +27,10 @@ This is one job, replayed once per program on one PC. The person answering was s
 
 ## Install
 
-**1.** Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run this once. It downloads SkillGate, so that your tool doesn't have to wait for it:
+**1.** Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run this once. It downloads SkillAsk, so that your tool doesn't have to wait for it:
 
 ```bash
-uvx --from "skillgate[mcp] @ https://github.com/Ayush1222222/skillgate/archive/refs/heads/main.zip" skillgate --help
+uvx --from "skillask[mcp] @ https://github.com/Ayush1222222/skillask/archive/refs/heads/main.zip" skillask --help
 ```
 
 **2.** Paste this into your tool's MCP file:
@@ -38,12 +38,12 @@ uvx --from "skillgate[mcp] @ https://github.com/Ayush1222222/skillgate/archive/r
 ```json
 {
   "mcpServers": {
-    "skillgate": {
+    "skillask": {
       "command": "uvx",
       "args": [
         "--from",
-        "skillgate[mcp] @ https://github.com/Ayush1222222/skillgate/archive/refs/heads/main.zip",
-        "skillgate",
+        "skillask[mcp] @ https://github.com/Ayush1222222/skillask/archive/refs/heads/main.zip",
+        "skillask",
         "mcp"
       ]
     }
@@ -51,7 +51,7 @@ uvx --from "skillgate[mcp] @ https://github.com/Ayush1222222/skillgate/archive/r
 }
 ```
 
-Other servers in the file already? Add only the `"skillgate"` part.
+Other servers in the file already? Add only the `"skillask"` part.
 
 | Tool | Where to paste it |
 |---|---|
@@ -61,56 +61,56 @@ Other servers in the file already? Add only the `"skillgate"` part.
 | **Claude Desktop** | `claude_desktop_config.json` in `%APPDATA%\Claude\` (Windows) or `~/Library/Application Support/Claude/` (macOS) |
 | **VS Code with Copilot** | `.mcp.json` in the workspace, or `~/.copilot/mcp-config.json` |
 
-**Cursor, in one click:** [Add SkillGate to Cursor](https://cursor.com/en-US/install-mcp?name=skillgate&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyItLWZyb20iLCJza2lsbGdhdGVbbWNwXSBAIGh0dHBzOi8vZ2l0aHViLmNvbS9BeXVzaDEyMjIyMjIvc2tpbGxnYXRlL2FyY2hpdmUvcmVmcy9oZWFkcy9tYWluLnppcCIsInNraWxsZ2F0ZSIsIm1jcCJdfQ%3D%3D)
+**Cursor, in one click:** [Add SkillAsk to Cursor](https://cursor.com/en-US/install-mcp?name=skillask&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyItLWZyb20iLCJza2lsbGFza1ttY3BdIEAgaHR0cHM6Ly9naXRodWIuY29tL0F5dXNoMTIyMjIyMi9za2lsbGFzay9hcmNoaXZlL3JlZnMvaGVhZHMvbWFpbi56aXAiLCJza2lsbGFzayIsIm1jcCJdfQ%3D%3D)
 
 **Claude Code, for all your projects:**
 
 ```bash
-claude mcp add --scope user skillgate -- uvx --from "skillgate[mcp] @ https://github.com/Ayush1222222/skillgate/archive/refs/heads/main.zip" skillgate mcp
+claude mcp add --scope user skillask -- uvx --from "skillask[mcp] @ https://github.com/Ayush1222222/skillask/archive/refs/heads/main.zip" skillask mcp
 ```
 
-For Codex, start that line with `codex mcp add skillgate --`. For the Antigravity CLI, use `agy mcp add skillgate --`.
+For Codex, start that line with `codex mcp add skillask --`. For the Antigravity CLI, use `agy mcp add skillask --`.
 
 **3.** Start a new session and ask for something you want built. If your tool says that the server failed, repeat step 1 and start it again.
 
-We tried Claude Code and a plain MCP client. The other setups and the Cursor link are untried, and come from each tool's documentation. [Tell us what breaks](https://github.com/Ayush1222222/skillgate/issues). Updating, removing and fixing: [docs/MCP.md](docs/MCP.md).
+We tried Claude Code and a plain MCP client. The other setups and the Cursor link are untried, and come from each tool's documentation. [Tell us what breaks](https://github.com/Ayush1222222/skillask/issues). Updating, removing and fixing: [docs/MCP.md](docs/MCP.md).
 
 ## What happens then
 
 You type: *"Keep track of the stock in my shop."* Before any code, you get questions with answers to choose from:
 
-| SkillGate asks | You might say |
+| SkillAsk asks | You might say |
 |---|---|
 | Who will use this, and will several people use it at the same moment? | Several people at the same moment |
 | How often will it run or be used? | Every day |
 | What should happen when it stops halfway or gets bad input? | Never lose or double anything, whatever happens |
 | Which skill should guide the work? | Search GitHub for one |
 
-Your agent may add up to three questions of its own. Then it starts with your request, your answers and the skill you chose. If it doesn't call SkillGate by itself, ask it to.
+Your agent may add up to three questions of its own. Then it starts with your request, your answers and the skill you chose. If it doesn't call SkillAsk by itself, ask it to.
 
 ## What it does
 
 - **Asks what you forgot.** The main questions are fixed in code, so no model can forget them. One is skipped only if your request already answers it.
 - **Waits for you.** The skill stays locked while a question is open. The agent is told not to answer for you, but code can't check that.
 - **Finds a skill, or none.** From its own library, or from GitHub if you say yes. Most of its own skills are not tested yet, and a GitHub skill is a stranger's text, so read it first.
-- **Needs no extra key.** The agent you already use does the thinking. SkillGate sends nothing you typed anywhere else, unless you choose GitHub or another model.
+- **Needs no extra key.** The agent you already use does the thinking. SkillAsk sends nothing you typed anywhere else, unless you choose GitHub or another model.
 
 <a name="start-in-3-minutes"></a>
 
 ## Website
 
-<p align="center"><a href="https://ayush1222222.github.io/skillgate/"><img src="docs/images/website.png" width="880" alt="The SkillGate website: the words It asks before Claude builds, next to a large white coin with an orange S"></a></p>
+<p align="center"><a href="https://ayush1222222.github.io/skillask/"><img src="docs/images/website.png" width="880" alt="The SkillAsk website: the words It asks before Claude builds, next to a large white coin with an orange S"></a></p>
 
-**[Open the website](https://ayush1222222.github.io/skillgate/)** and watch the shop break.
+**[Open the website](https://ayush1222222.github.io/skillask/)** and watch the shop break.
 
 To use "Try it" with your own request, run the site on your computer. You need Git and [Python 3.11 or newer](https://www.python.org/downloads/):
 
 ```bash
-git clone https://github.com/Ayush1222222/skillgate
-cd skillgate
+git clone https://github.com/Ayush1222222/skillask
+cd skillask
 python -m venv .venv
 .venv/bin/pip install -e .      # Windows: .venv\Scripts\pip install -e .
-.venv/bin/skillgate serve       # Windows: .venv\Scripts\skillgate serve
+.venv/bin/skillask serve       # Windows: .venv\Scripts\skillask serve
 ```
 
 Open http://127.0.0.1:8765. "Try it" also needs a model: install [Ollama](https://ollama.com/download) and run `ollama pull qwen3:1.7b` (1.4 GB, free).
@@ -135,7 +135,7 @@ All results, also those against us: [findings](docs/FINDINGS.md). Sources of the
 - **A local model:** Ollama, LM Studio, Jan, llama.cpp and vLLM are found by themselves in the terminal and on the website. Only Ollama was tried for real. [All settings](.env.example)
 - **Skills from GitHub:** [how the search works, and what is sent](docs/MCP.md#skills-from-github)
 
-Settings go in the `"env"` part of the JSON or in `~/.skillgate/.env`. In a clone, they go in its `.env`.
+Settings go in the `"env"` part of the JSON or in `~/.skillask/.env`. In a clone, they go in its `.env`.
 
 <details>
 <summary><b>In the terminal</b></summary>
@@ -144,17 +144,17 @@ In the clone above, run `source .venv/bin/activate` first, on Windows `.venv\Scr
 
 
 ```bash
-skillgate think "keep track of the stock in my shop"   # needs a model
-skillgate route "Speed up this slow query"             # needs none
-skillgate find react performance                       # searches GitHub
-skillgate models                                       # what was found
-skillgate doctor                                       # what to fix
+skillask think "keep track of the stock in my shop"   # needs a model
+skillask route "Speed up this slow query"             # needs none
+skillask find react performance                       # searches GitHub
+skillask models                                       # what was found
+skillask doctor                                       # what to fix
 ```
 
 `think`, `route` and `find` also work without a clone:
 
 ```bash
-uvx --from "skillgate[mcp] @ https://github.com/Ayush1222222/skillgate/archive/refs/heads/main.zip" skillgate route "Speed up this slow query"
+uvx --from "skillask[mcp] @ https://github.com/Ayush1222222/skillask/archive/refs/heads/main.zip" skillask route "Speed up this slow query"
 ```
 
 If no model answers, `think` gives your request back unchanged. It never makes up questions.
@@ -167,12 +167,12 @@ If no model answers, `think` gives your request back unchanged. It never makes u
 The hooks pick a skill for each prompt and check the files Claude writes against its rules. They need the clone. Use them or the MCP server in a project, not both.
 
 ```bash
-skillgate install --project /path/to/project
-skillgate status --project /path/to/project
-skillgate uninstall --project /path/to/project
+skillask install --project /path/to/project
+skillask status --project /path/to/project
+skillask uninstall --project /path/to/project
 ```
 
-`SKILLGATE_DISABLED=1` turns them off for one session. If you move the clone, run `install` again. `skillgate daemon` is optional and makes picking faster.
+`SKILLASK_DISABLED=1` turns them off for one session. If you move the clone, run `install` again. `skillask daemon` is optional and makes picking faster.
 
 The router matches English software words. The checks look at whole files, not only at the change. Files written by shell commands aren't checked.
 
@@ -181,7 +181,7 @@ The router matches English software words. The checks look at whole files, not o
 <details>
 <summary><b>Web API</b></summary>
 
-`skillgate serve` answers only to this computer.
+`skillask serve` answers only to this computer.
 
 | Address | Send | Get |
 |---|---|---|

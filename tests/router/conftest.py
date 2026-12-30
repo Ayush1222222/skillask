@@ -10,11 +10,11 @@ from router_fixtures import SKILLS, write_skill
 @pytest.fixture(autouse=True)
 def isolated_env(tmp_path, monkeypatch):
     for name in list(os.environ):
-        if name.startswith("SKILLGATE_") or name in ("ANTHROPIC_API_KEY", "GEMINI_API_KEY", "OPENAI_API_KEY", "OLLAMA_HOST"):
+        if name.startswith("SKILLASK_") or name in ("ANTHROPIC_API_KEY", "GEMINI_API_KEY", "OPENAI_API_KEY", "OLLAMA_HOST"):
             monkeypatch.delenv(name)
-    monkeypatch.setenv("SKILLGATE_HOME", str(tmp_path / "home"))
+    monkeypatch.setenv("SKILLASK_HOME", str(tmp_path / "home"))
     for name, folder in (("REGISTRY", "registry"), ("LOG_DIR", "logs"), ("STATE_DIR", "state"), ("CACHE_DIR", "cache")):
-        monkeypatch.setenv(f"SKILLGATE_{name}", str(tmp_path / folder))
+        monkeypatch.setenv(f"SKILLASK_{name}", str(tmp_path / folder))
 
 
 @pytest.fixture

@@ -1,10 +1,10 @@
-"""Ask a running ``skillgate daemon`` for a route. Used by the prompt hook.
+"""Ask a running ``skillask daemon`` for a route. Used by the prompt hook.
 
 Kept light: the point is to route without importing the router. Every problem returns None,
 and the caller then routes in its own process. Nothing here ever starts a daemon.
 
 Protocol: one JSON line each way over loopback TCP, authenticated by the token in
-``<home>/.skillgate/daemon/daemon.json``. The daemon holds a lock on ``daemon.lock`` for as
+``<home>/.skillask/daemon/daemon.json``. The daemon holds a lock on ``daemon.lock`` for as
 long as it lives. Checking that lock first avoids both a slow connect to a dead port and
 sending the token or prompt to a stranger who took over the port.
 """
@@ -26,14 +26,14 @@ MAX_MESSAGE = 4 * 1024 * 1024
 # What the router reads from the environment. API keys are deliberately absent: the daemon
 # only serves the offline router, so it never needs them.
 ROUTER_SETTINGS = (
-    "SKILLGATE_HOME", "SKILLGATE_REGISTRY", "SKILLGATE_LOG_DIR", "SKILLGATE_CACHE_DIR", "SKILLGATE_EMBEDDINGS",
-    "SKILLGATE_RERANKER", "SKILLGATE_RERANK_MODEL", "SKILLGATE_RERANK_TIMEOUT", "SKILLGATE_THRESHOLD",
-    "SKILLGATE_LOG_PROMPTS",
+    "SKILLASK_HOME", "SKILLASK_REGISTRY", "SKILLASK_LOG_DIR", "SKILLASK_CACHE_DIR", "SKILLASK_EMBEDDINGS",
+    "SKILLASK_RERANKER", "SKILLASK_RERANK_MODEL", "SKILLASK_RERANK_TIMEOUT", "SKILLASK_THRESHOLD",
+    "SKILLASK_LOG_PROMPTS",
 )
 
 
 def folder() -> Path:
-    return paths.home() / ".skillgate" / "daemon"
+    return paths.home() / ".skillask" / "daemon"
 
 
 def discovery_file() -> Path:

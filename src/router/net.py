@@ -22,7 +22,7 @@ def _post(url: str, body: dict[str, Any], headers: dict[str, str], timeout: floa
 
     request = urllib.request.Request(
         url, data=json.dumps(body).encode("utf-8"), method="POST",
-        headers={"content-type": "application/json", "user-agent": "skillgate-router", **headers},
+        headers={"content-type": "application/json", "user-agent": "skillask-router", **headers},
     )
     try:
         with urllib.request.build_opener(NoRedirect).open(request, timeout=timeout) as response:
@@ -61,7 +61,7 @@ def run_with_deadline(function, seconds: float) -> Any:
         except BaseException as error:  # noqa: BLE001 - reported by type only
             box["error"] = NetError(type(error).__name__)
 
-    thread = threading.Thread(target=work, daemon=True, name="skillgate-net")
+    thread = threading.Thread(target=work, daemon=True, name="skillask-net")
     thread.start()
     thread.join(seconds)
     if "value" in box:

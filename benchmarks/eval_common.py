@@ -114,8 +114,8 @@ def router_settings() -> dict[str, Any]:
 def router_env() -> dict[str, str]:
     """The same settings as environment variables, for hook processes. The real environment beats .env."""
     settings = router_settings()
-    return {"SKILLGATE_THRESHOLD": str(settings["threshold"]), "SKILLGATE_EMBEDDINGS": settings["embeddings"],
-            "SKILLGATE_RERANKER": settings["reranker"], "SKILLGATE_LOG_PROMPTS": "0"}
+    return {"SKILLASK_THRESHOLD": str(settings["threshold"]), "SKILLASK_EMBEDDINGS": settings["embeddings"],
+            "SKILLASK_RERANKER": settings["reranker"], "SKILLASK_LOG_PROMPTS": "0"}
 
 
 # --- suite -------------------------------------------------------------------------------------

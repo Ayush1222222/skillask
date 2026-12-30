@@ -31,7 +31,7 @@ def test_context_is_capped(home):
     done = home.prompt(env={"STUB_LINES": "5000"})
     context = json.loads(done.stdout)["hookSpecificOutput"]["additionalContext"]
     assert 9_000 < len(context) <= 9_500
-    assert context.endswith("shortened by SkillGate.]")
+    assert context.endswith("shortened by SkillAsk.]")
 
 
 def test_no_winner_is_silent_and_clears_previous_skill(home):
@@ -66,8 +66,8 @@ def test_bad_stdin_never_blocks(home, script, payload):
 
 @pytest.mark.parametrize("script", ["route_skill", "audit_output", "enforce_gate"])
 def test_missing_code_fails_open(home, script):
-    shutil.rmtree(home.root / "src/skillgate")
-    (home.root / "src/skillgate.py").write_text("raise SystemExit(2)", encoding="utf-8")
+    shutil.rmtree(home.root / "src/skillask")
+    (home.root / "src/skillask.py").write_text("raise SystemExit(2)", encoding="utf-8")
     done = home.raw(script, home.payload())
     assert done.returncode == 0 and done.stdout == b""
 
@@ -84,10 +84,10 @@ def test_bom_is_accepted(home):
 
 
 def test_disabled_by_env_and_dotenv(home):
-    silent(home.prompt(env={"SKILLGATE_DISABLED": "1"}))
-    (home.root / ".env").write_text("SKILLGATE_DISABLED=1  # off\n", encoding="utf-8")
+    silent(home.prompt(env={"SKILLASK_DISABLED": "1"}))
+    (home.root / ".env").write_text("SKILLASK_DISABLED=1  # off\n", encoding="utf-8")
     silent(home.prompt())
-    assert home.prompt(env={"SKILLGATE_DISABLED": "0"}).stdout
+    assert home.prompt(env={"SKILLASK_DISABLED": "0"}).stdout
 
 
 def test_post_tool_use_error_and_warning_shapes(home):
@@ -120,7 +120,7 @@ def test_parallel_edits_are_all_tracked(home):
         for done in pool.map(home.edited, files):
             silent(done)
     assert len(home.state()["files"]) == 12
-    assert [p.name for p in (home.root / ".skillgate/state").iterdir()] == ["s1.json"]
+    assert [p.name for p in (home.root / ".skillask/state").iterdir()] == ["s1.json"]
 
 
 def test_stop_blocks_twice_then_lets_go(home):
@@ -176,14 +176,14 @@ def test_stop_list_is_capped(home):
 def test_stop_does_not_block_if_the_count_cannot_be_saved(home):
     home.prompt()
     home.edited(home.write("a.txt", "foo"))
-    lock = home.root / ".skillgate/state/s1.json.lock"
+    lock = home.root / ".skillask/state/s1.json.lock"
     lock.touch()
     os.utime(lock, (time.time() + 60, time.time() + 60))
     silent(home.stop())
     assert "locked" in home.errors()
 
 
-def test_skillgate_fixtures_binary_and_large_files_are_skipped(home):
+def test_skillask_fixtures_binary_and_large_files_are_skipped(home):
     home.prompt()
     for folder in ("tests", "benchmarks/x", "registry/skills"):
         path = home.root / folder / "a.txt"
@@ -208,12 +208,12 @@ def test_unusual_session_ids_stay_in_the_state_folder(home):
     for session in ("../../evil", "a/b", "a_b", "CON", "x" * 400):
         assert home.prompt(session_id=session).stdout
     files = [p for p in home.root.rglob("*.json") if (home.root / "src") not in p.parents]
-    assert len(files) == 5 and all(p.parent == home.root / ".skillgate/state" for p in files)
+    assert len(files) == 5 and all(p.parent == home.root / ".skillask/state" for p in files)
 
 
 def test_old_state_is_pruned_but_foreign_json_is_kept(home):
     home.prompt(session_id="old")
-    folder = home.root / ".skillgate/state"
+    folder = home.root / ".skillask/state"
     (folder / "foreign.json").write_text('{"files": []}', encoding="utf-8")
     past = time.time() - 30 * 24 * 3600
     for name in ("old.json", "foreign.json"):

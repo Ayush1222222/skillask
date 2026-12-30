@@ -39,7 +39,7 @@ The model was already loaded for the qwen3 runs. The first call after a cold sta
 
 ## What was weak
 
-- **Skills.** qwen3 picked `frontend-ui-engineering` for almost everything, even for renaming a function. Don't follow its pick without looking. `skillgate route` picks without a model and was tested much more.
+- **Skills.** qwen3 picked `frontend-ui-engineering` for almost everything, even for renaming a function. Don't follow its pick without looking. `skillask route` picks without a model and was tested much more.
 - **Formula.** Our instructions tell local models to ask about people, frequency, devices and what must not go wrong. qwen3 follows that nearly word for word, so its questions sound alike.
 - **Options.** Some are poor: granite4 offered "Bakery Name" and "Bakery Name 2" as the bakery's name.
 - **Seen before.** We changed the instructions for local models while looking at these same requests. Expect worse results on yours.

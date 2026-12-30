@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="SkillGate">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="SkillAsk">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffa14a"/><stop offset=".55" stop-color="#ff6a13"/><stop offset="1" stop-color="#e94e00"/></linearGradient>
     <linearGradient id="s" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#ff8f2e"/><stop offset="1" stop-color="#ec5200"/></linearGradient>

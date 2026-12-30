@@ -42,10 +42,10 @@ A run is good if every test in its `grade` list is true. Arms: `none` = facts in
 |---|---|---|
 | Up to 16 or 24 stop points, five copies at once, locks, cut lines | `evidence/reliable2/PLAN.md`, both `holdtests.py` | C |
 | No shell; 120 s limit | `evidence/reliable/PLAN.md` (no running of code), `evidence/reliable2/PLAN.md` (120 s) | C |
-| At most 4 questions a round and 2 rounds | `src/skillgate/brain.py` | C |
+| At most 4 questions a round and 2 rounds | `src/skillask/brain.py` | C |
 | Three faults in the tests, saved runs graded again | `docs/FINDINGS.md`, change log | S |
-| Loaded text at most 9,500 characters | `src/skillgate/hooks.py` | C |
-| At most two held turn ends | `src/skillgate/hooks.py` | C |
+| Loaded text at most 9,500 characters | `src/skillask/hooks.py` | C |
+| At most two held turn ends | `src/skillask/hooks.py` | C |
 | 144 runs in the naming test, quality withdrawn | `docs/FINDINGS.md`, item 19c and change log | S |
 | The bold skill was longer in vote 3 | `docs/FINDINGS.md`, item 37 | S |
 
@@ -71,7 +71,7 @@ The four programs built after asking: 48 / 0 / 0 on both settings. Status R. One
 | Distinct needs | 14 people with 4 needs = 56, each in 2 runs | same | R |
 | Questions on complete requests | 0 in all 6 runs of every way | same | R |
 | Judge against reference labels | 70 of 72 | `evidence/brain/CHANGES.md` | C |
-| The wording changed after this test | the current instructions name daily life, added later | `evidence/reliable2/PLAN.md`, `src/skillgate/brain_prompt.md` | C |
+| The wording changed after this test | the current instructions name daily life, added later | `evidence/reliable2/PLAN.md`, `src/skillask/brain_prompt.md` | C |
 
 ## Ordinary coding (Section 7, Table 2)
 

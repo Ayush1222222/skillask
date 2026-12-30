@@ -1,6 +1,6 @@
 name: website
 
-# Puts site/ on GitHub Pages, unchanged. "Try it" needs SkillGate on your own computer.
+# Puts site/ on GitHub Pages, unchanged. "Try it" needs SkillAsk on your own computer.
 on:
   push:
     branches: [main]

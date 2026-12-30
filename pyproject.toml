@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "skillgate"
+name = "skillask"
 version = "0.1.0"
 description = "Asks what a request forgot, picks a skill that fits, and hands both to your coding agent"
 readme = "README.md"
@@ -15,23 +15,23 @@ dependencies = ["PyYAML>=6.0"]
 [project.optional-dependencies]
 embeddings = ["sentence-transformers>=3.0"]
 local-ir = ["fastembed>=0.9", "onnxruntime>=1.19", "numpy>=1.26", "tokenizers>=0.20", "huggingface-hub>=0.25"]
-# skillgate mcp
+# skillask mcp
 mcp = ["mcp>=2.4,<3"]
 # reading GitHub with crawl4ai. Large (about 0.6 GB); without it Python reads the same pages
 github = ["crawl4ai>=0.9.7,<0.10"]
 
 [project.scripts]
-skillgate = "skillgate.cli:main"
+skillask = "skillask.cli:main"
 
 [dependency-groups]
 dev = ["pytest>=8.0", "numpy>=1.26"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/router", "src/skillgate"]
+packages = ["src/router", "src/skillask"]
 
 # so that it also works without a copy of this repository
 [tool.hatch.build.targets.wheel.force-include]
-"registry/skills" = "skillgate/_skills"
+"registry/skills" = "skillask/_skills"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

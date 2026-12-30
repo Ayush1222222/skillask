@@ -76,7 +76,7 @@ def _daemon(args: argparse.Namespace) -> int:
     if args.stop:
         print(daemon.stop())
         return 0
-    print(f"SkillGate daemon stopped: {daemon.serve(args.port, args.idle_minutes or 30.0)}")
+    print(f"SkillAsk daemon stopped: {daemon.serve(args.port, args.idle_minutes or 30.0)}")
     return 0
 
 
@@ -106,7 +106,7 @@ def _mcp(args: argparse.Namespace) -> int:
     except ModuleNotFoundError as error:
         if (error.name or "").split(".")[0] not in ("mcp", "mcp_types", "pydantic"):
             raise
-        raise ImportError('the MCP server needs one more package: pip install "mcp>=2.4,<3"') from None  # never "skillgate[mcp]": that name on PyPI is another project
+        raise ImportError('the MCP server needs one more package: pip install "mcp>=2.4,<3"') from None  # never "skillask[mcp]": SkillAsk is not on PyPI
     return mcp_server.main()
 
 
@@ -121,7 +121,7 @@ def _find(args: argparse.Namespace) -> int:
     try:
         found = github_skills.find(words, repo)
     except github_skills.SearchError as error:
-        print(f"skillgate: {error}", file=sys.stderr)
+        print(f"skillask: {error}", file=sys.stderr)
         return 1
     if args.json:
         _print_json([{k: v for k, v in s.items() if k != "text"} for s in found])
@@ -172,16 +172,16 @@ def _port(text: str) -> int:
 
 
 def _model_options(command: argparse.ArgumentParser) -> None:
-    command.add_argument("--provider", default="", choices=providers.KINDS, help="default: SKILLGATE_PROVIDER, or a local model")
-    command.add_argument("--model", default="", metavar="NAME", help="default: SKILLGATE_MODEL, or the first one found")
+    command.add_argument("--provider", default="", choices=providers.KINDS, help="default: SKILLASK_PROVIDER, or a local model")
+    command.add_argument("--model", default="", metavar="NAME", help="default: SKILLASK_MODEL, or the first one found")
 
 
 def _parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="skillgate", description="Asks what a request forgot, and picks a tested skill")
+    parser = argparse.ArgumentParser(prog="skillask", description="Asks what a request forgot, and picks a tested skill")
     commands = parser.add_subparsers(dest="command", required=True)
     for name, action, text in (
         ("install", _install, "add the hooks to a project's .claude/settings.json"),
-        ("uninstall", _uninstall, "remove SkillGate's hooks from a project"),
+        ("uninstall", _uninstall, "remove SkillAsk's hooks from a project"),
         ("status", _status, "check that the hooks are installed and can run"),
     ):
         command = commands.add_parser(name, help=text)
@@ -239,7 +239,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         return args.action(args)
     except (installer.InstallError, daemon.DaemonError, BrainError, OSError, ImportError, ValueError) as exc:
-        print(f"skillgate: {exc}", file=sys.stderr)
+        print(f"skillask: {exc}", file=sys.stderr)
         return 1
 
 

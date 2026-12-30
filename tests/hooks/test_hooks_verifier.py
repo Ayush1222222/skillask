@@ -1,6 +1,6 @@
 import pytest
 
-from skillgate.verifier import check_file, check_files, rule_problem
+from skillask.verifier import check_file, check_files, rule_problem
 
 
 def regex(pattern, kind="regex", **extra):

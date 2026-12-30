@@ -2,7 +2,7 @@
 
 This is defence in depth, NOT a guarantee. Pattern matching catches known phrasings and hiding
 tricks; a reworded instruction will pass. The real controls are that the registry is read-only
-Markdown under review, and that `skillgate lint` reports every hit before a skill is deployed.
+Markdown under review, and that `skillask lint` reports every hit before a skill is deployed.
 
 Prose that teaches security stays usable: a phrase quoted on a line that is clearly about
 detecting or avoiding it is kept, and otherwise only the matching sentence is removed.

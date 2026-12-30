@@ -17,7 +17,7 @@ import pytest
 from brain_fakes import good, ollama
 
 from router.engine import build_index
-from skillgate import brain, cli, web
+from skillask import brain, cli, web
 
 REPO = Path(__file__).resolve().parents[2]
 JSON = {"Content-Type": "application/json"}
@@ -25,7 +25,7 @@ JSON = {"Content-Type": "application/json"}
 
 @pytest.fixture
 def server(with_ollama, monkeypatch):
-    monkeypatch.setenv("SKILLGATE_REGISTRY", str(REPO / "registry/skills"))
+    monkeypatch.setenv("SKILLASK_REGISTRY", str(REPO / "registry/skills"))
     with web.Server(0, site=REPO / "site") as running:
         thread = threading.Thread(target=running.serve_forever, kwargs={"poll_interval": 0.02}, daemon=True)
         thread.start()
@@ -93,10 +93,10 @@ def test_think_with_a_failing_model(server, with_ollama):
 
 def test_route_is_offline_and_leaves_no_trace(server, with_ollama, monkeypatch, tmp_path):
     assert build_index()["complete"]
-    monkeypatch.setenv("SKILLGATE_RERANKER", "ollama")
-    monkeypatch.setenv("SKILLGATE_EMBEDDINGS", "openai")
-    monkeypatch.setenv("SKILLGATE_LOG_PROMPTS", "1")
-    monkeypatch.setenv("SKILLGATE_LOG_DIR", str(tmp_path / "logs"))
+    monkeypatch.setenv("SKILLASK_RERANKER", "ollama")
+    monkeypatch.setenv("SKILLASK_EMBEDDINGS", "openai")
+    monkeypatch.setenv("SKILLASK_LOG_PROMPTS", "1")
+    monkeypatch.setenv("SKILLASK_LOG_DIR", str(tmp_path / "logs"))
     monkeypatch.setenv("OLLAMA_HOST", with_ollama.url)
     status, _, text = call(server, "POST", "/api/route", {"prompt": "Write a multi-stage Dockerfile that runs as non-root"})
     assert status == 200 and json.loads(text)["skill"] == "dockerfile-hardening"
@@ -117,7 +117,7 @@ def test_health_and_models(server):
 
 def test_models_never_shows_the_key_or_the_address(server, monkeypatch):
     for name, value in (("PROVIDER", "openai"), ("BASE_URL", "https://api.example.com/secret-path"), ("MODEL", "m"), ("API_KEY", "sk-secret")):
-        monkeypatch.setenv(f"SKILLGATE_{name}", value)
+        monkeypatch.setenv(f"SKILLASK_{name}", value)
     text = call(server, "GET", "/api/models")[2].decode()
     assert json.loads(text)["chosen"]["local"] is False and "sk-secret" not in text and "secret-path" not in text
 
@@ -143,7 +143,7 @@ def test_the_page_runs_no_inline_code():
 
 @pytest.mark.parametrize("path", [
     "/../README.md", "/..%2fREADME.md", "/%2e%2e/README.md", "/..\\README.md", "/fonts/../../README.md", "//etc/passwd", "/C:/Windows/win.ini", "/build/make.py",
-    "/fonts/", "/.env", "/index.html/", "/index.html%00", "/INDEX.HTML", "/skillgate-website.html", "/api/", "/api/nothing"])
+    "/fonts/", "/.env", "/index.html/", "/index.html%00", "/INDEX.HTML", "/skillask-website.html", "/api/", "/api/nothing"])
 def test_only_listed_files_exist(server, path):
     status, _, text = call(server, "GET", path)
     assert status == 404 and json.loads(text) == {"error": "not found"}
@@ -319,17 +319,17 @@ def test_it_only_listens_on_this_computer(server):
 def test_a_port_in_use_is_a_plain_error(server, capsys):
     assert cli.main(["serve", "--port", str(server.server_port)]) == 1
     shown = capsys.readouterr().err
-    assert shown.startswith("skillgate: ") and "Traceback" not in shown
+    assert shown.startswith("skillask: ") and "Traceback" not in shown
 
 
 @pytest.mark.skipif(os.name == "nt", reason="Windows has no gentle way to end another process")
 def test_it_ends_cleanly_when_told_to(tmp_path):
-    env = {**os.environ, "SKILLGATE_HOME": str(tmp_path), "SKILLGATE_PROVIDER": "anthropic", "TMPDIR": str(tmp_path)}
-    running = subprocess.Popen([sys.executable, "-c", "import sys; from skillgate.cli import main; sys.exit(main(['serve', '--port', '0']))"],
+    env = {**os.environ, "SKILLASK_HOME": str(tmp_path), "SKILLASK_PROVIDER": "anthropic", "TMPDIR": str(tmp_path)}
+    running = subprocess.Popen([sys.executable, "-c", "import sys; from skillask.cli import main; sys.exit(main(['serve', '--port', '0']))"],
                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=env)
     assert "http://127.0.0.1:" in running.stdout.readline()
     assert any("No model yet" in running.stdout.readline() for _ in range(3))
     time.sleep(0.5)
     running.send_signal(signal.SIGTERM)
     rest = running.communicate(timeout=20)[0]
-    assert running.returncode == 0 and "Stopped." in rest and not list(tmp_path.glob("skillgate-web-*"))
+    assert running.returncode == 0 and "Stopped." in rest and not list(tmp_path.glob("skillask-web-*"))

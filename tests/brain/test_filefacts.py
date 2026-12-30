@@ -1,4 +1,4 @@
-from skillgate import filefacts
+from skillask import filefacts
 
 
 def test_only_unusual_formats_are_mentioned(tmp_path):

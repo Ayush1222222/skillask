@@ -1,8 +1,8 @@
-"""`skillgate mcp`: SkillGate as tools for Claude Code and other MCP clients, over stdin and stdout.
+"""`skillask mcp`: SkillAsk as tools for Claude Code and other MCP clients, over stdin and stdout.
 
 The coding agent does the thinking that needs a good model, so no other model and no key is needed. This server holds the
 rules: which questions must be asked, that the person answers them, and that the skill comes only after that.
-With SKILLGATE_FORMS=on the person answers in a form, and the agent never gets to fill it in.
+With SKILLASK_FORMS=on the person answers in a form, and the agent never gets to fill it in.
 """
 
 from __future__ import annotations
@@ -20,8 +20,8 @@ from pydantic import BaseModel, Field, create_model
 from . import brain, must_ask, paths
 from .gate import Gate, GateError
 
-INSTRUCTIONS = """SkillGate finds out what a request forgot and picks the right skill, before the work starts.
-Call skillgate_start as your FIRST step, before you read files or write code, whenever the person asks you to build, fix, speed up, secure, restructure, test, document or review something. "It is slow, fix it" counts: a short request leaves the most out. Give it their request word for word. It says at once if a job is too small.
+INSTRUCTIONS = """SkillAsk finds out what a request forgot and picks the right skill, before the work starts.
+Call skillask_start as your FIRST step, before you read files or write code, whenever the person asks you to build, fix, speed up, secure, restructure, test, document or review something. "It is slow, fix it" counts: a short request leaves the most out. Give it their request word for word. It says at once if a job is too small.
 Don't call it for questions, small talk or one-line edits, or again for the same job.
 Then follow the `next` line of every answer. The questions are for the person, not for you: never answer them yourself."""
 
@@ -34,7 +34,7 @@ no_forms = False  # set when this client turned out to close forms by itself
 def _forms(ctx: Context) -> bool:
     """Whether to ask in a form. Off unless the owner turns it on: some programs around Claude Code never answer a form,
     and the call would wait forever."""
-    if no_forms or paths.setting("SKILLGATE_FORMS").lower() != "on":
+    if no_forms or paths.setting("SKILLASK_FORMS").lower() != "on":
         return False
     able = ctx.client_capabilities.elicitation if ctx.client_capabilities else None
     return able is not None and (able.form is not None or able.url is None)
@@ -70,7 +70,7 @@ def _questions(ctx: Context, job: str, best_skill: str, search_words: list[str],
         asked = gate.ask(job, best_skill, search_words, already_said, more_questions)
     except (GateError, brain.BrainError) as error:
         raise ToolError(str(error)) from None
-    return _show(job, "SkillGate: a few questions before the work starts.", _form(asked["questions"])) if _forms(ctx) else None
+    return _show(job, "SkillAsk: a few questions before the work starts.", _form(asked["questions"])) if _forms(ctx) else None
 
 
 def _pick(ctx: Context, job: str, answers: dict[str, str], skill: str, search_words: list[str]) -> Elicit[BaseModel] | None:
@@ -89,13 +89,13 @@ def _pick(ctx: Context, job: str, answers: dict[str, str], skill: str, search_wo
                   create_model("Choice", skill=(choice, Field(title="Which skill should guide the work?"))))
 
 
-server = MCPServer("skillgate", instructions=INSTRUCTIONS, log_level="ERROR")
+server = MCPServer("skillask", instructions=INSTRUCTIONS, log_level="ERROR")
 LOCAL = ToolAnnotations(read_only_hint=True, open_world_hint=False)
 ONLINE = ToolAnnotations(read_only_hint=True, open_world_hint=True)
 
 
 @server.tool(annotations=LOCAL)
-def skillgate_start(
+def skillask_start(
     request: Annotated[str, Field(description="The person's request, word for word. Don't shorten or improve it.")],
     kind: Annotated[Literal["build", "change", "other"], Field(description="build: something new that will be used. change: existing code or data. other: anything else.")],
 ) -> dict[str, Any]:
@@ -107,10 +107,10 @@ def skillgate_start(
 
 
 @server.tool(annotations=ONLINE)
-def skillgate_ask(
-    job: Annotated[str, Field(description="The job id from skillgate_start.")],
+def skillask_ask(
+    job: Annotated[str, Field(description="The job id from skillask_start.")],
     form: Annotated[ElicitationResult[BaseModel], Resolve(_questions)],
-    best_skill: Annotated[str, Field(description="The id of the skill from skillgate_start that fits best, or \"none\".")],
+    best_skill: Annotated[str, Field(description="The id of the skill from skillask_start that fits best, or \"none\".")],
     search_words: Annotated[list[str], Field(default_factory=list, description="Two to five general words for a possible GitHub search, such as [\"react\", \"performance\"]. Sent only if the person says yes. No names or anything private.")],
     already_said: Annotated[dict[str, str], Field(default_factory=dict, description="For a fixed question that the request already answers: {question id: the exact words from the request}. These are checked. Leave out anything uncertain.")],
     more_questions: Annotated[list[dict[str, Any]], Field(default_factory=list, description="Up to three questions of your own about things the fixed ones miss and that would change the result: [{\"question\": \"...\", \"topic\": \"one word\", \"options\": [\"...\", \"...\"], \"several\": false}].")],
@@ -135,8 +135,8 @@ def skillgate_ask(
 
 
 @server.tool(annotations=ONLINE)
-def skillgate_finish(
-    job: Annotated[str, Field(description="The job id from skillgate_start.")],
+def skillask_finish(
+    job: Annotated[str, Field(description="The job id from skillask_start.")],
     choice: Annotated[ElicitationResult[BaseModel], Resolve(_pick)],
     answers: Annotated[dict[str, str], Field(default_factory=dict, description="What the person answered: {question id: their answer}. Only their own answers.")],
     search_words: Annotated[list[str], Field(default_factory=list, description="Other words, to search GitHub again.")],

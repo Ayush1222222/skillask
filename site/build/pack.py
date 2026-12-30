@@ -1,4 +1,4 @@
-"""Makes ../skillgate-website.html, the whole site in one file. Run after every change: python pack.py"""
+"""Makes ../skillask-website.html, the whole site in one file. Run after every change: python pack.py"""
 import base64, re
 from pathlib import Path
 S = Path(__file__).resolve().parent.parent
@@ -7,4 +7,4 @@ r = lambda f: (S / f).read_text(encoding="utf-8")
 css = re.sub(r"url\((fonts/[^)]+)\)", lambda m: f"url(data:font/woff2;base64,{b(m[1])})", r("style.css"))
 t = r("index.html").replace('<link rel="stylesheet" href="style.css">', f"<style>{css}</style>")
 t = t.replace('<script src="app.js"></script>', "<script>" + r("app.js").replace("</script", "<\\/script") + "</script>")
-(S / "skillgate-website.html").write_text(t.replace("logo.svg", "data:image/svg+xml;base64," + b("logo.svg")), encoding="utf-8", newline="\n")
+(S / "skillask-website.html").write_text(t.replace("logo.svg", "data:image/svg+xml;base64," + b("logo.svg")), encoding="utf-8", newline="\n")

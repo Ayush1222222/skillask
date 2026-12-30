@@ -16,7 +16,7 @@ from bench_proc import ALLOWED_TOOLS, ProcResult
 from bench_stream import Stream, usage_of
 from bench_tasks import Task
 
-_IGNORED_DIRS = {".claude", ".git", ".skillgate", "node_modules", "__pycache__"}
+_IGNORED_DIRS = {".claude", ".git", ".skillask", "node_modules", "__pycache__"}
 
 
 def snapshot(ws: Path) -> dict[str, str]:

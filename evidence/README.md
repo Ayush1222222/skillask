@@ -1,5 +1,7 @@
 # Evidence
 
+**The old name.** SkillAsk was called SkillGate until 30 December 2026. We changed it because other projects already used that name. The test records, their hashes and the prompts keep the old name, because that is what was tested. To run them again, use the last version before the change: [`skillgate-last`](https://github.com/Ayush1222222/skillask/tree/skillgate-last).
+
 The saved runs behind the paper and `docs/FINDINGS.md`: plans written before the runs, tasks, graders, answers and grades.
 
 | Folder | What it holds |

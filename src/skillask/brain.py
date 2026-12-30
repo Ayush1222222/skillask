@@ -62,15 +62,15 @@ def _claude() -> str:
 
 
 def plan_env() -> dict[str, str]:
-    """The person's own sign-in. No API key, no session variables, no SkillGate settings."""
+    """The person's own sign-in. No API key, no session variables, no SkillAsk settings."""
     return {k: v for k, v in os.environ.items()
-            if not k.upper().startswith(("ANTHROPIC_", "CLAUDE_CODE_USE_", "SKILLGATE_"))
+            if not k.upper().startswith(("ANTHROPIC_", "CLAUDE_CODE_USE_", "SKILLASK_"))
             and (not k.upper().startswith("CLAUDE") or k.upper() in {"CLAUDE_CONFIG_DIR", "CLAUDE_CODE_OAUTH_TOKEN", "CLAUDE_CODE_GIT_BASH_PATH"})}
 
 
 def ask_model(system: str, message: str, schema: dict[str, Any], model: str = MODEL, effort: str = "medium") -> tuple[dict[str, Any], dict[str, Any]]:
     """One call without tools, settings, hooks or memory, in an empty folder. Returns (answer, facts about the call)."""
-    folder = Path(tempfile.mkdtemp(prefix="skillgate-brain-"))
+    folder = Path(tempfile.mkdtemp(prefix="skillask-brain-"))
     started = time.monotonic()
     try:
         (folder / "system.md").write_text(system, encoding="utf-8")
@@ -125,7 +125,7 @@ def check(answer: Any) -> dict[str, Any]:
 
 def _seconds() -> float:
     try:
-        return min(max(float(paths.setting("SKILLGATE_THINK_TIMEOUT") or LOCAL_TIMEOUT), 5), 1800)
+        return min(max(float(paths.setting("SKILLASK_THINK_TIMEOUT") or LOCAL_TIMEOUT), 5), 1800)
     except ValueError:
         return LOCAL_TIMEOUT
 

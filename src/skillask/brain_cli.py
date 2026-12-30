@@ -1,4 +1,4 @@
-"""`skillgate think`: the asking brain for a person at the keyboard, or one round at a time for a program."""
+"""`skillask think`: the asking brain for a person at the keyboard, or one round at a time for a program."""
 
 from __future__ import annotations
 

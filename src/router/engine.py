@@ -27,7 +27,7 @@ _NAMED = re.compile(r"(?i)\b(?<!not )(?<!n't )(?:use|using|apply|invoke|run|foll
 
 
 def load_registry(registry_dir: str | Path | None = None) -> list[Skill]:
-    """Every valid skill, sorted by id. Malformed files are skipped; `skillgate lint` reports them."""
+    """Every valid skill, sorted by id. Malformed files are skipped; `skillask lint` reports them."""
     folder = Path(registry_dir) if registry_dir else RouterConfig.from_env().registry_dir
     skills = []
     for name in sorted(scan_registry(folder)):
@@ -285,7 +285,7 @@ def _main() -> int:
     import argparse
     import json
 
-    parser = argparse.ArgumentParser(prog="python -m router.engine", description="Build the SkillGate index ahead of time.")
+    parser = argparse.ArgumentParser(prog="python -m router.engine", description="Build the SkillAsk index ahead of time.")
     parser.add_argument("--build", action="store_true", required=True)
     parser.add_argument("--registry", type=Path)
     args = parser.parse_args()

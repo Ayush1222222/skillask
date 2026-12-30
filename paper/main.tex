@@ -69,7 +69,7 @@ Claude Haiku 5.5 wrote four programs for it. All four moved the money correctly.
 
 We then let a second model ask questions before the work began. In one conversation it asked what should happen if a run gets cut off halfway. The simulated user answered: \emph{Our old laptop sometimes switches off by itself in the middle of things, then I start it again and run show first.} With that answer added to the request, and no other help, both programs built from the conversation kept the files in agreement at every point where we stopped them.
 
-A common response to weak agent output is to give the agent more advice, for example through a \emph{skill}, a reusable file of instructions that is loaded when it seems relevant. This project began that way. We built SkillGate, a tool that picks a skill for each request, and measured whether the skills helped. The results moved our attention from the advice to the request. This paper defends one claim:
+A common response to weak agent output is to give the agent more advice, for example through a \emph{skill}, a reusable file of instructions that is loaded when it seems relevant. This project began that way. We built SkillAsk, a tool that picks a skill for each request, and measured whether the skills helped. The results moved our attention from the advice to the request. This paper defends one claim:
 
 \begin{quote}
 \emph{In our tests, programs that were correct in ordinary use broke under realistic trouble mainly because facts about their use were missing from the request. Asking the user recovered most of the loss. The skills and advice we tried recovered less, and loading the right skill did not by itself show a benefit on ordinary coding tasks.}
@@ -291,7 +291,7 @@ These are narrow comparisons. We tested two of our skills and two public ones, c
 
 \subsection{Setup}
 
-SkillGate runs on the user's computer. For each message it searches the skill library, loads the best match if the evidence passes a threshold, and otherwise loads nothing. It can then check edited files against simple rules from that skill. Appendix~\ref{app:router} describes the parts, and Section~\ref{sec:related} places it among other routers.
+SkillAsk runs on the user's computer. For each message it searches the skill library, loads the best match if the evidence passes a threshold, and otherwise loads nothing. It can then check edited files against simple rules from that skill. Appendix~\ref{app:router} describes the parts, and Section~\ref{sec:related} places it among other routers.
 
 This test followed a stricter protocol than the rest. The system, the prompts and the judging plan were committed and hashed before any test prompt was run (\path{benchmarks/freeze.json}). We compared (A)~the agent with all 30 skill descriptions in its context, (B)~the router alone, and (C)~the router plus rule checks. Twelve prompts, eight that call for a skill and four that do not, ran twice per arm on Haiku 5.5 (72 runs). The eight ran once per arm on Claude Sonnet 5.5 (\texttt{claude-sonnet-5-5}, 24 runs). Another model wrote the prompts from one-line skill purposes only. A second one labelled them blind, together with the larger routing set, and agreed on 128 of 130. Hidden tests again ran after each session. A judge model compared A and C in both orders without knowing which was which, and a win needed the same choice in both orders.
 
@@ -575,7 +575,7 @@ Visitors & Our PC starts it every minute, while the counter goes on writing, and
 \draw[arr] (g) -- node[right, font=\footnotesize] {no} (n);
 \draw[arr] (a) -- (v);
 \end{tikzpicture}
-\caption{The installed router. Shaded steps belong to SkillGate and run on the user's computer. The asking step of Figure~\ref{fig:flow} is a separate command.}
+\caption{The installed router. Shaded steps belong to SkillAsk and run on the user's computer. The asking step of Figure~\ref{fig:flow} is a separate command.}
 \label{fig:router}
 \end{figure}
 

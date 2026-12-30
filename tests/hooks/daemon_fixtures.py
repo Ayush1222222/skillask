@@ -1,12 +1,12 @@
-"""Start and stop ``skillgate daemon`` for a temporary home with the real router."""
+"""Start and stop ``skillask daemon`` for a temporary home with the real router."""
 
 import json
 import subprocess
 import sys
 
-CLI = "import sys; sys.path.insert(0, sys.argv.pop(1)); from skillgate.cli import main; sys.exit(main())"
+CLI = "import sys; sys.path.insert(0, sys.argv.pop(1)); from skillask.cli import main; sys.exit(main())"
 CLIENT = (
-    "import json,sys; sys.path.insert(0, sys.argv[1]); from skillgate.daemon_client import call, caller_settings, route\n"
+    "import json,sys; sys.path.insert(0, sys.argv[1]); from skillask.daemon_client import call, caller_settings, route\n"
     "for line in sys.stdin: print(json.dumps({call}), flush=True)"
 )
 
@@ -14,7 +14,7 @@ CLIENT = (
 class Server:
     def __init__(self, home):
         self.home = home.with_real_router()
-        self.file = home.root / ".skillgate/daemon/daemon.json"
+        self.file = home.root / ".skillask/daemon/daemon.json"
         self.process = None
 
     def cli(self, *args, **env):

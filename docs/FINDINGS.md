@@ -1,6 +1,6 @@
-# SkillGate: what we know so far
+# SkillAsk: what we know so far
 
-Running report, last updated 29 December 2026. It is added to after every test.
+Running report, last updated 30 December 2026. It is added to after every test. Until that day SkillAsk was called SkillGate, and the test records still say so.
 
 **How to read the labels**
 
@@ -24,7 +24,7 @@ Found on 29 December 2026 while the paper was rewritten and every number was che
 
 ## The short version
 
-- SkillGate gets the right skill loaded far more often than Claude does by itself, but it still misses some: 12 of 80 on the newest test.
+- SkillAsk gets the right skill loaded far more often than Claude does by itself, but it still misses some: 12 of 80 on the newest test.
 - Skills change **how results look and read** much more than whether they work. On ordinary tasks the model already works without one.
 - What people like and what passes tests are two different things, so we measure both.
 - The router loads the right skill in about 85% of new messages that need one, but also loads one in 13 to 23 of 80 that need nothing (9). A fix for its silence failed on new messages and was undone (18).
@@ -32,7 +32,7 @@ Found on 29 December 2026 while the paper was rewritten and every number was che
 - On hard analysis, giving the model steps made it worse on one of two tasks. Adding "make sure the method fits the data" seemed to win that back, but on fresh data it changed nothing. So: state the goal (20, 21).
 - **For reliability, knowing the situation matters more than any skill we tried.** Told how a program is used in daily life, plain Haiku got 11 of 13 jobs right. With that one sentence left out, five of nine jobs broke, and skills repaired few of them (25, 26).
 - **So the brain should ask.** On two jobs it had never seen, its questions took Haiku from 1 of 8 to 7 of 8 (28).
-- **SkillGate now works as an MCP server.** In a simulation, Claude chose the right skill from the router's short list for 30 of 30 new jobs, and none for 30 of 30 messages that need none (41). Whether the finished work gets better is not measured.
+- **SkillAsk now works as an MCP server.** In a simulation, Claude chose the right skill from the router's short list for 30 of 30 new jobs, and none for 30 of 30 messages that need none (41). Whether the finished work gets better is not measured.
 - The largest gap is not technical: nobody outside this project has seen it yet.
 
 ## The three buckets
@@ -48,13 +48,13 @@ Found on 29 December 2026 while the paper was rewritten and every number was che
 ### Skills and quality
 1. **FACT (TASTE): asking for a bold look makes a big difference to this voter.** Bold scored 4.6 against 2.8 for a plain request over the five projects it finished (2.7 over all six), then 4.7 against 2.0 on three new apps. Both votes were blind.
 2. **FACT: computer checks do not predict what this voter likes.** Over 58 pages, scores and checks were unrelated (correlation -0.14). Scores went up with the "signs of AI slop" that design skills warn about (+0.41).
-3. **FACT: on ordinary coding tasks a plain request is already hard to beat.** In our main test, hidden tests passed 208 of 208 without SkillGate and 207 of 208 with it, and blind AI judges saw no reliable difference. In a separate search for hard tasks, Haiku with no skill fully solved 32 of 38 runs, and four of the six misses were by a single check.
+3. **FACT: on ordinary coding tasks a plain request is already hard to beat.** In our main test, hidden tests passed 208 of 208 without SkillAsk and 207 of 208 with it, and blind AI judges saw no reliable difference. In a separate search for hard tasks, Haiku with no skill fully solved 32 of 38 runs, and four of the six misses were by a single check.
 4. **HINT: one skill can be good at all three buckets.** Version b was fully right in 9 of 9 apps, against 6 of 9 for Bold and 8 of 9 for no skill. All four versions were perfect on the app nobody had seen, so the gap comes from two apps.
 5. **HINT: adding rules for safety costs some beauty.** Version b scored 4.0, Bold 4.7.
 6. **Not shown: that scoring the task first is what helped version b.** It differs from the other versions in more than that one line. Finding 14 tested the line alone: it did not clearly change the results.
 
 ### Choosing the skill
-7. **FACT: Claude rarely opens an installed skill by itself.** Haiku opened the right one in 1 of 16 runs and Sonnet in 3 of 8. SkillGate delivered it in 16 of 16 and 8 of 8. The price: the first router also added a skill in 2 of 8 messages that needed none.
+7. **FACT: Claude rarely opens an installed skill by itself.** Haiku opened the right one in 1 of 16 runs and Sonnet in 3 of 8. SkillAsk delivered it in 16 of 16 and 8 of 8. The price: the first router also added a skill in 2 of 8 messages that needed none.
 8. **FACT: the newer router copes much better with a big library.** Same 100 difficult prompts, 80 of which need a skill:
 
    | Skills in the library | First router: right skill loaded | Newer router: right skill loaded | First router: loaded one when none was needed | Newer router |
@@ -155,7 +155,7 @@ Two analysis tasks, four data sets each, Haiku, 48 answers per way of asking. Th
 | D. The same steps + that sentence | 23 | 21 | **44** |
 | E. Goal + our "look first" skill | 22 | 9 | 31 |
 
-20. **Not confirmed: "add one sentence telling it to check the steps".** In the first test (table above) the sentence beat the steps alone on 7 of 8 data sets and lost on none (44 against 31 of 48, p 0.02). We repeated it on 12 fresh data sets, sent the way SkillGate would send it: **43 of 72 with the sentence, 43 of 72 without** (better on 4, worse on 2). In the first test the sentence stood in the user's message, in the second it came through SkillGate's hook. So either the first result was luck, or the sentence only works inside the message. We can't tell which. *Correction: this was labelled FACT.*
+20. **Not confirmed: "add one sentence telling it to check the steps".** In the first test (table above) the sentence beat the steps alone on 7 of 8 data sets and lost on none (44 against 31 of 48, p 0.02). We repeated it on 12 fresh data sets, sent the way SkillAsk would send it: **43 of 72 with the sentence, 43 of 72 without** (better on 4, worse on 2). In the first test the sentence stood in the user's message, in the second it came through SkillAsk's hook. So either the first result was luck, or the sentence only works inside the message. We can't tell which. *Correction: this was labelled FACT.*
 21. **HINT: steps can narrow its view.** On leaflets, C scored exactly 3 of 6 on all four data sets, against 6 of 6 with the goal alone. It did not follow the steps blindly: it allowed for the weather, which the steps left out. But it mostly never looked for an effect that arrives weeks later.
 22. **The "look first" skill is not shown to help.** We predicted it would win on both tasks. All 8 runs hit the 120 second limit and two gave no answer, so this shows it can't be used under that limit, not that its advice is bad. It was better on sensors (22 against 17) and much worse on leaflets (9 against 24).
 
@@ -221,7 +221,7 @@ Haiku builds, hidden tests check. They switch the program off in the middle, sta
 43. **FACT: our tiny-job check looked better than it is.** On the messages we had seen while writing it, needless skills fell from 6 to 0 of 22. On unseen ones only from 8 to 6 of 30.
 44. **HINT: Claude Code uses the MCP server by itself, once the instructions are clear.** Real sessions with Sonnet, one try each:
 
-    - With our first instructions ("larger changes") it skipped SkillGate for "our dashboard is slow, fix it". Now they say to call it first for any fix, build, test or review. Then it called it in 3 of 3 such requests, and left a question and a one-line edit alone.
+    - With our first instructions ("larger changes") it skipped SkillAsk for "our dashboard is slow, fix it". Now they say to call it first for any fix, build, test or review. Then it called it in 3 of 3 such requests, and left a question and a one-line edit alone.
     - The full path worked: questions in the chat, a GitHub search after the yes, six skills with stars and licence, the chosen one handed over. The first result was for mobile apps. Claude said so, so its judgement is still needed.
     - It wasn't always right: for "checkout charges people twice" it suggested our test-writing skill.
     - **Forms are off by default.** `claude -p` says it can show them and closes them at once. Driven by another program, it never answered and the call hung.
@@ -236,13 +236,13 @@ Their numbers, not ours.
 - **Whole text, not chunks.** *SkillRouter* (2603.22455) reads each skill as one text. Models trained on skills do better: 81 against 54 for the small one we use (*SkillRet*, 2605.05726).
 - **GitHub projects mostly suggest instead of load.** `studiogo/skill-router`, `blencorp/claude-code-kit` and `garrytan/gstack` name one to three skills and let Claude decide. We saw no accuracy numbers, so this is a design idea, not evidence.
 
-## Where SkillGate is needed, and where it isn't
+## Where SkillAsk is needed, and where it isn't
 
 Updated after every test.
 
 | Where | Needed? | Evidence |
 |---|---|---|
-| Getting an installed skill used at all | **Yes** | Claude alone 1 of 16 and 3 of 8. With SkillGate 16 of 16 and 8 of 8 (7) |
+| Getting an installed skill used at all | **Yes** | Claude alone 1 of 16 and 3 of 8. With SkillAsk 16 of 16 and 8 of 8 (7) |
 | How websites look | **Yes, for people with your taste** | Three blind votes, one voter: 10 wins and 1 tie in 11 projects (37). Smaller gain in the last vote (36) |
 | Large skill libraries | **Probably** | Outside paper: 74% falls to 27%. Our router holds up better than our first one, but we have not tested Claude alone with a big library |
 | Everyday coding | **Not so far** | 208 of 208 without, 207 of 208 with (3) |
@@ -293,7 +293,7 @@ Updated after every test.
 - Do other people like the bold look? There is one voter so far.
 - Does any of this hold for bigger models? Nearly all tests used Haiku.
 - Do real people answer the questions, or skip them? All tests used pretend ones.
-- Do SkillGate's own picks lead to better finished work? In the quality tests the skill was attached by hand.
+- Do SkillAsk's own picks lead to better finished work? In the quality tests the skill was attached by hand.
 
 ## Where the evidence is
 
@@ -315,7 +315,7 @@ What we want outside views on: [paper/OPEN_QUESTIONS.md](../paper/OPEN_QUESTIONS
 
 ## Diary
 
-- **29 Dec:** Version b went into the real SkillGate. All tests pass except one that already failed before.
+- **29 Dec:** Version b went into the real SkillAsk. All tests pass except one that already failed before.
 - **29 Dec:** Second vote: Bold 4.7, version b 4.0, version d 4.0, no skill 2.0.
 - **29 Dec:** First pilot on non-website tasks: with no skill, Haiku passed 22 of 23 hidden checks. The test was made harder once, before the counted runs.
 - **29 Dec:** Router tested with and without chunks: no visible difference between chunks and one block of text.
@@ -323,7 +323,7 @@ What we want outside views on: [paper/OPEN_QUESTIONS.md](../paper/OPEN_QUESTIONS
 - **29 Dec:** Third vote, on everyday tasks: no skill 3.7, the other three 4.3 each. The first voting page was unreadable and showed two trackers wrongly, so it was rebuilt before scoring.
 - **29 Dec:** Found why right skills are not loaded: one small model blocks them. Tried a fix on a test copy only.
 - **29 Dec:** Hard tasks finished: 40 runs. Nothing clearly beat stating the goal, and our look-first skill did not help. The first grading page held a report with no answers, so it was drawn again before any vote.
-- **29 Dec:** The router fix failed on 160 new messages and was undone. It was never in the real SkillGate.
+- **29 Dec:** The router fix failed on 160 new messages and was undone. It was never in the real SkillAsk.
 - **29 Dec:** One-line suggestions: right skill opened 20 of 20, wrong skill 0 of 20.
 - **29 Dec:** The user graded 10 hard-task reports and guessed 9 of 10 exactly.
 - **29 Dec:** The checking sentence was repeated on fresh data: 43 against 43 of 72. The earlier gain did not hold.
@@ -340,5 +340,6 @@ What we want outside views on: [paper/OPEN_QUESTIONS.md](../paper/OPEN_QUESTIONS
 - **29 Dec:** Website rebuilt in `site`. Its 3D scene replays a real recording of the shop programs (finding 39).
 - **29 Dec:** Local models: the asking step now works with Ollama and other model servers, without a key (finding 40).
 - **29 Dec:** Paper rewritten around one claim, every number checked, 23 references. Corrections listed at the top. Published with the code and the test records.
-- **30 Dec:** SkillGate became an MCP server: fixed questions held by code, GitHub search with crawl4ai after a yes, own key and model if wanted (41 to 44). crawl4ai 0.9.7 can't read plain text pages on Windows; we work around it.
-- **30 Dec:** SkillGate starts from a pasted JSON, without a clone. Tried with the published file: Claude Code connected and asked its questions. The first try failed, because the download took 47 seconds and Claude Code waits 30. The setup now downloads first. New README with logo, recording and limits.
+- **30 Dec:** SkillAsk became an MCP server: fixed questions held by code, GitHub search with crawl4ai after a yes, own key and model if wanted (41 to 44). crawl4ai 0.9.7 can't read plain text pages on Windows; we work around it.
+- **30 Dec:** SkillAsk starts from a pasted JSON, without a clone. Tried with the published file: Claude Code connected and asked its questions. The first try failed, because the download took 47 seconds and Claude Code waits 30. The setup now downloads first. New README with logo, recording and limits.
+- **30 Dec:** The project was renamed from SkillGate to SkillAsk. On PyPI the old name belongs to a security scanner, and about 20 other GitHub projects use it. One of our error messages told people to install that other package; this is fixed and tested. No test result changed.

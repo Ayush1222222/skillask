@@ -1,4 +1,4 @@
-# SkillGate shared contract
+# SkillAsk shared contract
 
 Frozen interfaces between the four workstreams. Python >= 3.11, Windows and Linux. Core dependency: PyYAML only. Always open text files with `encoding="utf-8"`.
 
@@ -7,7 +7,7 @@ Frozen interfaces between the four workstreams. Python >= 3.11, Windows and Linu
 |---|---|
 | `registry/`, `tests/test_registry.py` | skill-curator |
 | `src/router/`, `tests/router/` | router-architect |
-| `src/skillgate/`, `.claude/hooks/`, `tests/hooks/` | hook-integrator |
+| `src/skillask/`, `.claude/hooks/`, `tests/hooks/` | hook-integrator |
 | `benchmarks/`, `tests/bench/` | bench-prover |
 | `pyproject.toml`, `docs/`, `README.md`, `.env.example` | lead |
 
@@ -53,25 +53,25 @@ load_registry(registry_dir=None) -> list[Skill]
 #   injected_tokens: int; tokens_saved: int; workspace_signals: dict
 router.lint.lint_registry(registry_dir) -> list[LintFinding]   # .level error|warning, .code, .skills, .message
 ```
-`route()` never raises for bad input, never exceeds 5 s, and appends one JSON line to `<log dir>/routes.jsonl` with: `ts, session_id, prompt_id, prompt_sha256, cwd, latency_ms, stage_ms, candidates, winner, selected_skills, confidence, reason, decided_by, injected_tokens, tokens_saved`. The raw prompt is not logged unless `SKILLGATE_LOG_PROMPTS=1`.
+`route()` never raises for bad input, never exceeds 5 s, and appends one JSON line to `<log dir>/routes.jsonl` with: `ts, session_id, prompt_id, prompt_sha256, cwd, latency_ms, stage_ms, candidates, winner, selected_skills, confidence, reason, decided_by, injected_tokens, tokens_saved`. The raw prompt is not logged unless `SKILLASK_LOG_PROMPTS=1`.
 `tokens_saved` = tokens of all skill bodies minus injected tokens, i.e. against a hypothetical full dump. Token estimate: `ceil(len(text) / 4)`.
 
-## Environment (also read from `<SKILLGATE_HOME>/.env`; real env wins)
+## Environment (also read from `<SKILLASK_HOME>/.env`; real env wins)
 | Name | Default |
 |---|---|
-| `SKILLGATE_HOME` | repo root, found from the package location |
-| `SKILLGATE_REGISTRY` | `<home>/registry/skills` |
-| `SKILLGATE_LOG_DIR` | `<home>/logs` |
-| `SKILLGATE_STATE_DIR` | `<home>/.skillgate/state` |
-| `SKILLGATE_CACHE_DIR` | `<home>/.skillgate/cache` |
-| `SKILLGATE_EMBEDDINGS` | `off` (`off`, `local`, `sentence-transformers`, `openai`, `gemini`) |
-| `SKILLGATE_RERANKER` | `off` (`off`, `anthropic`, `gemini`, `ollama`) |
-| `SKILLGATE_RERANK_MODEL` | provider default |
-| `SKILLGATE_RERANK_TIMEOUT` | `3` seconds, hard maximum 3 |
-| `SKILLGATE_THRESHOLD` | router default |
-| `SKILLGATE_DISABLED` | unset; `1` makes every hook a no-op |
+| `SKILLASK_HOME` | repo root, found from the package location |
+| `SKILLASK_REGISTRY` | `<home>/registry/skills` |
+| `SKILLASK_LOG_DIR` | `<home>/logs` |
+| `SKILLASK_STATE_DIR` | `<home>/.skillask/state` |
+| `SKILLASK_CACHE_DIR` | `<home>/.skillask/cache` |
+| `SKILLASK_EMBEDDINGS` | `off` (`off`, `local`, `sentence-transformers`, `openai`, `gemini`) |
+| `SKILLASK_RERANKER` | `off` (`off`, `anthropic`, `gemini`, `ollama`) |
+| `SKILLASK_RERANK_MODEL` | provider default |
+| `SKILLASK_RERANK_TIMEOUT` | `3` seconds, hard maximum 3 |
+| `SKILLASK_THRESHOLD` | router default |
+| `SKILLASK_DISABLED` | unset; `1` makes every hook a no-op |
 
-`SKILLGATE_EMBEDDINGS=local` runs two small models on this PC and sends nothing out. It needs `pip install -e ".[local-ir]"`, one `python -m router.engine --build`, and a running `skillgate daemon`, which keeps the models loaded.
+`SKILLASK_EMBEDDINGS=local` runs two small models on this PC and sends nothing out. It needs `pip install -e ".[local-ir]"`, one `python -m router.engine --build`, and a running `skillask daemon`, which keeps the models loaded.
 
 Text that Claude Code adds by itself (task notices, reminders, command output, "interrupted" marks, compaction summaries) is removed before routing. If nothing else is left, no skill is selected and `decided_by` is `prefilter`.
 
@@ -89,9 +89,9 @@ Injected context: at most 9,500 characters: a compliance directive naming the sk
 PostToolUse tracks the edited file and reports violations. Stop re-reads tracked files from disk; on `error` violations it writes `path:line rule-id message` lines to stderr and exits 2, at most 2 times per `prompt_id`, then exits 0.
 Known gap: files written through Bash are not tracked.
 
-`skillgate.verifier.check_file(path, rules, content=None) -> list[Violation]` (`.file .line .rule_id .message .severity .excerpt`), and `check_files(paths, rules)`. The benchmark scores with the same verifier.
+`skillask.verifier.check_file(path, rules, content=None) -> list[Violation]` (`.file .line .rule_id .message .severity .excerpt`), and `check_files(paths, rules)`. The benchmark scores with the same verifier.
 
-## CLI (`skillgate`)
+## CLI (`skillask`)
 `install [--project DIR]`, `uninstall [--project DIR]`, `status [--project DIR]`, `lint [--strict] [--json]`, `route "<prompt>" [--cwd DIR] [--json]`. Default project: current directory.
 Hook commands use Claude Code's shell-free `args` form: the absolute venv interpreter, `-I -c <bootstrap>`, then the absolute script path in `<home>/.claude/hooks/`. The bootstrap makes a missing script exit 0; plain `python missing.py` exits 2, which would block every prompt.
 
@@ -101,14 +101,14 @@ Hook commands use Claude Code's shell-free `args` form: the absolute venv interp
 - **Diff scope:** PostToolUse and Stop report only violations beyond the file's content when it was first touched in the prompt (`tool_response.originalFile`; `type: "create"` means new). An unknown original never blocks and is logged to `hook_errors.log`. The state file gains `baselines` (path to rule/line hashes and counts).
 - **Verifier:** `new_violations(path, rules, before, after)` (`before=None` means a new file), built on `make_baseline`, `unknown_baseline` and `violations_beyond`.
 - **CLI:** `install --router-only` (prompt hook only, no enforcement sentence in the injected text); `daemon [--port 0] [--idle-minutes 30] [--stop]` (called `serve` before; `serve` with `--idle-minutes` or `--stop` still means the daemon); `status` shows mode and daemon. A flag may follow the script path in the hook command.
-- **Daemon:** optional, loopback only, with a token in `<home>/.skillgate/daemon/`. The prompt hook uses it when its settings match, otherwise it routes in-process. It is never started automatically.
+- **Daemon:** optional, loopback only, with a token in `<home>/.skillask/daemon/`. The prompt hook uses it when its settings match, otherwise it routes in-process. It is never started automatically.
 
 ## Asking step
-`skillgate.brain.think(state, provider=None, stopped=None)` runs one round and returns `step`:
+`skillask.brain.think(state, provider=None, stopped=None)` runs one round and returns `step`:
 - `ask`: up to 4 `questions` (`question, topic, options` (2 to 4), `several`), at most 2 rounds.
 - `go`: nothing left to ask. `brief` holds `goal, must, assumptions, skill, skill_reason`. A skill id that isn't in the catalogue becomes `none`.
 - `not_asked`: the model could not be used. `reason` says why, there are no questions and no brief.
 
 `brain.for_claude(request, answers)` builds the message from the person's own words only. The brief is shown to the person and never passed on.
-`skillgate.providers.choose(kind, model)` picks the model, `ask()` calls it. Settings are in `.env.example`. The web API is in [ARCHITECTURE.md](ARCHITECTURE.md).
+`skillask.providers.choose(kind, model)` picks the model, `ask()` calls it. Settings are in `.env.example`. The web API is in [ARCHITECTURE.md](ARCHITECTURE.md).
 CLI: `think`, `models`, `doctor`, `serve [--port 8765]`. `think` exits with 3 for `not_asked`.

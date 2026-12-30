@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from skillgate.verifier import make_baseline, new_violations, violations_beyond
+from skillask.verifier import make_baseline, new_violations, violations_beyond
 
 
 def rule(kind="regex", pattern="foo", name="r", **extra):
@@ -121,7 +121,7 @@ def test_edit_without_original(home):
 def test_state_from_an_older_version(home):
     home.prompt()
     path = home.write("a.txt", "foo")
-    file = home.root / ".skillgate/state/s1.json"
+    file = home.root / ".skillask/state/s1.json"
     state = home.state()
     del state["baselines"]
     file.write_text(json.dumps({**state, "files": [str(path)]}), encoding="utf-8")

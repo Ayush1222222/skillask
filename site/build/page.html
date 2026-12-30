@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SkillGate: it asks before Claude builds</title>
-<meta name="description" content="SkillGate asks what your request forgot, picks a tested skill, and hands both to Claude Code.">
+<title>SkillAsk: it asks before Claude builds</title>
+<meta name="description" content="SkillAsk asks what your request forgot, picks a tested skill, and hands both to Claude Code.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -12,20 +12,20 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="hero" id="top">
   <nav aria-label="Main">
-    <a class="brand" href="#top"><img src="logo.svg" alt="" width="40" height="40">SkillGate</a>
+    <a class="brand" href="#top"><img src="logo.svg" alt="" width="40" height="40">SkillAsk</a>
     <span class="links"><a href="#stage">The test</a><a href="#question">The question</a><a href="#try">Try it</a><a href="#results">Results</a></span>
     <a class="go" href="#start">Get started</a>
   </nav>
-  <canvas id="coin" role="img" aria-label="A white SkillGate coin with a curved orange S. Drag it to spin it."></canvas>
+  <canvas id="coin" role="img" aria-label="A white SkillAsk coin with a curved orange S. Drag it to spin it."></canvas>
   <h1>It asks <br>before <br>Claude <br>builds.</h1>
   <div class="lead">
-    <p>You leave out one detail, and the program breaks on a busy day. SkillGate asks for that detail, picks a tested skill, and hands both to Claude Code.</p>
+    <p>You leave out one detail, and the program breaks on a busy day. SkillAsk asks for that detail, picks a tested skill, and hands both to Claude Code.</p>
     <a class="btn" href="#stage">Watch it break</a>
   </div>
 </header>
 
 <main id="main">
-<section class="made" aria-label="Tools behind SkillGate">
+<section class="made" aria-label="Tools behind SkillAsk">
   <p>Works with <span>{{claude}}Claude Code</span></p>
   <p>Built with <span>{{python}}Python</span><span>{{sqlite}}SQLite</span><span>{{onnx}}ONNX Runtime</span><span>{{hf}}Hugging Face Hub</span></p>
 </section>
@@ -43,7 +43,7 @@
       <dl><div class="big"><dt>of 12 sales counted</dt><dd data-n="counted">3</dd></div><div><dt>sold, but never counted</dt><dd data-n="lost">4</dd></div><div><dt>crashed at the till</dt><dd data-n="crashed">5</dd></div></dl>
     </article>
     <article id="with">
-      <h3>SkillGate asked first</h3>
+      <h3>SkillAsk asked first</h3>
       <div class="view"><span class="till">488</span><span class="till">491</span><span class="till">489</span><span class="till">492</span><p class="file">stock.json <b>488</b></p></div>
       <dl><div class="big"><dt>of 12 sales counted</dt><dd data-n="counted">12</dd></div><div><dt>sold, but never counted</dt><dd data-n="lost">0</dd></div><div><dt>crashed at the till</dt><dd data-n="crashed">0</dd></div></dl>
     </article>
@@ -60,7 +60,7 @@
   <div class="in">
     <p class="who">The request</p>
     <p class="small">“Write stock.py for our shop.”</p>
-    <p class="who">SkillGate asked</p>
+    <p class="who">SkillAsk asked</p>
     <h2>“Could two ‘take’ or ‘add’ commands ever run on the same stock.json at the same moment?”</h2>
     <p class="who">The shop owner answered</p>
     <p class="small">“The programs of our four tills call it with every sale.”</p>
@@ -97,9 +97,9 @@ save_stock(stock)</code></pre></figure>
   </div>
   <p class="state" id="try-state" role="status">This page can't ask by itself. The model runs on your own computer.</p>
   <div id="try-off">
-    <p>Install <a href="https://ollama.com/download">Ollama</a> and <a href="https://github.com/Ayush1222222/skillgate#start-in-3-minutes">SkillGate</a>, then type these two lines in a terminal:</p>
+    <p>Install <a href="https://ollama.com/download">Ollama</a> and <a href="https://github.com/Ayush1222222/skillask#start-in-3-minutes">SkillAsk</a>, then type these two lines in a terminal:</p>
     <pre tabindex="0" aria-label="Commands"><code>ollama pull qwen3:1.7b
-skillgate serve</code></pre>
+skillask serve</code></pre>
     <p>Then open <b>http://127.0.0.1:8765</b> and come back to this part of the page.</p>
   </div>
   <form id="try-form" hidden>
@@ -112,19 +112,19 @@ skillgate serve</code></pre>
 
 <section class="results" id="results">
   <h2>What our own tests showed</h2>
-  <div class="row"><p class="n"><i>1</i><svg class="to" viewBox="0 0 60 40" aria-label="up to"><path d="M2 20H54M36 3l18 17-18 17" fill="none" stroke="currentColor" stroke-width="8"/></svg><b>7</b><span>of 8</span></p><p>programs held up when SkillGate asked first. Without the question it was 1.</p></div>
+  <div class="row"><p class="n"><i>1</i><svg class="to" viewBox="0 0 60 40" aria-label="up to"><path d="M2 20H54M36 3l18 17-18 17" fill="none" stroke="currentColor" stroke-width="8"/></svg><b>7</b><span>of 8</span></p><p>programs held up when SkillAsk asked first. Without the question it was 1.</p></div>
   <div class="row"><p class="n"><i>1</i><svg class="to" viewBox="0 0 60 40" aria-label="up to"><path d="M2 20H54M36 3l18 17-18 17" fill="none" stroke="currentColor" stroke-width="8"/></svg><b>16</b><span>of 16</span></p><p>times the right skill was loaded. Claude Haiku alone opened it once.</p></div>
   <div class="row"><p class="n"><b>10</b><span>of 11</span></p><p>projects looked better with our bold style than with no skill. The other was a tie. One person voted: the author.</p></div>
-  <div class="note"><h3>What these numbers don't show</h3><p>The tests are small. The people answering the questions were simulated, and one person cast all the design votes. On everyday coding, a skill did not make the code pass more tests: 207 of 208 with SkillGate, 208 of 208 without.</p></div>
+  <div class="note"><h3>What these numbers don't show</h3><p>The tests are small. The people answering the questions were simulated, and one person cast all the design votes. On everyday coding, a skill did not make the code pass more tests: 207 of 208 with SkillAsk, 208 of 208 without.</p></div>
 </section>
 
 <section class="start" id="start">
   <h2>Start with the question</h2>
-  <p>SkillGate is an early version and open source. <a href="https://github.com/Ayush1222222/skillgate">Get the code and the paper on GitHub</a>. With it installed, type this in a terminal:</p>
-  <div class="cmd"><code id="cmd">skillgate think "keep track of the stock in my shop"</code><button type="button" id="copy" aria-live="polite">Copy</button></div>
+  <p>SkillAsk is an early version and open source. <a href="https://github.com/Ayush1222222/skillask">Get the code and the paper on GitHub</a>. With it installed, type this in a terminal:</p>
+  <div class="cmd"><code id="cmd">skillask think "keep track of the stock in my shop"</code><button type="button" id="copy" aria-live="polite">Copy</button></div>
 </section>
 </main>
-<footer><p>SkillGate works with Claude Code. It is not made by Anthropic. Logos belong to their owners.</p><p>Made with <a href="https://threejs.org">three.js</a> and <a href="https://gsap.com">GSAP</a></p></footer>
+<footer><p>SkillAsk works with Claude Code. It is not made by Anthropic. Logos belong to their owners.</p><p>Made with <a href="https://threejs.org">three.js</a> and <a href="https://gsap.com">GSAP</a></p></footer>
 <script src="app.js"></script>
 </body>
 </html>

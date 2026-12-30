@@ -1,11 +1,11 @@
-"""Router settings from the environment and `<SKILLGATE_HOME>/.env` (the real environment wins)."""
+"""Router settings from the environment and `<SKILLASK_HOME>/.env` (the real environment wins)."""
 from __future__ import annotations
 
 import os
 from collections.abc import Mapping
 from pathlib import Path
 
-from skillgate import paths
+from skillask import paths
 
 from .models import Record
 
@@ -74,7 +74,7 @@ class RouterConfig(Record):
     @classmethod
     def from_env(cls, environ: Mapping[str, str] | None = None) -> "RouterConfig":
         real = dict(os.environ if environ is None else environ)
-        home = Path(real.get("SKILLGATE_HOME") or paths.default_home())
+        home = Path(real.get("SKILLASK_HOME") or paths.default_home())
         env = {**parse_env_file(home / ".env"), **{k: v for k, v in real.items() if v}}
 
         def folder(name: str, default: Path) -> Path:
@@ -82,15 +82,15 @@ class RouterConfig(Record):
 
         return cls(
             home=home,
-            registry_dir=folder("SKILLGATE_REGISTRY", paths.default_registry(home)),
-            log_dir=folder("SKILLGATE_LOG_DIR", home / "logs"),
-            cache_dir=folder("SKILLGATE_CACHE_DIR", home / ".skillgate" / "cache"),
-            embeddings=_choice(env.get("SKILLGATE_EMBEDDINGS"), EMBEDDING_PROVIDERS),
-            reranker=_choice(env.get("SKILLGATE_RERANKER"), RERANKERS),
-            rerank_model=env.get("SKILLGATE_RERANK_MODEL", ""),
-            rerank_timeout=_number(env.get("SKILLGATE_RERANK_TIMEOUT"), MAX_RERANK_TIMEOUT, 0.05, MAX_RERANK_TIMEOUT),
-            threshold=_number(env.get("SKILLGATE_THRESHOLD"), DEFAULT_THRESHOLD, 0.05, 1.0),
-            log_prompts=env.get("SKILLGATE_LOG_PROMPTS") == "1",
+            registry_dir=folder("SKILLASK_REGISTRY", paths.default_registry(home)),
+            log_dir=folder("SKILLASK_LOG_DIR", home / "logs"),
+            cache_dir=folder("SKILLASK_CACHE_DIR", home / ".skillask" / "cache"),
+            embeddings=_choice(env.get("SKILLASK_EMBEDDINGS"), EMBEDDING_PROVIDERS),
+            reranker=_choice(env.get("SKILLASK_RERANKER"), RERANKERS),
+            rerank_model=env.get("SKILLASK_RERANK_MODEL", ""),
+            rerank_timeout=_number(env.get("SKILLASK_RERANK_TIMEOUT"), MAX_RERANK_TIMEOUT, 0.05, MAX_RERANK_TIMEOUT),
+            threshold=_number(env.get("SKILLASK_THRESHOLD"), DEFAULT_THRESHOLD, 0.05, 1.0),
+            log_prompts=env.get("SKILLASK_LOG_PROMPTS") == "1",
             keys={
                 name: env[name]
                 for name in ("ANTHROPIC_API_KEY", "GEMINI_API_KEY", "OPENAI_API_KEY", "OLLAMA_HOST")

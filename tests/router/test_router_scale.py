@@ -1,4 +1,4 @@
-"""Opt-in: SKILLGATE_SCALE_TEST=100000 python -m pytest tests/router/test_router_scale.py -q -s
+"""Opt-in: SKILLASK_SCALE_TEST=100000 python -m pytest tests/router/test_router_scale.py -q -s
 
 Writes that many skill files, so it needs disk space (about 250 MB on NTFS for 100,000) and minutes.
 """
@@ -11,7 +11,7 @@ import time
 
 import pytest
 
-SIZE = int(os.environ.get("SKILLGATE_SCALE_TEST") or 0)  # read before the fixtures clear the environment
+SIZE = int(os.environ.get("SKILLASK_SCALE_TEST") or 0)  # read before the fixtures clear the environment
 
 VERBS = "optimize review write migrate test deploy secure refactor document debug profile validate configure monitor design".split()
 THINGS = ("postgres react docker terraform kubernetes fastapi django redis kafka graphql css typescript pytest webpack nginx airflow spark "
@@ -22,7 +22,7 @@ PROMPTS = ["optimize the postgres query, the report is slow", "secure this fasta
            "review my terraform module for the s3 bucket", "react component rerenders too often", "write pytest fixtures for the billing service"]
 
 
-@pytest.mark.skipif(not SIZE, reason="set SKILLGATE_SCALE_TEST to a number of skills")
+@pytest.mark.skipif(not SIZE, reason="set SKILLASK_SCALE_TEST to a number of skills")
 def test_large_registry(tmp_path, empty_dir):
     from router import build_index, route
     from router.registry import scan_registry

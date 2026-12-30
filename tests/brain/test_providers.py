@@ -8,7 +8,7 @@ import time
 import pytest
 from brain_fakes import chat, claude, good, hang_up, ollama, trickle
 
-from skillgate import brain, cli, providers
+from skillask import brain, cli, providers
 
 KEY = "sk-very-secret-123"
 SKILLS = [{"id": "real", "about": "Does a thing.", "record": "Not tested yet."}]
@@ -50,7 +50,7 @@ def test_cloud_and_embedding_models_are_never_picked(with_ollama):
 def test_the_automatic_choice_never_uses_a_key_or_leaves_this_computer(monkeypatch):
     monkeypatch.setenv("ANTHROPIC_API_KEY", KEY)
     monkeypatch.setenv("OPENAI_API_KEY", KEY)
-    monkeypatch.setenv("SKILLGATE_API_KEY", KEY)
+    monkeypatch.setenv("SKILLASK_API_KEY", KEY)
     monkeypatch.setenv("OLLAMA_HOST", "http://models.example.com:11434")
     called = []
     monkeypatch.setattr(providers, "fetch", lambda url, headers, *a, **k: called.append((url, headers)) or {"models": []})
@@ -75,20 +75,20 @@ def test_something_else_on_the_port_is_ignored(fake, monkeypatch, reply):
 
 
 def test_a_base_address_alone_is_not_enough(monkeypatch):
-    monkeypatch.setenv("SKILLGATE_BASE_URL", "https://api.example.com/v1")
-    with pytest.raises(providers.NotReady, match="SKILLGATE_PROVIDER"):
+    monkeypatch.setenv("SKILLASK_BASE_URL", "https://api.example.com/v1")
+    with pytest.raises(providers.NotReady, match="SKILLASK_PROVIDER"):
         providers.choose()
 
 
 @pytest.mark.parametrize("settings, message", [
-    ({"SKILLGATE_PROVIDER": "openai", "SKILLGATE_BASE_URL": "https://api.example.com/v1"}, "SKILLGATE_MODEL"),
-    ({"SKILLGATE_PROVIDER": "openai", "SKILLGATE_BASE_URL": "http://api.example.com/v1", "SKILLGATE_MODEL": "m", "SKILLGATE_API_KEY": KEY}, "unprotected"),
-    ({"SKILLGATE_PROVIDER": "openai", "SKILLGATE_BASE_URL": f"https://user:{KEY}@example.com/v1", "SKILLGATE_MODEL": "m"}, "must look like"),
-    ({"SKILLGATE_PROVIDER": "openai", "SKILLGATE_BASE_URL": f"https://example.com/v1?key={KEY}", "SKILLGATE_MODEL": "m"}, "must look like"),
-    ({"SKILLGATE_PROVIDER": "openai", "SKILLGATE_BASE_URL": "file:///etc/passwd", "SKILLGATE_MODEL": "m"}, "must look like"),
-    ({"SKILLGATE_PROVIDER": "openai", "SKILLGATE_BASE_URL": "http://127.0.0.1:notaport", "SKILLGATE_MODEL": "m"}, "must look like"),
-    ({"SKILLGATE_PROVIDER": "anthropic"}, "ANTHROPIC_API_KEY is not set"),
-    ({"SKILLGATE_PROVIDER": "gpt"}, "must be one of"),
+    ({"SKILLASK_PROVIDER": "openai", "SKILLASK_BASE_URL": "https://api.example.com/v1"}, "SKILLASK_MODEL"),
+    ({"SKILLASK_PROVIDER": "openai", "SKILLASK_BASE_URL": "http://api.example.com/v1", "SKILLASK_MODEL": "m", "SKILLASK_API_KEY": KEY}, "unprotected"),
+    ({"SKILLASK_PROVIDER": "openai", "SKILLASK_BASE_URL": f"https://user:{KEY}@example.com/v1", "SKILLASK_MODEL": "m"}, "must look like"),
+    ({"SKILLASK_PROVIDER": "openai", "SKILLASK_BASE_URL": f"https://example.com/v1?key={KEY}", "SKILLASK_MODEL": "m"}, "must look like"),
+    ({"SKILLASK_PROVIDER": "openai", "SKILLASK_BASE_URL": "file:///etc/passwd", "SKILLASK_MODEL": "m"}, "must look like"),
+    ({"SKILLASK_PROVIDER": "openai", "SKILLASK_BASE_URL": "http://127.0.0.1:notaport", "SKILLASK_MODEL": "m"}, "must look like"),
+    ({"SKILLASK_PROVIDER": "anthropic"}, "ANTHROPIC_API_KEY is not set"),
+    ({"SKILLASK_PROVIDER": "gpt"}, "must be one of"),
 ])
 def test_bad_settings_are_explained_without_the_key(monkeypatch, settings, message):
     for name, value in settings.items():
@@ -105,7 +105,7 @@ def test_a_model_that_is_not_installed(with_ollama):
 
 
 def test_a_chosen_provider_never_falls_over_to_another(with_ollama, monkeypatch):
-    monkeypatch.setenv("SKILLGATE_PROVIDER", "anthropic")
+    monkeypatch.setenv("SKILLASK_PROVIDER", "anthropic")
     monkeypatch.setenv("ANTHROPIC_API_KEY", KEY)
     monkeypatch.setattr(providers, "ANTHROPIC", "http://127.0.0.1:9/v1/messages")
     monkeypatch.setattr(providers, "TRIES", 1)
@@ -115,8 +115,8 @@ def test_a_chosen_provider_never_falls_over_to_another(with_ollama, monkeypatch)
 def test_settings_come_from_the_env_file(tmp_path, monkeypatch):
     home = tmp_path / "other-home"
     home.mkdir()
-    (home / ".env").write_text(f"SKILLGATE_PROVIDER=openai\nSKILLGATE_BASE_URL=https://api.example.com/v1\nSKILLGATE_MODEL=m\nSKILLGATE_API_KEY={KEY}\n")
-    monkeypatch.setenv("SKILLGATE_HOME", str(home))
+    (home / ".env").write_text(f"SKILLASK_PROVIDER=openai\nSKILLASK_BASE_URL=https://api.example.com/v1\nSKILLASK_MODEL=m\nSKILLASK_API_KEY={KEY}\n")
+    monkeypatch.setenv("SKILLASK_HOME", str(home))
     chosen = providers.choose()
     assert chosen.model == "m" and chosen.key == KEY and not chosen.local
     assert KEY not in repr(chosen) + json.dumps(chosen.public()) and "example.com/v1" not in repr(chosen)
@@ -149,7 +149,7 @@ def test_a_request_that_does_not_fit_is_not_cut_off(with_ollama):
 @pytest.fixture
 def openai(fake, monkeypatch):
     for name, value in (("PROVIDER", "openai"), ("BASE_URL", fake.url + "/v1"), ("MODEL", "m"), ("API_KEY", KEY)):
-        monkeypatch.setenv(f"SKILLGATE_{name}", value)
+        monkeypatch.setenv(f"SKILLASK_{name}", value)
     return fake
 
 
@@ -168,7 +168,7 @@ def test_a_server_that_does_not_know_the_form_is_asked_without_it(openai):
 
 @pytest.fixture
 def anthropic(fake, monkeypatch):
-    monkeypatch.setenv("SKILLGATE_PROVIDER", "anthropic")
+    monkeypatch.setenv("SKILLASK_PROVIDER", "anthropic")
     monkeypatch.setenv("ANTHROPIC_API_KEY", KEY)
     monkeypatch.setattr(providers, "ANTHROPIC", fake.url + "/v1/messages")
     return fake
@@ -307,7 +307,7 @@ def test_failure_for_programs(tmp_path, capsys):
 
 
 def test_a_failure_in_the_second_round_keeps_the_answers(with_ollama, tmp_path):
-    from skillgate import brain_cli
+    from skillask import brain_cli
 
     with_ollama.replies += [ollama(good("Who?")), (500, {})]
     shown = []
@@ -331,5 +331,5 @@ def test_doctor_does_not_call_a_paid_provider(anthropic, capsys):
 
 
 def test_help_works_without_the_router(tmp_path):
-    code = "import sys; import skillgate.cli; sys.exit('router' in sys.modules)"
+    code = "import sys; import skillask.cli; sys.exit('router' in sys.modules)"
     assert subprocess.run([sys.executable, "-c", code], cwd=tmp_path, timeout=60).returncode == 0

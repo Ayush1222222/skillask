@@ -196,7 +196,7 @@ def get_cross_encoder() -> LocalCrossEncoder:
 
 
 def warm_up_models() -> None:
-    """Preload and run one dummy inference on both local ONNX models (for `skillgate serve`)."""
+    """Preload and run one dummy inference on both local ONNX models (for `skillask serve`)."""
     emb = get_bi_encoder()
     emb.encode_queries(["warmup"])
     ce = get_cross_encoder()

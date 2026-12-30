@@ -406,7 +406,7 @@ def rule_violations(task: dict, files: dict[str, str], skills: dict) -> dict:
     if not files:
         return {"state": "no_output"}
     try:
-        from skillgate.verifier import new_violations, rule_applies
+        from skillask.verifier import new_violations, rule_applies
     except ImportError as error:
         return {"state": "not_checked", "detail": str(error)}
     rules = [r for g in task["gold"] for r in skills[g].rules]

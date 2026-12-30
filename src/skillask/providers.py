@@ -126,11 +126,11 @@ def fetch(url: str, headers: dict[str, str], body: Any = None, *, seconds: float
                     pass
                 return
 
-    threading.Thread(target=watch, daemon=True, name="skillgate-deadline").start()
+    threading.Thread(target=watch, daemon=True, name="skillask-deadline").start()
     try:
         data = None if body is None else json.dumps(body).encode("utf-8")
         connection.request("POST" if data else "GET", parts.path or "/", data,
-                           {"content-type": "application/json", "user-agent": "skillgate", "connection": "close", **headers})
+                           {"content-type": "application/json", "user-agent": "skillask", "connection": "close", **headers})
         with connection.getresponse() as reply:
             code, text = reply.status, reply.read(MAX_REPLY + 1)
     except (OSError, ValueError, AttributeError, http.client.HTTPException):
@@ -242,24 +242,24 @@ def _pick(models: tuple[str, ...] | list[str], wanted: str) -> str:
 
 def choose(kind: str = "", model: str = "") -> Provider:
     """The provider to use. The arguments win over the settings. Raises NotReady with what to do."""
-    configured = (paths.setting("SKILLGATE_PROVIDER") or "auto").strip().lower()
+    configured = (paths.setting("SKILLASK_PROVIDER") or "auto").strip().lower()
     kind = (kind or configured).strip().lower()
     if kind not in KINDS:
-        raise NotReady(f"SKILLGATE_PROVIDER must be one of: {', '.join(KINDS)}")
+        raise NotReady(f"SKILLASK_PROVIDER must be one of: {', '.join(KINDS)}")
     if kind == configured:
-        model = model or paths.setting("SKILLGATE_MODEL").strip()
-    base = paths.setting("SKILLGATE_BASE_URL").strip()
+        model = model or paths.setting("SKILLASK_MODEL").strip()
+    base = paths.setting("SKILLASK_BASE_URL").strip()
     if kind == "claude-code":
         return Provider(kind, "Claude Code", model or CLAUDE, False)
     if kind == "anthropic":
-        # SKILLGATE_API_KEY belongs to the service named in the settings, so it isn't sent to one named on the command line.
-        key = paths.setting("ANTHROPIC_API_KEY").strip() or (paths.setting("SKILLGATE_API_KEY").strip() if configured == kind else "")
+        # SKILLASK_API_KEY belongs to the service named in the settings, so it isn't sent to one named on the command line.
+        key = paths.setting("ANTHROPIC_API_KEY").strip() or (paths.setting("SKILLASK_API_KEY").strip() if configured == kind else "")
         if not key:
             raise NotReady("ANTHROPIC_API_KEY is not set")
         return Provider(kind, "Anthropic API", model or CLAUDE, False, ANTHROPIC, key)
     if kind == "auto":
         if base:
-            raise NotReady("SKILLGATE_BASE_URL is set, so SKILLGATE_PROVIDER must say what it is: openai or ollama")
+            raise NotReady("SKILLASK_BASE_URL is set, so SKILLASK_PROVIDER must say what it is: openai or ollama")
         own = find(ollama_only=True)
         if any(_pick(f.models, model) for f in own):  # Windows needs over a second to see that nobody is at an address
             return _automatic(model, own)
@@ -267,15 +267,15 @@ def choose(kind: str = "", model: str = "") -> Provider:
     if kind == "ollama":
         # The base address may belong to the other kind of server when --provider overrules the settings.
         return _ollama(base if configured == "ollama" and base else paths.setting("OLLAMA_HOST") or OLLAMA, model)
-    key = paths.setting("SKILLGATE_API_KEY").strip() if configured == kind else ""
+    key = paths.setting("SKILLASK_API_KEY").strip() if configured == kind else ""
     if kind in SERVICES and not (kind == "openai" and (base or not key)):
         label, address = SERVICES[kind]
         if base:
-            raise NotReady(f"{label}'s address is known, so remove SKILLGATE_BASE_URL. For another address use SKILLGATE_PROVIDER=openai")
+            raise NotReady(f"{label}'s address is known, so remove SKILLASK_BASE_URL. For another address use SKILLASK_PROVIDER=openai")
         if not key:
-            raise NotReady(f"SKILLGATE_API_KEY is not set. It must hold your {label} key, with SKILLGATE_PROVIDER={kind}")
+            raise NotReady(f"SKILLASK_API_KEY is not set. It must hold your {label} key, with SKILLASK_PROVIDER={kind}")
         if not model:
-            raise NotReady(f"set SKILLGATE_MODEL to the {label} model to use. SkillGate never picks a paid model for you")
+            raise NotReady(f"set SKILLASK_MODEL to the {label} model to use. SkillAsk never picks a paid model for you")
         return Provider("openai", label, model, False, address, key)
     if not (base and configured in ("openai", "auto")):
         return _automatic(model, [f for f in find() if f.kind == "openai"])
@@ -287,7 +287,7 @@ def _automatic(model: str, found: list[Found]) -> Provider:
         if picked := _pick(server.models, model):
             return Provider(server.kind, server.label, picked, True, server.url)
     if model and any(f.models for f in found):
-        raise NotReady(f"the model {model} isn't installed here. See what is: skillgate models")
+        raise NotReady(f"the model {model} isn't installed here. See what is: skillask models")
     if any(f.kind == "ollama" for f in found):
         raise NotReady(f"Ollama is running but has no model. Run: ollama pull {model or SUGGESTED}")
     if found:
@@ -310,18 +310,18 @@ def _ollama(address: str, model: str) -> Provider:
 
 def _openai(address: str, model: str) -> Provider:
     url, local = _address(address)
-    key = paths.setting("SKILLGATE_API_KEY").strip()
+    key = paths.setting("SKILLASK_API_KEY").strip()
     if key and not local and not url.startswith("https://"):
-        raise NotReady("the key would travel unprotected: use an https:// address, or remove SKILLGATE_API_KEY")
+        raise NotReady("the key would travel unprotected: use an https:// address, or remove SKILLASK_API_KEY")
     if not model and not local:
-        raise NotReady("set SKILLGATE_MODEL to the model to use there. SkillGate never picks a remote model for you")
+        raise NotReady("set SKILLASK_MODEL to the model to use there. SkillAsk never picks a remote model for you")
     if not model:
         try:
             model = _pick(openai_models(url, key), "")
         except BrainError as error:
-            raise NotReady(f"the model server in SKILLGATE_BASE_URL doesn't answer: {error}") from None
+            raise NotReady(f"the model server in SKILLASK_BASE_URL doesn't answer: {error}") from None
         if not model:
-            raise NotReady("the model server in SKILLGATE_BASE_URL has no model loaded")
+            raise NotReady("the model server in SKILLASK_BASE_URL has no model loaded")
     label = "Model server on this computer" if local else urlsplit(url).hostname or ""
     return Provider("openai", label, model, local, url, key)
 

@@ -26,7 +26,7 @@ emit = lambda e: print(json.dumps(e), flush=True)
 def hook(event, **kw): emit({"type": "system", "subtype": "hook_response", "hook_event": event, "exit_code": 0, "stdout": "", "stderr": "", **kw})
 positive = "17" not in prompt
 if arm != "A":
-    logs = pathlib.Path(os.environ["SKILLGATE_LOG_DIR"]); logs.mkdir(parents=True, exist_ok=True)
+    logs = pathlib.Path(os.environ["SKILLASK_LOG_DIR"]); logs.mkdir(parents=True, exist_ok=True)
     chosen = ["frontend-deslop"] if positive else []
     if mode != "crash": (logs / "routes.jsonl").write_text(json.dumps({"session_id": session, "selected_skills": chosen}))
     body = pathlib.Path(os.environ["FAKE_BODY"]).read_text(encoding="utf-8")
@@ -237,11 +237,11 @@ def test_arm_c_negative_does_not_need_a_posttooluse_event():
 
 def test_environment_has_no_foreign_keys(monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "x")
-    monkeypatch.setenv("SKILLGATE_THRESHOLD", "0.1")
+    monkeypatch.setenv("SKILLASK_THRESHOLD", "0.1")
     monkeypatch.setenv("ANTHROPIC_API_KEY", "keep")
     env = e2e.experiment_env()
     assert "GEMINI_API_KEY" not in env and env["ANTHROPIC_API_KEY"] == "keep"
-    assert env["SKILLGATE_THRESHOLD"] != "0.1" and int(env["SLASH_COMMAND_TOOL_CHAR_BUDGET"]) == e2e.LISTING_CHARS
+    assert env["SKILLASK_THRESHOLD"] != "0.1" and int(env["SLASH_COMMAND_TOOL_CHAR_BUDGET"]) == e2e.LISTING_CHARS
 
 
 def test_real_runs_need_a_freeze_and_fixtures_stay_out(monkeypatch, tmp_path, capsys):

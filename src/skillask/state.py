@@ -48,7 +48,7 @@ def new_state(session_id: str, prompt_id: str | None, cwd: str) -> State:
         "cwd": cwd,
         "active_skill": None,
         "files": [],
-        "baselines": {},  # normcased path -> skillgate.verifier.make_baseline of the original
+        "baselines": {},  # normcased path -> skillask.verifier.make_baseline of the original
         "stop_blocks": 0,
         "updated_at": "",
     }
@@ -149,7 +149,7 @@ def is_stale(state: State, prompt_id: str | None) -> bool:
 
 
 def prune(max_age: float = MAX_AGE) -> None:
-    """Delete old state files. Only touches JSON files that are really SkillGate state."""
+    """Delete old state files. Only touches JSON files that are really SkillAsk state."""
     cutoff = time.time() - max_age
     for path in paths.state_dir().glob("*.json*"):
         try:

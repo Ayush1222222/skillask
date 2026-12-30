@@ -2,7 +2,7 @@
 
 import pytest
 
-from skillgate import cli, web
+from skillask import cli, web
 
 
 @pytest.fixture(autouse=True)

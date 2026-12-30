@@ -1,11 +1,11 @@
 {
   "mcpServers": {
-    "skillgate": {
+    "skillask": {
       "command": "uvx",
       "args": [
         "--from",
-        "skillgate[mcp] @ https://github.com/Ayush1222222/skillgate/archive/refs/heads/main.zip",
-        "skillgate",
+        "skillask[mcp] @ https://github.com/Ayush1222222/skillask/archive/refs/heads/main.zip",
+        "skillask",
         "mcp"
       ]
     }

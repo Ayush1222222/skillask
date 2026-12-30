@@ -67,7 +67,7 @@ def has_crawl4ai() -> bool:
 
 
 def _crawl(urls: list[str]) -> dict[str, dict[str, Any]]:
-    with tempfile.TemporaryDirectory(prefix="skillgate-crawl-", ignore_cleanup_errors=True) as folder:
+    with tempfile.TemporaryDirectory(prefix="skillask-crawl-", ignore_cleanup_errors=True) as folder:
         out = Path(folder) / "out.json"
         env = {k: v for k, v in os.environ.items() if k.upper() in {"PATH", "SYSTEMROOT", "TEMP", "TMP", "TMPDIR", "LANG"}}
         env |= {"CRAWL4_AI_BASE_DIRECTORY": folder, "HOME": folder, "USERPROFILE": folder}
@@ -87,7 +87,7 @@ def _plain(urls: list[str]) -> dict[str, dict[str, Any]]:
 
     def read(url: str) -> dict[str, Any]:
         try:
-            with opener.open(urllib.request.Request(url, headers={"User-Agent": "skillgate"}), timeout=SECONDS) as page:
+            with opener.open(urllib.request.Request(url, headers={"User-Agent": "skillask"}), timeout=SECONDS) as page:
                 return {"status": page.status, "text": page.read(MOST_BYTES).decode("utf-8", "replace")}
         except urllib.error.HTTPError as error:
             error.close()
@@ -116,7 +116,7 @@ def fetch(urls: list[str]) -> dict[str, dict[str, Any]]:
 
 
 def _kept(url: str) -> Path:
-    return paths.home() / ".skillgate" / "cache" / "github" / (hashlib.sha256(url.encode()).hexdigest()[:32] + ".json")
+    return paths.home() / ".skillask" / "cache" / "github" / (hashlib.sha256(url.encode()).hexdigest()[:32] + ".json")
 
 
 def _json(urls: list[str], get: Callable[[list[str]], dict[str, dict[str, Any]]]) -> dict[str, Any]:

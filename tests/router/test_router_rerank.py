@@ -45,7 +45,7 @@ def server(monkeypatch):
     fake.daemon_threads = True
     fake.requests, fake.answer, fake.status, fake.trickle, fake.stop = [], {}, 200, False, False
     threading.Thread(target=fake.serve_forever, daemon=True).start()
-    monkeypatch.setenv("SKILLGATE_RERANKER", "ollama")
+    monkeypatch.setenv("SKILLASK_RERANKER", "ollama")
     monkeypatch.setenv("OLLAMA_HOST", f"127.0.0.1:{fake.server_port}")
     yield fake
     fake.stop = True
@@ -102,12 +102,12 @@ def test_injected_reason_is_cleaned(registry, empty_dir, server):
 def test_trickling_server_cannot_outlast_the_deadline_or_hold_the_process(registry, empty_dir, server, monkeypatch):
     route(PROMPT, empty_dir)
     server.trickle = True
-    monkeypatch.setenv("SKILLGATE_RERANK_TIMEOUT", "60")  # clamped to 3
+    monkeypatch.setenv("SKILLASK_RERANK_TIMEOUT", "60")  # clamped to 3
     result = route(PROMPT, empty_dir)
     assert result.decided_by == "rerank_fallback" and result.selected_skills == ["container-slim"]
     assert 2500 < result.latency_ms < 5000
     code = "import sys,time; from router import route; t=time.monotonic(); route(sys.argv[1], sys.argv[2]); print(time.monotonic()-t)"
-    monkeypatch.setenv("SKILLGATE_RERANK_TIMEOUT", "0.5")
+    monkeypatch.setenv("SKILLASK_RERANK_TIMEOUT", "0.5")
     started = time.monotonic()
     done = subprocess.run([sys.executable, "-c", code, PROMPT, str(empty_dir)], capture_output=True, text=True, timeout=30)
     total = time.monotonic() - started
@@ -116,7 +116,7 @@ def test_trickling_server_cannot_outlast_the_deadline_or_hold_the_process(regist
 
 
 def test_missing_key_falls_back(registry, empty_dir, monkeypatch):
-    monkeypatch.setenv("SKILLGATE_RERANKER", "anthropic")
+    monkeypatch.setenv("SKILLASK_RERANKER", "anthropic")
     result = route(PROMPT, empty_dir)
     assert result.decided_by == "rerank_fallback" and "ANTHROPIC_API_KEY is not set" in result.reason
 
@@ -133,7 +133,7 @@ def test_provider_requests_keep_the_key_in_a_header(registry, empty_dir, tmp_pat
         return response(json.dumps({"selected_skills": ["container-slim"], "confidence": 0.8, "reason": "fits"}))
 
     monkeypatch.setattr(rerank_module, "post_json", fake)
-    monkeypatch.setenv("SKILLGATE_RERANKER", provider)
+    monkeypatch.setenv("SKILLASK_RERANKER", provider)
     monkeypatch.setenv(key, "sk-very-secret")
     result = route(PROMPT, empty_dir)
     assert result.decided_by == "rerank" and result.selected_skills == ["container-slim"]
@@ -149,7 +149,7 @@ def test_provider_requests_keep_the_key_in_a_header(registry, empty_dir, tmp_pat
 def test_unexpected_response_shape_falls_back(registry, empty_dir, monkeypatch, bad):
     monkeypatch.setattr(rerank_module, "post_json", lambda *a: bad)
     for provider, key in (("anthropic", "ANTHROPIC_API_KEY"), ("gemini", "GEMINI_API_KEY")):
-        monkeypatch.setenv("SKILLGATE_RERANKER", provider)
+        monkeypatch.setenv("SKILLASK_RERANKER", provider)
         monkeypatch.setenv(key, "k")
         assert route(PROMPT, empty_dir).decided_by == "rerank_fallback"
 
@@ -164,7 +164,7 @@ def test_embeddings_find_a_skill_without_shared_words_and_cache_vectors(registry
     monkeypatch.setattr(embeddings, "_embed", fake)
     prompt = "my ship artifact is enormous"
     assert route(prompt, empty_dir).candidates == []
-    monkeypatch.setenv("SKILLGATE_EMBEDDINGS", "gemini")
+    monkeypatch.setenv("SKILLASK_EMBEDDINGS", "gemini")
     unbuilt = route(prompt, empty_dir)
     assert "--build" in unbuilt.reason and calls == []  # never embeds the registry during a prompt
     assert build_index()["vectors"] == 9
@@ -178,7 +178,7 @@ def test_embedding_failure_keeps_the_local_decision(registry, empty_dir, monkeyp
     def fail(*args):
         raise NetError("http 429")
 
-    monkeypatch.setenv("SKILLGATE_EMBEDDINGS", "openai")
+    monkeypatch.setenv("SKILLASK_EMBEDDINGS", "openai")
     monkeypatch.setattr(embeddings, "_embed", lambda c, texts, q, s: [[1.0, 0.0]] * len(texts))
     build_index()
     monkeypatch.setattr(embeddings, "_embed", fail)

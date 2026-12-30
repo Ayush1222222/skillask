@@ -1,4 +1,4 @@
-"""`skillgate doctor`: is everything there that SkillGate needs? Each check says what to do when it isn't."""
+"""`skillask doctor`: is everything there that SkillAsk needs? Each check says what to do when it isn't."""
 
 from __future__ import annotations
 
@@ -13,13 +13,13 @@ def check_up(kind: str = "", model: str = "") -> list[tuple[bool, str, str]]:
     good = sys.version_info >= (3, 11)
     results = [(good, "Python", sys.version.split()[0] + ("" if good else ", but 3.11 or newer is needed"))]
     skills = len(list(paths.registry_dir().glob("*.md")))
-    results.append((skills > 0, "Skills", f"{skills} in the registry" if skills else "none found. Run SkillGate from its own folder, or set SKILLGATE_HOME"))
+    results.append((skills > 0, "Skills", f"{skills} in the registry" if skills else "none found. Run SkillAsk from its own folder, or set SKILLASK_HOME"))
     try:
         results.append((True, "Catalogue", f"{len(brain_cli.catalogue())} skills to choose from"))
     except (OSError, ValueError):
-        results.append((False, "Catalogue", "src/skillgate/catalogue.json can't be read"))
+        results.append((False, "Catalogue", "src/skillask/catalogue.json can't be read"))
     pages = web.site_files(paths.home() / "site")
-    results.append(("/" in pages, "Website", "found" if "/" in pages else "the site folder is missing, so skillgate serve offers only the API"))
+    results.append(("/" in pages, "Website", "found" if "/" in pages else "the site folder is missing, so skillask serve offers only the API"))
     try:
         chosen = providers.choose(kind, model)
     except providers.BrainError as error:

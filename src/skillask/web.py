@@ -1,4 +1,4 @@
-"""`skillgate serve`: the website and a small JSON API, for the person at this computer only.
+"""`skillask serve`: the website and a small JSON API, for the person at this computer only.
 
 What a page may send is a request, answers and a round number. The model, its address, the key, files and skills are
 set by whoever starts the server. Prompts are never written down.
@@ -104,7 +104,7 @@ class Server(ThreadingHTTPServer):
         self.thinking = threading.BoundedSemaphore(THINKING)
         self.connections = threading.BoundedSemaphore(CONNECTIONS)
         self.closing = threading.Event()
-        self.scratch = tempfile.TemporaryDirectory(prefix="skillgate-web-", ignore_cleanup_errors=True)
+        self.scratch = tempfile.TemporaryDirectory(prefix="skillask-web-", ignore_cleanup_errors=True)
         try:
             super().__init__(("127.0.0.1", port), Handler)
         except BaseException:
@@ -138,7 +138,7 @@ class Server(ThreadingHTTPServer):
     def handle_error(self, request: Any, client_address: Any) -> None:
         kind = sys.exc_info()[0]
         if kind and not issubclass(kind, OSError):  # a caller that hangs up is normal
-            print(f"skillgate: a request failed ({kind.__name__})", file=sys.stderr)
+            print(f"skillask: a request failed ({kind.__name__})", file=sys.stderr)
 
     def server_close(self) -> None:
         self.closing.set()
@@ -192,7 +192,7 @@ class Server(ThreadingHTTPServer):
 
 class Handler(BaseHTTPRequestHandler):
     server: Server
-    server_version, sys_version = "SkillGate", ""
+    server_version, sys_version = "SkillAsk", ""
     timeout = READ_TIMEOUT
 
     def log_message(self, *_: Any) -> None:
@@ -281,12 +281,12 @@ class Handler(BaseHTTPRequestHandler):
         except OSError:
             self.close_connection = True  # the caller is gone, or too slow
         except Exception as error:  # noqa: BLE001 - the caller gets no details, the owner gets the type
-            print(f"skillgate: a request failed ({type(error).__name__})", file=sys.stderr)
+            print(f"skillask: a request failed ({type(error).__name__})", file=sys.stderr)
             self.reply({"error": "something went wrong"}, 500)
 
     def get(self, path: str) -> None:
         if path == "/api/health":
-            self.reply({"ok": True, "name": "skillgate", "version": version()})
+            self.reply({"ok": True, "name": "skillask", "version": version()})
         elif path == "/api/models":
             self.reply(self.server.models())
         elif path in ("/api/think", "/api/route"):
@@ -316,7 +316,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def version() -> str:
     try:
-        return metadata.version("skillgate")
+        return metadata.version("skillask")
     except metadata.PackageNotFoundError:
         return "unknown"
 
@@ -331,7 +331,7 @@ def serve(port: int = PORT, provider: str = "", model: str = "") -> int:
         signal.signal(signal.SIGTERM, _stop)
     with Server(port, provider, model) as server:
         state = server.models()
-        print(f"SkillGate is at http://127.0.0.1:{server.server_port}  (Ctrl+C stops it)")
+        print(f"SkillAsk is at http://127.0.0.1:{server.server_port}  (Ctrl+C stops it)")
         if not server.files:
             print("The site folder was not found, so only the API is there.")
         if state["ready"]:

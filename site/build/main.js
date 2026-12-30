@@ -217,7 +217,7 @@ function copies(button, source) {
 }
 copies($('#copy'), $('#cmd'));
 
-/* ---------- try it, with the model behind `skillgate serve` ---------- */
+/* ---------- try it, with the model behind `skillask serve` ---------- */
 // Everything a person or a model wrote goes through textContent, never through HTML.
 function make(tag, props = {}, ...inside) { const e = Object.assign(document.createElement(tag), props); e.append(...inside); return e; }
 
@@ -236,7 +236,7 @@ function tryIt() {
     if (!got || typeof got.ready !== 'boolean') return;
     off.hidden = true; form.hidden = !got.ready; out.replaceChildren();
     if (got.ready) idle = got.chosen.local ? `${got.chosen.model} will ask. It runs on this computer, and what you type stays here.` : `${got.chosen.model} will ask. What you type goes to ${got.chosen.label}, outside this computer.`;
-    else { idle = `SkillGate is running, but it has no model to ask: ${got.message}`; out.append(again()); }
+    else { idle = `SkillAsk is running, but it has no model to ask: ${got.message}`; out.append(again()); }
     state.textContent = idle;
   }
 
@@ -258,7 +258,7 @@ function tryIt() {
       const reply = await fetch('/api/think', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ request: text.value, answers, round }), signal: call.signal });
       got = await reply.json();
       if (!reply.ok) problem = got.error || 'The server refused it.';
-    } catch (e) { problem = e.name === 'AbortError' ? 'Stopped.' : 'SkillGate no longer answers. Start it again with: skillgate serve'; }
+    } catch (e) { problem = e.name === 'AbortError' ? 'Stopped.' : 'SkillAsk no longer answers. Start it again with: skillask serve'; }
     wait(false);
     if (problem) {
       state.textContent = problem;

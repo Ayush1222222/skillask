@@ -1,4 +1,4 @@
-"""Add, remove and inspect SkillGate's entries in ``<project>/.claude/settings.json``."""
+"""Add, remove and inspect SkillAsk's entries in ``<project>/.claude/settings.json``."""
 
 from __future__ import annotations
 
@@ -17,15 +17,15 @@ from . import daemon, paths
 
 # `python missing.py` exits 2, which Claude Code reads as "block". Running the script
 # through this bootstrap turns a missing file into a harmless exit 0. The comment is the
-# marker that identifies our entries, even after SKILLGATE_HOME has moved.
-MARKER = "skillgate-hook"
+# marker that identifies our entries, even after SKILLASK_HOME has moved.
+MARKER = "skillask-hook"
 BOOTSTRAP = (
     f"import os,sys; p=sys.argv[1]  # {MARKER}\n"
     "if os.path.isfile(p):\n"
     "    exec(compile(open(p,'rb').read(),p,'exec'),{'__name__':'__main__','__file__':p})"
 )
 
-# event -> (script, matcher, timeout in seconds; longer than skillgate.hooks.DEADLINES)
+# event -> (script, matcher, timeout in seconds; longer than skillask.hooks.DEADLINES)
 HOOKS: dict[str, tuple[str, str | None, int]] = {
     "UserPromptSubmit": ("route_skill.py", None, 12),
     "PostToolUse": ("audit_output.py", "Edit|Write", 10),
@@ -42,7 +42,7 @@ def settings_path(project: str | Path) -> Path:
 
 
 def interpreter() -> Path:
-    """The venv python of SKILLGATE_HOME, else the running one. Never resolves symlinks,
+    """The venv python of SKILLASK_HOME, else the running one. Never resolves symlinks,
     because a resolved venv python loses its packages."""
     relative = "Scripts/python.exe" if os.name == "nt" else "bin/python"
     candidate = paths.home() / ".venv" / relative
@@ -125,12 +125,12 @@ def _save(path: Path, settings: dict[str, Any], original: str | None) -> None:
 
 
 def _backups(path: Path) -> list[Path]:
-    return sorted(path.parent.glob(f"{path.name}.skillgate-backup-*"))
+    return sorted(path.parent.glob(f"{path.name}.skillask-backup-*"))
 
 
 def _backup(path: Path) -> Path:
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
-    target = path.with_name(f"{path.name}.skillgate-backup-{stamp}")
+    target = path.with_name(f"{path.name}.skillask-backup-{stamp}")
     shutil.copy2(path, target)
     return target
 
@@ -189,7 +189,7 @@ def runtime_problems() -> list[str]:
         return [*problems, f"Python interpreter not found: {python}"]
     probe = (
         "import sys; sys.path.insert(0, sys.argv[1]); "
-        "import yaml, skillgate.hooks, skillgate.verifier; from router import route, load_skill"
+        "import yaml, skillask.hooks, skillask.verifier; from router import route, load_skill"
     )
     try:
         done = subprocess.run(
@@ -216,16 +216,16 @@ def install(project: str | Path, router_only: bool = False) -> str:
     path = settings_path(root)
     settings, original = _load(path)
     if problems := runtime_problems():
-        raise InstallError("SkillGate is not ready:\n  " + "\n  ".join(problems))
+        raise InstallError("SkillAsk is not ready:\n  " + "\n  ".join(problems))
     desired = {event: [desired_group(event, router_only)] for event in events(router_only)}
     mode = " (router only)" if router_only else ""
     if _our_groups(settings) == desired:
-        return f"SkillGate is already installed{mode} in {path}"
+        return f"SkillAsk is already installed{mode} in {path}"
     updated = _without_ours(settings)
     hooks = updated.setdefault("hooks", {})
     for event, groups in desired.items():
         hooks.setdefault(event, []).extend(groups)
-    message = f"SkillGate hooks installed{mode} in {path}"
+    message = f"SkillAsk hooks installed{mode} in {path}"
     if original is not None:
         message += f"\nBackup: {_backup(path)}"
     _save(path, updated, original)
@@ -236,13 +236,13 @@ def uninstall(project: str | Path) -> str:
     path = settings_path(project)
     settings, original = _load(path)
     if not _our_groups(settings):
-        return f"SkillGate is not installed in {path}"
+        return f"SkillAsk is not installed in {path}"
     updated = _without_ours(settings)
     if not updated and not _backups(path):
         path.unlink()  # install created this file
     else:
         _save(path, updated, original)
-    return f"SkillGate hooks removed from {path}"
+    return f"SkillAsk hooks removed from {path}"
 
 
 def _hooks_disabled_in(project: str | Path) -> list[Path]:
@@ -268,7 +268,7 @@ def status(project: str | Path) -> tuple[bool, list[str]]:
         return False, [*lines, f"BROKEN: {exc}"]
     ours = _our_groups(settings)
     if not ours:
-        return False, [*lines, "Not installed. Run: skillgate install"]
+        return False, [*lines, "Not installed. Run: skillask install"]
 
     problems: list[str] = []
     router_only = _is_router_only(ours)
@@ -278,18 +278,18 @@ def status(project: str | Path) -> tuple[bool, list[str]]:
     for event in expected:
         groups = ours.pop(event, [])
         if len(groups) != 1:
-            problems.append(f"{event}: expected 1 SkillGate hook, found {len(groups)}")
+            problems.append(f"{event}: expected 1 SkillAsk hook, found {len(groups)}")
         elif groups[0] != desired_group(event, router_only):
-            problems.append(f"{event}: entry is outdated; run: skillgate install")
+            problems.append(f"{event}: entry is outdated; run: skillask install")
         for group in groups:
             entry = group["hooks"][0]
             command, script = Path(str(entry.get("command"))), _entry_script(entry)
             problems += [f"{event}: file not found: {p}" for p in (command, script) if not p.is_file()]
-    problems += [f"unexpected SkillGate hook under {event}; run: skillgate install" for event in ours]
+    problems += [f"unexpected SkillAsk hook under {event}; run: skillask install" for event in ours]
     problems += [f'hooks are switched off by "disableAllHooks" in {p}' for p in _hooks_disabled_in(project)]
     problems += runtime_problems()
     if paths.disabled():
-        problems.append("SKILLGATE_DISABLED is set, so every hook is a no-op")
+        problems.append("SKILLASK_DISABLED is set, so every hook is a no-op")
     if problems:
         return False, [*lines, *(f"BROKEN: {p}" for p in problems)]
     return True, [*lines, f"Installed: {', '.join(expected)}", f"Registry: {paths.registry_dir()}", "OK"]

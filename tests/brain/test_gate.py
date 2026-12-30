@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from brain_fakes import Fake, good
-from skillgate import brain, gate as gates, github_skills, must_ask, providers
+from skillask import brain, gate as gates, github_skills, must_ask, providers
 
 SITE = "Build me a website for my bakery with an order form. Only I will read the orders."
 SLOW = "Our monthly sales report query takes 45 seconds in Postgres, can you speed it up?"
@@ -16,9 +16,9 @@ FOUND = [{"key": "github-1", "name": "pg-fast", "about": "Fast queries.", "repo"
 
 @pytest.fixture(autouse=True)
 def quiet(monkeypatch, tmp_path):
-    monkeypatch.setenv("SKILLGATE_LOG_DIR", str(tmp_path))
-    monkeypatch.setenv("SKILLGATE_REGISTRY", str(Path(__file__).parents[2] / "registry" / "skills"))
-    monkeypatch.setenv("SKILLGATE_PROVIDER", "")
+    monkeypatch.setenv("SKILLASK_LOG_DIR", str(tmp_path))
+    monkeypatch.setenv("SKILLASK_REGISTRY", str(Path(__file__).parents[2] / "registry" / "skills"))
+    monkeypatch.setenv("SKILLASK_PROVIDER", "")
     monkeypatch.setattr(github_skills, "find", lambda *_: pytest.fail("GitHub must not be asked without a yes"))
 
 
@@ -49,7 +49,7 @@ def test_code_decides_what_is_asked_and_when_the_skill_comes(gate):
     assert first["status"] == "answers_missing" and "skill" not in first
     part = gate.answer(job, {"people": "Only me", "often": "Every day"})
     assert [q["id"] for q in part["questions"]] == ["stop", "look", "skill_source"]
-    assert gate.answer(job, everything(got["questions"], "Use SkillGate's bold-full-build")) is None
+    assert gate.answer(job, everything(got["questions"], "Use SkillAsk's bold-full-build")) is None
     done = gate.finish(job)
     assert done["status"] == "ready" and done["skill"]["id"] == "bold-full-build" and len(done["skill"]["text"]) > 500
     assert done["message"].startswith(SITE) and "Bold and catchy" in done["message"] and "Which skill" not in done["message"]
@@ -139,8 +139,8 @@ def test_wrong_calls_say_what_to_do(gate):
 def server(monkeypatch):
     fake = Fake()
     monkeypatch.setitem(providers.SERVICES, "openrouter", ("OpenRouter", fake.url + "/v1"))
-    monkeypatch.setenv("SKILLGATE_MODEL", "some/model")
-    monkeypatch.setenv("SKILLGATE_API_KEY", "sk-very-private")
+    monkeypatch.setenv("SKILLASK_MODEL", "some/model")
+    monkeypatch.setenv("SKILLASK_API_KEY", "sk-very-private")
     yield fake
     fake.close()
 
@@ -150,12 +150,12 @@ def said(text):
 
 
 def test_own_key_and_model_do_the_thinking(gate, server, monkeypatch):
-    monkeypatch.setenv("SKILLGATE_PROVIDER", "openrouter")
+    monkeypatch.setenv("SKILLASK_PROVIDER", "openrouter")
     server.replies.append(said(good("Which currency?", skill="bold-full-build")))
     started = gate.start(SITE, "build")
     assert started["thinking_by"]["label"] == "OpenRouter"
     got = gate.ask(started["job"], "none")
-    assert "Which currency?" in [q["question"] for q in got["questions"]] and "Use SkillGate's bold-full-build" in got["questions"][-1]["options"]
+    assert "Which currency?" in [q["question"] for q in got["questions"]] and "Use SkillAsk's bold-full-build" in got["questions"][-1]["options"]
     again = gate.ask(started["job"], "none")
     assert again["questions"] == got["questions"] and len(server.posts) == 1  # paid once
     assert any(v == "Bearer sk-very-private" for m, _, h, _ in server.seen if m == "POST" for v in h.values())
@@ -164,7 +164,7 @@ def test_own_key_and_model_do_the_thinking(gate, server, monkeypatch):
 
 def test_a_key_lying_around_is_never_used(gate, server, monkeypatch):
     for value in ("", "auto", "agent"):
-        monkeypatch.setenv("SKILLGATE_PROVIDER", value)
+        monkeypatch.setenv("SKILLASK_PROVIDER", value)
         monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-private")
         assert gates.own_model() is None
         asked(gate)
@@ -172,7 +172,7 @@ def test_a_key_lying_around_is_never_used(gate, server, monkeypatch):
 
 
 def test_when_the_owners_model_fails_the_agent_goes_on(gate, server, monkeypatch):
-    monkeypatch.setenv("SKILLGATE_PROVIDER", "openrouter")
+    monkeypatch.setenv("SKILLASK_PROVIDER", "openrouter")
     server.replies.append((401, {"error": "sk-very-private is wrong"}))
     _, got = asked(gate, best_skill="bold-full-build")
     assert "key was refused" in got["note"] and "sk-very-private" not in json.dumps(got) and "bold-full-build" in got["questions"][-1]["question"]
@@ -180,25 +180,25 @@ def test_when_the_owners_model_fails_the_agent_goes_on(gate, server, monkeypatch
 
 @pytest.mark.parametrize("kind", ["openrouter", "groq", "gemini", "mistral", "deepseek", "openai"])
 def test_services_need_a_key_and_a_model(monkeypatch, kind):
-    monkeypatch.setenv("SKILLGATE_PROVIDER", kind)
-    monkeypatch.setenv("SKILLGATE_API_KEY", "k-private")
-    monkeypatch.setenv("SKILLGATE_MODEL", "")
-    monkeypatch.setenv("SKILLGATE_BASE_URL", "")
-    with pytest.raises(providers.NotReady, match="SKILLGATE_MODEL"):
+    monkeypatch.setenv("SKILLASK_PROVIDER", kind)
+    monkeypatch.setenv("SKILLASK_API_KEY", "k-private")
+    monkeypatch.setenv("SKILLASK_MODEL", "")
+    monkeypatch.setenv("SKILLASK_BASE_URL", "")
+    with pytest.raises(providers.NotReady, match="SKILLASK_MODEL"):
         providers.choose()
-    monkeypatch.setenv("SKILLGATE_MODEL", "m")
+    monkeypatch.setenv("SKILLASK_MODEL", "m")
     got = providers.choose()
     assert got.url == providers.SERVICES[kind][1] and not got.local and got.key == "k-private"
     if kind != "openai":
-        monkeypatch.setenv("SKILLGATE_API_KEY", "")
-        with pytest.raises(providers.NotReady, match="SKILLGATE_API_KEY"):
+        monkeypatch.setenv("SKILLASK_API_KEY", "")
+        with pytest.raises(providers.NotReady, match="SKILLASK_API_KEY"):
             providers.choose()
 
 
 def test_the_key_goes_only_to_the_service_in_the_settings(monkeypatch):
-    monkeypatch.setenv("SKILLGATE_PROVIDER", "openrouter")
-    monkeypatch.setenv("SKILLGATE_API_KEY", "k-private")
-    monkeypatch.setenv("SKILLGATE_MODEL", "m")
+    monkeypatch.setenv("SKILLASK_PROVIDER", "openrouter")
+    monkeypatch.setenv("SKILLASK_API_KEY", "k-private")
+    monkeypatch.setenv("SKILLASK_MODEL", "m")
     monkeypatch.setenv("ANTHROPIC_API_KEY", "")
     for other in ("groq", "anthropic"):
         with pytest.raises(providers.NotReady):
@@ -215,7 +215,7 @@ def test_rules_ask_first_without_the_model_and_keep_it_to_the_short_list(monkeyp
         seen.append(system)
         return {"questions": [], "brief": {"goal": "g", "must": [], "assumptions": [], "skill": "taste", "skill_reason": "r"}}, {}
     monkeypatch.setattr(brain, "_ask", model)
-    from skillgate import brain_cli
+    from skillask import brain_cli
 
     local = providers.Provider("ollama", "Ollama", "m", True)
     state = {"request": SLOW, "skills": brain_cli.catalogue(), "answers": [], "round": 0, "rules": True}
