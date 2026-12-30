@@ -19,6 +19,7 @@ from mcp_types import ElicitResult  # noqa: E402
 from skillask import paths  # noqa: E402
 
 SITE = "Build me a website for my bakery with an order form"
+OWN = {"question": "What happens to an order after closing time?", "topic": "orders", "options": ["Bake it next day", "Refuse it"], "several": False}
 
 
 def run(tmp_path, steps, form=None, forms="on"):
@@ -31,6 +32,8 @@ def run(tmp_path, steps, form=None, forms="on"):
                 hello = await session.initialize()
 
                 async def call(name, **arguments):
+                    if name == "skillask_ask":
+                        arguments = {"more_questions": [OWN]} | arguments
                     got = await session.call_tool(name, arguments)
                     return got.is_error, (got.content[0].text if got.is_error else json.loads(got.content[0].text))
                 return await steps(session, hello, call)
@@ -45,8 +48,10 @@ def test_without_forms_the_agent_must_ask(tmp_path):
         assert tiny["status"] == "not_needed"
         _, started = await call("skillask_start", request=SITE, kind="build")
         job = started["job"]
+        failed, why = await call("skillask_ask", job=job, best_skill="bold-full-build", more_questions=[])
+        assert failed and "more_questions" in why
         _, asked = await call("skillask_ask", job=job, best_skill="bold-full-build")
-        assert asked["status"] == "ask_the_person"
+        assert asked["status"] == "ask_the_person" and OWN["question"] in [q["question"] for q in asked["questions"]]
         _, early = await call("skillask_finish", job=job)
         assert early["status"] == "answers_missing"
         answers = {q["id"]: q["options"][0] for q in asked["questions"]}
@@ -71,7 +76,7 @@ def test_with_forms_the_person_answers(tmp_path):
         return (await call("skillask_ask", job=started["job"], best_skill="bold-full-build"))[1]
     done = run(tmp_path, steps, form)
     assert done["status"] == "ready" and "- Also: It is called Crumb." in done["message"] and done["skill"]["id"] == "bold-full-build"
-    assert len(shown) == 1 and list(shown[0]) == ["people", "often", "stop", "look", "skill_source", "repo", "own_words"]
+    assert len(shown) == 1 and list(shown[0]) == ["people", "often", "stop", "look", "more_1", "skill_source", "repo", "own_words"]
 
 
 def test_closing_the_form_is_final(tmp_path):

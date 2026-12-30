@@ -86,11 +86,11 @@ You type: *"Keep track of the stock in my shop."* Before any code, you get quest
 | What should happen when it stops halfway or gets bad input? | Never lose or double anything, whatever happens |
 | Which skill should guide the work? | Search GitHub for one |
 
-Your agent may add up to three questions of its own. Then it starts with your request, your answers and the skill you chose. If it doesn't call SkillAsk by itself, ask it to.
+Your agent also writes one to three questions made for your request. For a shop: "Can two tills sell at the same moment?" Then it starts with your request, your answers and the skill you chose. If it doesn't call SkillAsk by itself, ask it to.
 
 ## What it does
 
-- **Asks what you forgot.** The main questions are fixed in code, so no model can forget them. One is skipped only if your request already answers it.
+- **Asks what you forgot.** The main questions are fixed in code, so no model can forget them. One is skipped only if your request already answers it. On top, your agent must write questions made for your request, unless nothing else is open.
 - **Waits for you.** The skill stays locked while a question is open. The agent is told not to answer for you, but code can't check that.
 - **Finds a skill, or none.** From its own library, or from GitHub if you say yes. Most of its own skills are not tested yet, and a GitHub skill is a stranger's text, so read it first.
 - **Needs no extra key.** The agent you already use does the thinking. SkillAsk sends nothing you typed anywhere else, unless you choose GitHub or another model.
@@ -132,7 +132,7 @@ All results, also those against us: [findings](docs/FINDINGS.md). Sources of the
 ## Options
 
 - **Your own key:** OpenAI, Anthropic, OpenRouter, Groq, Gemini, Mistral or DeepSeek, or your Claude Code sign-in. Your request then goes to that service and may cost money or use your plan. Tested against stand-ins, not with a real paid call. [How to set it](docs/MCP.md#use-your-own-key-and-model)
-- **A local model:** Ollama, LM Studio, Jan, llama.cpp and vLLM are found by themselves in the terminal and on the website. Only Ollama was tried for real. [All settings](.env.example)
+- **A local model:** You don't need one for the MCP server, because your agent writes the questions. The terminal command `skillask think` and the website's "Try it" have no agent, so they need a model. Ollama, LM Studio, Jan, llama.cpp and vLLM are found by themselves in the terminal and on the website. Only Ollama was tried for real. [All settings](.env.example)
 - **Skills from GitHub:** [how the search works, and what is sent](docs/MCP.md#skills-from-github)
 
 Settings go in the `"env"` part of the JSON or in `~/.skillask/.env`. In a clone, they go in its `.env`.

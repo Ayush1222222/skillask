@@ -113,7 +113,7 @@ def skillask_ask(
     best_skill: Annotated[str, Field(description="The id of the skill from skillask_start that fits best, or \"none\".")],
     search_words: Annotated[list[str], Field(default_factory=list, description="Two to five general words for a possible GitHub search, such as [\"react\", \"performance\"]. Sent only if the person says yes. No names or anything private.")],
     already_said: Annotated[dict[str, str], Field(default_factory=dict, description="For a fixed question that the request already answers: {question id: the exact words from the request}. These are checked. Leave out anything uncertain.")],
-    more_questions: Annotated[list[dict[str, Any]], Field(default_factory=list, description="Up to three questions of your own about things the fixed ones miss and that would change the result: [{\"question\": \"...\", \"topic\": \"one word\", \"options\": [\"...\", \"...\"], \"several\": false}].")],
+    more_questions: Annotated[list[dict[str, Any]], Field(default_factory=list, description="One to three questions made for this request, about things the fixed ones miss and that would change the result. Leave it empty only if nothing else is open: [{\"question\": \"...\", \"topic\": \"one word\", \"options\": [\"...\", \"...\"], \"several\": false}].")],
 ) -> dict[str, Any]:
     """Step 2. Asks the person the fixed questions and yours, in a form if this client can show one. Otherwise it returns the questions and you put them to the person."""
     if _nobody_there(job, form) or (isinstance(form, AcceptedElicitation) and form.data is None):

@@ -29,6 +29,7 @@ def gate():
 
 def asked(gate, request=SITE, kind="build", **more):
     job = gate.start(request, kind)["job"]
+    gate.job(job).nudged = True
     return job, gate.ask(job, **more)
 
 
@@ -53,6 +54,24 @@ def test_code_decides_what_is_asked_and_when_the_skill_comes(gate):
     done = gate.finish(job)
     assert done["status"] == "ready" and done["skill"]["id"] == "bold-full-build" and len(done["skill"]["text"]) > 500
     assert done["message"].startswith(SITE) and "Bold and catchy" in done["message"] and "Which skill" not in done["message"]
+
+
+OWN = {"question": "What happens to an order that comes in after closing time?", "topic": "orders", "options": ["Bake it next day", "Refuse it"], "several": False}
+
+
+def test_the_agent_must_write_questions_made_for_the_request(gate):
+    job = gate.start(SITE, "build")["job"]
+    with pytest.raises(gates.GateError, match="more_questions"):
+        gate.ask(job)
+    got = gate.ask(job, more_questions=[OWN])
+    assert [q["question"] for q in got["questions"] if q["id"] == "more_1"] == [OWN["question"]]
+
+
+def test_repeating_a_fixed_question_does_not_count_but_it_is_sent_back_only_once(gate):
+    job = gate.start(SITE, "build")["job"]
+    with pytest.raises(gates.GateError):
+        gate.ask(job, more_questions=[OWN | {"question": must_ask.PEOPLE["question"]}])
+    assert gate.ask(job)["status"] == "ask_the_person"
 
 
 def test_even_a_change_called_other_is_a_build_when_it_is_one(gate):

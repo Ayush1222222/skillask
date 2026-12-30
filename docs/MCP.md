@@ -67,7 +67,7 @@ On Windows the last part is `C:\full\path\to\skillask\.venv\Scripts\skillask.exe
 | Step | Tool | Who decides |
 |---|---|---|
 | 1 | `skillask_start` gets your request word for word. A tiny edit ends here: no questions, no skill. Otherwise it returns up to five skills that could fit | Code. No model, nothing leaves your computer |
-| 2 | `skillask_ask` asks the fixed questions, up to three extra ones, and where the skill should come from | The questions are fixed by code. The agent picks the best skill from the short list and may add questions |
+| 2 | `skillask_ask` asks the fixed questions, one to three made for your request, and where the skill should come from | Code holds the fixed questions and sends the agent back once if it wrote none of its own. The agent picks the best skill from the short list |
 | 3 | `skillask_finish` gives the agent your request, your answers and the skill's text | Code. **It refuses while a question is open** |
 
 The fixed questions:

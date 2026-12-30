@@ -45,6 +45,7 @@ class Job:
         self.searched: tuple[Any, ...] = ()
         self.problem = ""
         self.thought: dict[str, Any] | None = None
+        self.nudged = False  # whether the agent was sent back once to write questions of its own
         self.lock = threading.RLock()
 
 
@@ -86,7 +87,9 @@ class Gate:
             "status": "pick_a_skill", "job": job.id, "kind": job.kind, "skills": job.skills, "routers_pick": job.best,
             "will_ask": [{"id": q["id"], "question": q["question"]} for q in must_ask.questions(request, job.kind)],
             "next": "Call skillask_ask. Choose best_skill from `skills` by what the person is trying to do, not by shared words, or \"none\" if "
-                    "none clearly helps. Give search_words for a possible GitHub search: two to five general words, nothing private."}
+                    "none clearly helps. In more_questions, write one to three questions made for this request: what will really happen to it "
+                    "that nobody mentioned and `will_ask` misses, with options that name its own things, such as \"Can two tills sell at the same moment?\" for a shop. "
+                    "Give search_words for a possible GitHub search: two to five general words, nothing private."}
 
     def ask(self, job_id: str, best_skill: str = "none", search_words: list[str] | None = None,
             already_said: dict[str, str] | None = None, more_questions: list[dict[str, Any]] | None = None) -> dict[str, Any]:
@@ -108,7 +111,12 @@ class Gate:
             checked = brain.usable(brain.check({"questions": [q], "brief": {}})["questions"], [{"question": f["question"]} for f in fixed + extra])
             extra += [c | {"id": f"more_{len(extra) + 1}"} for c in checked]
         note = ""
-        if thinker := own_model():
+        thinker = own_model()
+        if not (thinker or extra or job.nudged) and job.kind != "other":
+            job.nudged = True
+            raise GateError("there is no usable question of your own yet. Call skillask_ask again with one to three more_questions made for this request, "
+                            "each about something the fixed ones miss and with at least two options. If the request really leaves nothing else open, call it again without any")
+        if thinker:
             thought = self._think(job, thinker, fixed)
             if thought["step"] == "not_asked":
                 note = f"The owner's model couldn't be asked, so your own pick and questions are used. Tell the person: {thought['reason']}"
