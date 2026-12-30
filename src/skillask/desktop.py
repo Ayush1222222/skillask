@@ -8,7 +8,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-from . import web
+from . import to_claude, web
 from .engine import Engine, folder
 from .own_key import Brains
 
@@ -26,6 +26,10 @@ class Bridge:
             return False
         Path(where).write_text(str(text), encoding="utf-8", newline="\n")
         return True
+
+    def claude(self, text: str) -> dict[str, object]:
+        """Opens Claude with the message filled in."""
+        return to_claude.send(str(text))
 
 
 def _alone() -> Any:

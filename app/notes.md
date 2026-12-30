@@ -1,4 +1,4 @@
-SkillAsk is now an app for Windows, with Qwen inside. You can also use your own key. You say what you want built. It asks what you left out, one question at a time, then finds a skill that fits or writes one. You copy one message to your coding agent.
+SkillAsk is now an app for Windows, with Qwen inside. You can also use your own key. You say what you want built. It asks what you left out, one question at a time, then finds a skill that fits or writes one. **New: *Send to Claude*** opens Claude Code with your request, your answers and the skill filled in, and you press Enter. For another agent, copy the message.
 
 **Install:** download `SkillAsk-Setup.exe` below and open it. Windows warns you, because we haven't paid for a signature: press **More info**, then **Run anyway**. `SHA256SUMS.txt` has the checksums.
 

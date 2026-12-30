@@ -59,7 +59,7 @@ details pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 .9375rem/1.55 u
 .others li{border-top:1px solid #d9bfae;padding:14px 0}.others li b{display:block}.others li p{font-size:1rem;margin:2px 0 6px}.others .from{margin:0 0 6px}.others .do{display:flex;gap:22px}
 .message{position:sticky;top:0;background:var(--ink);color:#fff;border-radius:20px;padding:24px;display:flex;flex-direction:column;max-height:calc(100vh - 2*var(--pad))}
 .message h2{margin-bottom:12px}.message pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 1rem/1.6 Onest,sans-serif;overflow-y:auto;min-height:120px;scrollbar-width:thin;scrollbar-color:#8a6552 transparent;margin-bottom:18px}
-.message .btn{background:var(--o);color:var(--ink);font-size:1.25rem;padding:20px}.message .btn:hover{background:#ff7a38}.message p{margin-top:12px;font-size:1rem;color:#e0bfab}
+.message .btn{background:var(--o);color:var(--ink);font-size:1.25rem;padding:20px}.message .btn:hover{background:#ff7a38}.message .link{align-self:center;margin-top:10px}.message .link:hover{background:none;border-color:#fff}.message p{margin-top:12px;font-size:1rem;color:#e0bfab}
 .search{display:flex;gap:10px;margin:8px 0}.search input,#find{flex:1;min-width:0;border:2px solid var(--ink);border-radius:12px;padding:12px 14px;background:#fff}
 
 .brains{max-width:1240px;margin:0 auto}.brains h1{font-size:clamp(2.6rem,6vw,5.4rem);margin-bottom:34px}

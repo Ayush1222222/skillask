@@ -3,7 +3,7 @@
 const $ = (s) => document.querySelector(s), main = $('#main'), YOU = 'You decide', ENOUGH = 80;
 const make = (tag, props = {}, ...inside) => { const e = Object.assign(document.createElement(tag), props); e.append(...inside.filter(Boolean)); return e; };
 const press = (className, textContent, onclick) => make('button', { type: 'button', className, textContent, onclick });
-const outside = (href, textContent) => /^https:\/\/github\.com\//.test(href) ? make('a', { href, textContent, target: '_blank', rel: 'noopener noreferrer' }) : '';
+const outside = (href, textContent) => /^https:\/\/(github\.com\/|claude\.com\/download$)/.test(href) ? make('a', { href, textContent, target: '_blank', rel: 'noopener noreferrer' }) : '';
 let turn = 0, call = null, pinned = null, open = '', state = { step: '' }, library = null, draft = '';
 
 async function post(path, body, signal) {
@@ -140,8 +140,9 @@ function done(s, chosen) {
   if (pinned && chosen === undefined) { chosen = pinned; pinned = null; }
   if (chosen === undefined) chosen = written || found.find((c) => c.id === s.skill?.id) || null;
   const own = chosen?.id === 'written', routed = !own && chosen && chosen.id === s.skill?.id;
-  const text = make('pre', { tabIndex: 0, textContent: 'Putting it together' }), copy = press('btn', 'Copy the message'), note = make('p', { textContent: 'Paste it into Claude Code, Cursor or any other coding agent.' });
-  text.setAttribute('aria-label', 'The message'); copy.disabled = true; note.setAttribute('role', 'status');
+  const text = make('pre', { tabIndex: 0, textContent: 'Putting it together' }), inApp = !!window.pywebview?.api?.claude, copy = press(inApp ? 'link' : 'btn', 'Copy the message'), send = inApp && press('btn', 'Send to Claude');
+  const note = make('p', { textContent: inApp ? 'Claude opens with the message filled in. Read it and press Enter. For Cursor or another agent, copy it.' : 'Paste it into Claude Code, Cursor or any other coding agent.' });
+  text.setAttribute('aria-label', 'The message'); copy.disabled = true; if (send) send.disabled = true; note.setAttribute('role', 'status');
   const swap = (c) => done(s, c), others = [written, ...found].filter((c) => c && c.id !== chosen?.id);
   const card = (c) => make('li', {}, make('b', { textContent: c.name }), make('p', { textContent: c.about }), make('p', { className: 'from', textContent: c.id === 'written' ? `Written by ${s.by || 'Qwen'} for this job` : origin(c) }), make('p', { className: 'do' }, press('link', 'Use this one', () => swap(c)), outside(c.url, 'Read it')));
   const words = make('input', { maxLength: 120 }), hub = make('ul', { className: 'others' }), heard = make('p', {}), go = make('button', { className: 'btn', textContent: 'Search' });
@@ -155,7 +156,7 @@ function done(s, chosen) {
       make('div', { className: 'foot' }, s.understood && !written && press('link', `Have ${thinker()} write one`, () => think(s, { id: s.id, do: 'construct' })), press('link', 'Browse the library', shelf), chosen && press('link', 'Use none', () => swap(null))),
       make('p', { className: 'from', textContent: 'Or search GitHub. Only these words are sent.' }), search, heard, hub),
     s.asked.length > 0 && make('details', { className: 'block' }, make('summary', { textContent: `Your ${s.asked.length === 1 ? 'answer' : `${s.asked.length} answers`}` }), make('dl', {}, ...s.asked.flatMap((a) => [make('dt', { textContent: a.question }), make('dd', { textContent: a.answer })])))),
-  make('section', { className: 'message' }, make('h2', { textContent: 'For your coding agent' }), text, copy, note)));
+  make('section', { className: 'message' }, make('h2', { textContent: 'For your coding agent' }), text, send, copy, note)));
   search.onsubmit = async (e) => {
     e.preventDefault(); go.disabled = true; heard.textContent = 'Searching GitHub.';
     let got; try { got = await run('search', words.value); } catch (x) { got = { problem: x.message }; }
@@ -172,16 +173,28 @@ function done(s, chosen) {
     }
     const full = await run('message', s.request, s.asked.map(({ question, answer }) => ({ question, answer })), used && !own ? used.id : '', own ? { name: written.name, text: written.text } : null);
     if (mine !== turn) return;
-    text.textContent = full; copy.disabled = false;
+    text.textContent = full; copy.disabled = false; if (send) send.disabled = false;
     if (skill) {
       body.append(make('details', {}, make('summary', { textContent: 'Read the skill' }), make('pre', { tabIndex: 0, textContent: skill })));
       if (own) body.append(press('link', 'Save it as a file', () => save(skill)));
     }
   })().catch((e) => { if (mine === turn) text.textContent = e.message; });
-  copy.onclick = () => {
+  const take = () => {
     const r = document.createRange(); r.selectNodeContents(text); getSelection().removeAllRanges(); getSelection().addRange(r);
-    if (!document.execCommand('copy')) { note.textContent = 'The message is selected. Press Ctrl+C.'; return; }
-    getSelection().removeAllRanges();
+    if (!document.execCommand('copy')) { note.textContent = 'The message is selected. Press Ctrl+C.'; return false; }
+    getSelection().removeAllRanges(); return true;
+  };
+  if (send) send.onclick = async () => {
+    send.disabled = true;
+    const got = await window.pywebview.api.claude(text.textContent).catch(() => ({ where: '' }));
+    setTimeout(() => { send.disabled = false; }, 1800);
+    if (got.filled) { note.textContent = got.where === 'app' ? 'Claude is opening with the message filled in. Choose your project folder, read the message and press Enter.' : 'Claude Code is opening in a terminal, in your home folder, with the message filled in. Read it and press Enter.'; return; }
+    if (!take()) return;
+    if (got.where) note.textContent = 'This message is too long to fill in, so it is copied. Press Ctrl+V in Claude, then Enter.';
+    else note.replaceChildren('Claude was not found on this computer. The message is copied, so you can paste it anywhere. ', outside('https://claude.com/download', 'Get Claude'));
+  };
+  copy.onclick = () => {
+    if (!take()) return;
     copy.textContent = 'Copied'; setTimeout(() => { copy.textContent = 'Copy the message'; }, 1800);
   };
 }
