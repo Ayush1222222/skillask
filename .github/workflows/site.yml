@@ -1,10 +1,10 @@
 name: website
 
-# Puts site/ on GitHub Pages, unchanged. "Try it" needs SkillAsk on your own computer.
+# Puts site/ on GitHub Pages, unchanged, and skill-gains/ next to it at /gains/. "Try it" needs SkillAsk on your own computer.
 on:
   push:
     branches: [main]
-    paths: ["site/**", ".github/workflows/site.yml"]
+    paths: ["site/**", "skill-gains/**", ".github/workflows/site.yml"]
   workflow_dispatch:
 
 permissions:
@@ -31,6 +31,9 @@ jobs:
         run: |
           mkdir public
           cp -r site/index.html site/app.js site/style.css site/logo.svg site/fonts site/licenses public/
+          mkdir public/gains
+          cd skill-gains
+          cp -r index.html app.js data.js style.css fonts licenses ../public/gains/
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
