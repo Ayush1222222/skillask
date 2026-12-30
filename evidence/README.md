@@ -12,6 +12,7 @@ The saved runs behind the paper and `docs/FINDINGS.md`: plans written before the
 | `frontend_pick/`, `triple/` | The first two design votes |
 | `general/`, `hard/` | Everyday and analysis tasks |
 | `naming/`, `three/`, `grade/` | Naming against loading a skill, router changes, and the regrade of 11 projects |
+| `custom_questions/` | One new job, built with no questions, the fixed ones, and the agent's own too. The first test of the MCP server's questions |
 | `../benchmarks/` | The frozen main evaluation and the router tests |
 | `../site/build/evidence/` | The recording that the website replays |
 

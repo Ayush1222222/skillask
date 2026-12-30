@@ -150,4 +150,6 @@ The services were tested against stand-ins. We checked that each address exists,
 | Router alone, now | 25 of 30 | 6 of 30 |
 | Claude Sonnet, from the router's short list | **30 of 30** | **0 of 30** |
 
-This was simulated: Sonnet got the server's real instructions and ten messages in one call. Real use is one at a time. An earlier wording of the instructions got 29 and 0. It was changed because of a real chat, not because of these messages. One run each, and a model wrote the messages and labels. In real chats Sonnet sometimes chose worse: for "checkout charges people twice" it suggested a test-writing skill. Whether the MCP server leads to better programs has not been measured.
+This was simulated: Sonnet got the server's real instructions and ten messages in one call. Real use is one at a time. An earlier wording of the instructions got 29 and 0. It was changed because of a real chat, not because of these messages. One run each, and a model wrote the messages and labels. In real chats Sonnet sometimes chose worse: for "checkout charges people twice" it suggested a test-writing skill. 
+
+**Do its questions lead to better programs?** On one new job, a program for a tool library, yes: 12 of 32 hidden checks with the request alone, 18 with the fixed questions, 24 with the agent's own questions too. No program passed all eight of its checks. One job, a simulated person: a hint, not proof. [Details](../evidence/custom_questions/RESULTS.md)

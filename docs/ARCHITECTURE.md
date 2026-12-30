@@ -1,11 +1,47 @@
 # Architecture
 
-SkillAsk has two parts that work alone. The **asking step** uses a language model to ask what a request left out. The **router** picks a skill for a prompt without a model. Python 3.11, standard library and PyYAML.
+SkillAsk is an **MCP server** for the coding agent you already use. Its code asks the main questions, holds the skill back until they are answered, and passes on only your words. Your agent writes the extra questions and chooses the skill, so no second model is needed. The older parts also work alone: the **asking step** (`skillask think` and the website, which need a model) and the **router** (which needs none). Python 3.11, standard library and PyYAML.
+
+## One job through the MCP server
+
+```mermaid
+sequenceDiagram
+  participant P as You
+  participant A as Your agent
+  participant S as SkillAsk (code)
+  participant G as GitHub
+  P->>A: a request
+  A->>S: skillask_start
+  S-->>A: short list of skills, the fixed questions
+  Note over A: picks a skill, writes 1 to 3 questions
+  A->>S: skillask_ask
+  S-->>A: all questions, with options
+  A->>P: asks them
+  P-->>A: answers
+  A->>S: skillask_finish
+  S-->>A: still open? then the skill stays locked
+  opt you chose GitHub
+    S->>G: up to five words
+    G-->>S: skills to choose from
+  end
+  S-->>A: your words and the skill
+  A->>P: the work
+```
+
+1. **`skillask_start`** (`gate.py`, `shortlist.py`). A tiny request ends here, without questions. Otherwise the router makes a short list of skills.
+2. **`skillask_ask`** (`must_ask.py`). For something new, code asks who uses it, how often it runs and what happens when it stops halfway, and how it should look if it can be seen. For a change: what must stay, and how to prove it works. A question is left out only if the agent quotes words that are really in your request. If the agent wrote no question of its own, it is sent back once.
+3. **`skillask_finish`**. The skill and the final message stay locked until every question has an answer. Code can't check that the answers came from you.
+4. **GitHub**, only if you chose it (`github_skills.py`). A skill is handed over after it was picked by name, with a warning that a stranger wrote it.
+
+With `SKILLASK_PROVIDER` set, the model you named writes the extra questions and picks the skill instead of your agent.
+
+## All parts
 
 ```mermaid
 flowchart LR
   person([You])
   subgraph pc[Your computer]
+    mcp[MCP server<br>mcp_server.py, gate.py]
     page[Page in the browser]
     cli[skillask think]
     web[web.py<br>127.0.0.1 only]
@@ -19,6 +55,10 @@ flowchart LR
   cloud[(Remote model<br>only if you set it)]
   agent([Your coding agent])
 
+  agent <--> mcp
+  mcp --> router
+  mcp -. "own model, opt-in" .-> brain
+  mcp -. "if you choose it" .-> github[(GitHub)]
   person --> page & cli
   page -- "request, answers, round" --> web
   web --> brain
@@ -52,7 +92,7 @@ flowchart LR
 | `src/skillask/daemon.py` | Optional: keeps the router loaded for the hooks |
 | `site/` | The website. Source in `site/build/` |
 
-## One request
+## One request in the terminal or on the website
 
 1. You send a request, from the page or the terminal.
 2. `providers.choose()` picks the model. With no settings it asks the usual ports on this computer, Ollama first. A remote model is used only if you named its provider.

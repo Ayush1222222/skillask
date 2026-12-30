@@ -47,7 +47,7 @@
 
 \title{What the Prompt Left Out:\\ Missing Facts About Use and the Reliability of\\ Small Programs Written by a Coding Agent}
 \author{Ayush1222222}
-\date{29 December 2026}
+\date{30 December 2026}
 
 \begin{document}
 \maketitle
@@ -59,7 +59,8 @@ We took nine small jobs, removed the one to three sentences that describe daily 
 Fully passing runs fell from 35 of 36 to 17 of 36. The loss was confined to five jobs; the other four did not need the facts.
 On the two broken jobs kept out of development, a step that first asks the user questions raised passing runs from 1 of 8 to 7 of 8. It met our pre-set mark on one of the two jobs. Two sets of skills, given without the facts, reached 3 of 8 and 2 of 8.
 Separately, a local router loaded a right skill in 16 of 16 runs, against 1 of 16 for the agent alone, but could not show a benefit on ordinary coding tasks, where the agent already passed 208 of 208 hidden tests without it.
-The evidence is small: one main model, two held-out jobs, four held-out conversations, and a simulated user who answers with the removed facts. We publish the tasks, graders, outputs and negative results so that others can test the claim.
+The current version of our tool joins asking and skill choice; on one further job the questions its agent wrote raised single checks passed from 18 to 24 of 32, though no program passed all of them.
+The evidence is small: one main model, two held-out jobs and four conversations behind the main result, and a simulated user who answers with the removed facts. We publish the tasks, graders, outputs and negative results so that others can test the claim.
 \end{abstract}
 
 \section{Introduction}
@@ -89,6 +90,7 @@ Our contributions are:
   \item a paired test that removes only facts about \emph{operating conditions} (who runs a program, how often, what interrupts it) and scores the result by injecting those conditions as faults (Sections~\ref{sec:rq1} and~\ref{sec:rq2});
   \item a comparison, on the same jobs, of asking, our own skills, public skills and general advice (Section~\ref{sec:rq3});
   \item a 96-run test of skill routing on ordinary coding, with a baseline that was already near its ceiling (Section~\ref{sec:rq4});
+  \item the design of a tool that follows from these results, with a first small test of its questions (Section~\ref{sec:current});
   \item a public record of the tasks, graders, outputs, failed repeats and withdrawn numbers (Appendix~\ref{app:corrections}).
 \end{itemize}
 
@@ -291,7 +293,7 @@ These are narrow comparisons. We tested two of our skills and two public ones, c
 
 \subsection{Setup}
 
-SkillAsk runs on the user's computer. For each message it searches the skill library, loads the best match if the evidence passes a threshold, and otherwise loads nothing. It can then check edited files against simple rules from that skill. Appendix~\ref{app:router} describes the parts, and Section~\ref{sec:related} places it among other routers.
+This section tests the router of SkillAsk, without any questions. It runs on the user's computer. For each message it searches the skill library, loads the best match if the evidence passes a threshold, and otherwise loads nothing. It can then check edited files against simple rules from that skill. Appendix~\ref{app:router} describes the parts, and Section~\ref{sec:related} places it among other routers.
 
 This test followed a stricter protocol than the rest. The system, the prompts and the judging plan were committed and hashed before any test prompt was run (\path{benchmarks/freeze.json}). We compared (A)~the agent with all 30 skill descriptions in its context, (B)~the router alone, and (C)~the router plus rule checks. Twelve prompts, eight that call for a skill and four that do not, ran twice per arm on Haiku 5.5 (72 runs). The eight ran once per arm on Claude Sonnet 5.5 (\texttt{claude-sonnet-5-5}, 24 runs). Another model wrote the prompts from one-line skill purposes only. A second one labelled them blind, together with the larger routing set, and agreed on 128 of 130. Hidden tests again ran after each session. A judge model compared A and C in both orders without knowing which was which, and a win needed the same choice in both orders.
 
@@ -365,6 +367,90 @@ The clearest effect of a skill in this project was on the look of web pages. It 
 
 \paragraph{Liking is not correctness.} In the first vote, scores had a rank correlation of $-0.14$ with the share of automatic checks passed, over 58 pages. They had a rank correlation of $+0.41$ with a count of the visual habits that design guides call signs of machine-made pages. In the second vote, complete applications built with the bold skill were fully correct in 6 of 9 runs, against 8 of 9 without a skill. Some of the winning pages in the first vote contained customer reviews that the model had made up. A user who picks by look alone would not see any of this.
 
+\section{The current version, and a first test of its questions}
+\label{sec:current}
+
+The results above led to a new design. The tests so far treated asking and skill loading as separate parts. The current SkillAsk joins them in one server for coding agents, using the Model Context Protocol (MCP). This section describes it and reports one small test. The test is separate from the main result: it used one job, and most of its checks concern house rules rather than conditions of use.
+
+\subsection{Design}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=ink, rounded corners=2pt, align=center, font=\small, text width=2.35cm, minimum height=1.25cm, inner sep=4pt},
+  code/.style={box, fill=oiBlue!14},
+  person/.style={box, fill=oiOrange!22},
+  arr/.style={-{Stealth[length=2mm]}, thick, draw=ink}]
+\node[person] (req) at (0,0) {Request};
+\node[code] (start) at (3.4,0) {Shortlist\\skills};
+\node[box] (own) at (6.8,0) {Pick a skill, write own questions};
+\node[code] (ask) at (10.2,0) {Add the fixed questions};
+\node[person] (ans) at (13.6,0) {Answers};
+\node[code] (gate) at (13.6,-2.5) {All\\answered?};
+\node[code, dashed] (git) at (10.2,-2.5) {Search GitHub, if chosen};
+\node[code] (hand) at (6.8,-2.5) {Hand over words and skill};
+\node[box] (build) at (3.4,-2.5) {Build};
+\draw[arr] (req) -- (start);
+\draw[arr] (start) -- (own);
+\draw[arr] (own) -- (ask);
+\draw[arr] (ask) -- (ans);
+\draw[arr] ([xshift=-0.4cm]ans.south) -- ([xshift=-0.4cm]gate.north);
+\draw[arr] ([xshift=0.4cm]gate.north) -- node[right, font=\footnotesize] {no} ([xshift=0.4cm]ans.south);
+\draw[arr] (gate) -- node[above, font=\footnotesize] {yes} (git);
+\draw[arr] (git) -- (hand);
+\draw[arr] (hand) -- (build);
+\end{tikzpicture}
+\caption{The current version. Orange: the person. Blue: ordinary code. White: the coding agent. The skill and the final message stay locked until every question has an answer. The GitHub step is skipped unless the person asks for it. Tiny requests leave after the first blue step, without questions.}
+\label{fig:current}
+\end{figure}
+
+Figure~\ref{fig:current} shows one job. Three choices follow from the earlier sections.
+\begin{itemize}
+  \item \textbf{Code asks the main questions.} In our first version the model skipped the question that mattered (Section~\ref{sec:rq2}). For a new program, code now always asks who uses it and whether several people do so at once, how often it runs, and what should happen when it stops halfway. A question is left out only if the agent quotes words that really are in the request. Code checks that the words are there, not that they answer the question.
+  \item \textbf{The agent adds questions about this job.} It is told to write one to three questions of its own. If it writes none, it is sent back once.
+  \item \textbf{Only the person's words are passed on.} The final message holds the request, the questions and the answers. ``You decide'' answers are left out. The agent is told not to answer for the person, but code cannot check that.
+\end{itemize}
+
+The agent that is already in use does the thinking, so no second model is needed. For skills, the router now only makes a short list, and the agent chooses from it or takes none.
+
+\subsection{Do the agent's own questions add anything?}
+
+\paragraph{Setup.} We used one new job: a program that lends out the tools of a tool library. The request names four commands, one of which lists late loans, but does not say when a loan is late. We wrote down eight facts and eight hidden checks before any question existed. Four sessions of Claude Sonnet 5.6 used the real server. A simulated person answered with the matching facts, word for word, or with ``You decide''. Sonnet 5.6 decided which facts a question asks for, without being told which questions were fixed. Haiku 5.5 then built the program four times in each of three ways: from the request alone, with the answers to the fixed questions, and with the answers to all questions. As before, the builder had no shell and no skill. Unlike before, it had 400 seconds and its default effort. The checks accepted a good reference program and rejected a careless one. The mark, set beforehand, was at least four more checks of 32 than with the fixed questions alone.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llccc}
+\toprule
+Hidden check & Fact came from & Request & Fixed & All \\
+\midrule
+Lends, returns and lists & request & 4 & 4 & 4 \\
+Never lends more than the library owns & request & 4 & 4 & 4 \\
+Ten volunteers at the same moment & fixed question & 0 & 3 & 4 \\
+Leaves a damaged file alone & fixed question & 4 & 4 & 4 \\
+Late after 21 days & own question, 4 of 4 sessions & 0 & 0 & 4 \\
+A late tool blocks the next loan & own question, 1 of 4 sessions & 0 & 0 & 1 \\
+At most three tools for a member & never asked & 0 & 0 & 0 \\
+\emph{Anna} and \emph{anna} are one member & never asked & 0 & 3 & 3 \\
+\midrule
+Checks passed (of 32) & & 12 & 18 & 24 \\
+Programs that pass all eight (of 4) & & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\caption{One new job, four programs per column. The unit is a single check, not a whole program as in Figure~\ref{fig:main}.}
+\label{tab:current}
+\end{table}
+
+\paragraph{Result.} The programs passed 12, 18 and 24 of 32 checks (Table~\ref{tab:current}). The agent's own questions thus met the mark, with six more. By the strict rule of Section~\ref{sec:method}, where every test must pass, \emph{no} program was good in any column. The best passed seven of eight.
+
+Not all of the gain comes from the questions. Of the six checks, five follow from facts that the agent's own questions brought out: four for the loan length and one for the rule about late members. The sixth is the check with ten volunteers, whose fact both groups had. In the step from 12 to 18, three of the six gained checks concern names, which no question asked about. We also graded all twelve programs twice more. One check changed: a program from the middle group that had failed the check with ten volunteers passed it both times. The totals were then 12, 19 and 24, and the gain of five still meets the mark. We keep the first grading as the result.
+
+\paragraph{What happened without the question.} All eight programs that were not told the loan length made one up: 14 days in six and 7 days in two. All four with the answer used 21. None of the four programs built from the request alone used a lock, and all eight built after the fixed questions did. This repeats the pattern of Section~\ref{sec:rq1} on a new job.
+
+\paragraph{What was missed.} No session asked whether a member may only have a limited number of tools, so no program has the limit. Three of four sessions wrote two questions, although three were allowed. All four also asked whether a member may borrow two of the same tool, which our facts did not cover.
+
+\paragraph{What this does not show.} This is one job, with facts, checks and simulated person made by us. A program cannot follow a number that nobody gave it, so the gain on the loan length is partly built into the test. The missing length is also visible in the request, which makes it easier to ask about than a hidden condition. We tested the content of the questions only. We did not test whether the lock, the second try or the search on GitHub leads to better programs. The agent that asked was not the one that built.
+
 \section{Discussion}
 
 \paragraph{A simple reading.} Skills, advice and answers all add text to the request. They helped here when the text held something the model could not know. The model already knew how to use a lock. It did not know that there were four tills. A skill written in advance can only guess at such facts, while the user can state them in a sentence. This reading agrees with \citet{effectiveskill}, where skills helped by pointing to the right place, but our experiments do not prove it: we never varied the amount of information while keeping its kind fixed.
@@ -383,17 +469,17 @@ The clearest effect of a skill in this project was on the look of web pages. It 
   \item \textbf{One team, with much AI help.} The jobs, tests, skills and labels come from this project and were written with the help of models from the same families as those tested. Public skills were judged on our jobs.
   \item \textbf{The builder could not run its code.} It had no shell and 120 seconds. Many coding agents can test their own work, and might find some of these faults, though only if they think of testing for them.
   \item \textbf{A larger model may not need asking.} We did not run the reliability jobs with a stronger builder.
-  \item \textbf{Not one integrated product.} The asking step is a separate command and not part of the installed router. Apart from Section~\ref{sec:rq4}, skills were attached by hand. No outside user has tested either part.
+  \item \textbf{The parts were tested apart.} The asking step behind Section~\ref{sec:rq2} was a separate command, and apart from Section~\ref{sec:rq4} skills were attached by hand. The current version joins the parts, but its programs were tested on one job only (Section~\ref{sec:current}). No outside user has tested it.
   \item \textbf{One voter.} Section~\ref{sec:rq5} reports one person's taste, and that person is the author.
 \end{itemize}
 
 \section{Conclusion}
 
-Small programs that did what was asked broke in five of nine jobs when the request no longer said how they would be used. On two held-out jobs, asking the user first gave 7 of 8 good programs against 1 of 8, more than the skills we tried. Reliable loading of the right skill, the original goal of this project, showed no gain on ordinary tasks that the model could already do. The sample is small and the user was simulated. The next step is to repeat the test with real people, fresh jobs written by others, and more than one builder model.
+Small programs that did what was asked broke in five of nine jobs when the request no longer said how they would be used. On two held-out jobs, asking the user first gave 7 of 8 good programs against 1 of 8, more than the skills we tried. Reliable loading of the right skill, the original goal of this project, showed no gain on ordinary tasks that the model could already do. A tool built on these results asked useful questions on one new job, and still missed a rule that nobody had mentioned. The sample is small and the user was simulated. The next step is to repeat the test with real people, fresh jobs written by others, and more than one builder model.
 
 \section*{Reproducibility}
 
-All paths are relative to the public repository. Requests, removed text, tests, saved programs and grades are in \path{evidence/reliable} and \path{evidence/reliable2}. The needs test is in \path{evidence/brain}. The sales replay is in \path{site/build/evidence}. The coding evaluation, its protocol and generated report are in \path{benchmarks} and \path{docs/EVAL_PROTOCOL.md}. Votes and page checks are in \path{evidence/frontend_pick}, \path{evidence/triple} and \path{evidence/pages2}. \path{paper/CLAIMS.md} links the main results and method facts to files, and marks numbers that we could not recompute from saved output. Model output is not deterministic, so new runs will differ. The public version of the asking step uses a small local model by default and slightly different instructions for it (\path{docs/LOCAL_MODELS.md}); the results in this paper do not describe that setting. The hashes in \path{benchmarks/freeze.json} belong to the version we tested. The published source is a later version, and the original commits are not included. Local folder names were replaced in the published files, and some therefore no longer match the hashes in the plans. Public skills are named but not copied. The graders run code written by a model and should be used in a throwaway environment.
+All paths are relative to the public repository. Requests, removed text, tests, saved programs and grades are in \path{evidence/reliable} and \path{evidence/reliable2}. The needs test is in \path{evidence/brain}. The test of the current version is in \path{evidence/custom_questions}. The sales replay is in \path{site/build/evidence}. The coding evaluation, its protocol and generated report are in \path{benchmarks} and \path{docs/EVAL_PROTOCOL.md}. Votes and page checks are in \path{evidence/frontend_pick}, \path{evidence/triple} and \path{evidence/pages2}. \path{paper/CLAIMS.md} links the main results and method facts to files, and marks numbers that we could not recompute from saved output. Model output is not deterministic, so new runs will differ. In the current MCP server the user's own coding agent writes the questions. The terminal command and the website use a small local model by default, with slightly different instructions (\path{docs/LOCAL_MODELS.md}); the results in this paper do not describe that setting. The hashes in \path{benchmarks/freeze.json} belong to the version we tested. The published source is a later version, and the original commits are not included. Local folder names were replaced in the published files, and some therefore no longer match the hashes in the plans. Public skills are named but not copied. The graders run code written by a model and should be used in a throwaway environment.
 
 \section*{Ethics and use of AI}
 
@@ -575,7 +661,7 @@ Visitors & Our PC starts it every minute, while the counter goes on writing, and
 \draw[arr] (g) -- node[right, font=\footnotesize] {no} (n);
 \draw[arr] (a) -- (v);
 \end{tikzpicture}
-\caption{The installed router. Shaded steps belong to SkillAsk and run on the user's computer. The asking step of Figure~\ref{fig:flow} is a separate command.}
+\caption{The router as installed through hooks. Shaded steps belong to SkillAsk and run on the user's computer. It asks nothing. In the current version (Figure~\ref{fig:current}) the router makes the short list instead.}
 \label{fig:router}
 \end{figure}
 
@@ -641,7 +727,8 @@ Holds up (of 190) & 158 & 167 & 148 & 155 \\
   \item \textbf{Too low: needless loads.} An early test had 1 needless load in 38 messages. It held few small jobs on a skill's topic. The larger set gave 13 of 80.
   \item \textbf{Wrong: ``Haiku follows bad steps blindly''.} In the larger test it gave the answer that the bad steps lead to in 2 of 36 cases, against 3 of 36 without steps.
   \item \textbf{Changed before the coding evaluation.} The judge was planned to be a model from another company. Its free daily limit was too low, so Claude Sonnet 5.5 became the main judge, with a partial check by \texttt{gemini-4-hydrogen}. The two agreed on 5 of 6 pairs. Four evaluation scripts were edited after the freeze to follow the judging plan, before the coding runs. The router, skills and prompts were not changed.
-  \item \textbf{Changed in this version of the paper.} An earlier draft said that one sentence was removed from each job; it was one to three. It described the voter as blind without saying that the voter is the author. It gave the needs test as 112 needs, where there are 56, each checked in two runs. It put the pooled result of all votes first ($+1.73$ points over 11 projects, $p = 0.002$), although five of those projects had been used to choose the skill.
+  \item \textbf{Changed on 30 December 2026.} We added Section~\ref{sec:current} and brought the text about the tool up to date. The numbers of the earlier sections did not change. The tool was called SkillGate until that day, and the records keep the old name.
+  \item \textbf{Changed on 29 December 2026.} An earlier draft said that one sentence was removed from each job; it was one to three. It described the voter as blind without saying that the voter is the author. It gave the needs test as 112 needs, where there are 56, each checked in two runs. It put the pooled result of all votes first ($+1.73$ points over 11 projects, $p = 0.002$), although five of those projects had been used to choose the skill.
 \end{itemize}
 
 \end{document}

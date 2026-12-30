@@ -13,9 +13,14 @@
 | A late tool blocks the next loan | 0 | 0 | 1 |
 | Anna and anna are one member | 0 | 3 | 3 |
 | **Total of 32** | **12** | **18** | **24** |
+| Programs that pass all eight | 0 of 4 | 0 of 4 | 0 of 4 |
 
 By the rule fixed before (at least 4 more), the custom questions **help** here.
 
+- **No program is fully good.** The best passed seven of eight checks.
+- Five of the six extra checks come from facts that the custom questions brought out. The sixth, ten volunteers at once, depends on timing: both groups knew that fact.
+- Graded twice more on the same day, that check passed for all four `fixed` programs. The totals were then 12, 19 and 24 (`regrade.json`). The verdict is the same, and the first grading stays the result.
+- The eight programs that weren't told how long a loan lasts made it up: 14 days in six, 7 in two.
 - Most of the gain is one fact, the length of a loan: all four sessions asked for it. One session also asked about members with a late loan, and only that build has the rule.
 - **Nobody asked about the limit of three tools, so no program has it.** Three of the four sessions wrote only two custom questions.
 - A check can pass by luck: nobody asked how names are typed, and six programs handle it anyway.

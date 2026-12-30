@@ -101,6 +101,22 @@ The four programs built after asking: 48 / 0 / 0 on both settings. Status R. One
 | Bold was planned as a weak option | "weak" label | `evidence/frontend_pick/` plan and run files | C |
 | Made-up reviews in winning pages | seen in the page source | `evidence/frontend_pick/` | C |
 
+## The current version (Section 9, Figure 5, Table 3)
+
+All in `evidence/custom_questions/`. The rules in `PLAN.md` were hashed in `LOCKED.sha256` before any question was written; there is no independent timestamp.
+
+| Claim | Number | File | Status |
+|---|---|---|---|
+| Checks passed | 12, 18, 24 of 32 | `results.json` | R |
+| Programs that pass all eight | 0 of 12; best 7 of 8 | same | R, post hoc |
+| Mark | at least 4 more of 32 than the fixed questions | `PLAN.md` | C |
+| Questions and the facts they brought out | length in 4 of 4 sessions, late in 1, most and names in 0; two or three own questions each | `talks.json` | R |
+| Loan length made up | 14 days in six programs, 7 in two; 21 in the four that were told | `programs/` | R, post hoc |
+| Lock used | 0 of 4 with the request alone, 8 of 8 after questions | `programs/` | R, post hoc |
+| Graded again twice | 12, 19, 24 both times; only `fixed` 3, ten at the same moment, changed | `regrade.json` | R, post hoc |
+| Sonnet 5.6 asks and matches facts, Haiku 5.5 builds, 400 s, no shell | | `ask.py`, `build.py`, `src/skillask/providers.py` | C |
+| How the server works | | `src/skillask/gate.py`, `must_ask.py` | C |
+
 ## Router and further tests (Appendices B and C)
 
 | Claim | Number | File | Status |
@@ -124,7 +140,7 @@ The four programs built after asking: 48 / 0 / 0 on both settings. Status R. One
 
 | Before | Now | Why |
 |---|---|---|
-| "one sentence removed" | one to three sentences, all printed in Table 3 | the draft was wrong |
+| "one sentence removed" | one to three sentences, all printed in Table 4 | the draft was wrong |
 | "112 hidden needs" | 56 needs, 112 checks | each need was counted in two runs |
 | First four questions bring something new 72% of the time, later ones 16 to 23% | removed | could not be reproduced; a rough recount gave other values |
 | Pooled vote gap +1.8, p = 0.002, in the abstract | +1.73, appendix only | rounding; five of the eleven projects were used to choose the skill |

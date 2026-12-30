@@ -225,7 +225,7 @@ Haiku builds, hidden tests check. They switch the program off in the middle, sta
     - The full path worked: questions in the chat, a GitHub search after the yes, six skills with stars and licence, the chosen one handed over. The first result was for mobile apps. Claude said so, so its judgement is still needed.
     - It wasn't always right: for "checkout charges people twice" it suggested our test-writing skill.
     - **Forms are off by default.** `claude -p` says it can show them and closes them at once. Driven by another program, it never answered and the call hung.
-45. **HINT: the custom questions made one program better.** Fixed questions alone passed 18 of 32 hidden checks, with the custom ones 24, and the request alone 12. Most of the gain is one fact, how long a loan lasts, which all four sessions asked for. The limit of three tools for a member was never asked, so no program has it. One job, simulated person, Sonnet asked, Haiku built.
+45. **HINT: the custom questions made one program better.** Fixed questions alone passed 18 of 32 hidden checks, with the custom ones 24, and the request alone 12. **No program passed all eight of its checks**, the best passed seven. Most of the gain is one fact, how long a loan lasts, which all four sessions asked for. The limit of three tools for a member was never asked, so no program has it. The eight programs that were not told made up 7 or 14 days. Five of the six extra checks come from the custom questions, the sixth depends on timing (graded twice more: 12, 19 and 24). One job, simulated person, Sonnet asked, Haiku built.
 
 ### What other people found
 Their numbers, not ours.
@@ -346,3 +346,4 @@ What we want outside views on: [paper/OPEN_QUESTIONS.md](../paper/OPEN_QUESTIONS
 - **30 Dec:** The project was renamed from SkillGate to SkillAsk. On PyPI the old name belongs to a security scanner, and about 20 other GitHub projects use it. One of our error messages told people to install that other package; this is fixed and tested. No test result changed.
 - **30 Dec:** The MCP server now sends the agent back once if it wrote no question of its own for a build or a change. Tried on four new requests with Claude Sonnet: three custom questions each time, next to the fixed ones. Whether they lead to better programs is not measured.
 - **30 Dec:** Custom questions tested on one new job, a tool library, four builds each. Hidden checks passed: 12 of 32 with the request alone, 18 with the fixed questions, 24 with the custom ones too (45).
+- **30 Dec:** Paper, README and architecture page brought up to date with the MCP server and this test. The twelve programs were graded twice more, and one check changed (45).
