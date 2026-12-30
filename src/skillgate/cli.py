@@ -106,7 +106,7 @@ def _mcp(args: argparse.Namespace) -> int:
     except ModuleNotFoundError as error:
         if (error.name or "").split(".")[0] not in ("mcp", "mcp_types", "pydantic"):
             raise
-        raise ImportError('the MCP server needs one more package: pip install "skillgate[mcp]"') from None
+        raise ImportError('the MCP server needs one more package: pip install "mcp>=2.4,<3"') from None  # never "skillgate[mcp]": that name on PyPI is another project
     return mcp_server.main()
 
 

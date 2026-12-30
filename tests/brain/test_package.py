@@ -47,3 +47,10 @@ def test_every_published_config_is_the_same():
     assert config in pasted
     link = re.search(r"install-mcp\?name=skillgate&config=([^)\"\s]+)", readme)
     assert link and json.loads(base64.b64decode(unquote(link[1]))) == config["mcpServers"]["skillgate"]
+
+
+def test_nothing_tells_people_to_install_the_other_skillgate():
+    """On PyPI the name belongs to another project. Only our own address is right."""
+    files = [ROOT / "README.md", *(ROOT / "docs").glob("*.md"), *(ROOT / "docs").glob("*.json"), *(ROOT / "src").rglob("*.py"), ROOT / "site" / "index.html"]
+    wrong = re.compile(r"""(?:pip install|uvx(?: --from)?|uv tool install|pipx install)\s+["']?skillgate(?!\[mcp[^\]]*\] @ https://github\.com/Ayush1222222/)""")
+    assert [str(f) for f in files if wrong.search(f.read_text(encoding="utf-8"))] == []

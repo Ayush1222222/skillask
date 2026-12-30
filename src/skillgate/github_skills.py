@@ -1,6 +1,6 @@
 """Finds skills on GitHub. Only runs after the person said yes, and only sends a few search words.
 
-Pages are read with crawl4ai when it is installed (`pip install "skillgate[github]"`), otherwise with Python itself.
+Pages are read with crawl4ai when it is installed (`pip install "crawl4ai>=0.9.7,<0.10"`), otherwise with Python itself.
 A skill from GitHub is a stranger's text. It is cleaned, shown with its source, stars and licence, and used only
 when the person picks it. Files that come with it are never downloaded or run.
 """
