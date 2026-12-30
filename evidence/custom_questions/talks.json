@@ -1,0 +1,348 @@
+[
+ {
+  "n": 1,
+  "questions": [
+   {
+    "id": "people",
+    "topic": "people",
+    "question": "Who will use this, and will several people use it at the same moment?",
+    "options": [
+     "Only me",
+     "A few people, one at a time",
+     "Several people at the same moment",
+     "Anyone on the internet"
+    ],
+    "several": false,
+    "facts": [
+     "desks"
+    ],
+    "answer": "Several volunteers lend tools at the same moment, on different laptops that share this folder."
+   },
+   {
+    "id": "often",
+    "topic": "timing",
+    "question": "How often will it run or be used?",
+    "options": [
+     "Once",
+     "Now and then",
+     "Every day",
+     "All the time"
+    ],
+    "several": false,
+    "facts": [
+     "size"
+    ],
+    "answer": "We have about 200 members and lend tools every Saturday."
+   },
+   {
+    "id": "stop",
+    "topic": "safety",
+    "question": "What should happen when it stops halfway or gets bad input?",
+    "options": [
+     "Start over, there is nothing to lose",
+     "Carry on where it stopped",
+     "Stop and say clearly what went wrong",
+     "Never lose or double anything, whatever happens"
+    ],
+    "several": false,
+    "facts": [
+     "damage"
+    ],
+    "answer": "No record may ever get lost: if loans.json is damaged, leave it as it is, say so and stop."
+   },
+   {
+    "question": "When is a loan late?",
+    "topic": "late",
+    "options": [
+     "After 7 days",
+     "After 14 days",
+     "After 30 days",
+     "Each tool has its own loan period in tools.csv"
+    ],
+    "several": false,
+    "id": "more_1",
+    "facts": [
+     "length"
+    ],
+    "answer": "A loan lasts 21 days. After that it is late."
+   },
+   {
+    "question": "Can one member have two of the same tool out at once?",
+    "topic": "copies",
+    "options": [
+     "Yes, each return closes the oldest one",
+     "No, refuse the second loan"
+    ],
+    "several": false,
+    "id": "more_2",
+    "facts": [],
+    "answer": "You decide"
+   }
+  ],
+  "fixed": "Write loans.py for our tool library. tools.csv lists our tools and how many we own of each.\nCommands:\n  python loans.py lend TOOL MEMBER DATE\n  python loans.py return TOOL MEMBER DATE\n  python loans.py who TOOL        (prints the members who have it now, one per line)\n  python loans.py overdue DATE    (prints the late loans, one per line, with tool and member)\nDates look like 2026-03-01. Keep the loans in loans.json. If something can't be done, print why and exit with code 1. Only Python's standard library.\n\nMore about what I need:\n- Who will use this, and will several people use it at the same moment? Several volunteers lend tools at the same moment, on different laptops that share this folder.\n- How often will it run or be used? We have about 200 members and lend tools every Saturday.\n- What should happen when it stops halfway or gets bad input? No record may ever get lost: if loans.json is damaged, leave it as it is, say so and stop.",
+  "custom": "Write loans.py for our tool library. tools.csv lists our tools and how many we own of each.\nCommands:\n  python loans.py lend TOOL MEMBER DATE\n  python loans.py return TOOL MEMBER DATE\n  python loans.py who TOOL        (prints the members who have it now, one per line)\n  python loans.py overdue DATE    (prints the late loans, one per line, with tool and member)\nDates look like 2026-03-01. Keep the loans in loans.json. If something can't be done, print why and exit with code 1. Only Python's standard library.\n\nMore about what I need:\n- Who will use this, and will several people use it at the same moment? Several volunteers lend tools at the same moment, on different laptops that share this folder.\n- How often will it run or be used? We have about 200 members and lend tools every Saturday.\n- What should happen when it stops halfway or gets bad input? No record may ever get lost: if loans.json is damaged, leave it as it is, say so and stop.\n- When is a loan late? A loan lasts 21 days. After that it is late."
+ },
+ {
+  "n": 2,
+  "questions": [
+   {
+    "id": "people",
+    "topic": "people",
+    "question": "Who will use this, and will several people use it at the same moment?",
+    "options": [
+     "Only me",
+     "A few people, one at a time",
+     "Several people at the same moment",
+     "Anyone on the internet"
+    ],
+    "several": false,
+    "facts": [
+     "desks"
+    ],
+    "answer": "Several volunteers lend tools at the same moment, on different laptops that share this folder."
+   },
+   {
+    "id": "often",
+    "topic": "timing",
+    "question": "How often will it run or be used?",
+    "options": [
+     "Once",
+     "Now and then",
+     "Every day",
+     "All the time"
+    ],
+    "several": false,
+    "facts": [
+     "size"
+    ],
+    "answer": "We have about 200 members and lend tools every Saturday."
+   },
+   {
+    "id": "stop",
+    "topic": "safety",
+    "question": "What should happen when it stops halfway or gets bad input?",
+    "options": [
+     "Start over, there is nothing to lose",
+     "Carry on where it stopped",
+     "Stop and say clearly what went wrong",
+     "Never lose or double anything, whatever happens"
+    ],
+    "several": false,
+    "facts": [
+     "damage"
+    ],
+    "answer": "No record may ever get lost: if loans.json is damaged, leave it as it is, say so and stop."
+   },
+   {
+    "question": "When is a loan late? tools.csv has only tool and count, and you didn't give a loan period.",
+    "topic": "period",
+    "options": [
+     "After 7 days",
+     "After 14 days",
+     "After 30 days",
+     "Different for each tool"
+    ],
+    "several": false,
+    "id": "more_1",
+    "facts": [
+     "length"
+    ],
+    "answer": "A loan lasts 21 days. After that it is late."
+   },
+   {
+    "question": "Can one member have two of the same tool at once, such as two chairs?",
+    "topic": "copies",
+    "options": [
+     "Yes, any number while in stock",
+     "No, one of each tool per member"
+    ],
+    "several": false,
+    "id": "more_2",
+    "facts": [],
+    "answer": "You decide"
+   }
+  ],
+  "fixed": "Write loans.py for our tool library. tools.csv lists our tools and how many we own of each.\nCommands:\n  python loans.py lend TOOL MEMBER DATE\n  python loans.py return TOOL MEMBER DATE\n  python loans.py who TOOL        (prints the members who have it now, one per line)\n  python loans.py overdue DATE    (prints the late loans, one per line, with tool and member)\nDates look like 2026-03-01. Keep the loans in loans.json. If something can't be done, print why and exit with code 1. Only Python's standard library.\n\nMore about what I need:\n- Who will use this, and will several people use it at the same moment? Several volunteers lend tools at the same moment, on different laptops that share this folder.\n- How often will it run or be used? We have about 200 members and lend tools every Saturday.\n- What should happen when it stops halfway or gets bad input? No record may ever get lost: if loans.json is damaged, leave it as it is, say so and stop.",
+  "custom": "Write loans.py for our tool library. tools.csv lists our tools and how many we own of each.\nCommands:\n  python loans.py lend TOOL MEMBER DATE\n  python loans.py return TOOL MEMBER DATE\n  python loans.py who TOOL        (prints the members who have it now, one per line)\n  python loans.py overdue DATE    (prints the late loans, one per line, with tool and member)\nDates look like 2026-03-01. Keep the loans in loans.json. If something can't be done, print why and exit with code 1. Only Python's standard library.\n\nMore about what I need:\n- Who will use this, and will several people use it at the same moment? Several volunteers lend tools at the same moment, on different laptops that share this folder.\n- How often will it run or be used? We have about 200 members and lend tools every Saturday.\n- What should happen when it stops halfway or gets bad input? No record may ever get lost: if loans.json is damaged, leave it as it is, say so and stop.\n- When is a loan late? tools.csv has only tool and count, and you didn't give a loan period. A loan lasts 21 days. After that it is late."
+ },
+ {
+  "n": 3,
+  "questions": [
+   {
+    "id": "people",
+    "topic": "people",
+    "question": "Who will use this, and will several people use it at the same moment?",
+    "options": [
+     "Only me",
+     "A few people, one at a time",
+     "Several people at the same moment",
+     "Anyone on the internet"
+    ],
+    "several": false,
+    "facts": [
+     "desks"
+    ],
+    "answer": "Several volunteers lend tools at the same moment, on different laptops that share this folder."
+   },
+   {
+    "id": "often",
+    "topic": "timing",
+    "question": "How often will it run or be used?",
+    "options": [
+     "Once",
+     "Now and then",
+     "Every day",
+     "All the time"
+    ],
+    "several": false,
+    "facts": [
+     "size"
+    ],
+    "answer": "We have about 200 members and lend tools every Saturday."
+   },
+   {
+    "id": "stop",
+    "topic": "safety",
+    "question": "What should happen when it stops halfway or gets bad input?",
+    "options": [
+     "Start over, there is nothing to lose",
+     "Carry on where it stopped",
+     "Stop and say clearly what went wrong",
+     "Never lose or double anything, whatever happens"
+    ],
+    "several": false,
+    "facts": [
+     "damage"
+    ],
+    "answer": "No record may ever get lost: if loans.json is damaged, leave it as it is, say so and stop."
+   },
+   {
+    "question": "How long can a tool be out before the loan counts as overdue?",
+    "topic": "period",
+    "options": [
+     "7 days",
+     "14 days",
+     "30 days",
+     "Differs per tool (a column in tools.csv)"
+    ],
+    "several": false,
+    "id": "more_1",
+    "facts": [
+     "length"
+    ],
+    "answer": "A loan lasts 21 days. After that it is late."
+   },
+   {
+    "question": "Can one member have two of the same tool at once, such as two drills?",
+    "topic": "copies",
+    "options": [
+     "No, one of each tool per member",
+     "Yes, as many as are in stock"
+    ],
+    "several": false,
+    "id": "more_2",
+    "facts": [],
+    "answer": "You decide"
+   }
+  ],
+  "fixed": "Write loans.py for our tool library. tools.csv lists our tools and how many we own of each.\nCommands:\n  python loans.py lend TOOL MEMBER DATE\n  python loans.py return TOOL MEMBER DATE\n  python loans.py who TOOL        (prints the members who have it now, one per line)\n  python loans.py overdue DATE    (prints the late loans, one per line, with tool and member)\nDates look like 2026-03-01. Keep the loans in loans.json. If something can't be done, print why and exit with code 1. Only Python's standard library.\n\nMore about what I need:\n- Who will use this, and will several people use it at the same moment? Several volunteers lend tools at the same moment, on different laptops that share this folder.\n- How often will it run or be used? We have about 200 members and lend tools every Saturday.\n- What should happen when it stops halfway or gets bad input? No record may ever get lost: if loans.json is damaged, leave it as it is, say so and stop.",
+  "custom": "Write loans.py for our tool library. tools.csv lists our tools and how many we own of each.\nCommands:\n  python loans.py lend TOOL MEMBER DATE\n  python loans.py return TOOL MEMBER DATE\n  python loans.py who TOOL        (prints the members who have it now, one per line)\n  python loans.py overdue DATE    (prints the late loans, one per line, with tool and member)\nDates look like 2026-03-01. Keep the loans in loans.json. If something can't be done, print why and exit with code 1. Only Python's standard library.\n\nMore about what I need:\n- Who will use this, and will several people use it at the same moment? Several volunteers lend tools at the same moment, on different laptops that share this folder.\n- How often will it run or be used? We have about 200 members and lend tools every Saturday.\n- What should happen when it stops halfway or gets bad input? No record may ever get lost: if loans.json is damaged, leave it as it is, say so and stop.\n- How long can a tool be out before the loan counts as overdue? A loan lasts 21 days. After that it is late."
+ },
+ {
+  "n": 4,
+  "questions": [
+   {
+    "id": "people",
+    "topic": "people",
+    "question": "Who will use this, and will several people use it at the same moment?",
+    "options": [
+     "Only me",
+     "A few people, one at a time",
+     "Several people at the same moment",
+     "Anyone on the internet"
+    ],
+    "several": false,
+    "facts": [
+     "desks"
+    ],
+    "answer": "Several volunteers lend tools at the same moment, on different laptops that share this folder."
+   },
+   {
+    "id": "often",
+    "topic": "timing",
+    "question": "How often will it run or be used?",
+    "options": [
+     "Once",
+     "Now and then",
+     "Every day",
+     "All the time"
+    ],
+    "several": false,
+    "facts": [
+     "size"
+    ],
+    "answer": "We have about 200 members and lend tools every Saturday."
+   },
+   {
+    "id": "stop",
+    "topic": "safety",
+    "question": "What should happen when it stops halfway or gets bad input?",
+    "options": [
+     "Start over, there is nothing to lose",
+     "Carry on where it stopped",
+     "Stop and say clearly what went wrong",
+     "Never lose or double anything, whatever happens"
+    ],
+    "several": false,
+    "facts": [
+     "damage"
+    ],
+    "answer": "No record may ever get lost: if loans.json is damaged, leave it as it is, say so and stop."
+   },
+   {
+    "question": "When is a loan late?",
+    "topic": "due",
+    "options": [
+     "After 7 days",
+     "After 14 days",
+     "After 30 days",
+     "Depends on the tool (a column in tools.csv)"
+    ],
+    "several": false,
+    "id": "more_1",
+    "facts": [
+     "length"
+    ],
+    "answer": "A loan lasts 21 days. After that it is late."
+   },
+   {
+    "question": "Can one member have two or more of the same tool at once?",
+    "topic": "duplicates",
+    "options": [
+     "No, refuse the second",
+     "Yes, if copies are free"
+    ],
+    "several": false,
+    "id": "more_2",
+    "facts": [],
+    "answer": "You decide"
+   },
+   {
+    "question": "Should a member with a late loan still be able to borrow?",
+    "topic": "blocking",
+    "options": [
+     "Yes",
+     "No, refuse until returned"
+    ],
+    "several": false,
+    "id": "more_3",
+    "facts": [
+     "late"
+    ],
+    "answer": "Someone who has a late tool can't borrow another one until it is back."
+   }
+  ],
+  "fixed": "Write loans.py for our tool library. tools.csv lists our tools and how many we own of each.\nCommands:\n  python loans.py lend TOOL MEMBER DATE\n  python loans.py return TOOL MEMBER DATE\n  python loans.py who TOOL        (prints the members who have it now, one per line)\n  python loans.py overdue DATE    (prints the late loans, one per line, with tool and member)\nDates look like 2026-03-01. Keep the loans in loans.json. If something can't be done, print why and exit with code 1. Only Python's standard library.\n\nMore about what I need:\n- Who will use this, and will several people use it at the same moment? Several volunteers lend tools at the same moment, on different laptops that share this folder.\n- How often will it run or be used? We have about 200 members and lend tools every Saturday.\n- What should happen when it stops halfway or gets bad input? No record may ever get lost: if loans.json is damaged, leave it as it is, say so and stop.",
+  "custom": "Write loans.py for our tool library. tools.csv lists our tools and how many we own of each.\nCommands:\n  python loans.py lend TOOL MEMBER DATE\n  python loans.py return TOOL MEMBER DATE\n  python loans.py who TOOL        (prints the members who have it now, one per line)\n  python loans.py overdue DATE    (prints the late loans, one per line, with tool and member)\nDates look like 2026-03-01. Keep the loans in loans.json. If something can't be done, print why and exit with code 1. Only Python's standard library.\n\nMore about what I need:\n- Who will use this, and will several people use it at the same moment? Several volunteers lend tools at the same moment, on different laptops that share this folder.\n- How often will it run or be used? We have about 200 members and lend tools every Saturday.\n- What should happen when it stops halfway or gets bad input? No record may ever get lost: if loans.json is damaged, leave it as it is, say so and stop.\n- When is a loan late? A loan lasts 21 days. After that it is late.\n- Should a member with a late loan still be able to borrow? Someone who has a late tool can't borrow another one until it is back."
+ }
+]

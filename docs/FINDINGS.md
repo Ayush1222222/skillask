@@ -32,7 +32,7 @@ Found on 29 December 2026 while the paper was rewritten and every number was che
 - On hard analysis, giving the model steps made it worse on one of two tasks. Adding "make sure the method fits the data" seemed to win that back, but on fresh data it changed nothing. So: state the goal (20, 21).
 - **For reliability, knowing the situation matters more than any skill we tried.** Told how a program is used in daily life, plain Haiku got 11 of 13 jobs right. With that one sentence left out, five of nine jobs broke, and skills repaired few of them (25, 26).
 - **So the brain should ask.** On two jobs it had never seen, its questions took Haiku from 1 of 8 to 7 of 8 (28).
-- **SkillAsk now works as an MCP server.** In a simulation, Claude chose the right skill from the router's short list for 30 of 30 new jobs, and none for 30 of 30 messages that need none (41). Whether the finished work gets better is not measured.
+- **SkillAsk now works as an MCP server.** In a simulation, Claude chose the right skill from the router's short list for 30 of 30 new jobs, and none for 30 of 30 messages that need none (41). On one job the finished program got better with its questions (45).
 - The largest gap is not technical: nobody outside this project has seen it yet.
 
 ## The three buckets
@@ -225,6 +225,7 @@ Haiku builds, hidden tests check. They switch the program off in the middle, sta
     - The full path worked: questions in the chat, a GitHub search after the yes, six skills with stars and licence, the chosen one handed over. The first result was for mobile apps. Claude said so, so its judgement is still needed.
     - It wasn't always right: for "checkout charges people twice" it suggested our test-writing skill.
     - **Forms are off by default.** `claude -p` says it can show them and closes them at once. Driven by another program, it never answered and the call hung.
+45. **HINT: the custom questions made one program better.** Fixed questions alone passed 18 of 32 hidden checks, with the custom ones 24, and the request alone 12. Most of the gain is one fact, how long a loan lasts, which all four sessions asked for. The limit of three tools for a member was never asked, so no program has it. One job, simulated person, Sonnet asked, Haiku built.
 
 ### What other people found
 Their numbers, not ours.
@@ -344,3 +345,4 @@ What we want outside views on: [paper/OPEN_QUESTIONS.md](../paper/OPEN_QUESTIONS
 - **30 Dec:** SkillAsk starts from a pasted JSON, without a clone. Tried with the published file: Claude Code connected and asked its questions. The first try failed, because the download took 47 seconds and Claude Code waits 30. The setup now downloads first. New README with logo, recording and limits.
 - **30 Dec:** The project was renamed from SkillGate to SkillAsk. On PyPI the old name belongs to a security scanner, and about 20 other GitHub projects use it. One of our error messages told people to install that other package; this is fixed and tested. No test result changed.
 - **30 Dec:** The MCP server now sends the agent back once if it wrote no question of its own for a build or a change. Tried on four new requests with Claude Sonnet: three custom questions each time, next to the fixed ones. Whether they lead to better programs is not measured.
+- **30 Dec:** Custom questions tested on one new job, a tool library, four builds each. Hidden checks passed: 12 of 32 with the request alone, 18 with the fixed questions, 24 with the custom ones too (45).

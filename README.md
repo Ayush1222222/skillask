@@ -125,7 +125,7 @@ Open http://127.0.0.1:8765. "Try it" also needs a model: install [Ollama](https:
 | Looks, with our bold style | **Better in 10 of 11 projects**, 1 tie | The project's author cast all the votes, and picked the style on the first five. The later six: 5 wins, 1 tie |
 | Tests passed on everyday coding | **No gain**: 207 of 208 with a skill, 208 of 208 without | Haiku, 16 runs each way. Two tasks were weak: most or all of their tests pass before any work is done |
 
-**Not measured: whether programs get better with the MCP server**, or with questions from a small local model. Those questions were weaker in our [short trial](docs/LOCAL_MODELS.md).
+**The MCP server was tried on one job so far**, with four builds each way and a simulated person. Hidden checks passed: 12 of 32 with the request alone, 18 with the fixed questions, 24 with the custom ones too. [Details](evidence/custom_questions/RESULTS.md). Not measured: questions from a small local model. Those were weaker in our [short trial](docs/LOCAL_MODELS.md).
 
 All results, also those against us: [findings](docs/FINDINGS.md). Sources of the paper's numbers: [claims](paper/CLAIMS.md).
 
