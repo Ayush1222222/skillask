@@ -33,6 +33,7 @@ SIZE = 2_740_937_888
 SHA256 = "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4"
 URL = f"https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/e87f176479d0855a907a41277aca2f8ee7a09523/{FILE}"
 ROOM, REST, START, ANSWER = 8192, 600, 180, 240  # tokens, then seconds
+HUNG = 60  # seconds for the first try on a graphics card. It once hung there, and a second try takes seconds
 ENOUGH_MEMORY = 3800  # MiB on the graphics chip
 _DEDICATED = re.compile(r"nvidia|geforce|\brtx\b|\bgtx\b|quadro|radeon (?:rx|pro)|\barc\b.*\b[ab]\d{2,3}", re.I)
 
@@ -159,7 +160,8 @@ class Engine:
                 raise providers.NotReady(self.problem)
             self.step, self.problem = "starting", ""
             device, name = pick_device(self._run("--list-devices"))
-            if not self._launch(model, device) and (device == "none" or not self._launch(model, "none")):
+            tries = [("none", START)] if device == "none" else [(device, HUNG), (device, START), ("none", START)]
+            if not any(self._launch(model, on, wait) for on, wait in tries):
                 self.step, self.problem = "failed", "Qwen could not start. Close other large programs and try again"
                 raise providers.NotReady(self.problem)
             self.device = name if self.on == device else "the processor"
@@ -182,8 +184,10 @@ class Engine:
         except (OSError, subprocess.SubprocessError):
             return ""
 
-    def _launch(self, model: Path, device: str) -> bool:
+    def _launch(self, model: Path, device: str, wait: float = START) -> bool:
         self.stop()
+        if self.closed:
+            return False
         self.key, self.on = secrets.token_hex(24), device
         with socket.socket() as free:
             free.bind(("127.0.0.1", 0))
@@ -192,12 +196,12 @@ class Engine:
                    "--device", device, "--threads", str(max(2, min(8, (os.cpu_count() or 4) // 2))), "--cors-origins", "localhost", "--offline", "--log-disable"]
         clean = {k: v for k, v in os.environ.items() if not k.startswith("LLAMA_")} | {"LLAMA_API_KEY": self.key}
         try:
-            self.process = subprocess.Popen(command, cwd=self.program.parent, env=clean, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=_quiet())
+            process = self.process = subprocess.Popen(command, cwd=self.program.parent, env=clean, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=_quiet())
         except OSError:
             return False
-        self.job = _die_with_me(self.process)
-        end = time.monotonic() + START
-        while time.monotonic() < end and self.process.poll() is None and not self.closed:
+        self.job = _die_with_me(process)
+        end = time.monotonic() + wait
+        while time.monotonic() < end and process.poll() is None and not self.closed:
             try:
                 with urllib.request.urlopen(f"http://127.0.0.1:{self.port}/health", timeout=2) as reply:
                     if reply.status == 200:

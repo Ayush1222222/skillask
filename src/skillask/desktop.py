@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import sys
 import threading
+import time
 import urllib.request
 from pathlib import Path
 from typing import Any
@@ -32,15 +33,45 @@ class Bridge:
         return to_claude.send(str(text))
 
 
-def _alone() -> Any:
-    """A mark that Windows removes when the app ends. None when the app is open already."""
+def _show_open() -> bool:
+    """Brings the window that is open already to the front."""
+    import ctypes
+
+    user = ctypes.WinDLL("user32")
+    user.FindWindowExW.restype, user.FindWindowExW.argtypes = ctypes.c_void_p, [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_wchar_p, ctypes.c_wchar_p]
+    window, kind = ctypes.c_void_p(None), ctypes.create_unicode_buffer(64)
+    while True:  # a folder named SkillAsk has the same title, so the kind of window counts too
+        window = ctypes.c_void_p(user.FindWindowExW(None, window, None, "SkillAsk"))
+        if not window:
+            return False
+        user.GetClassNameW(window, kind, 64)
+        if kind.value.startswith("WindowsForms") and user.IsWindowVisible(window):
+            break
+    if user.IsIconic(window):
+        user.ShowWindow(window, 9)  # 9: back from the taskbar
+    user.SetForegroundWindow(window)
+    return True
+
+
+def _alone(wait: float = 20) -> Any:
+    """A mark that Windows removes when the app ends. None when the app is open already.
+
+    An app that was just closed needs a moment to end. Opening it again waits for that, instead of doing nothing."""
     if sys.platform != "win32":
         return True
     import ctypes
 
     kernel = ctypes.WinDLL("kernel32", use_last_error=True)
-    mark = kernel.CreateMutexW(None, False, "SkillAsk-app")
-    return None if ctypes.get_last_error() == 183 else mark
+    kernel.CreateMutexW.restype, kernel.CloseHandle.argtypes = ctypes.c_void_p, [ctypes.c_void_p]
+    end = time.monotonic() + wait
+    while True:
+        mark = kernel.CreateMutexW(None, False, "SkillAsk-app")
+        if ctypes.get_last_error() != 183:
+            return mark
+        kernel.CloseHandle(mark)
+        if _show_open() or time.monotonic() > end:
+            return None
+        time.sleep(0.3)
 
 
 def icon() -> str | None:

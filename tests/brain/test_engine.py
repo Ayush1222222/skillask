@@ -116,3 +116,24 @@ def test_earlier_jobs_open_again_and_can_be_deleted(tmp_path):
         assert server.jobs({"open": "a"})["state"]["request"] == "one"
         assert [j["id"] for j in server.jobs({"forget": "b"})["jobs"]] == ["a"]
         assert server.jobs({"forget": "all"}) == {"jobs": []} and "one" not in keep.read_text(encoding="utf-8")
+
+
+def test_a_hung_start_is_tried_again_and_then_without_the_graphics_card(tmp_path, monkeypatch):
+    listed = "  Vulkan1: NVIDIA GeForce RTX 4050 Laptop GPU (6141 MiB, 5500 MiB free)\n"
+    for works, device in ((1, "NVIDIA GeForce RTX 4050 Laptop GPU"), (2, "the processor"), (9, "")):
+        engine, tried = _engine(tmp_path), []
+        engine.program.write_bytes(b"")
+
+        def launch(model, on, wait, engine=engine, tried=tried, works=works):
+            engine.on = on
+            tried.append((on, wait))
+            return len(tried) > works
+
+        monkeypatch.setattr(engine, "model", lambda: tmp_path / "m")
+        monkeypatch.setattr(engine, "_run", lambda *_: listed)
+        monkeypatch.setattr(engine, "_launch", launch)
+        monkeypatch.setattr(engine, "_warm", lambda: None)
+        monkeypatch.setattr(engine, "_watch", lambda _: None)
+        engine._try_start()
+        assert tried == [("Vulkan1", e.HUNG), ("Vulkan1", e.START), ("none", e.START)][: works + 1]
+        assert (engine.step, engine.device) == (("ready", device) if device else ("failed", ""))
