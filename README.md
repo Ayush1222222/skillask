@@ -79,15 +79,17 @@ We tried Claude Code and a plain MCP client. The other setups and the Cursor lin
 
 ```mermaid
 flowchart LR
-  you([You ask for<br>a program]) --> fixed[SkillAsk asks<br>the main questions]
+  you([You ask for<br>a program]) --> fixed[SkillAsk asks the<br>main questions]
   fixed --> own[Your agent adds<br>1 to 3 of its own]
   own --> ans([You answer])
   ans --> lock{All<br>answered?}
   lock -- no --> ans
-  lock -- yes --> skill[A skill that fits,<br>from here or GitHub,<br>or none]
-  skill --> build([Your agent builds<br>from your words])
+  lock -- yes --> build[Your agent builds,<br>with a skill<br>if one fits]
+  build ~~~ gap[...........]
   classDef code fill:#ff6a13,stroke:#ff6a13,color:#ffffff
-  class fixed,lock,skill code
+  classDef hide fill:transparent,stroke:transparent,color:transparent
+  class fixed,lock code
+  class gap hide
 ```
 
 Orange is SkillAsk's own code. The rest is you and the agent you already use.
