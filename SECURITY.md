@@ -26,7 +26,8 @@ It is made for one person on their own computer. It has no sign-in, so don't put
 - Keys come from the environment or `.env`. They are sent only in a header to the provider they belong to, and never over unprotected `http` to another computer.
 - `SKILLASK_API_KEY` goes only to the service named in `SKILLASK_PROVIDER`, or to `SKILLASK_BASE_URL` if you set one. A provider named with `--provider` does not get it.
 - The MCP server uses a key only when `SKILLASK_PROVIDER` names a service. The agent never sees the key.
-- The server and `skillask think` don't store your request. `think` remembers answers about taste (look and style) in the log folder, to ask less next time.
+- The MCP server keeps a small record for `skillask used`: the first 80 characters of a request, the skills found and the one given. No answers and no skill text. It stays in `~/.skillask/logs`. `skillask used --clear` deletes it and `SKILLASK_HISTORY=off` stops it.
+- The website's server and `skillask think` don't store your request. `think` remembers answers about taste (look and style) in the log folder, to ask less next time.
 - With a remote provider your request, your answers and a short summary of the files in the folder are sent to it. The web page sends no file summary.
 
 ## Skills

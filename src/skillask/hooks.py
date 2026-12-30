@@ -206,6 +206,14 @@ def _choose_skill(prompt: str, cwd: str, session_id: str | None, prompt_id: str 
     return load_skill(result.selected_skills[0]) if result.selected_skills else None
 
 
+def _remember(skill_id: str, cwd: str, job: str) -> None:
+    """For `skillask used`. Hooks see every prompt, so the prompt itself is not kept."""
+    from . import used
+
+    used.note(job, f"A prompt in the folder {os.path.basename(os.path.normpath(cwd))}", used.NAMED if names_only() else used.GIVEN,
+              skill={"name": skill_id, "from": "SkillAsk's library"})
+
+
 def route_skill(data: dict[str, Any]) -> Reply:
     session_id, prompt_id = _text(data, "session_id"), _text(data, "prompt_id") or None
     cwd = _text(data, "cwd") or os.getcwd()
@@ -227,6 +235,7 @@ def route_skill(data: dict[str, Any]) -> Reply:
         context, change = build_context(skill, enforced=paths.ROUTER_ONLY not in sys.argv[1:]), {"active_skill": skill.id}
     if session_id:
         state.update(session_id, prompt_id, lambda s: s.update(change))
+    _remember(skill.id, cwd, f"{session_id}:{prompt_id or _now()}")
     output = {"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": context}}
     return 0, json.dumps(output), ""
 

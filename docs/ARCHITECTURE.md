@@ -86,6 +86,7 @@ flowchart LR
 | `src/skillask/mcp_server.py` | The tools for coding agents. See [MCP.md](MCP.md) |
 | `src/skillask/gate.py`, `must_ask.py` | The order of a job, and the questions that are always asked |
 | `src/skillask/shortlist.py` | The few skills worth considering, from the router |
+| `src/skillask/used.py`, `_used/` | The record of what was found and given, and the page that shows it |
 | `src/skillask/github_skills.py`, `_crawl.py` | Searches GitHub for skills, with crawl4ai if it is installed |
 | `src/router/` | Picks a skill from `registry/skills/` |
 | `src/skillask/hooks.py`, `verifier.py`, `installer.py`, `.claude/hooks/` | Claude Code: load the skill, check the written files |

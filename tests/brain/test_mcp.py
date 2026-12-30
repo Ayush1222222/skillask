@@ -43,7 +43,7 @@ def run(tmp_path, steps, form=None, forms="on"):
 def test_without_forms_the_agent_must_ask(tmp_path):
     async def steps(session, hello, call):
         assert "never answer them yourself" in hello.instructions
-        assert [t.name for t in (await session.list_tools()).tools] == ["skillask_start", "skillask_ask", "skillask_finish"]
+        assert [t.name for t in (await session.list_tools()).tools] == ["skillask_start", "skillask_ask", "skillask_finish", "skillask_used"]
         _, tiny = await call("skillask_start", request="Rename foo to bar in a.py", kind="change")
         assert tiny["status"] == "not_needed"
         _, started = await call("skillask_start", request=SITE, kind="build")
@@ -57,6 +57,9 @@ def test_without_forms_the_agent_must_ask(tmp_path):
         answers = {q["id"]: q["options"][0] for q in asked["questions"]}
         _, done = await call("skillask_finish", job=job, answers=answers)
         assert done["status"] == "ready" and done["skill"]["id"] == "bold-full-build"
+        _, was = await call("skillask_used")
+        assert [(j["what"], (j["skill"] or {}).get("name")) for j in was["this_session"]] == [("given", "bold-full-build"), ("small", None)]
+        assert was["earlier"] == [] and "bold-full-build" in Path(was["page"]).read_text("utf-8")
         failed, why = await call("skillask_ask", job=job, best_skill="made-up")
         assert failed and "best_skill must be one of" in why
     run(tmp_path, steps)

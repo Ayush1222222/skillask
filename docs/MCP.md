@@ -70,6 +70,8 @@ On Windows the last part is `C:\full\path\to\skillask\.venv\Scripts\skillask.exe
 | 2 | `skillask_ask` asks the fixed questions, one to three made for your request, and where the skill should come from | Code holds the fixed questions and sends the agent back once if it wrote none of its own. The agent picks the best skill from the short list |
 | 3 | `skillask_finish` gives the agent your request, your answers and the skill's text | Code. **It refuses while a question is open** |
 
+A fourth tool, `skillask_used`, shows afterwards which skill was found and given: ask *"Which skill did SkillAsk use?"*. [What is recorded](USAGE.md#what-was-used)
+
 The fixed questions:
 
 | Kind of job | Always asked |

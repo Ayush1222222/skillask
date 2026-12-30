@@ -27,6 +27,13 @@ def test_route_injects_only_the_winner(home):
     assert (state["active_skill"], state["files"], state["stop_blocks"]) == ("demo", [], 0)
 
 
+def test_the_record_has_the_skill_but_not_the_prompt(home):
+    home.prompt("build ünïcode")
+    [line] = (home.root / "logs" / "used.jsonl").read_text("utf-8").splitlines()
+    job = json.loads(line)
+    assert (job["skill"]["name"], job["what"]) == ("demo", "given") and "build" not in line
+
+
 def test_context_is_capped(home):
     done = home.prompt(env={"STUB_LINES": "5000"})
     context = json.loads(done.stdout)["hookSpecificOutput"]["additionalContext"]

@@ -1,4 +1,4 @@
-"""Command line: install, uninstall, status, lint, route, think, find, mcp, models, doctor, serve, daemon.
+"""Command line: install, uninstall, status, lint, route, think, find, used, mcp, models, doctor, serve, daemon.
 
 Exit codes: 0 ok, 1 problem found (status: broken or not installed), 2 wrong usage, 3 the model could not be asked and
 `think` returned the request unchanged.
@@ -132,6 +132,24 @@ def _find(args: argparse.Namespace) -> int:
     return 0
 
 
+def _used(args: argparse.Namespace) -> int:
+    from . import used
+
+    if args.clear:
+        print("Deleted." if used.clear() else "There was nothing to delete.")
+    elif args.page:
+        import webbrowser
+
+        page = used.write_page()
+        print(page)
+        webbrowser.open(page.as_uri())
+    elif args.json:
+        _print_json(used.jobs())
+    else:
+        print(used.as_text(used.jobs(max(1, args.last))))
+    return 0
+
+
 def _models(args: argparse.Namespace) -> int:
     found = providers.find()
     for server in found:
@@ -177,7 +195,7 @@ def _model_options(command: argparse.ArgumentParser) -> None:
 
 
 def _parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="skillask", description="Asks what a request forgot, and picks a tested skill")
+    parser = argparse.ArgumentParser(prog="skillask", description="Asks what a request forgot, and finds a skill that fits")
     commands = parser.add_subparsers(dest="command", required=True)
     for name, action, text in (
         ("install", _install, "add the hooks to a project's .claude/settings.json"),
@@ -211,6 +229,13 @@ def _parser() -> argparse.ArgumentParser:
     find.add_argument("--repo", default="", metavar="OWNER/NAME", help="look in this repo only")
     find.add_argument("--json", action="store_true")
     find.set_defaults(action=_find)
+    was = commands.add_parser("used", help="show which skill was found and given to your agent")
+    how = was.add_mutually_exclusive_group()
+    how.add_argument("--page", action="store_true", help="open it as a page in your browser")
+    how.add_argument("--json", action="store_true")
+    how.add_argument("--clear", action="store_true", help="delete the record from this computer")
+    was.add_argument("--last", type=int, default=5, metavar="N", help="how many jobs to show (default: 5)")
+    was.set_defaults(action=_used)
     commands.add_parser("mcp", help="run as an MCP server, for Claude Code and other agents").set_defaults(action=_mcp)
     for name, action, text in (("models", _models, "list the models found on this computer and the one that would be used"),
                                ("doctor", _doctor, "check the setup and say what to fix")):
