@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What does a skill add?</title>
+<meta name="description" content="How much agent skills help, by kind of job and by AI model, from public SkillsBench runs.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff5200'/%3E%3Cpath d='M9 19h14v7H9z' fill='%231f0b01'/%3E%3Cpath d='M9 6h14v11H9z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#look">Skip to the results</a>
+<header>
+  <div class="top">
+    <h1>What does a skill add?</h1>
+    <div class="say">
+      <p>A skill is a page of instructions that an AI reads before it starts a job. These public tests ran the same jobs with a skill and without one.</p>
+      <ul class="key"><li><i class="k base"></i>Jobs passed without a skill</li><li><i class="k add"></i>Added by the skill, in percentage points</li></ul>
+    </div>
+  </div>
+  <div id="columns" role="group" aria-label="Choose a kind of job"></div>
+</header>
+
+<main id="look">
+  <div class="pick">
+    <label>Kind of job <select id="kind"></select></label>
+    <label>Model and tool <select id="setup"></select></label>
+  </div>
+
+  <section aria-labelledby="mh">
+    <div class="head"><h2 id="mh"></h2><p id="msum"></p></div>
+    <ul class="key"><li><i class="k base"></i>Passed without a skill</li><li><i class="k gain"></i>Added by the skill</li><li><i class="k lost"></i>Lost with the skill</li></ul>
+    <div id="models"></div>
+  </section>
+
+  <section aria-labelledby="jh">
+    <div class="head"><h2 id="jh">Job by job</h2><p id="jsum"></p></div>
+    <div id="jobs"></div>
+  </section>
+
+  <section class="read" aria-labelledby="rh">
+    <h2 id="rh">Before you rely on this</h2>
+    <div class="notes" id="notes"></div>
+  </section>
+</main>
+
+<footer>
+  <h2>Whose work this is</h2>
+  <p>We did not run these tests. We only counted, sorted and drew them.</p>
+  <ul>
+    <li><b>The jobs, skills and runs:</b> <a href="https://www.skillsbench.ai">SkillsBench</a> by BenchFlow and its contributors (<a href="https://arxiv.org/abs/2602.12670">paper</a>), <a href="licenses/skillsbench-apache-2.0.txt">Apache License 2.0</a>.</li>
+    <li><b>The cleaned table of runs:</b> Haozhe Zhang and Zhen Long, <a href="https://github.com/rrrrr4788/skillsbench-lift-reanalysis">SkillsBench reanalysis</a> (<a href="https://arxiv.org/abs/2611.33943">paper</a>), <a href="licenses/reanalysis-mit.txt">MIT License</a>.</li>
+    <li><b>Fonts:</b> Anybody and Onest, SIL Open Font License.</li>
+  </ul>
+  <p>The job descriptions, the grouping and any mistakes in them are ours. The authors have not checked or approved this page.</p>
+</footer>
+<noscript><p style="padding:24px">This page needs JavaScript to draw the results.</p></noscript>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+3d-scan-calc|Work out the weight of a 3D-printed part from its scan
+ada-bathroom-plan-repair|Find and fix accessibility faults in a toilet room plan
+adaptive-cruise-control|Program a cruise control that keeps a safe distance
+azure-bgp-oscillation-route-leak|Find routing loops and leaks in a cloud network
+bike-rebalance|Plan the nightly moving of shared bikes between stations
+citation-check|Find invented references in a bibliography
+civ6-adjacency-optimizer|Place cities and districts for the best bonus in Civilization 6
+court-form-filling|Fill in a small claims court form from a case description
+crystallographic-wyckoff-position-analysis|Analyse atom positions in crystal structure files
+dapt-intrusion-detection|Compute traffic statistics from a recorded network attack
+data-to-d3|Turn stock data into an interactive chart page
+debug-trl-grpo|Find the bug that stops an AI model from learning
+dialogue-parser|Turn a dialogue script into a checked graph
+dynamic-object-aware-egomotion|Tell camera movement from moving objects in a video
+earthquake-phase-association|Group signals from many stations into earthquakes
+earthquake-plate-calculation|Find the Pacific plate earthquake farthest from the plate's edge
+econ-detrending-correlation|Separate trend from cycle in economic data
+energy-ac-optimal-power-flow|Compute the cheapest workable state of a power grid
+energy-market-pricing|Explain a sudden price jump in a power market
+energy-unit-commitment|Plan which power plants run tomorrow
+enterprise-information-search|Answer questions by searching company data
+exam-block-sequencing|Schedule exams so students get few back to back
+exceltable-in-ppt|Update an Excel table inside a PowerPoint file
+exoplanet-detection-period|Find a planet's orbit time in telescope data
+financial-modeling-qa|Answer a finance question from a large spreadsheet
+fix-build-agentops|Repair a Python project that no longer builds
+fix-build-google-auto|Repair a Java project that no longer builds
+fix-druid-loophole-cve|Close a known security hole in Apache Druid
+fix-erlang-ssh-cve|Close a known security hole in Erlang's SSH server
+flink-query|Write a data stream job for Apache Flink
+flood-risk-analysis|Find river stations that flooded in one week
+glm-lake-mendota|Simulate the water temperature of a lake
+gravitational-wave-detection|Find a black hole merger in noisy detector data
+grid-dispatch-operator|Decide how much each power plant produces
+hvac-control|Program a controller that holds a room at 22 °C
+invoice-fraud-detection|Find suspicious invoices by comparing them with suppliers and orders
+jax-computing-basics|Solve small computing exercises in JAX
+jpg-ocr-stat|Read dates and totals from scanned receipts
+lab-unit-harmonization|Bring lab results from several hospitals to the same units
+lake-warming-attribution|Find what is making a lake warmer
+latex-formula-extraction|Extract every formula from a research paper
+lean4-proof|Finish a mathematical proof in Lean 4
+llm-prefix-cache-replay|Replay AI requests through a cache and count the hits
+manufacturing-codebook-normalization|Turn messy factory notes into standard defect codes
+manufacturing-equipment-maintenance|Answer maintenance questions from a soldering machine handbook
+manufacturing-fjsp-optimization|Plan factory jobs across machines
+mario-coin-counting|Count coins, enemies and turtles in a Super Mario video
+mars-clouds-clustering|Group people's markings of clouds on Mars
+multilingual-video-dubbing|Dub a video into another language, in time
+offer-letter-generator|Fill a Word offer letter for a new employee
+organize-messy-files|Sort over 100 papers and files into five subjects
+paper-anonymizer|Remove everything that reveals the authors from papers
+parallel-tfidf-search|Make a document search run in parallel
+paratransit-routing|Plan a day of door-to-door rides
+pddl-tpp-planning|Solve shopping route puzzles with a planning language
+pdf-excel-diff|Find the differences between a PDF and an Excel staff list
+powerlifting-coef-calc|Calculate powerlifting scores in Excel
+pptx-reference-formatting|Format paper titles and references in a slide deck
+protein-expression-analysis|Compare protein levels of cancer cells in Excel
+python-scala-translation|Translate a Python program into Scala
+quantum-numerical-simulation|Simulate light and atoms in a quantum system
+r2r-mpc-control|Keep the material tight on a roll-to-roll production line
+radar-vital-signs|Read heart and breathing rate from radar recordings
+react-performance-debugging|Make a slow online shop fast
+reserves-at-risk-calc|Calculate the risk of gold reserves in Excel
+sales-pivot-analysis|Build pivot tables from population and income data
+sec-financial-report|Compare hedge fund holdings between two quarters
+seismic-phase-picking|Mark when earthquake waves arrive
+setup-fuzzing-py|Set up automatic bug hunting for Python libraries
+shock-analysis-demand|Estimate how a big investment changes demand in Georgia's economy
+shock-analysis-supply|Estimate how a big investment changes output in Georgia's economy
+simpo-code-reproduction|Rebuild a training method from its research paper
+software-dependency-audit|Find known security holes in a project's packages
+spring-boot-jakarta-migration|Move an old Java service to current versions
+suricata-custom-exfil|Write a rule that catches hidden data theft
+syzkaller-ppdev-syzlang|Describe a Linux driver for a bug hunting tool
+threejs-structure-parser|Sort out the parts of a complex 3D object
+threejs-to-obj|Convert a web 3D object into a file for Blender
+tictoc-unnecessary-abort-detection|Find database transactions that were stopped for no reason
+travel-planning|Plan a seven-day trip through Ohio for two
+video-silence-remover|Cut silence and idle parts from a teaching video
+weighted-gdp-calc|Calculate a weighted export average in Excel
+xlsx-recover-data|Work out missing numbers in a budget spreadsheet
