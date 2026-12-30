@@ -53,6 +53,6 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           cd app\dist
-          Get-FileHash SkillAsk-Setup.exe, SkillAsk-no-installer.zip | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Set-Content SHA256SUMS.txt
+          (Get-FileHash SkillAsk-Setup.exe, SkillAsk-no-installer.zip | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)`n" }) -join "" | Set-Content -NoNewline SHA256SUMS.txt
           gh release create $env:TAG SkillAsk-Setup.exe SkillAsk-no-installer.zip SHA256SUMS.txt --repo $env:GITHUB_REPOSITORY --draft --title "SkillAsk for Windows $env:TAG" --notes-file ..\notes.md
           if ($LASTEXITCODE) { exit 1 }
