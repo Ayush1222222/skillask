@@ -39,12 +39,13 @@ def link(address: str, text: str, most: int) -> str:
 
 def send(text: str) -> dict[str, object]:
     """`where` is "app", "terminal" or empty when Claude was not found. `filled` is False when the message is too long for a link."""
-    here = [p for p in PLACES if _opens(p[1])]
-    for where, _, address, most in here[:1]:
+    for where, scheme, address, most in PLACES:
+        if not _opens(scheme):
+            continue
         full = link(address, text, most)
         try:
             _start(full or address)
         except OSError:
-            break
+            continue
         return {"where": where, "filled": bool(full)}
     return {"where": "", "filled": False}

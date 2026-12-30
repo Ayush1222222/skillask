@@ -63,3 +63,16 @@ def test_no_claude(monkeypatch):
 
 def test_an_unknown_kind_of_link_is_not_found():
     assert to_claude._opens("no-such-thing-skillask") is False
+
+
+def test_the_terminal_helps_when_the_app_does_not_open(monkeypatch):
+    setup(monkeypatch, "claude", "claude-cli")
+    links = []
+
+    def only_the_terminal(link):
+        if link.startswith("claude:"):
+            raise OSError("blocked")
+        links.append(link)
+
+    monkeypatch.setattr(to_claude, "_start", only_the_terminal)
+    assert to_claude.send("x") == {"where": "terminal", "filled": True} and links == ["claude-cli://open?q=x"]

@@ -186,12 +186,13 @@ function done(s, chosen) {
   };
   if (send) send.onclick = async () => {
     send.disabled = true;
+    const copied = take(); // first: once Claude is in front, copying can fail
     const got = await window.pywebview.api.claude(text.textContent).catch(() => ({ where: '' }));
     setTimeout(() => { send.disabled = false; }, 1800);
-    if (got.filled) { note.textContent = got.where === 'app' ? 'Claude is opening with the message filled in. Choose your project folder, read the message and press Enter.' : 'Claude Code is opening in a terminal, in your home folder, with the message filled in. Read it and press Enter.'; return; }
-    if (!take()) return;
-    if (got.where) note.textContent = 'This message is too long to fill in, so it is copied. Press Ctrl+V in Claude, then Enter.';
-    else note.replaceChildren('Claude was not found on this computer. The message is copied, so you can paste it anywhere. ', outside('https://claude.com/download', 'Get Claude'));
+    const byHand = copied ? 'It is copied, so' : 'Copy it here, then';
+    if (got.filled) note.textContent = `${got.where === 'app' ? 'Claude is opening. Choose your project folder,' : 'Claude Code is opening in a terminal, in your home folder. There,'} read the message and press Enter.${copied ? ' If the box is empty, press Ctrl+V.' : ''}`;
+    else if (got.where) note.textContent = `This message is too long to fill in. ${byHand} press Ctrl+V in Claude, then Enter.`;
+    else note.replaceChildren(`Claude was not found on this computer. ${byHand} paste it into any coding agent. `, outside('https://claude.com/download', 'Get Claude'));
   };
   copy.onclick = () => {
     if (!take()) return;

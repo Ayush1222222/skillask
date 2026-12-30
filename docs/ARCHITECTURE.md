@@ -99,7 +99,7 @@ flowchart LR
   prov --> local
   prov -. "opt-in" .-> cloud
   brain -- "your words only" --> person
-  person -- copies the message --> agent
+  person -- sends or copies the message --> agent
   hooks --> router
   agent -. "if installed" .-> hooks
 ```
