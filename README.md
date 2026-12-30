@@ -4,11 +4,12 @@
 
 <p align="center"><b>It asks before your agent builds.</b><br>
 You leave out one detail, and the program breaks on a busy day.<br>
-SkillAsk asks for that detail first, then finds a skill that fits.</p>
+SkillAsk asks for that detail first, then finds a skill that fits or writes one.</p>
 
 <p align="center">
-<a href="#install">Install</a> ·
-<a href="https://ayush1222222.github.io/skillask/">Try it</a> ·
+<a href="https://github.com/Ayush1222222/skillask/releases/latest/download/SkillAsk-Setup.exe"><b>Get the app for Windows</b></a> ·
+<a href="#install">Add it to your agent</a> ·
+<a href="https://ayush1222222.github.io/skillask/">Website</a> ·
 <a href="https://ayush1222222.github.io/skillask/gains/">Skill gains</a> ·
 <a href="paper/skillask.pdf">Paper</a> ·
 <a href="docs/USAGE.md">Docs</a>
@@ -31,13 +32,25 @@ Two programs, the same 12 sales. On the left nobody asked whether several people
 3. It finds a skill that fits, from its own library or from GitHub if you say yes.
 4. Your agent starts with your request, your answers and that skill.
 
-A **skill** is a page of instructions that an agent reads before it starts. SkillAsk needs no extra key.
+A **skill** is a page of instructions that an agent reads before it starts. SkillAsk needs no key.
 
-[**Use it on the website**](https://ayush1222222.github.io/skillask/), without installing anything: it asks, finds a skill and gives you a message to paste into your agent.
+## The app
+
+<p align="center"><img src="site/app/question.webp" width="760" alt="The app asks: Will you write the story for each pot, or will someone else do it? Three answers to click, and a coin that shows 58% sure"></p>
+
+[**Download it for Windows**](https://github.com/Ayush1222222/skillask/releases/latest/download/SkillAsk-Setup.exe). Qwen 3.5, an open model, runs inside it on your own computer. It works for any kind of request:
+
+- **It lists what only you can decide**, then asks one question at a time. An answer can open a deeper question.
+- **It works out how sure it is.** At 80% it stops asking.
+- **It takes a skill from its library (440 skills), or writes one from your answers** when none was made for your job.
+
+Windows warns you about it, because it isn't signed: press *More info*, then *Run anyway*. The first start downloads Qwen (2.7 GB). It is best with a graphics card with 4 GB; we tried an RTX 4050 laptop, where the next question takes about 2 seconds. We haven't measured yet whether its skills lead to better programs. [More about the app](docs/USAGE.md#the-app) · [How it decides](docs/ARCHITECTURE.md#how-the-model-decides)
 
 <a name="start-in-3-minutes"></a>
 
-## Install
+## Add it to your coding agent
+
+This works without the app, also on Mac and Linux. Your agent asks the questions itself.
 
 **1.** Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run this once to download SkillAsk:
 
@@ -115,6 +128,6 @@ In a clone, `skillask used` prints the same and `skillask used --page` opens the
 
 ## More
 
-[Terminal, hooks, website and API](docs/USAGE.md) · [MCP server, keys and GitHub skills](docs/MCP.md) · [How it's built](docs/ARCHITECTURE.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
+[App, terminal, hooks and API](docs/USAGE.md) · [MCP server, keys and GitHub skills](docs/MCP.md) · [How it's built](docs/ARCHITECTURE.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
-[MIT license](LICENSE). Fonts, scripts and data from others keep their own licenses, in the `licenses` folders of `site/` and `skill-gains/` and in `src/skillask/_used/`.
+[MIT license](LICENSE). Fonts, scripts and data from others keep their own licenses, in `app/licenses.txt`, in the `licenses` folders of `site/`, `skill-gains/` and `src/skillask/app/`, and in `src/skillask/_used/`.

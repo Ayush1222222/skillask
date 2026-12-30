@@ -1,15 +1,9 @@
-"""Builds the page: fills in the logos, the numbers, the install steps and the fixed questions, bundles the code, packs one file. Run: python make.py"""
+"""Builds the page: fills in the logos, the numbers and the install steps, bundles the code, packs one file. Run: python make.py"""
 import html, json, re, subprocess, sys
 from pathlib import Path
 B = Path(__file__).resolve().parent
 ROOT = B.parent.parent
-sys.path.insert(0, str(ROOT / "src"))
-from skillask import must_ask as ask  # noqa: E402
-
-
-def questions() -> dict:
-    """The fixed questions, straight from the code that asks them, so that the page can't say something else."""
-    return {"build": ask.questions("", "build"), "change": ask.questions("", "change"), "look": [ask.LOOK], "visual": ask._VISUAL.pattern}
+SETUP = "https://github.com/Ayush1222222/skillask/releases/latest/download/SkillAsk-Setup.exe"
 
 
 def install() -> dict[str, str]:
@@ -20,6 +14,14 @@ def install() -> dict[str, str]:
     server = add.split(" -- ", 1)[1]
     return {"first": find(r"^(uvx --from [^\n]+)"), "json": find(r"```json\n(.*?mcpServers.*?)```"), "cursor": find(r"\((https://cursor\.com/[^)]+)\)"),
             "claude_add": add, "codex_add": "codex mcp add skillask -- " + server, "agy_add": "agy mcp add skillask -- " + server}
+
+
+def skills() -> int:
+    """How many skills the app looks through: the library and our own, without the ones that only fill a gap."""
+    sys.path.insert(0, str(ROOT / "src"))
+    from skillask import library
+
+    return len(library.every())
 
 
 def gains() -> dict[str, str]:
@@ -33,9 +35,8 @@ def gains() -> dict[str, str]:
 
 
 def main() -> None:
-    (B / "questions.json").write_text(json.dumps(questions(), indent=1) + "\n", encoding="utf-8", newline="\n")
     t = (B / "page.html").read_text(encoding="utf-8")
-    parts = json.loads((B / "logos.json").read_text()) | gains() | {k: html.escape(v) for k, v in install().items()}
+    parts = json.loads((B / "logos.json").read_text()) | gains() | {"setup": SETUP, "skills": str(skills())} | {k: html.escape(v) for k, v in install().items()}
     for k, v in parts.items(): t = t.replace("{{" + k + "}}", v)
     assert "{{" not in t
     (B.parent / "index.html").write_text(t, encoding="utf-8", newline="\n")

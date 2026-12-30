@@ -1,6 +1,34 @@
 # Architecture
 
-SkillAsk is an **MCP server** for the coding agent you already use. Its code asks the main questions, holds the skill back until they are answered, and passes on only your words. Your agent writes the extra questions and chooses the skill, so no second model is needed. The older parts also work alone: the **asking step** (`skillask think` and the website, which need a model) and the **router** (which needs none). Python 3.11, standard library and PyYAML.
+SkillAsk is an **MCP server** for the coding agent you already use. Its code asks the main questions, holds the skill back until they are answered, and passes on only your words. Your agent writes the extra questions and chooses the skill, so no second model is needed. The older parts also work alone: the **asking step** (`skillask think`, which needs a model) and the **router** (which needs none). Python 3.11, standard library and PyYAML.
+
+## How the model decides
+
+In the app and with `skillask serve`, a small model does the thinking. `mind.py` holds the order, `decide.py` holds what the model is asked.
+
+```mermaid
+flowchart LR
+  R[Request] --> U[List the decisions<br>only the person can make]
+  U --> Q[Ask about the<br>heaviest open one]
+  Q --> A[Answer]
+  A -->|it may open a<br>deeper decision| C{CF at least 0.8?}
+  C -->|no| Q
+  C -->|yes| L{Does a skill in the<br>library fit, 0.7 or more?}
+  L -->|yes: route| M[Message for your agent]
+  L -->|no: construct| W[Write a skill<br>from the answers] --> M
+```
+
+**CF = weight of the settled decisions / weight of all decisions.** The five first decisions weigh 4, 3, 2, 2 and 1. A decision that an answer opened weighs half of the one it came from, so CF falls when something new comes up. It goes two levels deep and asks at most eight questions. The code works CF out, because a small model that is asked how sure it is nearly always says "very". So CF says how much of what the model *found* is settled. It can't see what the model didn't think of.
+
+**A small model calls almost anything a fit.** So it first names what the job makes and what the skill makes, and says whether that is the same kind of thing. If not, the fit can't be more than "only related".
+
+There is no list of kinds of jobs. `question_skill.md` adds hints only when the request names a job that it knows. Code sends a question back if it is about technology, repeats an earlier one or copies an example.
+
+| Where | Model |
+|---|---|
+| The app | Qwen3.5 4B, 2.7 GB, with [llama.cpp](https://github.com/ggml-org/llama.cpp) inside the app |
+| `skillask serve` | Yours. Without a setting, `qwen3.5:4b` in Ollama |
+| MCP server | Your coding agent, with the same method (`how_to_ask`) |
 
 ## One job through the MCP server
 
@@ -80,8 +108,12 @@ flowchart LR
 |---|---|
 | `src/skillask/brain.py` | One round of asking: builds the prompt, checks the answer, writes the final message |
 | `src/skillask/providers.py` | Finds local models, reads the settings, talks to each kind of server |
-| `src/skillask/web.py` | The website and the JSON API |
-| `src/skillask/in_page.py` | The same code inside the public website, in the visitor's browser |
+| `src/skillask/mind.py`, `decide.py`, `question_skill.md` | The order of thinking, and what the model is asked at each step |
+| `src/skillask/library.py`, `library.json` | The 440 skills to choose from. `app/library.py` makes the list |
+| `src/skillask/desktop.py`, `engine.py` | The app's window, and Qwen inside it |
+| `src/skillask/app/` | The app's pages |
+| `src/skillask/web.py`, `in_page.py` | The small server behind those pages, and the JSON API |
+| `app/` | Builds the Windows app and its installer |
 | `src/skillask/brain_cli.py`, `cli.py`, `doctor.py` | The commands |
 | `src/skillask/catalogue.json` | The skills the asking step can name |
 | `src/skillask/mcp_server.py` | The tools for coding agents. See [MCP.md](MCP.md) |
@@ -92,11 +124,11 @@ flowchart LR
 | `src/router/` | Picks a skill from `registry/skills/` |
 | `src/skillask/hooks.py`, `verifier.py`, `installer.py`, `.claude/hooks/` | Claude Code: load the skill, check the written files |
 | `src/skillask/daemon.py` | Optional: keeps the router loaded for the hooks |
-| `site/` | The website. Source in `site/build/` |
+| `site/` | The website, which only presents SkillAsk. Source in `site/build/` |
 
-## One request in the terminal or on the website
+## One request in the terminal (`skillask think`) or through `POST /api/think`
 
-1. You send a request, from the page or the terminal.
+1. You send a request.
 2. `providers.choose()` picks the model. With no settings it asks the usual ports on this computer, Ollama first. A remote model is used only if you named its provider.
 3. With any model except Claude Code's, code helps: a tiny edit gets no questions, the first round holds the fixed questions and needs no model, and the model sees only the router's short list. A local model can't name a skill when the router finds none.
 4. The model gets the request, your answers so far and the list of skills. It must answer in a fixed form. If the server can't enforce the form, the answer is searched for the JSON.
@@ -126,7 +158,7 @@ If any step fails, the result is `not_asked` with the reason, and your message i
 | `ollama`, or `openai` with an address on this computer | Nothing, unless you name one of Ollama's cloud models yourself. The automatic choice skips them | |
 | `skillask mcp` without `SKILLASK_PROVIDER` | Nothing by SkillAsk. Your agent sees the chat, as always | |
 | GitHub search, if you choose it | Up to five words | GitHub |
-| The public website | Nothing you type. If you press Search GitHub, up to five words that you see and can change. GitHub Pages hosts the site | GitHub |
+| The app | Nothing you type. It downloads Qwen once, and fetches the text of a library skill that was picked. If you press Search GitHub, up to five words that you see and can change | Hugging Face, GitHub |
 | `openai` with another address, any named service, `claude-code` | Your request, answers, remembered taste, the skill list, and from the terminal a short summary of the folder's files | The service you set |
 | `skillask route` and the hooks | Nothing by default. `SKILLASK_RERANKER` and `SKILLASK_EMBEDDINGS` can send prompt text if you set them to a remote service | The service you set |
 | `POST /api/route` | Nothing, whatever `.env` says | |

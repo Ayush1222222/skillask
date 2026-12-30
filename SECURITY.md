@@ -4,9 +4,9 @@
 
 Use "Report a vulnerability" on the repository's Security tab. If it isn't there, open an issue that asks for a private contact and gives no details. This is an early project by volunteers, so there is no promised reply time. Only the newest version gets fixes.
 
-## What `skillask serve` does
+## The app and `skillask serve`
 
-It is made for one person on their own computer. It has no sign-in, so don't put it behind a proxy or a tunnel.
+The app is a window around the same small server that `skillask serve` starts, on a random port. It is made for one person on their own computer. It has no sign-in, so don't put it behind a proxy or a tunnel.
 
 | Risk | What stops it |
 |---|---|
@@ -27,8 +27,12 @@ It is made for one person on their own computer. It has no sign-in, so don't put
 - `SKILLASK_API_KEY` goes only to the service named in `SKILLASK_PROVIDER`, or to `SKILLASK_BASE_URL` if you set one. A provider named with `--provider` does not get it.
 - The MCP server uses a key only when `SKILLASK_PROVIDER` names a service. The agent never sees the key.
 - The MCP server keeps a small record for `skillask used`: the first 80 characters of a request, the skills found and the one given. No answers and no skill text. It stays in `~/.skillask/logs`. `skillask used --clear` deletes it and `SKILLASK_HISTORY=off` stops it.
-- The website's server and `skillask think` don't store your request. `think` remembers answers about taste (look and style) in the log folder, to ask less next time.
-- The public website has no server of ours. What you type stays in the page. Only Search GitHub sends something: up to five words that you see first, from your browser to GitHub.
+- The app keeps your finished jobs, with your answers, in `%LOCALAPPDATA%\SkillAsk\jobs.json` until you delete them there. `skillask serve` and `skillask think` don't store your request. `think` remembers answers about taste (look and style) in the log folder, to ask less next time.
+- **Qwen in the app** runs in a second program, llama.cpp, on 127.0.0.1 with a random port and a random key for each start. It ends when the app ends. Its version is fixed and checked when the app is built, and the model is checked after its download.
+- The app goes online for three things, each after you press a button: Qwen from Hugging Face, the text of a library skill from GitHub, and Search GitHub, which sends up to five words that you see first. A library skill is also fetched when it was chosen for your job.
+- The installer isn't signed. `SHA256SUMS.txt` in each release has the checksums, and GitHub builds it in the open from this repo.
+- The website only presents SkillAsk. It has no form and sends nothing you type.
+- Skills in the library that aren't SkillAsk's own were written by others. The message marks them, and tells your agent to treat them as advice only. We didn't read all of them.
 - With a remote provider your request, your answers and a short summary of the files in the folder are sent to it. The web page sends no file summary.
 
 ## Skills

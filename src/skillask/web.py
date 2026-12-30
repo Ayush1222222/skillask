@@ -1,12 +1,14 @@
-"""`skillask serve`: the website and a small JSON API, for the person at this computer only.
+"""The app and its small JSON API, for the person at this computer only. The window (desktop.py) and `skillask serve` show it.
 
 What a page may send is a request, answers and a round number. The model, its address, the key, files and skills are
-set by whoever starts the server. Prompts are never written down.
+set by whoever starts the server. Only the app keeps earlier jobs, in one file on this computer that its window can empty.
 """
 
 from __future__ import annotations
 
+import copy
 import json
+import secrets
 import select
 import signal
 import socket
@@ -20,13 +22,16 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
-from . import brain, brain_cli, paths, providers
+from . import brain, brain_cli, github_skills, in_page, library, mind, providers
+from .engine import Engine
 
 PORT = 8765
+APP = Path(__file__).resolve().parent / "app"  # the pages of the app
 MAX_BODY = 64 * 1024
 MAX_REQUEST, MAX_ANSWER, MAX_ANSWERS = 8000, 1000, brain.MAX_ROUNDS * brain.PER_ROUND
 READ_TIMEOUT = 10  # seconds to send a request
 THINKING, CONNECTIONS = 2, 32  # at the same time
+MAX_TALKS, MAX_KEPT, SECONDS = 20, 200, 240  # finished jobs in the file, conversations kept in memory, and the time for one answer of the model
 TYPES = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
          ".svg": "image/svg+xml", ".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8"}
 HEADERS = {
@@ -39,6 +44,9 @@ HEADERS = {
     "Cross-Origin-Resource-Policy": "same-origin",
     "Cache-Control": "no-store",
 }
+
+
+RUN = ("small", "without_a_model", "look", "words", "shelves", "message", "search", "skill")
 
 
 class WebError(Exception):
@@ -98,12 +106,15 @@ class Server(ThreadingHTTPServer):
     allow_reuse_address = sys.platform != "win32"  # on Windows it would let another program share the port
     request_queue_size = 32
 
-    def __init__(self, port: int = PORT, provider: str = "", model: str = "", site: Path | None = None):
+    def __init__(self, port: int = PORT, provider: str = "", model: str = "", site: Path | None = None, engine: Engine | None = None, keep: Path | None = None):
+        self.engine, self.keep = engine, keep  # Qwen inside the app, and the file with earlier jobs
         self.wanted = (provider, model)
-        self.files = site_files(site or paths.home() / "site")
+        self.files = site_files(site or APP)
         self.thinking = threading.BoundedSemaphore(THINKING)
         self.connections = threading.BoundedSemaphore(CONNECTIONS)
         self.closing = threading.Event()
+        self.talks: dict[str, Any] = {}
+        self.talks_lock = threading.Lock()
         self.scratch = tempfile.TemporaryDirectory(prefix="skillask-web-", ignore_cleanup_errors=True)
         try:
             super().__init__(("127.0.0.1", port), Handler)
@@ -146,6 +157,118 @@ class Server(ThreadingHTTPServer):
         self.scratch.cleanup()
 
     # -- what the API does
+
+    def talk(self, body: Any, stopped: Any) -> dict[str, Any]:
+        """One step of mind.py. The state stays here: a page sends a request, or the id of a conversation and an answer."""
+        body = _fields(body, {"request", "id", "answer", "do"})
+        if "id" in body:
+            key = str(body["id"])
+            with self.talks_lock:
+                state = copy.deepcopy(self.talks.get(key)) or self.kept().get(key, {}).get("state")
+            if state is None:
+                raise WebError(404, "That conversation is gone. Start over.")
+        else:
+            key, state = secrets.token_hex(8), None
+            request = _words(body.get("request"), "request", MAX_REQUEST)
+        if not self.thinking.acquire(blocking=False):
+            raise WebError(429, "The model is still busy with earlier requests. Try again in a moment.")
+        try:
+            provider = None if self.engine else self.choose()
+            if state is None:
+                state = mind.begin(request)
+            elif body.get("do") == "enough" and state["ask"]:
+                state = mind.enough(state)
+            elif body.get("do") == "construct" and state["phase"] == "done" and state["understood"]:
+                state = mind.construct(state)
+            elif state["ask"] and "answer" in body:
+                state = mind.answered(state, _words(body["answer"], "answer", MAX_ANSWER))
+            else:
+                raise WebError(400, "that conversation doesn't wait for this")
+            state = mind.think(state, (lambda call: self.engine.ask(call, stopped)) if self.engine else (lambda call: providers.ask(provider, call["messages"], call["schema"], seconds=SECONDS, stopped=stopped)))
+        except providers.BrainError as error:
+            raise WebError(503, str(error)) from None
+        finally:
+            self.thinking.release()
+        with self.talks_lock:
+            self.talks[key] = state
+            while len(self.talks) > MAX_TALKS:
+                self.talks.pop(next(iter(self.talks)))
+            if state["phase"] == "done" and self.keep:
+                jobs = self.kept()
+                jobs[key] = {"when": jobs.get(key, {}).get("when") or int(time.time()), "state": state | {"call": None}}
+                self.write(dict(sorted(jobs.items(), key=lambda j: j[1]["when"])[-MAX_KEPT:]))
+        return {"id": key, "state": {k: v for k, v in state.items() if k != "call"}}
+
+    # -- earlier jobs. Callers hold talks_lock
+
+    def kept(self) -> dict[str, Any]:
+        try:
+            got = json.loads(self.keep.read_text(encoding="utf-8")) if self.keep else {}
+        except (OSError, ValueError):
+            return {}
+        return {k: j for k, j in got.items() if isinstance(j, dict) and isinstance(j.get("state"), dict) and isinstance(j.get("when"), int)} if isinstance(got, dict) else {}
+
+    def write(self, jobs: dict[str, Any]) -> None:
+        try:
+            self.keep.parent.mkdir(parents=True, exist_ok=True)
+            new = self.keep.with_suffix(".new")
+            new.write_text(json.dumps(jobs, ensure_ascii=False), encoding="utf-8")
+            new.replace(self.keep)
+        except OSError as error:
+            print(f"skillask: the job could not be kept ({type(error).__name__})", file=sys.stderr)
+
+    def jobs(self, body: Any) -> dict[str, Any]:
+        """The list, one job to open again ("open"), or fewer jobs ("forget": an id, or "all")."""
+        body = _fields(body, {"open", "forget"})
+        with self.talks_lock:
+            jobs = self.kept()
+            if "open" in body:
+                if str(body["open"]) not in jobs:
+                    raise WebError(404, "That job is gone.")
+                return {"id": str(body["open"]), "state": jobs[str(body["open"])]["state"]}
+            if "forget" in body:
+                gone = set(jobs) if body["forget"] == "all" else {str(body["forget"])}
+                jobs = {k: j for k, j in jobs.items() if k not in gone}
+                for key in gone:
+                    self.talks.pop(key, None)
+                if self.keep:
+                    self.write(jobs)
+        return {"jobs": [{"id": k, "when": j["when"], "request": str(j["state"].get("request", ""))[:200], "skill": (j["state"].get("skill") or {}).get("name") or (j["state"].get("skill") or {}).get("id") or ""}
+                         for k, j in reversed(jobs.items())]}
+
+    def qwen(self, body: Any) -> dict[str, Any]:
+        """How Qwen is doing, and the two buttons for its download."""
+        do = _fields(body, {"do"}).get("do")
+        if not self.engine:
+            return {"step": "outside", **self.models()}
+        if do == "load":
+            self.engine.get_model()
+        elif do == "pause":
+            self.engine.stop_loading.set()
+        elif do == "wake" and self.engine.step in ("resting", "failed"):
+            self.engine.wake()
+        return self.engine.state()
+
+    def run(self, body: Any) -> dict[str, Any]:
+        """The steps that need no model. The same names as in finder.js, which runs them in the browser."""
+        body = _fields(body, {"name", "given"})
+        name, given = body.get("name"), body.get("given")
+        if name not in RUN or not isinstance(given, list):
+            raise WebError(400, "there is no such step")
+        try:
+            if name == "search":
+                got = {"found": in_page.keep(github_skills.find(str(given[0])))}
+            elif name == "skill":
+                card = library.find(str(given[0]))
+                page = github_skills.fetch([card["raw"]])[card["raw"]] if card and card["raw"] else {"status": 0}
+                got = in_page.read_skill(card["id"], page["text"]) if card and page["status"] == 200 else {"problem": "GitHub could not be reached"}
+            else:
+                got = getattr(in_page, name)(*given)
+        except github_skills.SearchError as error:
+            got = {"problem": str(error)}
+        except (TypeError, KeyError, IndexError, AttributeError, ValueError):
+            raise WebError(400, "that step can't use what was sent") from None
+        return {"got": got}
 
     def choose(self) -> providers.Provider:
         return providers.choose(*self.wanted)
@@ -278,6 +401,9 @@ class Handler(BaseHTTPRequestHandler):
             work(self.guard())
         except WebError as error:
             self.reply({"error": str(error)}, error.code)
+        except (FileNotFoundError, PermissionError) as error:  # one of our own files, so this isn't about the caller
+            print(f"skillask: a file is missing ({error.filename})", file=sys.stderr)
+            self.reply({"error": "a part of SkillAsk is missing. Install it again"}, 500)
         except OSError:
             self.close_connection = True  # the caller is gone, or too slow
         except Exception as error:  # noqa: BLE001 - the caller gets no details, the owner gets the type
@@ -289,7 +415,7 @@ class Handler(BaseHTTPRequestHandler):
             self.reply({"ok": True, "name": "skillask", "version": version()})
         elif path == "/api/models":
             self.reply(self.server.models())
-        elif path in ("/api/think", "/api/route"):
+        elif path in ("/api/think", "/api/route", "/api/talk", "/api/run", "/api/jobs", "/api/qwen"):
             raise WebError(405, "use POST")
         elif path in self.server.files:
             file = self.server.files[path]
@@ -300,6 +426,14 @@ class Handler(BaseHTTPRequestHandler):
     def post(self, path: str) -> None:
         if path == "/api/think":
             self.reply(self.server.think(self.body(), self.gone))
+        elif path == "/api/talk":
+            self.reply(self.server.talk(self.body(), self.gone))
+        elif path == "/api/run":
+            self.reply(self.server.run(self.body()))
+        elif path == "/api/jobs":
+            self.reply(self.server.jobs(self.body()))
+        elif path == "/api/qwen":
+            self.reply(self.server.qwen(self.body()))
         elif path == "/api/route":
             self.reply(self.server.route(self.body()))
         else:
@@ -333,7 +467,7 @@ def serve(port: int = PORT, provider: str = "", model: str = "") -> int:
         state = server.models()
         print(f"SkillAsk is at http://127.0.0.1:{server.server_port}  (Ctrl+C stops it)")
         if not server.files:
-            print("The site folder was not found, so only the API is there.")
+            print("The app's pages were not found, so only the API is there.")
         if state["ready"]:
             chosen = state["chosen"]
             print(f"Model: {chosen['model']} ({chosen['label']})" + ("" if chosen["local"] else ". Requests LEAVE this computer."))

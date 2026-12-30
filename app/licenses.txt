@@ -1,0 +1,17 @@
+SkillAsk is MIT licensed (LICENSE.txt). The app contains these programs:
+
+llama.cpp, MIT License, Copyright (c) 2023-2026 The ggml authors. https://github.com/ggml-org/llama.cpp
+LLVM OpenMP runtime, Apache License 2.0 with LLVM exceptions. engine/LICENSE-LLVM-OpenMP
+Microsoft Visual C++ runtime, passed on under the Visual Studio license terms.
+Python and its standard library, PSF License. https://docs.python.org/3/license.html
+PyYAML, MIT License. https://github.com/yaml/pyyaml
+pywebview, BSD 3-Clause License. https://github.com/r0x0r/pywebview
+Python.NET, MIT License. https://github.com/pythonnet/pythonnet
+Microsoft WebView2 SDK, BSD-style license. https://www.nuget.org/packages/Microsoft.Web.WebView2
+PyInstaller's starter, GPL 2.0 with an exception that allows any program. https://pyinstaller.org
+Fonts: Anybody and Onest, SIL Open Font License 1.1. _internal/skillask/app/licenses
+
+The app downloads this model when you ask it to. It isn't part of the app:
+Qwen3.5 4B by the Qwen team, Apache License 2.0, in the smaller form made by Unsloth. https://huggingface.co/unsloth/Qwen3.5-4B-GGUF
+
+Skills in the library that aren't SkillAsk's own stay with their authors on GitHub. The library names each licence.

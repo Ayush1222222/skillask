@@ -12,7 +12,7 @@ Frozen interfaces between the four workstreams. Python >= 3.11, Windows and Linu
 | `pyproject.toml`, `docs/`, `README.md`, `.env.example` | lead |
 
 ## Skill file: `registry/skills/<id>.md`
-31 files: 23 real skills and 8 distractors. The registered evaluation uses its own copy of the first 30 in `benchmarks/frozen_registry/`. YAML frontmatter, then a Markdown body of 1,500 to 6,000 characters.
+34 files: 26 real skills and 8 distractors. The registered evaluation uses its own copy of the first 30 in `benchmarks/frozen_registry/`. YAML frontmatter, then a Markdown body of 1,500 to 6,000 characters.
 
 ```yaml
 id: frontend-deslop            # equals the file stem, kebab-case

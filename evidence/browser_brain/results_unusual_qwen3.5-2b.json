@@ -1,0 +1,348 @@
+[
+ {
+  "request": "find duplicate bones in our museum scan archive",
+  "must": [
+   "what counts as a duplicate: same file, same bone, similar shape",
+   "what happens to a duplicate that is found"
+  ],
+  "size": "change",
+  "decisions": [
+   {
+    "what": "What does 'duplicate' mean to you?",
+    "weight": 4.0,
+    "settled": true,
+    "from": -1,
+    "depth": 0
+   },
+   {
+    "what": "Where do you find the data?",
+    "weight": 3.0,
+    "settled": true,
+    "from": -1,
+    "depth": 0
+   },
+   {
+    "what": "How should duplicates be handled?",
+    "weight": 2.0,
+    "settled": true,
+    "from": -1,
+    "depth": 0
+   },
+   {
+    "what": "Who will see the results?",
+    "weight": 2.0,
+    "settled": true,
+    "from": -1,
+    "depth": 0
+   },
+   {
+    "what": "What is your limit on how many bones to report?",
+    "weight": 1.0,
+    "settled": false,
+    "from": -1,
+    "depth": 0
+   }
+  ],
+  "path": [
+   {
+    "question": "Does a duplicate bone fragment mean two identical pieces found together, or the same piece scanned twice?",
+    "answer": "Two identical pieces found together",
+    "confidence": 0.33
+   },
+   {
+    "question": "Where exactly are these duplicate bones located in your museum scan archive?",
+    "answer": "Across different scans of the same object",
+    "confidence": 0.58
+   },
+   {
+    "question": "How do you want to handle finding these duplicates?",
+    "answer": "Flag them for manual review",
+    "confidence": 0.75
+   },
+   {
+    "question": "Who should get notified when these duplicates are found?",
+    "answer": "Only the museum curators",
+    "confidence": 0.92
+   }
+  ],
+  "found": [
+   "data-pipeline-quality",
+   "alirezarezvani/senior-security",
+   "wshobson/sast-configuration",
+   "coreyhaines31/reverse-engineer-marketing",
+   "alirezarezvani/security-pen-testing",
+   "anthropics/web-artifacts-builder",
+   "wshobson/hybrid-search-implementation",
+   "anthropics/theme-factory"
+  ],
+  "choice": {
+   "id": "",
+   "why": "This skill ensures the data pipeline is idempotent and reconcilable, which is essential for detecting duplicates without introducing new errors.",
+   "need": "data-pipeline-quality",
+   "fit": 0.0
+  },
+  "skill": {
+   "how": "construct",
+   "id": "duplicate-bone-detection",
+   "name": "Duplicate Bone Detection",
+   "about": "Identify and list any duplicate bone fragments found in the provided museum scan archive.",
+   "text": "---\nname: duplicate-bone-detection\ndescription: \"Identify and list any duplicate bone fragments found in the provided museum scan archive.\"\n---\n# Duplicate Bone Detection\n\n## What must hold\n- Define 'duplicate' as two identical pieces found together, not just repeated scans of the same object.\n- Locate duplicates across different scans of the same specific bone fragment.\n- Flag all identified duplicates for manual review by curators only.\n\n## How to go about it\n- Parse the museum scan archive to extract all bone fragments and their metadata.\n- Group fragments by ID or unique identifier to find exact matches across scans.\n- Cross-reference groupings to confirm if two identical pieces were found together.\n- Flag confirmed duplicates for manual review.\n\n## Easy mistakes\n- Treating repeated scans of the same object as duplicates instead of actual duplicate fragments.\n- Ignoring metadata differences that distinguish one fragment from another.\n- Notifying non-curator personnel when only curators should be alerted.\n- Failing to cross-reference multiple scans for a single bone.\n\n## Check before you finish\n- Verify if the identified pair consists of two identical pieces found together.\n- Confirm that duplicates are located across different scans of the same object.\n- Ensure only curators receive notifications about flagged duplicates.\n- Validate that no duplicate fragments were missed during the grouping process.\n"
+  },
+  "confidence": 0.92,
+  "seconds": [
+   31.8,
+   1.1,
+   1.0,
+   1.0,
+   6.1
+  ]
+ },
+ {
+  "request": "let my choir members mark which rehearsals they miss",
+  "must": [
+   "who sees who is missing",
+   "until when, or what happens when too many are missing"
+  ],
+  "size": "new",
+  "decisions": [
+   {
+    "what": "What does 'miss' mean to you?",
+    "weight": 4.0,
+    "settled": true,
+    "from": -1,
+    "depth": 0
+   },
+   {
+    "what": "Where do you store the data?",
+    "weight": 3.0,
+    "settled": true,
+    "from": -1,
+    "depth": 0
+   },
+   {
+    "what": "Who will see this list?",
+    "weight": 2.0,
+    "settled": true,
+    "from": -1,
+    "depth": 0
+   },
+   {
+    "what": "How often should they update it?",
+    "weight": 2.0,
+    "settled": true,
+    "from": -1,
+    "depth": 0
+   },
+   {
+    "what": "What happens if a member forgets to mark one?",
+    "weight": 1.0,
+    "settled": false,
+    "from": -1,
+    "depth": 0
+   }
+  ],
+  "path": [
+   {
+    "question": "Does a missed rehearsal count as a failure or just a gap in the schedule?",
+    "answer": "It's a failure if they don't show up.",
+    "confidence": 0.33
+   },
+   {
+    "question": "Where should we save this list so choir members can find it easily?",
+    "answer": "On a physical whiteboard at rehearsal",
+    "confidence": 0.58
+   },
+   {
+    "question": "Who should be able to see this list so they can mark their attendance?",
+    "answer": "Conductor and a few trusted helpers",
+    "confidence": 0.75
+   },
+   {
+    "question": "How frequently should choir members mark their attendance?",
+    "answer": "Only after every rehearsal",
+    "confidence": 0.92
+   }
+  ],
+  "found": [
+   "alirezarezvani/mobile-release",
+   "coreyhaines31/conversion-tracking",
+   "alirezarezvani/data-quality-auditor",
+   "coreyhaines31/community-marketing",
+   "alirezarezvani/i18n-localization",
+   "alirezarezvani/env-secrets-manager",
+   "coreyhaines31/ads",
+   "wshobson/mobile-ios-design"
+  ],
+  "choice": {
+   "id": "",
+   "why": "This skill covers setting up and auditing attendance tracking systems for mobile apps, which aligns with the goal of creating a digital calendar for choir members to mark missed rehearsals.",
+   "need": "attendance-tracking",
+   "fit": 0.0
+  },
+  "skill": {
+   "how": "construct",
+   "id": "attendance-tracker",
+   "name": "Attendance Tracker",
+   "about": "Use this tool to record which rehearsals each member missed, treating absence as a failure.",
+   "text": "---\nname: attendance-tracker\ndescription: \"Use this tool to record which rehearsals each member missed, treating absence as a failure.\"\n---\n# Attendance Tracker\n\n## What must hold\n- Only allow the conductor and trusted helpers to view the list.\n- Require members to mark attendance only after every rehearsal.\n\n## How to go about it\n- Create a digital calendar with specific rehearsal dates.\n- Allow choir members to select which date they missed.\n- Save the marked attendance to a physical whiteboard at each rehearsal.\n- Display the updated list to the conductor and helpers only.\n\n## Easy mistakes\n- Agents forget that marking attendance must happen after every rehearsal.\n- Agents ignore the rule that only trusted helpers can view the list.\n- Agents assume a missed rehearsal is automatically a failure without checking actual absence.\n\n## Check before you finish\n- Did the conductor and helpers see the updated whiteboard?\n- Was attendance marked after every rehearsal?\n- Is the digital calendar synchronized with the physical board?\n"
+  },
+  "confidence": 0.92,
+  "seconds": [
+   4.6,
+   1.1,
+   1.0,
+   0.9,
+   4.7
+  ]
+ },
+ {
+  "request": "turn my grandmother's handwritten recipes into something the family can use",
+  "must": [
+   "what form: book, site, print, app",
+   "unreadable or old measures; who may correct them"
+  ],
+  "size": "new",
+  "decisions": [
+   {
+    "what": "What does 'handwritten' mean to you?",
+    "weight": 4.0,
+    "settled": true,
+    "from": -1,
+    "depth": 0
+   },
+   {
+    "what": "Where do the recipes come from?",
+    "weight": 3.0,
+    "settled": true,
+    "from": -1,
+    "depth": 0
+   }
+  ],
+  "path": [
+   {
+    "question": "Do you want me to keep the handwriting style or convert it to a clean digital format?",
+    "answer": "Keep the original handwritten look",
+    "confidence": 0.57
+   },
+   {
+    "question": "Where did you find these recipes?",
+    "answer": "They were printed and copied",
+    "confidence": 1.0
+   }
+  ],
+  "found": [
+   "alirezarezvani/book-to-skill",
+   "wshobson/lora-qlora-recipes",
+   "alirezarezvani/google-workspace-cli",
+   "alirezarezvani/md-slides",
+   "coreyhaines31/schema",
+   "wshobson/file-conversion",
+   "anthropics/pdf",
+   "booking-system"
+  ],
+  "choice": {
+   "id": "",
+   "why": "This skill handles PDF-to-text conversion, which is required to digitize handwritten recipes from scanned images.",
+   "need": "OCR and text extraction",
+   "fit": 0.0
+  },
+  "skill": {
+   "how": "construct",
+   "id": "handwriting-digitizer",
+   "name": "Handwriting Digitizer",
+   "about": "Convert scanned handwritten text into editable digital formats while preserving visual style.",
+   "text": "---\nname: handwriting-digitizer\ndescription: \"Convert scanned handwritten text into editable digital formats while preserving visual style.\"\n---\n# Handwriting Digitizer\n\n## What must hold\n- Ensure all characters are recognized before any layout changes occur.\n- Verify that every ingredient and instruction is present in the final output.\n\n## How to go about it\n- Scan the original image to extract raw text data.\n- Apply OCR algorithms to identify handwritten characters.\n- Map recognized characters to standard fonts for digital rendering.\n- Reconstruct the layout to match the original visual style.\n- Validate that all content is preserved without loss.\n\n## Easy mistakes\n- Failing to recognize complex cursive scripts results in missing data.\n- Overlooking small text or footnotes leads to incomplete recipes.\n- Ignoring the original layout causes misaligned ingredients and instructions.\n\n## Check before you finish\n- Verify that all ingredient quantities are present and correctly formatted.\n- Confirm that every instruction step is included in the final document.\n- Ensure no handwritten notes or margins were accidentally omitted.\n"
+  },
+  "confidence": 1.0,
+  "seconds": [
+   4.5,
+   0.9,
+   4.6
+  ]
+ },
+ {
+  "request": "simulate traffic at our school gate",
+  "must": [
+   "what question the simulation must answer",
+   "where the numbers come from: counted or guessed"
+  ],
+  "size": "new",
+  "decisions": [
+   {
+    "what": "What does 'simulate' mean to you?",
+    "weight": 4.0,
+    "settled": true,
+    "from": -1,
+    "depth": 0
+   },
+   {
+    "what": "Where do you want this data displayed?",
+    "weight": 3.0,
+    "settled": true,
+    "from": -1,
+    "depth": 0
+   },
+   {
+    "what": "Who will see the results?",
+    "weight": 2.0,
+    "settled": true,
+    "from": -1,
+    "depth": 0
+   },
+   {
+    "what": "What is your main goal?",
+    "weight": 2.0,
+    "settled": false,
+    "from": -1,
+    "depth": 0
+   }
+  ],
+  "path": [
+   {
+    "question": "Does your school have a specific gate layout or do you want to model different scenarios like rush hour?",
+    "answer": "Yes, keep the exact same physical layout.",
+    "confidence": 0.36
+   },
+   {
+    "question": "Where exactly at the gate would you like to see these numbers?",
+    "answer": "On a printed paper chart hanging near the entrance.",
+    "confidence": 0.64
+   },
+   {
+    "question": "Who exactly needs to see these charts?",
+    "answer": "Both staff and parents.",
+    "confidence": 0.82
+   }
+  ],
+  "found": [
+   "wshobson/istio-traffic-management",
+   "alirezarezvani/ship-gate",
+   "wshobson/pptx-quality-gates",
+   "wshobson/linkerd-patterns",
+   "Jeffallan/embedded-systems",
+   "wshobson/unity-ecs-patterns",
+   "Jeffallan/websocket-engineer",
+   "wshobson/grafana-dashboards"
+  ],
+  "choice": {
+   "id": "",
+   "why": "This skill covers building real-time communication systems with WebSockets for bidirectional messaging and presence tracking, which is essential for displaying live vehicle counts at the gate.",
+   "need": "Real-time data visualization",
+   "fit": 0.0
+  },
+  "skill": {
+   "how": "construct",
+   "id": "school-gate-traffic-simulator",
+   "name": "School Gate Traffic Simulator",
+   "about": "This tool models vehicle flow at a fixed school gate layout for both staff and parents.",
+   "text": "---\nname: school-gate-traffic-simulator\ndescription: \"This tool models vehicle flow at a fixed school gate layout for both staff and parents.\"\n---\n# School Gate Traffic Simulator\n\n## What must hold\n- Use the exact physical gate layout provided by the user.\n- Display data on a printed paper chart hanging near the entrance.\n\n## How to go about it\n- Define the specific gate layout and rush hour scenarios from the user's input.\n- Calculate real-time vehicle counts based on current traffic patterns.\n- Render the results onto a physical paper chart at the school entrance.\n- Verify that both staff and parents can view the displayed data.\n\n## Easy mistakes\n- The agent ignores the user's explicit instruction to use a printed paper chart instead of digital screens.\n- The agent fails to account for the fixed physical layout when modeling traffic scenarios.\n- The agent assumes all users are equally capable of reading the chart without considering accessibility.\n\n## Check before you finish\n- Does the output match the exact gate layout specified by the user?\n- Is the data displayed on a printed paper chart near the entrance?\n- Can both staff and parents view the results?\n"
+  },
+  "confidence": 0.82,
+  "seconds": [
+   4.6,
+   1.1,
+   0.9,
+   5.1
+  ]
+ }
+]

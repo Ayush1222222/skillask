@@ -1,9 +1,0 @@
-The skill finder on the website runs SkillAsk's own code (MIT) with these programs, unchanged:
-
-Pyodide, Mozilla Public License 2.0. Source: https://github.com/pyodide/pyodide
-  License: https://www.mozilla.org/MPL/2.0/
-Python and its standard library, PSF License. Source: https://github.com/python/cpython
-  License: https://docs.python.org/3/license.html
-SQLite, public domain. https://www.sqlite.org/copyright.html
-PyYAML, MIT License, Copyright (c) 2017-2021 Ingy döt Net, Copyright (c) 2006-2016 Kirill Simonov.
-  Source and license: https://github.com/yaml/pyyaml

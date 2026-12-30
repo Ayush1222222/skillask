@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillAsk</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="rail" aria-label="Main">
+  <p class="brand"><img src="logo.svg" alt="" width="40" height="40">SkillAsk</p>
+  <button type="button" class="btn" id="new">New job</button>
+  <button type="button" class="link" id="to-library">Library</button>
+  <div class="past" id="past" hidden>
+    <h2>Earlier jobs</h2>
+    <ul id="jobs"></ul>
+    <button type="button" class="link small" id="forget">Delete all</button>
+  </div>
+  <p class="qwen" id="qwen" role="status"></p>
+</nav>
+<main id="main" tabindex="-1"></main>
+<script src="app.js"></script>
+</body>
+</html>

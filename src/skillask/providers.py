@@ -29,7 +29,7 @@ SERVICES = {"openai": ("OpenAI", "https://api.openai.com/v1"), "openrouter": ("O
             "groq": ("Groq", "https://api.groq.com/openai/v1"), "gemini": ("Google Gemini", "https://generativelanguage.googleapis.com/v1beta/openai"),
             "mistral": ("Mistral", "https://api.mistral.ai/v1"), "deepseek": ("DeepSeek", "https://api.deepseek.com/v1")}
 CLAUDE = "claude-sonnet-5-6"  # the model behind the asking results in the paper
-SUGGESTED = "qwen3:1.7b"  # see docs/LOCAL_MODELS.md
+SUGGESTED = "qwen3.5:4b"  # see docs/LOCAL_MODELS.md
 OLLAMA = "http://127.0.0.1:11434"
 ANTHROPIC = "https://api.anthropic.com/v1/messages"
 # Programs that speak the OpenAI protocol, at the address each one uses unless it is told otherwise.

@@ -4,7 +4,13 @@
 
 **The paper's asking results were obtained with Claude Sonnet, not with these models. They don't carry over.**
 
-## Suggestion
+## Suggestion since 30 December 2026
+
+`qwen3.5:4b` (3.3 GB, Apache 2.0), the model that the app has inside, for the [new way of asking](ARCHITECTURE.md#how-the-model-decides). In a short try on six unusual requests, such as a seating plan and duplicate bones in a museum archive, it asked usable questions about the person's own situation. `qwen3.5:2b` more often asked about parts and devices, or repeated itself. On an RTX 4050 laptop the next question took about 1.5 to 3 seconds. We read the questions ourselves; nobody measured whether they lead to better programs.
+
+The rest of this page is about the older way of asking and older models.
+
+## Suggestion for the older way
 
 `qwen3:1.7b`. It asked about daily use far more often than the other one, and left both complete requests alone. Its skill picks can't be trusted, and it sometimes asks nothing when it should.
 

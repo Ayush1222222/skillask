@@ -60,11 +60,11 @@ def rule_cases():
 
 def test_counts_and_required_skills():
     skills = [load(p) for p in PATHS]
-    assert len(skills) == 31
-    assert sum(s["kind"] == "skill" for s in skills) == 23
+    assert len(skills) == 34
+    assert sum(s["kind"] == "skill" for s in skills) == 26
     assert sum(s["kind"] == "distractor" for s in skills) == 8
     by_id = {s["id"]: s for s in skills}
-    assert len(by_id) == 31
+    assert len(by_id) == 34
     assert all(by_id[i]["kind"] == "skill" for i in NAMED)
     assert all(by_id[i]["kind"] == "distractor" for i in DISTRACTORS)
 

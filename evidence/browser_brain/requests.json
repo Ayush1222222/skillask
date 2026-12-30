@@ -1,0 +1,418 @@
+{
+ "dev": [
+  [
+   "e commerce website",
+   [
+    "shop"
+   ]
+  ],
+  [
+   "Build an e-commerce website for my clothing brand",
+   [
+    "shop"
+   ]
+  ],
+  [
+   "make me an online store with cart and payments",
+   [
+    "shop"
+   ]
+  ],
+  [
+   "Write tests for my React checkout form",
+   [
+    "tests"
+   ]
+  ],
+  [
+   "build a chat app",
+   [
+    "chat"
+   ]
+  ],
+  [
+   "make a snake game",
+   [
+    "game"
+   ]
+  ],
+  [
+   "my flask api returns 500 when two people order at once",
+   [
+    "bug"
+   ]
+  ],
+  [
+   "create a landing page for my gym",
+   [
+    "website"
+   ]
+  ],
+  [
+   "build a telegram bot that reminds me of bills",
+   [
+    "bot"
+   ]
+  ],
+  [
+   "make a dashboard of my sales csv",
+   [
+    "dashboard"
+   ]
+  ],
+  [
+   "set up login with google in next.js",
+   [
+    "accounts"
+   ]
+  ],
+  [
+   "dockerize my node app",
+   [
+    "deploy"
+   ]
+  ],
+  [
+   "write a blog post about coffee",
+   [
+    "text"
+   ]
+  ],
+  [
+   "android app to track water",
+   [
+    "app"
+   ]
+  ],
+  [
+   "scrape product prices from a website every day",
+   [
+    "scraper"
+   ]
+  ],
+  [
+   "migrate my database from mysql to postgres",
+   [
+    "database"
+   ]
+  ],
+  [
+   "make a portfolio",
+   [
+    "website"
+   ]
+  ],
+  [
+   "fix memory leak in my react app",
+   [
+    "speed",
+    "bug"
+   ]
+  ],
+  [
+   "build a REST API for a library",
+   [
+    "api"
+   ]
+  ],
+  [
+   "make a pdf invoice generator",
+   [
+    "automation",
+    "other",
+    "app"
+   ]
+  ]
+ ],
+ "held_out": [
+  [
+   "food delivery app like zomato",
+   [
+    "shop",
+    "app"
+   ]
+  ],
+  [
+   "i want to sell my paintings online",
+   [
+    "shop"
+   ]
+  ],
+  [
+   "hotel room booking system",
+   [
+    "booking"
+   ]
+  ],
+  [
+   "doctor appointment site for a small clinic",
+   [
+    "booking"
+   ]
+  ],
+  [
+   "my website is very slow on mobile",
+   [
+    "speed"
+   ]
+  ],
+  [
+   "login keeps failing for some users after the update",
+   [
+    "bug"
+   ]
+  ],
+  [
+   "quiz game for my students",
+   [
+    "game"
+   ]
+  ],
+  [
+   "discord bot for music requests",
+   [
+    "bot"
+   ]
+  ],
+  [
+   "clean this messy excel of customers and remove duplicates",
+   [
+    "data"
+   ]
+  ],
+  [
+   "chatbot that answers questions from our company pdfs",
+   [
+    "ai"
+   ]
+  ],
+  [
+   "convert my javascript project to typescript",
+   [
+    "change"
+   ]
+  ],
+  [
+   "put my django site on a server with https",
+   [
+    "deploy"
+   ]
+  ],
+  [
+   "track inventory for our warehouse",
+   [
+    "stock"
+   ]
+  ],
+  [
+   "expense splitting app for friends",
+   [
+    "app"
+   ]
+  ],
+  [
+   "write a readme for my open source tool",
+   [
+    "text"
+   ]
+  ],
+  [
+   "rename all my photos by date taken",
+   [
+    "automation"
+   ]
+  ],
+  [
+   "add stripe subscriptions to my saas",
+   [
+    "shop",
+    "accounts",
+    "api"
+   ]
+  ],
+  [
+   "make my homepage look less boring",
+   [
+    "change",
+    "website"
+   ]
+  ],
+  [
+   "portfolio site for a photographer",
+   [
+    "website"
+   ]
+  ],
+  [
+   "monitor a website and tell me when tickets are available",
+   [
+    "scraper",
+    "bot"
+   ]
+  ]
+ ],
+ "unusual": [
+  [
+   "water my greenhouse with an esp32 and a pump",
+   [],
+   [
+    "when it waters: by time or by how dry the soil is",
+    "what happens if a sensor, the pump or the water fails"
+   ]
+  ],
+  [
+   "wedding seating planner",
+   [],
+   [
+    "who must or must not sit together, and who decides",
+    "guests who cancel or come late; places per table"
+   ]
+  ],
+  [
+   "a tool that splits the rent fairly between roommates",
+   [],
+   [
+    "what fair means: equal, by room, by income",
+    "someone moves in or out, or doesn't pay"
+   ]
+  ],
+  [
+   "find duplicate bones in our museum scan archive",
+   [],
+   [
+    "what counts as a duplicate: same file, same bone, similar shape",
+    "what happens to a duplicate that is found"
+   ]
+  ],
+  [
+   "let my choir members mark which rehearsals they miss",
+   [],
+   [
+    "who sees who is missing",
+    "until when, or what happens when too many are missing"
+   ]
+  ],
+  [
+   "turn my grandmother's handwritten recipes into something the family can use",
+   [],
+   [
+    "what form: book, site, print, app",
+    "unreadable or old measures; who may correct them"
+   ]
+  ],
+  [
+   "simulate traffic at our school gate",
+   [],
+   [
+    "what question the simulation must answer",
+    "where the numbers come from: counted or guessed"
+   ]
+  ],
+  [
+   "small program for the referee at our judo tournament",
+   [],
+   [
+    "what it does: score and clock, or draw and brackets",
+    "correcting a mistake, or a tie"
+   ]
+  ],
+  [
+   "plugin that hides spoilers on websites",
+   [],
+   [
+    "which shows or topics, and who names them",
+    "how it looks when hidden, and how to reveal"
+   ]
+  ],
+  [
+   "keep track of who feeds the street cats",
+   [],
+   [
+    "who enters it, and how",
+    "nobody fed them, or two people did"
+   ]
+  ],
+  [
+   "a map of potholes people can report",
+   [],
+   [
+    "false, double or repaired reports",
+    "who may report and who marks as repaired"
+   ]
+  ],
+  [
+   "convert our old cobol payroll to something modern",
+   [],
+   [
+    "same results as the old one, and how that is proven",
+    "old data and the changeover, side by side or at once"
+   ]
+  ]
+ ],
+ "unusual_held_out": [
+  [
+   "scoreboard for our pub quiz",
+   [],
+   [
+    "how points or ties are decided",
+    "who enters points, and correcting them"
+   ]
+  ],
+  [
+   "sort 30 years of family photos",
+   [],
+   [
+    "sort by what: date, person, event",
+    "originals moved or copied; duplicates; photos without a date"
+   ]
+  ],
+  [
+   "tell me when my bread dough is ready",
+   [],
+   [
+    "how it knows: camera, time, temperature",
+    "how it tells me, and what if I don't react"
+   ]
+  ],
+  [
+   "help our village decide which road to repair first",
+   [],
+   [
+    "what makes a road first: danger, use, cost",
+    "who enters or votes, and who decides"
+   ]
+  ],
+  [
+   "make an old radio play podcasts",
+   [],
+   [
+    "how one chooses a podcast: the knob, a phone",
+    "no internet, or where it continues"
+   ]
+  ],
+  [
+   "check my students' essays for copied parts",
+   [],
+   [
+    "compared with what: each other, the web, old essays",
+    "what counts as copied; quotes; who sees the result"
+   ]
+  ],
+  [
+   "swap shifts between nurses",
+   [],
+   [
+    "who approves a swap",
+    "rules such as rest time or qualification; nobody takes it"
+   ]
+  ],
+  [
+   "label maker for my honey jars",
+   [],
+   [
+    "what is on the label and what changes per jar",
+    "size of the label or printer; numbering"
+   ]
+  ]
+ ]
+}

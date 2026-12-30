@@ -7,3 +7,7 @@ benchmarks/runs/
 __pycache__/
 .pytest_cache/
 node_modules/
+app/engine
+app/models
+app/build/
+app/dist/

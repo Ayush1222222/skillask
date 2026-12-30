@@ -2,6 +2,18 @@
 
 The [README](../README.md) covers the install. The MCP server has [its own page](MCP.md).
 
+## The app
+
+For Windows 10 (version 1809) or 11, 64-bit. Say what you want built, answer its questions, and copy one message to your coding agent.
+
+- **First start.** It asks, then downloads Qwen 3.5 4B (2.7 GB) from Hugging Face. You can pause. The file is used only if its checksum is right.
+- **Speed.** It uses an NVIDIA, Radeon RX or Pro, or Arc graphics card with at least 4 GB. On an RTX 4050 laptop the first question took about 7 seconds, the next ones 2, and writing a skill about 10. Otherwise it uses half of the processor and is much slower. It leaves small built-in graphics chips alone, because one hung on us.
+- **Memory.** Qwen takes about 3 GB of graphics memory. It leaves after ten quiet minutes and when you close the window.
+- **You have the last word.** Every answer can be your own words or "Let the agent decide this". You can stop the questions, take another skill, or search GitHub.
+- **A skill that Qwen wrote is not tested.** Read it first. In one of our tries it turned a wish for reminders into a rule nobody had asked for.
+- **Earlier jobs** are in `%LOCALAPPDATA%\SkillAsk\jobs.json`, at most 200. *Delete all* removes them. Uninstalling asks whether to delete them and Qwen.
+- **On another computer without internet:** use `SkillAsk-no-installer.zip` and put `Qwen3.5-4B-Q4_K_M.gguf` in a folder `models` next to `SkillAsk.exe`.
+
 ## What was used
 
 Ask your agent *"Which skill did SkillAsk use?"*. In a clone you can also type:
@@ -18,19 +30,19 @@ For each job it shows the start of your request, the skill, where it came from, 
 - It holds the first 80 characters of a request. It never holds your answers or a skill's text. For the Claude Code hooks it holds the folder's name in place of the prompt.
 - `SKILLASK_HISTORY=off` stops it. Your agent can then still tell you about the current session.
 - It shows what your agent was given. SkillAsk can't see whether the agent followed it.
-- `skillask think` and the website are not in it.
+- `skillask think` and the app are not in it. The app has its own list.
 
 ## Options
 
 - **Your own key:** OpenAI, Anthropic, OpenRouter, Groq, Gemini, Mistral or DeepSeek, or your Claude Code sign-in. Your request then goes to that service and may cost money or use your plan. Tested against stand-ins, not with a real paid call. [How to set it](MCP.md#use-your-own-key-and-model)
-- **A local model:** You don't need one for the MCP server, because your agent writes the questions. The terminal command `skillask think` and the website on your computer have no agent, so they need a model. Ollama, LM Studio, Jan, llama.cpp and vLLM are found by themselves in the terminal and on the website. Only Ollama was tried for real. [All settings](../.env.example)
+- **A local model:** You don't need one for the MCP server, because your agent writes the questions. The terminal command `skillask think` and `skillask serve` have no agent, so they need a model. Ollama, LM Studio, Jan, llama.cpp and vLLM are found by themselves. Only Ollama was tried for real. [All settings](../.env.example)
 - **Skills from GitHub:** [how the search works, and what is sent](MCP.md#skills-from-github)
 
 Settings go in the `"env"` part of the JSON or in `~/.skillask/.env`. In a clone, they go in its `.env`.
 
 ## In the terminal
 
-In a [clone](#the-website-on-your-computer), run `source .venv/bin/activate` first, on Windows `.venv\Scripts\activate`.
+In a [clone](#the-apps-pages-in-your-browser), run `source .venv/bin/activate` first, on Windows `.venv\Scripts\activate`.
 
 ```bash
 skillask think "keep track of the stock in my shop"   # needs a model
@@ -62,19 +74,11 @@ skillask uninstall --project /path/to/project
 
 The router matches English software words. The checks look at whole files, not only at the change. Files written by shell commands aren't checked.
 
-## The public website
-
-[The website](https://ayush1222222.github.io/skillask/) does the whole job in your browser: the fixed questions, a skill, and a message to paste into your agent. It runs the same Python code as the installed version, with [Pyodide](https://pyodide.org), so there is no server and no model. The first time it loads about 7 MB.
-
-- You choose the skill. The best match is ticked, and that isn't always right.
-- Instead of a model that writes extra questions, the message tells your own agent to ask one to three. Untick it if you don't want that. We haven't tested yet how well this pasted version works; our tests were of the installed one.
-- GitHub lets each internet address search about 60 pages an hour without an account. When that is used up, the page says so.
-
 <a name="the-website-on-your-computer"></a>
 
-## The website on your computer
+## The app's pages in your browser
 
-To have a local model write questions for your request, run the site on your computer. You need Git and [Python 3.11 or newer](https://www.python.org/downloads/):
+On Mac, Linux, or with another model, run the same pages from a clone. You need Git and [Python 3.11 or newer](https://www.python.org/downloads/):
 
 ```bash
 git clone https://github.com/Ayush1222222/skillask
@@ -84,7 +88,7 @@ python -m venv .venv
 .venv/bin/skillask serve       # Windows: .venv\Scripts\skillask serve
 ```
 
-Open http://127.0.0.1:8765. For the model, install [Ollama](https://ollama.com/download) and run `ollama pull qwen3:1.7b` (1.4 GB, free).
+Open http://127.0.0.1:8765. For the model, install [Ollama](https://ollama.com/download) and run `ollama pull qwen3.5:4b` (3.3 GB, free).
 
 ## Web API
 

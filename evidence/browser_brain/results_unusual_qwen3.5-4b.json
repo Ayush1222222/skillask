@@ -1,0 +1,300 @@
+[
+ {
+  "request": "water my greenhouse with an esp32 and a pump",
+  "must": [
+   "when it waters: by time or by how dry the soil is",
+   "what happens if a sensor, the pump or the water fails"
+  ],
+  "size": "new",
+  "decisions": [
+   {
+    "what": "What defines the 'best' irrigation schedule for this specific greenhouse?",
+    "weight": 4.0,
+    "settled": true,
+    "from": -1,
+    "depth": 0
+   },
+   {
+    "what": "Should the system use a fixed timer or react only to dry soil?",
+    "weight": 3.0,
+    "settled": true,
+    "from": -1,
+    "depth": 0
+   },
+   {
+    "what": "Who is allowed to change the watering settings remotely?",
+    "weight": 2.0,
+    "settled": true,
+    "from": -1,
+    "depth": 0
+   },
+   {
+    "what": "What happens if the pump fails while the system thinks it's working?",
+    "weight": 2.0,
+    "settled": true,
+    "from": -1,
+    "depth": 0
+   },
+   {
+    "what": "Should the ESP32 wake up at night to check sensors, or only during the day?",
+    "weight": 1.0,
+    "settled": false,
+    "from": -1,
+    "depth": 0
+   }
+  ],
+  "path": [
+   {
+    "question": "When should the system start watering, and when should it stop?",
+    "answer": "Start at dawn and stop at dusk",
+    "confidence": 0.33
+   },
+   {
+    "question": "Should the pump run automatically when sensors say it's dry, or only on a set schedule?",
+    "answer": "Run only on a fixed timer",
+    "confidence": 0.58
+   },
+   {
+    "question": "Who can press a button on your phone to turn the water on or off?",
+    "answer": "A neighbor who helps you",
+    "confidence": 0.75
+   },
+   {
+    "question": "What should happen if the pump breaks but the screen still says 'watering'?",
+    "answer": "Show a red error message immediately",
+    "confidence": 0.92
+   }
+  ],
+  "found": [
+   "alirezarezvani/embedded-iot-mentor",
+   "Jeffallan/embedded-systems",
+   "wshobson/auth-implementation-patterns",
+   "wshobson/threat-mitigation-mapping",
+   "wshobson/gdpr-data-handling",
+   "accessibility-audit",
+   "alirezarezvani/ms365-tenant-manager",
+   "github-actions-ci"
+  ],
+  "choice": {
+   "id": "",
+   "why": "This skill covers ESP32 hardware projects but does not specifically address the custom logic requirements like dawn/dusk timing or neighbor-only access.",
+   "need": "IoT firmware development for ESP32",
+   "fit": 0.0
+  },
+  "skill": {
+   "how": "construct",
+   "id": "esp32-timer-irrigation",
+   "name": "ESP32 timer irrigation",
+   "about": "Use this to run a water pump on a fixed schedule while ignoring sensor data.",
+   "text": "---\nname: esp32-timer-irrigation\ndescription: \"Use this to run a water pump on a fixed schedule while ignoring sensor data.\"\n---\n# ESP32 timer irrigation\n\n## What must hold\n- The system must start watering exactly at dawn.\n- The system must stop watering exactly at dusk.\n- A neighbor's phone button must be able to override the timer.\n- A red error message must appear if the pump fails during a scheduled cycle.\n\n## How to go about it\n- Configure the ESP32 to ignore soil moisture sensor input.\n- Set the fixed start time to dawn using local timezone data.\n- Set the fixed stop time to dusk using local timezone data.\n- Program the pump relay to activate only between these two times.\n- Add a manual override function accessible via a neighbor's phone app.\n- Implement immediate hardware failure detection for the pump motor.\n\n## Easy mistakes\n- The agent might start watering at midnight instead of dawn.\n- The agent might run the pump continuously because it forgot to stop at dusk.\n- The agent might ignore the neighbor's manual override command.\n- The agent might fail to show a red error if the pump jams.\n\n## Check before you finish\n- Verify the pump turns on at dawn and off at dusk without sensor input.\n- Confirm the neighbor can stop the pump from their phone app.\n- Ensure a red error appears on the screen when the pump fails to start.\n- Check that no water flows outside the defined dawn-to-dusk window.\n"
+  },
+  "confidence": 0.92,
+  "seconds": [
+   12.8,
+   1.6,
+   1.4,
+   1.6,
+   8.9
+  ]
+ },
+ {
+  "request": "wedding seating planner",
+  "must": [
+   "who must or must not sit together, and who decides",
+   "guests who cancel or come late; places per table"
+  ],
+  "size": "new",
+  "decisions": [
+   {
+    "what": "What defines a 'close relationship' for seating together?",
+    "weight": 4.0,
+    "settled": true,
+    "from": -1,
+    "depth": 0
+   },
+   {
+    "what": "Should the planner automatically separate people who have had a fight?",
+    "weight": 3.0,
+    "settled": true,
+    "from": -1,
+    "depth": 0
+   },
+   {
+    "what": "Can guests choose their own table, or does the planner decide?",
+    "weight": 2.0,
+    "settled": true,
+    "from": -1,
+    "depth": 0
+   },
+   {
+    "what": "What happens if two people are both asked to sit at the same table?",
+    "weight": 2.0,
+    "settled": true,
+    "from": -1,
+    "depth": 0
+   },
+   {
+    "what": "Should the planner include a section for dietary restrictions?",
+    "weight": 1.0,
+    "settled": false,
+    "from": -1,
+    "depth": 0
+   }
+  ],
+  "path": [
+   {
+    "question": "Who should sit at the same table?",
+    "answer": "Only people who have been best friends since childhood.",
+    "confidence": 0.33
+   },
+   {
+    "question": "Should the planner automatically separate people who have had a fight?",
+    "answer": "No, let the couple decide if they want to sit together.",
+    "confidence": 0.58
+   },
+   {
+    "question": "Should guests be able to pick their own table?",
+    "answer": "Only if they are older than 18.",
+    "confidence": 0.75
+   },
+   {
+    "refused": "What if two guests want the same table?",
+    "why": "asked before"
+   },
+   {
+    "question": "What if a guest is invited twice?",
+    "answer": "Count them as two separate people.",
+    "confidence": 0.92
+   }
+  ],
+  "found": [
+   "coreyhaines31/pricing",
+   "alirezarezvani/database-schema-designer",
+   "alirezarezvani/database-designer",
+   "alirezarezvani/interview-system-designer",
+   "alirezarezvani/red-team",
+   "alirezarezvani/deep-learning-book",
+   "alirezarezvani/feature-flags-architect",
+   "alirezarezvani/secrets-vault-manager"
+  ],
+  "choice": {
+   "id": "",
+   "why": "This skill handles the data structure for tracking guests and their relationships but does not cover the specific logic rules like age verification or conflict separation.",
+   "need": "guests",
+   "fit": 0.0
+  },
+  "skill": {
+   "how": "construct",
+   "id": "childhood-friend-seating",
+   "name": "Childhood Friend Seating",
+   "about": "Assign wedding guests to tables based strictly on childhood friendship bonds.",
+   "text": "---\nname: childhood-friend-seating\ndescription: \"Assign wedding guests to tables based strictly on childhood friendship bonds.\"\n---\n# Childhood Friend Seating\n\n## What must hold\n- Only group people together if they are documented best friends since childhood.\n- Do not automatically separate anyone who has had a fight unless the couple explicitly requests it.\n- Allow table selection only for guests confirmed to be over 18 years old.\n- Treat duplicate invitations as two distinct individuals in the guest list.\n- Ensure every assigned seat belongs to exactly one person from the verified list.\n\n## How to go about it\n- Extract the full guest list and mark any duplicate entries as separate IDs.\n- Retrieve the relationship data to identify pairs marked as childhood best friends.\n- Build a graph of valid friendship connections between these specific pairs.\n- Check each guest's age record to flag those under 18 for manual selection.\n- Ask the couple directly if they want to separate any fighting parties before auto-assigning.\n- Assign tables by grouping only the verified childhood friend pairs together first.\n\n## Easy mistakes\n- The agent might group strangers because it assumes friendship is common without checking records.\n- The agent could separate friends automatically when a fight exists, ignoring the couple's override decision.\n- The agent may let minors pick their own table, violating the age restriction rule.\n- The agent might merge duplicate invitations into one person, causing seat shortages.\n- Instead of auto-separating fighters, the agent must wait for explicit couple confirmation before splitting tables.\n\n## Check before you finish\n- Verify that no two people at the same table lack a childhood friendship record.\n- Confirm that any separated fighting parties received an explicit 'yes' from the couple.\n- Ensure all guests who selected their own table have age records showing they are over 18.\n- Check that the total number of seats equals the sum of all unique guest IDs including duplicates.\n- Validate that no childhood friend pair has been split across different tables without cause.\n"
+  },
+  "confidence": 0.92,
+  "seconds": [
+   6.9,
+   1.6,
+   1.5,
+   2.8,
+   9.9
+  ]
+ },
+ {
+  "request": "a tool that splits the rent fairly between roommates",
+  "must": [
+   "what fair means: equal, by room, by income",
+   "someone moves in or out, or doesn't pay"
+  ],
+  "size": "new",
+  "decisions": [
+   {
+    "what": "What defines 'fair' in this context?",
+    "weight": 4.0,
+    "settled": true,
+    "from": -1,
+    "depth": 0
+   },
+   {
+    "what": "Should roommates who miss bills or utilities pay extra?",
+    "weight": 3.0,
+    "settled": true,
+    "from": -1,
+    "depth": 0
+   },
+   {
+    "what": "Do we count the cost of shared items like Wi-Fi and internet?",
+    "weight": 2.0,
+    "settled": true,
+    "from": -1,
+    "depth": 0
+   },
+   {
+    "what": "Can a roommate opt out of sharing certain costs entirely?",
+    "weight": 2.0,
+    "settled": true,
+    "from": -1,
+    "depth": 0
+   },
+   {
+    "what": "Should the tool handle partial payments or only full months?",
+    "weight": 1.0,
+    "settled": false,
+    "from": -1,
+    "depth": 0
+   }
+  ],
+  "path": [
+   {
+    "question": "If one roommate works more hours, should they pay less?",
+    "answer": "Yes, their contribution is greater",
+    "confidence": 0.33
+   },
+   {
+    "question": "If a roommate forgets to pay their share, should they owe more later?",
+    "answer": "No, just collect what is owed",
+    "confidence": 0.58
+   },
+   {
+    "question": "Should the tool include monthly costs for things everyone uses, like internet?",
+    "answer": "Only if one roommate pays for it",
+    "confidence": 0.75
+   },
+   {
+    "question": "If one roommate pays for their own Wi-Fi, can they choose not to share that cost?",
+    "answer": "Yes, let them keep it separate",
+    "confidence": 0.92
+   }
+  ],
+  "found": [
+   "alirezarezvani/agent-designer",
+   "coreyhaines31/free-tools",
+   "wshobson/file-conversion",
+   "wshobson/cost-optimization",
+   "git-commit-hygiene",
+   "cli-tool-design",
+   "alirezarezvani/senior-architect",
+   "anthropics/pdf"
+  ],
+  "choice": {
+   "id": "",
+   "why": "This skill covers building interactive calculators for cost distribution but does not handle specific roommate logic rules.",
+   "need": "fair rent splits",
+   "fit": 0.0
+  },
+  "skill": {
+   "how": "construct",
+   "id": "split-rent-by-contribution",
+   "name": "split_rent_by_contribution",
+   "about": "Use this when calculating rent shares based on work hours and individual cost payments.",
+   "text": "---\nname: split-rent-by-contribution\ndescription: \"Use this when calculating rent shares based on work hours and individual cost payments.\"\n---\n# split_rent_by_contribution\n\n## What must hold\n- Work hours must be recorded to determine if a roommate pays less.\n- Individual costs like personal Wi-Fi must be excluded from the shared total.\n- The tool must only collect unpaid shares without adding penalties.\n- Shared utilities are included only if one roommate explicitly pays for them.\n\n## How to go about it\n- Record the number of work hours for each roommate.\n- Identify which costs are paid by a single roommate versus shared.\n- Calculate the base rent share based on work hour ratios.\n- Add individual cost shares to the specific payer's total.\n- Sum all contributions to find the final amount each owes.\n\n## Easy mistakes\n- The agent might add a penalty for late payments instead of just collecting debt.\n- The agent may include personal Wi-Fi costs in the shared pool incorrectly.\n- The agent could ignore work hours and split rent equally regardless of effort.\n- The agent might assume all utilities are shared when one pays separately.\n\n## Check before you finish\n- Verify that a roommate with more work hours has a lower calculated share.\n- Confirm personal Wi-Fi costs remain separate from the shared total.\n- Ensure no penalty fees appear in the final collection list.\n- Check that the sum of all shares equals the total rent amount.\n"
+  },
+  "confidence": 0.92,
+  "seconds": [
+   6.6,
+   1.6,
+   1.5,
+   1.6,
+   8.0
+  ]
+ }
+]

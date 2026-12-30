@@ -1,0 +1,58 @@
+name: app
+
+# Builds the Windows app with its installer, installs it once to see that it is complete, and puts both in a draft release.
+# A person looks at the draft and publishes it. Start: push a tag such as v0.2.0.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install . pyinstaller==6.22.3 pywebview==6.2.1
+      - name: The app
+        run: python app/build.py
+      - name: The installer
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup --no-progress -y }
+          $version = python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])"
+          & $iscc /Qp "/DVersion=$version" app\installer.iss
+          if ($LASTEXITCODE) { exit 1 }
+          Compress-Archive app\dist\SkillAsk app\dist\SkillAsk-no-installer.zip
+      - name: Install it, check it, remove it
+        run: |
+          $to = "$env:RUNNER_TEMP\installed"
+          Start-Process app\dist\SkillAsk-Setup.exe "/VERYSILENT /SUPPRESSMSGBOXES /DIR=`"$to`"" -Wait
+          $p = Start-Process "$to\SkillAsk.exe" "--check --to `"$env:RUNNER_TEMP\check.txt`"" -Wait -PassThru
+          Get-Content "$env:RUNNER_TEMP\check.txt"
+          if ($p.ExitCode) { exit 1 }
+          Start-Process "$to\unins000.exe" "/VERYSILENT /SUPPRESSMSGBOXES" -Wait
+          if (Test-Path "$to\SkillAsk.exe") { throw "it wasn't removed" }
+      - name: Checksums and the draft release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          cd app\dist
+          Get-FileHash SkillAsk-Setup.exe, SkillAsk-no-installer.zip | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Set-Content SHA256SUMS.txt
+          gh release create $env:TAG SkillAsk-Setup.exe SkillAsk-no-installer.zip SHA256SUMS.txt --repo $env:GITHUB_REPOSITORY --draft --title "SkillAsk for Windows $env:TAG" --notes-file ..\notes.md
+          if ($LASTEXITCODE) { exit 1 }

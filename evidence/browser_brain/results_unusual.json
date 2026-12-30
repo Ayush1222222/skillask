@@ -1,0 +1,236 @@
+[
+ {
+  "request": "water my greenhouse with an esp32 and a pump",
+  "want": [],
+  "understood": {
+   "job": "bot",
+   "size": "new",
+   "language": "English",
+   "goal": "Control a greenhouse watering system using ESP32 and a pump",
+   "search": [
+    "ESP32 water pump control",
+    "automating greenhouse irrigation",
+    "IoT watering system setup"
+   ]
+  },
+  "seconds": {
+   "understand": 15.7,
+   "imagine": 18.5,
+   "choose": 4.6
+  },
+  "questions": {
+   "imagine": [
+    {
+     "question": "What happens when two people try to use the same watering system at once?",
+     "topic": "",
+     "options": [
+      "One takes priority based on request time",
+      "They alternate turns",
+      "The system handles it automatically"
+     ],
+     "several": false
+    },
+    {
+     "question": "What time should the watering system run each day?",
+     "topic": "",
+     "options": [
+      "6 AM",
+      "Every 3 hours",
+      "When the sun is highest"
+     ],
+     "several": false
+    },
+    {
+     "question": "What happens if the pump stops during watering?",
+     "topic": "",
+     "options": [
+      "The system pauses and resumes later",
+      "It sends an alert",
+      "It continues until the cycle is done"
+     ],
+     "several": false
+    },
+    {
+     "question": "Who can use the watering system in the future?",
+     "topic": "",
+     "options": [
+      "Anyone who asks",
+      "Only registered gardeners",
+      "Only those with a schedule"
+     ],
+     "several": false
+    }
+   ]
+  },
+  "found": [
+   "alirezarezvani/embedded-iot-mentor",
+   "message-bot",
+   "wshobson/billing-automation",
+   "addyosmani/ci-cd-and-automation",
+   "Jeffallan/websocket-engineer",
+   "booking-system",
+   "wshobson/changelog-automation",
+   "wshobson/auth-implementation-patterns"
+  ],
+  "chosen": {
+   "id": "alirezarezvani/embedded-iot-mentor",
+   "why": "Skill 1 provides essential guidance on selecting and working with ESP32 hardware, which is central to the project."
+  }
+ },
+ {
+  "request": "wedding seating planner",
+  "want": [],
+  "understood": {
+   "job": "app",
+   "size": "new",
+   "language": "English",
+   "goal": "Create a wedding seating planner app",
+   "search": [
+    "wedding seating app",
+    "seating arrangement app",
+    "mobile app for wedding seating"
+   ]
+  },
+  "seconds": {
+   "understand": 4.7,
+   "imagine": 18.8,
+   "choose": 3.6
+  },
+  "questions": {
+   "imagine": [
+    {
+     "question": "What if two groups want to sit at the same table?",
+     "topic": "",
+     "options": [
+      "Prioritize the larger group",
+      "Let them choose the table",
+      "Assign based on seating order"
+     ],
+     "several": false
+    },
+    {
+     "question": "What is the maximum number of people per table?",
+     "topic": "",
+     "options": [
+      "6",
+      "8",
+      "10"
+     ],
+     "several": false
+    },
+    {
+     "question": "What happens if a guest arrives late and their table is already assigned?",
+     "topic": "",
+     "options": [
+      "They are seated at the nearest available table",
+      "They are moved to a different table",
+      "They are seated with the host"
+     ],
+     "several": false
+    },
+    {
+     "question": "Who may change the seating plan after the event?",
+     "topic": "",
+     "options": [
+      "Only the host",
+      "Everyone",
+      "No one"
+     ],
+     "several": false
+    }
+   ]
+  },
+  "found": [
+   "wshobson/mobile-ios-design",
+   "wshobson/mobile-android-design",
+   "wshobson/react-native-architecture",
+   "coreyhaines31/pricing",
+   "alirezarezvani/mobile-release",
+   "vercel-labs/vercel-react-native-skills",
+   "wshobson/react-native-design",
+   "Jeffallan/react-native-expert"
+  ],
+  "chosen": {
+   "id": "wshobson/react-native-design",
+   "why": "The best skill directly relates to building a cross-platform mobile app for the wedding seating planner, covering essential aspects like styling, navigation, and performance optimization."
+  }
+ },
+ {
+  "request": "a tool that splits the rent fairly between roommates",
+  "want": [],
+  "understood": {
+   "job": "app",
+   "size": "new",
+   "language": "English",
+   "goal": "Create an app that splits rent fairly between roommates.",
+   "search": [
+    "split rent app",
+    "fair rent division calculator",
+    "roommate expense tracker app"
+   ]
+  },
+  "seconds": {
+   "understand": 4.9,
+   "imagine": 18.1,
+   "choose": 3.1
+  },
+  "questions": {
+   "imagine": [
+    {
+     "question": "What happens when two people need to split the rent at the same time?",
+     "topic": "",
+     "options": [
+      "They split it evenly",
+      "They take turns paying",
+      "They agree on a different split"
+     ],
+     "several": false
+    },
+    {
+     "question": "How long may someone keep the rent split tool?",
+     "topic": "",
+     "options": [
+      "One month",
+      "Three months",
+      "As long as they need it"
+     ],
+     "several": false
+    },
+    {
+     "question": "What happens when the rent split tool breaks?",
+     "topic": "",
+     "options": [
+      "It's fixed immediately",
+      "The user pays for repairs",
+      "It's replaced with a new tool"
+     ],
+     "several": false
+    },
+    {
+     "question": "Who may see the history of rent splits?",
+     "topic": "",
+     "options": [
+      "Everyone",
+      "Only the roommates",
+      "Only the person who created it"
+     ],
+     "several": false
+    }
+   ]
+  },
+  "found": [
+   "wshobson/mobile-ios-design",
+   "wshobson/mobile-android-design",
+   "wshobson/react-native-architecture",
+   "vercel-labs/vercel-react-native-skills",
+   "alirezarezvani/mobile-release",
+   "wshobson/react-native-design",
+   "alirezarezvani/agent-designer",
+   "wshobson/file-conversion"
+  ],
+  "chosen": {
+   "id": "vercel-labs/vercel-react-native-skills",
+   "why": "The best skill directly relates to building a cross-platform mobile app for rent splitting, covering essential React Native development practices."
+  }
+ }
+]

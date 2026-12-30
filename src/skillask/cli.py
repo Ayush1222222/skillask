@@ -242,7 +242,7 @@ def _parser() -> argparse.ArgumentParser:
         command = commands.add_parser(name, help=text)
         _model_options(command)
         command.set_defaults(action=action)
-    serve = commands.add_parser("serve", help="open the website and its API on this computer")
+    serve = commands.add_parser("serve", help="show the app's pages in your browser, with a model you have")
     _model_options(serve)
     serve.add_argument("--port", type=_port, help="default: 8765")
     serve.add_argument("--idle-minutes", type=_minutes, help=argparse.SUPPRESS)

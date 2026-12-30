@@ -113,7 +113,7 @@ def skillask_ask(
     best_skill: Annotated[str, Field(description="The id of the skill from skillask_start that fits best, or \"none\".")],
     search_words: Annotated[list[str], Field(default_factory=list, description="Two to five general words for a possible GitHub search, such as [\"react\", \"performance\"]. Sent only if the person says yes. No names or anything private.")],
     already_said: Annotated[dict[str, str], Field(default_factory=dict, description="For a fixed question that the request already answers: {question id: the exact words from the request}. These are checked. Leave out anything uncertain.")],
-    more_questions: Annotated[list[dict[str, Any]], Field(default_factory=list, description="One to three questions made for this request, about things the fixed ones miss and that would change the result. Leave it empty only if nothing else is open: [{\"question\": \"...\", \"topic\": \"one word\", \"options\": [\"...\", \"...\"], \"several\": false}].")],
+    more_questions: Annotated[list[dict[str, Any]], Field(default_factory=list, description="One to five questions made for this request by how_to_ask, about things the fixed ones miss and that would change the result. Leave it empty only if nothing else is open: [{\"question\": \"...\", \"topic\": \"one word\", \"options\": [\"...\", \"...\"], \"several\": false}].")],
 ) -> dict[str, Any]:
     """Step 2. Asks the person the fixed questions and yours, in a form if this client can show one. Otherwise it returns the questions and you put them to the person."""
     if _nobody_there(job, form) or (isinstance(form, AcceptedElicitation) and form.data is None):
@@ -140,6 +140,7 @@ def skillask_finish(
     choice: Annotated[ElicitationResult[BaseModel], Resolve(_pick)],
     answers: Annotated[dict[str, str], Field(default_factory=dict, description="What the person answered: {question id: their answer}. Only their own answers.")],
     search_words: Annotated[list[str], Field(default_factory=list, description="Other words, to search GitHub again.")],
+    opened: Annotated[list[dict[str, Any]], Field(default_factory=list, description="Questions that the person's answers opened and that must be known, in the same form as more_questions. Usually none.")],
     skill: Annotated[str, Field(description="Only after a GitHub search: the key the person chose, such as \"github-1\", or \"none\".")] = "",
 ) -> dict[str, Any]:
     """Step 3. Checks that every question is answered, searches GitHub if the person wanted that, and gives you the finished message with the skill."""
@@ -151,7 +152,11 @@ def skillask_finish(
         elif choice.data is not None:
             skill = choice.data.model_dump()["skill"]
         shown_at.pop(job, None)
-        return gate.answer(job, answers) or gate.finish(job, skill, search_words)
+        still_open = gate.answer(job, answers)
+        if opened:
+            gate.deeper(job, opened)
+            still_open = gate.answer(job)
+        return still_open or gate.finish(job, skill, search_words)
     except GateError as error:
         raise ToolError(str(error)) from None
 

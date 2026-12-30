@@ -28,7 +28,18 @@ npm ci
 python make.py
 ```
 
-The skill finder in the page runs the code in `src/` with Pyodide. `python engine.py <folder>` puts it in a folder with the built site. The website is published that way, and the engine isn't kept in the repo. Where it is missing, as with `skillask serve`, the page works without it.
+It only presents SkillAsk. The app's own pages are in `src/skillask/app/` and need no build step: `skillask serve` shows them in your browser.
+
+## The app
+
+On Windows, with Python 3.12:
+
+```bash
+pip install -e . pyinstaller==6.22.3 pywebview==6.2.1
+python app/build.py
+```
+
+This downloads a fixed llama.cpp build, checks it, and leaves the app in `app/dist/SkillAsk`. For a release, raise `version` in `pyproject.toml` and push a tag such as `v0.2.0`. `.github/workflows/app.yml` then builds the installer, tries it, and makes a draft release. Look at it before you publish.
 
 ## Rules for changes
 

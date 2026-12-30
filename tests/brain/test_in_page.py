@@ -1,11 +1,9 @@
-"""The code that the website runs in the visitor's browser. Here it runs in normal Python, which gives the same answers."""
+"""The code behind the app's window."""
 
 from __future__ import annotations
 
-import importlib.util
 import json
 import re
-import zipfile
 from pathlib import Path
 
 import pytest
@@ -24,14 +22,13 @@ def _own_folder(tmp_path, monkeypatch):
     in_page._found.clear()
 
 
-def test_it_finds_what_the_installed_version_finds():
+def test_what_it_finds_is_plain_data_with_a_source():
     got = in_page.look(ASK)
-    assert {k: v for k, v in got.items() if k != "words"} == shortlist(ASK)
-    assert json.loads(json.dumps(got)) == got
+    assert 0 < len(got) <= 8 and json.loads(json.dumps(got)) == got and all(s["repo"] and s["licence"] for s in got)
 
 
 def test_the_first_guess_at_search_words_is_short_and_plain():
-    words = in_page.look("Fix /home/me/secret.py and mail bob@example.com about the bakery")["words"]
+    words = in_page.words("Fix /home/me/secret.py and mail bob@example.com about the bakery")
     assert len(words) <= 3 and all(re.fullmatch(r"[a-z][a-z0-9+#.-]+", w) for w in words)
 
 
@@ -73,20 +70,7 @@ def test_a_search_says_why_it_gave_nothing():
 def test_the_message_starts_with_the_persons_own_words():
     answers = [{"question": "How often?", "answer": "Every day"}]
     plain = brain.for_claude(ASK, answers)
-    assert in_page.message(ASK, answers, "", False) == plain
-    full = in_page.message(ASK, answers, in_page.look(ASK)["best"])
-    assert full.startswith(plain) and in_page.MORE in full and full.rstrip().endswith("===== End of the skill =====")
+    assert in_page.message(ASK, []) == brain.for_claude(ASK, [])
+    full = in_page.message(ASK, answers, "online-shop")
+    assert full.startswith(plain) and in_page.START in full and full.rstrip().endswith("===== End of the skill =====")
     assert not re.search(r"^(triggers|verification):", full, re.M)
-
-
-def test_the_website_gets_all_the_code_and_skills(tmp_path):
-    spec = importlib.util.spec_from_file_location("site_engine", ROOT / "site/build/engine.py")
-    engine = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(engine)
-    engine.app(tmp_path / "a.zip")
-    engine.app(tmp_path / "b.zip")
-    assert (tmp_path / "a.zip").read_bytes() == (tmp_path / "b.zip").read_bytes()
-    names = set(zipfile.ZipFile(tmp_path / "a.zip").namelist())
-    assert {f"skillask/_skills/{f.name}" for f in (ROOT / "registry/skills").glob("*.md")} <= names
-    assert {"skillask/in_page.py", "skillask/must_ask.py", "router/engine.py"} <= names
-    assert not [n for n in names if ".env" in n or not n.endswith((".py", ".json", ".md"))]

@@ -53,7 +53,7 @@ Then start a new session.
 - **Remove:** delete the entry, or run `claude mcp remove --scope user skillask`.
 - **"uvx not found":** close and reopen the tool after installing uv, or write the full path to `uvx` as the command.
 
-**From a clone,** if you want to change SkillAsk or use its website and hooks too:
+**From a clone,** if you want to change SkillAsk or use its pages and hooks too:
 
 ```bash
 .venv/bin/pip install -e ".[mcp]"             # Windows: .venv\Scripts\pip install -e ".[mcp]"
@@ -67,8 +67,8 @@ On Windows the last part is `C:\full\path\to\skillask\.venv\Scripts\skillask.exe
 | Step | Tool | Who decides |
 |---|---|---|
 | 1 | `skillask_start` gets your request word for word. A tiny edit ends here: no questions, no skill. Otherwise it returns up to five skills that could fit | Code. No model, nothing leaves your computer |
-| 2 | `skillask_ask` asks the fixed questions, one to three made for your request, and where the skill should come from | Code holds the fixed questions and sends the agent back once if it wrote none of its own. The agent picks the best skill from the short list |
-| 3 | `skillask_finish` gives the agent your request, your answers and the skill's text | Code. **It refuses while a question is open** |
+| 2 | `skillask_ask` asks the fixed questions, one to five made for your request, and where the skill should come from | Code holds the fixed questions and sends the agent back once if it wrote none of its own. The agent picks the best skill from the short list |
+| 3 | `skillask_finish` gives the agent your request, your answers and the skill's text. If no skill fits, it tells the agent to write a short one from your answers | Code. **It refuses while a question is open.** The agent may add questions that your answers opened, and `confidence` falls until they are answered |
 
 A fourth tool, `skillask_used`, shows afterwards which skill was found and given: ask *"Which skill did SkillAsk use?"*. [What is recorded](USAGE.md#what-was-used)
 

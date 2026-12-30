@@ -26,7 +26,7 @@ JSON = {"Content-Type": "application/json"}
 @pytest.fixture
 def server(with_ollama, monkeypatch):
     monkeypatch.setenv("SKILLASK_REGISTRY", str(REPO / "registry/skills"))
-    with web.Server(0, site=REPO / "site") as running:
+    with web.Server(0) as running:
         thread = threading.Thread(target=running.serve_forever, kwargs={"poll_interval": 0.02}, daemon=True)
         thread.start()
         yield running
@@ -133,7 +133,7 @@ def test_the_site_is_served_with_security_headers(server):
         assert "script-src 'self';" in policy and "frame-ancestors 'none'" in policy and "connect-src 'self'" in policy
         assert headers["X-Content-Type-Options"] == "nosniff" and "Access-Control-Allow-Origin" not in headers and "Python" not in headers["Server"]
     status, headers, text = call(server, "HEAD", "/")
-    assert status == 200 and int(headers["Content-Length"]) > 1000 and text == b""
+    assert status == 200 and int(headers["Content-Length"]) > 500 and text == b""
 
 
 def test_the_page_runs_no_inline_code():
@@ -333,3 +333,44 @@ def test_it_ends_cleanly_when_told_to(tmp_path):
     running.send_signal(signal.SIGTERM)
     rest = running.communicate(timeout=20)[0]
     assert running.returncode == 0 and "Stopped." in rest and not list(tmp_path.glob("skillask-web-*"))
+
+
+# --------------------------------------------------------------------------- the thinking steps of the page
+
+
+def _said(value) -> dict:
+    return ollama(json.dumps(value))
+
+
+def test_a_talk_goes_from_request_to_skill_and_the_state_stays_here(server, with_ollama):
+    decisions = [{"decision": d, "said": ""} for d in ("What fair means", "Someone moves out", "Who edits amounts", "Which bills count", "Long visits by guests")]
+    with_ollama.replies += [_said({"size": "new", "language": "English", "thing": "A rent calculator.", "decisions": decisions, "search": ["fair division"]}),
+                            _said({"opened": "", "question": "By room or equal?", "options": ["Room", "Equal", "Income"]})]
+    status, _, text = call(server, "POST", "/api/talk", {"request": "split the rent fairly"})
+    got = json.loads(text)
+    assert status == 200 and got["state"]["ask"]["question"] == "By room or equal?" and got["state"]["confidence"] == 0 and "call" not in got["state"]
+    with_ollama.replies.append(_said({"opened": "", "question": "Who pays after a move?", "options": ["The others", "Landlord", "Nobody"]}))
+    got = json.loads(call(server, "POST", "/api/talk", {"id": got["id"], "answer": "Income"})[2])
+    assert got["state"]["confidence"] == 0.33
+    with_ollama.replies += [_said({"need": "x", "pick": 0, "why": "None.", "fit": "none"}), _said({"name": "Fair rent", "about": "Split rent.", "must": ["By income."], "steps": ["Start there."], "mistakes": [], "checks": []})]
+    got = json.loads(call(server, "POST", "/api/talk", {"id": got["id"], "do": "enough"})[2])
+    assert got["state"]["phase"] == "done" and got["state"]["skill"]["how"] == "construct"
+    assert call(server, "POST", "/api/talk", {"id": got["id"], "answer": "late"})[0] == 400
+
+
+@pytest.mark.parametrize(("body", "code"), [({"id": "nope", "answer": "x"}, 404), ({"request": " "}, 400), ({"request": "x", "state": {}}, 400), ([], 400)])
+def test_a_talk_refuses_what_a_page_should_not_send(server, body, code):
+    assert call(server, "POST", "/api/talk", body)[0] == code
+
+
+def test_the_page_can_run_only_the_named_steps(server):
+    got = json.loads(call(server, "POST", "/api/run", {"name": "look", "given": ["e commerce website"]})[2])["got"]
+    assert got[0]["id"] == "online-shop"
+    for body in ({"name": "__import__", "given": ["os"]}, {"name": "begin", "given": ["x"]}, {"name": "look", "given": "x"}, {"name": "message", "given": [1]}, {"name": "skill", "given": []}):
+        assert call(server, "POST", "/api/run", body)[0] == 400
+    assert json.loads(call(server, "POST", "/api/run", {"name": "skill", "given": ["https://evil.example/x"]})[2])["got"] == {"problem": "GitHub could not be reached"}
+
+
+def test_the_app_is_served_and_the_website_is_not(server):
+    assert b'id="qwen"' in call(server, "GET", "/")[2] and call(server, "GET", "/app.js")[0] == 200
+    assert call(server, "GET", "/library/")[0] == 404 and b"install" not in call(server, "GET", "/")[2].lower()
