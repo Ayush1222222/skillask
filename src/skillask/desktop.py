@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from . import to_claude, web
-from .engine import Engine, folder
+from .engine import Engine, beside, folder
 from .own_key import Brains
 
 
@@ -43,6 +43,25 @@ def _alone() -> Any:
     return None if ctypes.get_last_error() == 183 else mark
 
 
+def icon() -> str | None:
+    """The logo for the window and the taskbar: inside the built app, or next to its build script."""
+    return next((str(p) for p in (Path(__file__).with_name("icon.ico"), beside() / "icon.ico") if p.is_file()), None)
+
+
+def dress(window: Any) -> None:
+    """Colours the title bar like the side of the app. Windows 10 can't, and keeps its own."""
+    if sys.platform != "win32":
+        return
+    import ctypes
+
+    try:
+        handle, dwm = ctypes.c_void_p(window.native.Handle.ToInt64()), ctypes.WinDLL("dwmapi")
+        for what, colour in ((35, 0x010B1F), (36, 0xFFFFFF)):  # bar and text, as blue, green, red
+            dwm.DwmSetWindowAttribute(handle, what, ctypes.byref(ctypes.c_uint32(colour)), 4)
+    except (AttributeError, OSError):
+        pass
+
+
 def check() -> int:
     """`SkillAsk.exe --check`: are all parts in the package? Opens no window and starts no model."""
     import json
@@ -54,7 +73,7 @@ def check() -> int:
         get = lambda path, body=None: urllib.request.urlopen(urllib.request.Request(at + path, body, {"Content-Type": "application/json"}), timeout=60).read()  # noqa: E731
         found = json.loads(get("/api/run", b'{"name":"look","given":["e commerce website"]}'))["got"]
         text = json.loads(get("/api/run", b'{"name":"message","given":["x",[],"online-shop"]}'))["got"]
-        good = {"pages": all(p in server.files for p in ("/", "/app.js", "/style.css", "/logo.svg")) and b"SkillAsk" in get("/"), "library": found[0]["id"] == "online-shop",
+        good = {"pages": all(p in server.files for p in ("/", "/app.js", "/style.css", "/logo.svg")) and b"SkillAsk" in get("/"), "logo": bool(icon()), "library": found[0]["id"] == "online-shop",
                 "own skills": len(text) > 500, "engine": "server" in engine._run("--help") or "usage" in engine._run("--help").lower()}
         server.shutdown()
     report = "\n".join(f"{name}: {'ok' if ok else 'MISSING'}" for name, ok in good.items())
@@ -80,15 +99,20 @@ def main() -> int:
         return 0
     import webview
 
+    if sys.platform == "win32" and not getattr(sys, "frozen", False):
+        import ctypes
+
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("SkillAsk")  # else the taskbar shows Python
     engine, brains = Engine(), Brains(folder() / "brain.json")
     engine.wanted = brains.provider() is None
     try:
         with web.Server(0, engine=engine, keep=folder() / "jobs.json", brains=brains) as server:
             threading.Thread(target=server.serve_forever, kwargs={"poll_interval": 0.2}, daemon=True).start()
-            webview.create_window("SkillAsk", f"http://127.0.0.1:{server.server_port}/", js_api=Bridge(), width=1280, height=860, min_size=(760, 600), background_color="#ff5200", text_select=True)
+            window = webview.create_window("SkillAsk", f"http://127.0.0.1:{server.server_port}/", js_api=Bridge(), width=1280, height=860, min_size=(760, 600), background_color="#ff5200", text_select=True)
+            window.events.before_show += lambda: dress(window)
             if engine.model():
                 engine.wake()
-            webview.start(private_mode=True)
+            webview.start(private_mode=True, icon=icon())
             engine.close()  # first, so that a question that is still running ends
             server.shutdown()
     finally:

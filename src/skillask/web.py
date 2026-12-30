@@ -21,7 +21,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib import metadata
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 from . import brain, brain_cli, github_skills, in_page, library, mind, own_key, providers
 from .engine import Engine
@@ -255,7 +255,8 @@ class Server(ThreadingHTTPServer):
         return self.engine.state()
 
     def brain(self, body: Any) -> dict[str, Any]:
-        """Which brain the app uses. `models` checks a new key or uses the kept one, `use` picks a model, `forget` drops a key."""
+        """Which brain the app uses. `models` checks a new key or uses the kept one, `use` picks a model, `forget` drops a key.
+        `signin` opens OpenRouter's page in the browser, `stop` ends the waiting for it."""
         if not self.brains or not self.engine:
             raise WebError(404, "not found")
         body = _fields(body, {"do", "service", "key", "model"})
@@ -270,6 +271,10 @@ class Server(ThreadingHTTPServer):
                 self.brains.choose(kind, model)
             elif do == "forget":
                 self.brains.forget(kind)
+            elif do == "signin" and kind == "openrouter":
+                self.brains.sign_in(f"http://127.0.0.1:{self.server_port}/signin")
+            elif do == "stop":
+                self.brains.stop_signing()
             elif do is not None:
                 raise WebError(400, "there is no such step")
         except ValueError as error:
@@ -448,6 +453,12 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(self.server.models())
         elif path in ("/api/think", "/api/route", "/api/talk", "/api/run", "/api/jobs", "/api/qwen", "/api/brain"):
             raise WebError(405, "use POST")
+        elif path == "/signin" and self.server.brains and self.command == "GET":
+            given = parse_qs(urlsplit(self.path).query)
+            good = self.server.brains.signed_in(given.get("state", [""])[0], given.get("code", [""])[0])
+            title, text = ("You are signed in", "Close this page and go back to SkillAsk to pick a model.") if good else ("The sign-in didn’t work", "Close this page, go back to SkillAsk and try again.")
+            page = f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>{title}</title><link rel="stylesheet" href="/style.css"><body class="back"><main><img src="/logo.svg" width="96" height="96" alt="SkillAsk"><h1>{title}</h1><p>{text}</p></main></body></html>'
+            self.reply(page.encode("utf-8"), 200 if good else 400, TYPES[".html"])
         elif path in self.server.files:
             file = self.server.files[path]
             self.reply(file.read_bytes(), 200, TYPES[file.suffix])

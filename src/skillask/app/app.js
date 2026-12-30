@@ -76,7 +76,7 @@ function home() {
   if (['missing', 'loading', 'checking'].includes(state.step)) {
     screen('home', coin(), make('div', { className: 'get' }, make('h1', { textContent: 'First, the brain' }),
       make('p', { textContent: 'SkillAsk thinks with Qwen, an open AI model. It downloads once from Hugging Face and then runs on this computer, so what you type stays here.' }),
-      make('div', { className: 'load' }, make('i')), make('p', { className: 'note' }), make('div', { className: 'foot' }, press('btn', '', () => look({ do: state.step === 'missing' ? 'load' : 'pause' })), press('link', 'Use a key of your own instead', () => brains('openai')))));
+      make('div', { className: 'load' }, make('i')), make('p', { className: 'note' }), make('div', { className: 'foot' }, press('btn', '', () => look({ do: state.step === 'missing' ? 'load' : 'pause' })), press('link', 'Sign in or use your own key instead', () => brains('openrouter')))));
     progress();
     return;
   }
@@ -258,6 +258,7 @@ async function brains(on) {
         inUse('qwen') && !away ? make('p', { textContent: 'It is in use now.' }) : press('btn', inUse('qwen') ? 'Go to the download' : 'Use Qwen', async () => { try { if (!inUse('qwen')) await tell({ do: 'use', service: 'qwen' }); if (mine === turn) home(); } catch (e) { said.textContent = e.message; } }), said);
       return;
     }
+    const byLink = s.id === 'openrouter' && !s.key;
     const key = make('input', { id: 'key', type: 'password', autocomplete: 'off', spellcheck: false, maxLength: 600, placeholder: s.key ? 'Paste another key to replace it' : `Paste your ${s.label} key` }), go = make('button', { className: 'btn', textContent: 'Check key' });
     const form = make('form', {}, make('label', { htmlFor: 'key', textContent: s.key ? 'Your key is saved' : 'Your key' }), make('div', { className: 'keyed' }, key, go)), choice = make('div', {});
     const ask = async (body, wait) => {
@@ -265,8 +266,10 @@ async function brains(on) {
       try { const got = await tell(body); if (mine === turn && on === s.id) { rows(); detail(got.models); } } catch (e) { if (mine === turn) { go.disabled = false; said.textContent = `${e.message}.`; } }
     };
     form.onsubmit = (e) => { e.preventDefault(); const given = key.value; key.value = ''; if (given.trim()) ask({ do: 'models', service: s.id, key: given }, `Asking ${s.label} whether it takes this key.`); };
-    side.replaceChildren(make('h2', { textContent: s.label }), make('p', { textContent: `Your request and your answers go to ${s.label}. It charges you for them by its own prices, and a job takes several questions.` }), form, said, choice,
+    side.replaceChildren(make('h2', { textContent: s.label }), make('p', { textContent: `Your request and your answers go to ${s.label}. It charges you for them by its own prices, and a job takes several questions.` }),
+      ...(byLink ? [make('p', { textContent: 'One account, models from many companies. Your browser opens, you say yes, and you come back here. You can set a spending limit there.' }), all.signing ? make('p', { className: 'foot' }, press('link', 'Stop waiting', () => ask({ do: 'stop', service: s.id }, ''))) : press('btn', 'Sign in with OpenRouter', () => ask({ do: 'signin', service: s.id }, 'Opening your browser.')), said, make('details', { className: 'block' }, make('summary', { textContent: 'Or paste a key' }), form)] : [form, said]), choice,
       make('div', { className: 'foot' }, make('a', { className: 'link', href: s.page, target: '_blank', rel: 'noopener noreferrer', textContent: `Get a key from ${s.label}` }), s.key && press('link', 'Remove my key', () => ask({ do: 'forget', service: s.id }, 'Removing it.'))));
+    if (byLink && all.signing) { said.textContent = 'Waiting for you to finish in the browser.'; signing(); } else if (byLink && all.problem) said.textContent = `${all.problem}.`;
     if (models) {
       const find = make('input', { id: 'which', type: 'search', autocomplete: 'off', placeholder: `Search ${models.length} models` }), names = make('div', { className: 'names' });
       const draw = () => {
@@ -279,7 +282,19 @@ async function brains(on) {
       choice.append(make('p', { textContent: inUse(s.id) ? `${s.model} is in use now.` : s.model ? `Last used with ${s.model}.` : 'Now pick a model.' }), make('div', { className: 'foot' },
         !inUse(s.id) && s.model && press('btn', `Use ${s.model}`, async () => { try { await tell({ do: 'use', service: s.id, model: s.model }); if (mine === turn) home(); } catch (e) { said.textContent = e.message; } }),
         press(inUse(s.id) || s.model ? 'link' : 'btn', inUse(s.id) ? 'Pick another model' : 'Pick a model', () => ask({ do: 'models', service: s.id }, `Asking ${s.label} for its models.`))));
-    } else key.focus();
+    } else if (!byLink) key.focus();
+  }
+  /** Looks every second whether the person is back from the browser. */
+  let looking = false;
+  async function signing() {
+    if (looking) return; looking = true;
+    try {
+      while (mine === turn && all.signing) { await new Promise((r) => setTimeout(r, 1000)); if (mine === turn) all = await post('/api/brain', {}); }
+    } catch { all.signing = false; }
+    looking = false; if (mine !== turn) return;
+    const back = all.services.find((x) => x.id === 'openrouter');
+    if (back.key) { on = 'openrouter'; try { const got = await tell({ do: 'models', service: 'openrouter' }); if (mine === turn) { rows(); detail(got.models); } return; } catch { /* the buttons below help */ } }
+    if (mine === turn) { rows(); if (on === 'openrouter') detail(); }
   }
   try { all = await post('/api/brain', {}); } catch (e) { side.replaceChildren(make('p', { textContent: e.message })); return; }
   if (mine !== turn) return;

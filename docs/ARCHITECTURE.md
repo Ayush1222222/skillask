@@ -114,7 +114,7 @@ flowchart LR
 | `src/skillask/library.py`, `library.json` | The 440 skills to choose from. `app/library.py` makes the list |
 | `src/skillask/desktop.py`, `engine.py` | The app's window, and Qwen inside it |
 | `src/skillask/to_claude.py` | *Send to Claude*: a link that opens Claude with the message filled in, never cut and never sent |
-| `src/skillask/own_key.py` | Which brain the app uses, and your keys, encrypted by Windows |
+| `src/skillask/own_key.py` | Which brain the app uses, your keys, encrypted by Windows, and the sign-in at OpenRouter (OAuth with PKCE) |
 | `src/skillask/app/` | The app's pages |
 | `src/skillask/web.py`, `in_page.py` | The small server behind those pages, and the JSON API |
 | `app/` | Builds the Windows app and its installer |
