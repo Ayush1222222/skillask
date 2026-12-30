@@ -354,7 +354,7 @@ function tryIt() {
     const done = (skill) => finished(request, said, skill, '', !small);
     const alone = (textContent) => make('button', { className: 'plain first', type: 'button', textContent, onclick: () => { turn += 1; done(null); } });
     state.textContent = 'Looking for a skill that fits.';
-    show('One moment', make('p', {}, 'SkillAsk is starting in your browser. The first time it loads about 6 MB.'), alone('Go on without a skill'), over());
+    show('One moment', make('p', {}, 'SkillAsk is starting in your browser. The first time it loads about 7 MB.'), alone('Go on without a skill'), over());
     let got;
     try { got = await finder('look', request); } catch {
       if (mine === turn) finished(request, said, null, location.protocol === 'file:' ? 'The skill finder only runs on the live website.' : 'The skill finder could not start in this browser, so there is no skill in this message.');

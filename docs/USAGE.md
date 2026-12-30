@@ -64,7 +64,7 @@ The router matches English software words. The checks look at whole files, not o
 
 ## The public website
 
-[The website](https://ayush1222222.github.io/skillask/) does the whole job in your browser: the fixed questions, a skill, and a message to paste into your agent. It runs the same Python code as the installed version, with [Pyodide](https://pyodide.org), so there is no server and no model. The first time it loads about 6 MB.
+[The website](https://ayush1222222.github.io/skillask/) does the whole job in your browser: the fixed questions, a skill, and a message to paste into your agent. It runs the same Python code as the installed version, with [Pyodide](https://pyodide.org), so there is no server and no model. The first time it loads about 7 MB.
 
 - You choose the skill. The best match is ticked, and that isn't always right.
 - Instead of a model that writes extra questions, the message tells your own agent to ask one to three. Untick it if you don't want that. We haven't tested yet how well this pasted version works; our tests were of the installed one.
